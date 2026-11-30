@@ -1,0 +1,49 @@
+name: LABS baseline campaign
+# Long baseline runs for the LABS track, on GitHub-hosted runners (one hardware type for every run).
+# Triggered by a push to the branch `labs-runs`; each job writes a partial submission folder as an
+# artifact, merged afterwards with problems/labs/scripts/merge_runs.py.
+on:
+  push:
+    branches: [labs-runs]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: mts-3-50,  args: "--algo mts --family labs --nmin 3 --nmax 50 --runs 16 --time 4800" }
+          - { name: mts-51-54, args: "--algo mts --family labs --nmin 51 --nmax 54 --runs 16 --time 4800" }
+          - { name: mts-55-57, args: "--algo mts --family labs --nmin 55 --nmax 57 --runs 16 --time 4800" }
+          - { name: mts-58,    args: "--algo mts --family labs --nmin 58 --nmax 58 --runs 16 --time 4800" }
+          - { name: mts-59,    args: "--algo mts --family labs --nmin 59 --nmax 59 --runs 16 --time 4800" }
+          - { name: mts-60,    args: "--algo mts --family labs --nmin 60 --nmax 60 --runs 16 --time 4800" }
+          - { name: mts-61,    args: "--algo mts --family labs --nmin 61 --nmax 61 --runs 16 --time 4800" }
+          - { name: mts-62,    args: "--algo mts --family labs --nmin 62 --nmax 62 --runs 16 --time 4800" }
+          - { name: mts-63,    args: "--algo mts --family labs --nmin 63 --nmax 63 --runs 16 --time 4800" }
+          - { name: mts-64,    args: "--algo mts --family labs --nmin 64 --nmax 64 --runs 16 --time 4800" }
+          - { name: mts-65,    args: "--algo mts --family labs --nmin 65 --nmax 65 --runs 16 --time 4800" }
+          - { name: mts-66,    args: "--algo mts --family labs --nmin 66 --nmax 66 --runs 16 --time 4800" }
+          - { name: mts-67-97,   args: "--algo mts --family labs --nmin 67 --nmax 97 --runs 4 --time 600" }
+          - { name: mts-98-128,  args: "--algo mts --family labs --nmin 98 --nmax 128 --runs 4 --time 600" }
+          - { name: mts-skew,  args: "--algo mts --family labs-skew --nmin 3 --nmax 127 --runs 4 --time 300" }
+          - { name: ls-3-66,   args: "--algo ls --family labs --nmin 3 --nmax 66 --runs 4 --time 60" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: g++ -O3 -march=native -std=c++17 -o problems/labs/baselines/labs_heur problems/labs/baselines/labs_heur.cpp
+      - name: Run
+        run: python problems/labs/scripts/run_baselines.py ${{ matrix.args }} --date 2026-11-30 --team qvsc-baselines --out runs --jobs $(nproc)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: labs-${{ matrix.name }}
+          path: runs/

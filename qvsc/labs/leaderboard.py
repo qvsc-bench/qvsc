@@ -1,0 +1,329 @@
+"""Validate every LABS submission and build the static leaderboard.
+
+    python -m qvsc.labs.leaderboard --check   # CI on pull requests: validate only
+    python -m qvsc.labs.leaderboard           # validate, update records, write LEADERBOARD.md + docs/data/labs.json
+
+A submission is a folder problems/labs/submissions/<YYYY-MM-DD>_<method>_<team>/ with submission.toml,
+solutions/<instance>.sol (the best sequence found for that instance) and, optionally, results.csv with
+one row per independent run (instance, seed, energy, reached, time_to_target_s, evals_to_target, ...).
+Energies are always recomputed from the solution files; the run table is self-reported.
+
+Metrics, per track
+    hits          instances whose verified sequence reaches the best-known energy
+    merit ratio   mean over attempted instances of F / F_best = E_best / E
+    time          median over the hit instances of the per-instance median time to target over runs
+                  (defined when at least half of the runs reached the target)
+Scaling (family labs, from results.csv)
+    TTS(N)        median over runs of the time (or evaluations) to reach the best-known energy
+    b             fit of log TTS(N) = a + N log b over a window of N; 95% interval from a bootstrap
+                  that resamples the runs of each N. Windows: N = 28..40 (the range in which
+                  Shaydulin et al., Sci. Adv. 10, eadm6761 (2024), reproduced the classical scaling)
+                  and N = 28..66 (every N with a proven optimum).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import random
+import statistics
+import sys
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .registry import INDEX, PROBLEM_DIR, REFERENCES, ROOT, load_index, load_references, save_index
+from .sequence import energy, parse, read_solution
+from .verify import verify
+
+REQUIRED = ["method", "authors", "paradigm", "date", "hardware", "time_limit_s"]
+PARADIGMS = {"classical", "quantum", "hybrid"}
+TRACKS = [
+    ("all", "All lengths (N = 3–128)"),
+    ("optimum-known", "Proven optimum (N = 3–66)"),
+    ("open", "Best known (N = 67–128)"),
+    ("skew", "Skew-symmetric (odd N = 3–127)"),
+]
+WINDOWS = [(28, 40), (28, 66)]
+UNITS = [("time_to_target_s", "s"), ("evals_to_target", "evals")]
+MIN_POINTS = 5
+BOOT = 1000
+
+
+@dataclass
+class Submission:
+    id: str
+    meta: dict
+    energies: dict[str, int] = field(default_factory=dict)
+    runs: dict[str, list[dict]] = field(default_factory=dict)
+    errors: list[str] = field(default_factory=list)
+
+
+def check_references(idx: dict) -> list[str]:
+    errs = []
+    for r in load_references():
+        try:
+            v = verify(r["instance"], parse(r["sequence"]))
+        except ValueError as e:
+            errs.append(f"references.csv {r['instance']}: {e}")
+            continue
+        if not v.valid or v.energy != r["energy"]:
+            errs.append(f"references.csv {r['instance']}: listed E={r['energy']}, recomputed "
+                        f"{v.energy if v.valid else v.errors}")
+        elif r["instance"] in idx and idx[r["instance"]]["best_known"] is not None \
+                and v.energy < idx[r["instance"]]["best_known"]:
+            errs.append(f"references.csv {r['instance']}: E={v.energy} below best_known in index.csv")
+    return errs
+
+
+def load_submission(folder: Path, idx: dict) -> Submission:
+    s = Submission(folder.name, {})
+    toml_path = folder / "submission.toml"
+    if not toml_path.exists():
+        s.errors.append("missing submission.toml")
+        return s
+    try:
+        s.meta = tomllib.loads(toml_path.read_text(encoding="utf-8")).get("submission", {})
+    except tomllib.TOMLDecodeError as e:
+        s.errors.append(f"submission.toml: {e}")
+        return s
+    for k in REQUIRED:
+        if k not in s.meta:
+            s.errors.append(f"submission.toml: missing field '{k}'")
+    if s.meta.get("paradigm") not in PARADIGMS:
+        s.errors.append(f"submission.toml: paradigm must be one of {sorted(PARADIGMS)}")
+    sols = sorted((folder / "solutions").glob("*.sol"))
+    if not sols:
+        s.errors.append("no solutions/*.sol files")
+    for p in sols:
+        name = p.stem
+        if name not in idx:
+            s.errors.append(f"{p.name}: unknown instance '{name}'")
+            continue
+        try:
+            v = verify(name, read_solution(p))
+        except ValueError as e:
+            s.errors.append(f"{p.name}: {e}")
+            continue
+        if not v.valid:
+            s.errors.append(f"{p.name}: " + "; ".join(v.errors[:3]))
+            continue
+        r = idx[name]
+        if r["status"] == "optimal" and v.energy < r["best_known"]:
+            s.errors.append(f"{p.name}: E={v.energy} is below the proven optimum {r['best_known']} (please report!)")
+            continue
+        s.energies[name] = v.energy
+    res = folder / "results.csv"
+    if res.exists():
+        for row in csv.DictReader(open(res, encoding="utf-8")):
+            name = row.get("instance", "")
+            if name not in idx:
+                s.errors.append(f"results.csv: unknown instance '{name}'")
+                continue
+            if row.get("reached") not in ("0", "1"):
+                s.errors.append(f"results.csv {name}: 'reached' must be 0 or 1")
+                continue
+            if row["reached"] == "1" and name not in s.energies:
+                s.errors.append(f"results.csv {name}: a run reached the target but there is no solutions/{name}.sol")
+                continue
+            s.runs.setdefault(name, []).append(row)
+    return s
+
+
+def update_records(subs: list[Submission], idx: dict) -> list[str]:
+    changes = []
+    for s in sorted(subs, key=lambda s: (str(s.meta.get("date")), s.id)):
+        for name, e in s.energies.items():
+            r = idx[name]
+            if r["best_known"] is None or e < r["best_known"]:
+                changes.append(f"{name}: {r['best_known']} -> {e} ({s.id})")
+                r["best_known"], r["record_source"] = e, s.id
+    return changes
+
+
+def run_cost(row: dict, col: str) -> float:
+    """Cost to target of one run; +inf if the run did not reach the target."""
+    if row.get("reached") != "1" or row.get(col) in (None, ""):
+        return math.inf
+    return float(row[col])
+
+
+def median_cost(rows: list[dict], col: str) -> float | None:
+    if not rows:
+        return None
+    m = statistics.median(sorted(run_cost(r, col) for r in rows))
+    return None if math.isinf(m) else m
+
+
+def _fit(points: list[tuple[int, float]]) -> float:
+    xs = [n for n, _ in points]
+    ys = [math.log(c) for _, c in points]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    sxx = sum((x - mx) ** 2 for x in xs)
+    return math.exp(sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx)
+
+
+def scaling(s: Submission, idx: dict, lo: int, hi: int, col: str, seed: int = 0) -> dict | None:
+    """Exponential base b of the median cost to target over N in [lo, hi] (family labs)."""
+    per_n = {}
+    for name, rows in s.runs.items():
+        r = idx[name]
+        if r["family"] == "labs" and lo <= r["n"] <= hi and any(x.get(col) not in (None, "") for x in rows):
+            per_n[r["n"]] = rows
+    pts = [(n, median_cost(rows, col)) for n, rows in sorted(per_n.items())]
+    pts = [(n, c) for n, c in pts if c is not None and c > 0]
+    if len(pts) < MIN_POINTS:
+        return None
+    b = _fit(pts)
+    rng = random.Random(seed)
+    boots, skipped = [], 0
+    for _ in range(BOOT):
+        bp = []
+        for n, _c in pts:
+            rows = per_n[n]
+            m = statistics.median(sorted(run_cost(rng.choice(rows), col) for _ in rows))
+            bp.append((n, m))
+        if any(math.isinf(m) or m <= 0 for _, m in bp):
+            skipped += 1
+            continue
+        boots.append(_fit(bp))
+    boots.sort()
+    ci = (boots[int(0.025 * len(boots))], boots[min(len(boots) - 1, int(0.975 * len(boots)))]) if len(boots) >= 100 else None
+    ns = [n for n, _ in pts]
+    return dict(b=b, ci=ci, n_min=min(ns), n_max=max(ns), points=len(pts),
+                runs=min(len(per_n[n]) for n in ns), window=f"{lo}-{hi}", skipped=skipped)
+
+
+def summarize(subs, idx, track):
+    names = [n for n, r in idx.items() if track in r["tracks"]]
+    rows = []
+    for s in subs:
+        att = [n for n in names if n in s.energies]
+        if not att:
+            continue
+        hit = [n for n in att if s.energies[n] <= idx[n]["best_known"]]
+        ratio = 100 * sum(idx[n]["best_known"] / s.energies[n] for n in att) / len(att)
+        ttts = [m for m in (median_cost(s.runs.get(n, []), "time_to_target_s") for n in hit) if m is not None]
+        row = dict(id=s.id, method=s.meta.get("method", s.id), paradigm=s.meta.get("paradigm", "?"),
+                   authors=", ".join(s.meta.get("authors", [])), hardware=s.meta.get("hardware", ""),
+                   time_limit=s.meta.get("time_limit_s", ""), attempted=len(att), total=len(names),
+                   hits=len(hit), ratio=ratio, tts=statistics.median(ttts) if ttts else None)
+        if track in ("all", "optimum-known"):
+            for lo, hi in WINDOWS:
+                sc = scaling(s, idx, lo, hi, "time_to_target_s")
+                row[f"b_{lo}_{hi}"] = None if sc is None else sc
+        rows.append(row)
+    rows.sort(key=lambda r: (-r["hits"], -r["ratio"], -r["attempted"]))
+    return rows
+
+
+def _fmt_b(sc):
+    if not sc:
+        return "–"
+    ci = f" [{sc['ci'][0]:.3f}, {sc['ci'][1]:.3f}]" if sc["ci"] else ""
+    cov = f" (N {sc['n_min']}–{sc['n_max']})"
+    return f"{sc['b']:.3f}{ci}{cov}"
+
+
+def _fmt_t(t):
+    return "–" if t is None else f"{t:.3g}"
+
+
+def write_markdown(subs, idx, path: Path):
+    L = ["# QvsC leaderboard: LABS", "",
+         "> Auto-generated by `python -m qvsc.labs.leaderboard` — do not edit by hand.",
+         "> **Target** = the best-known energy (proven optimal for N ≤ 66, and for skew-symmetric N ≤ 119).",
+         "> **Hits** = verified sequence at the target; **merit ratio** = mean F / F_best;",
+         "> **time to target** = median over the hits of the per-instance median over runs (self-reported times).",
+         "> **b** = base of the exponential fit TTS ∝ b^N of the median time to target, with 95% bootstrap interval;",
+         "> the N range actually covered is in brackets. Hardware and time limits differ: read them before comparing.",
+         "> How to read these numbers: [README.md](README.md#how-the-leaderboard-works).", ""]
+    for track, title in TRACKS:
+        rows = summarize(subs, idx, track)
+        if not rows:
+            continue
+        scal = track in ("all", "optimum-known")
+        L += [f"## {title}", "",
+              "| # | Method | Paradigm | Hits | Attempted | Merit ratio | Time to target (s) | "
+              + ("b, N 28–40 | b, N 28–66 | " if scal else "") + "Time limit (s) | Hardware | Submission |",
+              "|--:|:--|:--|--:|--:|--:|--:|" + ("--:|--:|" if scal else "") + "--:|:--|:--|"]
+        for i, r in enumerate(rows, 1):
+            L.append(f"| {i} | {r['method']} | {r['paradigm']} | {r['hits']} | {r['attempted']}/{r['total']} | "
+                     f"{r['ratio']:.2f}% | {_fmt_t(r['tts'])} | "
+                     + (f"{_fmt_b(r.get('b_28_40'))} | {_fmt_b(r.get('b_28_66'))} | " if scal else "")
+                     + f"{r['time_limit']} | {r['hardware']} | [{r['id']}](submissions/{r['id']}) |")
+        L.append("")
+    L += ["## Scaling of the time to target", "",
+          "Fit of the median cost to reach the proven optimum, family `labs`, in two units: wall-clock seconds and",
+          "energy evaluations (machine independent). Exponents in different units, or from different hardware, are not",
+          "directly comparable: read the unit before comparing.", "",
+          "| Submission | Window | Unit | b | 95% interval | N covered | Points | Runs per N |",
+          "|:--|:--|:--|--:|:--|:--|--:|--:|"]
+    for s in subs:
+        for lo, hi in WINDOWS:
+            for col, unit in UNITS:
+                sc = scaling(s, idx, lo, hi, col)
+                if sc:
+                    ci = f"[{sc['ci'][0]:.3f}, {sc['ci'][1]:.3f}]" if sc["ci"] else "–"
+                    L.append(f"| {s.meta.get('method', s.id)} | {lo}–{hi} | {unit} | {sc['b']:.3f} | {ci} | "
+                             f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | {sc['runs']} |")
+    L += ["", "## Per-instance results", "",
+          "Energy of the best verified sequence of each submission (bold: at the target). Lower is better.", "",
+          "| Instance | N | Target E | F | Status | " + " | ".join(s.meta.get("method", s.id) for s in subs) + " |",
+          "|:--|--:|--:|--:|:--|" + "--:|" * len(subs)]
+    for name in sorted(idx, key=lambda n: (idx[n]["family"], idx[n]["n"])):
+        r = idx[name]
+        cells = []
+        for s in subs:
+            v = s.energies.get(name)
+            cells.append("" if v is None else (f"**{v}**" if v <= r["best_known"] else str(v)))
+        L.append(f"| {name} | {r['n']} | {r['best_known']} | {r['n'] ** 2 / (2 * r['best_known']):.3f} | "
+                 f"{r['status']} | " + " | ".join(cells) + " |")
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def write_site(subs, idx, folder: Path):
+    folder.mkdir(parents=True, exist_ok=True)
+    data = {"problem": "labs", "title": "LABS",
+            "track_titles": dict(TRACKS),
+            "tracks": {t: summarize(subs, idx, t) for t, _ in TRACKS},
+            "scaling": {s.id: {f"{lo}-{hi}/{unit}": scaling(s, idx, lo, hi, col)
+                               for lo, hi in WINDOWS for col, unit in UNITS} for s in subs},
+            "instances": idx,
+            "submissions": {s.id: {"meta": s.meta, "energies": s.energies} for s in subs}}
+    (folder / "labs.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="validate only, write nothing")
+    a = ap.parse_args(argv)
+    idx = load_index()
+    errs = check_references(idx)
+    for e in errs:
+        print("[INVALID]", e)
+    folders = sorted(f for f in (PROBLEM_DIR / "submissions").iterdir() if f.is_dir()) \
+        if (PROBLEM_DIR / "submissions").exists() else []
+    subs = [load_submission(f, idx) for f in folders]
+    for s in subs:
+        print(f"[{'INVALID' if s.errors else 'ok'}] {s.id}: {len(s.energies)} verified sequences, "
+              f"{sum(len(v) for v in s.runs.values())} runs")
+        for err in s.errors:
+            print("    -", err)
+    if errs or any(s.errors for s in subs):
+        return 1
+    for c in update_records(subs, idx):
+        print("record:", c)
+    if a.check:
+        return 0
+    save_index(idx, INDEX)
+    write_markdown(subs, idx, PROBLEM_DIR / "LEADERBOARD.md")
+    write_site(subs, idx, ROOT / "docs" / "data")
+    print("wrote problems/labs/LEADERBOARD.md and docs/data/labs.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

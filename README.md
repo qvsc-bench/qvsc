@@ -28,7 +28,7 @@ it shows that too.
 | [Maximum Independent Set](problems/mis/README.md) | **live** | 143 | native problem of Rydberg-atom processors on unit-disk graphs; one-line QUBO for annealers and QAOA |
 | [Max-Cut](problems/maxcut/README.md) | **live** | 401 | the standard QAOA benchmark; a zero-field Ising ground state, native for annealers on their hardware graph |
 | [K-SAT](problems/ksat/README.md) | **live** | 89,217 | random 3- and 4-SAT around the satisfiability threshold from RandCSPBench (Skenderi et al. 2026), plus SATLIB uf20-91 and the MAX 3-SAT instances run with QAOA on trapped-ion hardware; one qubit per variable |
-| LABS (low-autocorrelation binary sequences) | planned | | used in recent quantum-advantage claims |
+| [LABS](problems/labs/README.md) (low-autocorrelation binary sequences) | **live** | 189 | one instance per length N = 3–128 (proven optima up to 66) plus a skew-symmetric track; the problem of the QAOA scaling study of Shaydulin et al. (2024). The leaderboard reports the scaling exponent of the time to solution |
 
 ## Current leaderboard (MIS)
 
