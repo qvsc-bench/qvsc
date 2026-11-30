@@ -139,7 +139,29 @@ O(N) by updating the C_k.
   original implementation exactly.
 * **Steepest descent with restarts** (`--algo ls`): a deliberately simple floor.
 
-BASELINE_RESULTS
+### Results of the reference campaign (30 Nov 2026)
+
+Run on GitHub-hosted runners, one thread per run
+([LEADERBOARD.md](LEADERBOARD.md); the CPU of each job is in the submission's `notes`).
+
+* **Memetic tabu search, N = 3–66, 16 runs per N, at most 4,800 s per run.** It reached the proven optimum
+  of every N at least once (64/64). The median time to solution stays below 4,800 s up to N = 60. At
+  N = 61, 63, 64 and 66 fewer than half of the runs reached the optimum (5, 6, 4 and 3 of 16), so the median
+  there is only known to exceed 4,800 s; N = 62 (12/16) and 65 (11/16) were easier.
+* **Scaling exponent of the memetic tabu search**, in energy evaluations (the runs used five CPU types,
+  so seconds are not comparable across N): **b = 1.399, 95% interval [1.365, 1.420], on N = 28–60** (the fit
+  stops at 61, see above); **b = 1.546 [1.445, 1.642] on N = 28–40**. The value on 28–60 is somewhat above the
+  1.34 reported in the literature for the original implementation (Bošković et al., arXiv:1406.5301; Shaydulin
+  et al. 2024). Our parameters are not tuned, so this baseline is a conservative reference: a quantum claim
+  should be compared with the literature value as well. On 28–40 the fit is dominated by fixed costs at small
+  N (the population of 100 is built before any search), which is why b is larger there: small-N exponents
+  depend strongly on the implementation, for classical and quantum methods alike.
+* **Steepest descent with restarts**, 4 runs of 60 s per N: optimum on 50 of 64 lengths, mean merit ratio 97.3%.
+* **N = 67–128** (memetic tabu search, 4 runs of 600 s per N): the best-known energy was matched at 2 of 62
+  lengths; mean merit ratio 80.4%. These records come from long runs on many cores or GPUs (Zhang et al. used up
+  to 48 hours on an A100), so a short single-thread run is not expected to reach them.
+* **Skew-symmetric track** (memetic tabu search restricted to skew-symmetric sequences, 4 runs of 300 s per N):
+  the target on 56 of 63 lengths, mean merit ratio 99.1%.
 
 ## Layout
 

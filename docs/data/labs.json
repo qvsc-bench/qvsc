@@ -1,0 +1,3246 @@
+{
+ "problem": "labs",
+ "title": "LABS",
+ "track_titles": {
+  "all": "All lengths (N = 3\u2013128)",
+  "optimum-known": "Proven optimum (N = 3\u201366)",
+  "open": "Best known (N = 67\u2013128)",
+  "skew": "Skew-symmetric (odd N = 3\u2013127)"
+ },
+ "tracks": {
+  "all": [
+   {
+    "id": "2026-11-30_mts_qvsc-baselines",
+    "method": "Memetic tabu search",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run",
+    "time_limit": 4800,
+    "attempted": 126,
+    "total": 126,
+    "hits": 66,
+    "ratio": 90.36867653794006,
+    "tts": 0.061325250000000005,
+    "b_28_40": {
+     "b": 1.5464107615367673,
+     "ci": [
+      1.4449023479439103,
+      1.641563769328894
+     ],
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "runs": 16,
+     "window": "28-40",
+     "skipped": 0,
+     "censored_at": null,
+     "unit": "evals"
+    },
+    "b_28_66": {
+     "b": 1.39926843430693,
+     "ci": [
+      1.3646845150094333,
+      1.4202847957025817
+     ],
+     "n_min": 28,
+     "n_max": 60,
+     "points": 33,
+     "runs": 16,
+     "window": "28-66",
+     "skipped": 8,
+     "censored_at": 61,
+     "unit": "evals"
+    }
+   },
+   {
+    "id": "2026-11-30_ls_qvsc-baselines",
+    "method": "Steepest descent with restarts",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run",
+    "time_limit": 60,
+    "attempted": 64,
+    "total": 126,
+    "hits": 50,
+    "ratio": 97.29529132414206,
+    "tts": 0.008486,
+    "b_28_40": {
+     "b": 1.5284532529744654,
+     "ci": [
+      1.426604785004758,
+      1.6866754155795676
+     ],
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "runs": 4,
+     "window": "28-40",
+     "skipped": 0,
+     "censored_at": null,
+     "unit": "s"
+    },
+    "b_28_66": {
+     "b": 1.4707840177030747,
+     "ci": [
+      1.3748123534731442,
+      1.5323836101405852
+     ],
+     "n_min": 28,
+     "n_max": 48,
+     "points": 21,
+     "runs": 4,
+     "window": "28-66",
+     "skipped": 241,
+     "censored_at": 49,
+     "unit": "s"
+    }
+   }
+  ],
+  "optimum-known": [
+   {
+    "id": "2026-11-30_mts_qvsc-baselines",
+    "method": "Memetic tabu search",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run",
+    "time_limit": 4800,
+    "attempted": 64,
+    "total": 64,
+    "hits": 64,
+    "ratio": 100.0,
+    "tts": 0.061325250000000005,
+    "b_28_40": {
+     "b": 1.5464107615367673,
+     "ci": [
+      1.4449023479439103,
+      1.641563769328894
+     ],
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "runs": 16,
+     "window": "28-40",
+     "skipped": 0,
+     "censored_at": null,
+     "unit": "evals"
+    },
+    "b_28_66": {
+     "b": 1.39926843430693,
+     "ci": [
+      1.3646845150094333,
+      1.4202847957025817
+     ],
+     "n_min": 28,
+     "n_max": 60,
+     "points": 33,
+     "runs": 16,
+     "window": "28-66",
+     "skipped": 8,
+     "censored_at": 61,
+     "unit": "evals"
+    }
+   },
+   {
+    "id": "2026-11-30_ls_qvsc-baselines",
+    "method": "Steepest descent with restarts",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run",
+    "time_limit": 60,
+    "attempted": 64,
+    "total": 64,
+    "hits": 50,
+    "ratio": 97.29529132414206,
+    "tts": 0.008486,
+    "b_28_40": {
+     "b": 1.5284532529744654,
+     "ci": [
+      1.426604785004758,
+      1.6866754155795676
+     ],
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "runs": 4,
+     "window": "28-40",
+     "skipped": 0,
+     "censored_at": null,
+     "unit": "s"
+    },
+    "b_28_66": {
+     "b": 1.4707840177030747,
+     "ci": [
+      1.3748123534731442,
+      1.5323836101405852
+     ],
+     "n_min": 28,
+     "n_max": 48,
+     "points": 21,
+     "runs": 4,
+     "window": "28-66",
+     "skipped": 241,
+     "censored_at": 49,
+     "unit": "s"
+    }
+   }
+  ],
+  "open": [
+   {
+    "id": "2026-11-30_mts_qvsc-baselines",
+    "method": "Memetic tabu search",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run",
+    "time_limit": 4800,
+    "attempted": 62,
+    "total": 62,
+    "hits": 2,
+    "ratio": 80.42666522226531,
+    "tts": null
+   }
+  ],
+  "skew": [
+   {
+    "id": "2026-11-30_mts-skew_qvsc-baselines",
+    "method": "Memetic tabu search (skew-symmetric subspace)",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "Intel(R) Xeon(R) 6975P-C, 1 thread per run",
+    "time_limit": 300,
+    "attempted": 63,
+    "total": 63,
+    "hits": 56,
+    "ratio": 99.0921593442133,
+    "tts": 0.045811
+   }
+  ]
+ },
+ "scaling": {
+  "2026-11-30_ls_qvsc-baselines": {
+   "28-40/s": {
+    "b": 1.5284532529744654,
+    "ci": [
+     1.426604785004758,
+     1.6866754155795676
+    ],
+    "n_min": 28,
+    "n_max": 40,
+    "points": 13,
+    "runs": 4,
+    "window": "28-40",
+    "skipped": 0,
+    "censored_at": null
+   },
+   "28-40/evals": {
+    "b": 1.4906508274619084,
+    "ci": [
+     1.389841920475742,
+     1.644935765899145
+    ],
+    "n_min": 28,
+    "n_max": 40,
+    "points": 13,
+    "runs": 4,
+    "window": "28-40",
+    "skipped": 0,
+    "censored_at": null
+   },
+   "28-66/s": {
+    "b": 1.4707840177030747,
+    "ci": [
+     1.3748123534731442,
+     1.5323836101405852
+    ],
+    "n_min": 28,
+    "n_max": 48,
+    "points": 21,
+    "runs": 4,
+    "window": "28-66",
+    "skipped": 241,
+    "censored_at": 49
+   },
+   "28-66/evals": {
+    "b": 1.4389375751098015,
+    "ci": [
+     1.3455168250351188,
+     1.5005080140662062
+    ],
+    "n_min": 28,
+    "n_max": 48,
+    "points": 21,
+    "runs": 4,
+    "window": "28-66",
+    "skipped": 241,
+    "censored_at": 49
+   }
+  },
+  "2026-11-30_mts-skew_qvsc-baselines": {
+   "28-40/s": null,
+   "28-40/evals": null,
+   "28-66/s": null,
+   "28-66/evals": null
+  },
+  "2026-11-30_mts_qvsc-baselines": {
+   "28-40/s": {
+    "b": 1.5829482657956586,
+    "ci": [
+     1.4778503215871883,
+     1.6744394825386197
+    ],
+    "n_min": 28,
+    "n_max": 40,
+    "points": 13,
+    "runs": 16,
+    "window": "28-40",
+    "skipped": 0,
+    "censored_at": null
+   },
+   "28-40/evals": {
+    "b": 1.5464107615367673,
+    "ci": [
+     1.4449023479439103,
+     1.641563769328894
+    ],
+    "n_min": 28,
+    "n_max": 40,
+    "points": 13,
+    "runs": 16,
+    "window": "28-40",
+    "skipped": 0,
+    "censored_at": null
+   },
+   "28-66/s": {
+    "b": 1.4162147341693736,
+    "ci": [
+     1.380446033136522,
+     1.4364723688109877
+    ],
+    "n_min": 28,
+    "n_max": 60,
+    "points": 33,
+    "runs": 16,
+    "window": "28-66",
+    "skipped": 8,
+    "censored_at": 61
+   },
+   "28-66/evals": {
+    "b": 1.39926843430693,
+    "ci": [
+     1.3646845150094333,
+     1.4202847957025817
+    ],
+    "n_min": 28,
+    "n_max": 60,
+    "points": 33,
+    "runs": 16,
+    "window": "28-66",
+    "skipped": 8,
+    "censored_at": 61
+   }
+  }
+ },
+ "instances": {
+  "labs-3": {
+   "name": "labs-3",
+   "family": "labs",
+   "n": 3,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 1,
+   "merit_factor": "4.5000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-4": {
+   "name": "labs-4",
+   "family": "labs",
+   "n": 4,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 2,
+   "merit_factor": "4.0000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-5": {
+   "name": "labs-5",
+   "family": "labs",
+   "n": 5,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 2,
+   "merit_factor": "6.2500",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-6": {
+   "name": "labs-6",
+   "family": "labs",
+   "n": 6,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 7,
+   "merit_factor": "2.5714",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-7": {
+   "name": "labs-7",
+   "family": "labs",
+   "n": 7,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 3,
+   "merit_factor": "8.1667",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-8": {
+   "name": "labs-8",
+   "family": "labs",
+   "n": 8,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 8,
+   "merit_factor": "4.0000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-9": {
+   "name": "labs-9",
+   "family": "labs",
+   "n": 9,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 12,
+   "merit_factor": "3.3750",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-10": {
+   "name": "labs-10",
+   "family": "labs",
+   "n": 10,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 13,
+   "merit_factor": "3.8462",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-11": {
+   "name": "labs-11",
+   "family": "labs",
+   "n": 11,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 5,
+   "merit_factor": "12.1000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-12": {
+   "name": "labs-12",
+   "family": "labs",
+   "n": 12,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 10,
+   "merit_factor": "7.2000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-13": {
+   "name": "labs-13",
+   "family": "labs",
+   "n": 13,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 6,
+   "merit_factor": "14.0833",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-14": {
+   "name": "labs-14",
+   "family": "labs",
+   "n": 14,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 19,
+   "merit_factor": "5.1579",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-15": {
+   "name": "labs-15",
+   "family": "labs",
+   "n": 15,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 15,
+   "merit_factor": "7.5000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-16": {
+   "name": "labs-16",
+   "family": "labs",
+   "n": 16,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 24,
+   "merit_factor": "5.3333",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-17": {
+   "name": "labs-17",
+   "family": "labs",
+   "n": 17,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 32,
+   "merit_factor": "4.5156",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-18": {
+   "name": "labs-18",
+   "family": "labs",
+   "n": 18,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 25,
+   "merit_factor": "6.4800",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-19": {
+   "name": "labs-19",
+   "family": "labs",
+   "n": 19,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 29,
+   "merit_factor": "6.2241",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-20": {
+   "name": "labs-20",
+   "family": "labs",
+   "n": 20,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 26,
+   "merit_factor": "7.6923",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-21": {
+   "name": "labs-21",
+   "family": "labs",
+   "n": 21,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 26,
+   "merit_factor": "8.4808",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-22": {
+   "name": "labs-22",
+   "family": "labs",
+   "n": 22,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 39,
+   "merit_factor": "6.2051",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-23": {
+   "name": "labs-23",
+   "family": "labs",
+   "n": 23,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 47,
+   "merit_factor": "5.6277",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-24": {
+   "name": "labs-24",
+   "family": "labs",
+   "n": 24,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 36,
+   "merit_factor": "8.0000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-25": {
+   "name": "labs-25",
+   "family": "labs",
+   "n": 25,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 36,
+   "merit_factor": "8.6806",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-26": {
+   "name": "labs-26",
+   "family": "labs",
+   "n": 26,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 45,
+   "merit_factor": "7.5111",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-27": {
+   "name": "labs-27",
+   "family": "labs",
+   "n": 27,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 37,
+   "merit_factor": "9.8514",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-28": {
+   "name": "labs-28",
+   "family": "labs",
+   "n": 28,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 50,
+   "merit_factor": "7.8400",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-29": {
+   "name": "labs-29",
+   "family": "labs",
+   "n": 29,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 62,
+   "merit_factor": "6.7823",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-30": {
+   "name": "labs-30",
+   "family": "labs",
+   "n": 30,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 59,
+   "merit_factor": "7.6271",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-31": {
+   "name": "labs-31",
+   "family": "labs",
+   "n": 31,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 67,
+   "merit_factor": "7.1716",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-32": {
+   "name": "labs-32",
+   "family": "labs",
+   "n": 32,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 64,
+   "merit_factor": "8.0000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-33": {
+   "name": "labs-33",
+   "family": "labs",
+   "n": 33,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 64,
+   "merit_factor": "8.5078",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-34": {
+   "name": "labs-34",
+   "family": "labs",
+   "n": 34,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 65,
+   "merit_factor": "8.8923",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-35": {
+   "name": "labs-35",
+   "family": "labs",
+   "n": 35,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 73,
+   "merit_factor": "8.3904",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-36": {
+   "name": "labs-36",
+   "family": "labs",
+   "n": 36,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 82,
+   "merit_factor": "7.9024",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-37": {
+   "name": "labs-37",
+   "family": "labs",
+   "n": 37,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 86,
+   "merit_factor": "7.9593",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-38": {
+   "name": "labs-38",
+   "family": "labs",
+   "n": 38,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 87,
+   "merit_factor": "8.2989",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-39": {
+   "name": "labs-39",
+   "family": "labs",
+   "n": 39,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 99,
+   "merit_factor": "7.6818",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-40": {
+   "name": "labs-40",
+   "family": "labs",
+   "n": 40,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 108,
+   "merit_factor": "7.4074",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-41": {
+   "name": "labs-41",
+   "family": "labs",
+   "n": 41,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 108,
+   "merit_factor": "7.7824",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-42": {
+   "name": "labs-42",
+   "family": "labs",
+   "n": 42,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 101,
+   "merit_factor": "8.7327",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-43": {
+   "name": "labs-43",
+   "family": "labs",
+   "n": 43,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 109,
+   "merit_factor": "8.4817",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-44": {
+   "name": "labs-44",
+   "family": "labs",
+   "n": 44,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 122,
+   "merit_factor": "7.9344",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-45": {
+   "name": "labs-45",
+   "family": "labs",
+   "n": 45,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 118,
+   "merit_factor": "8.5805",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-46": {
+   "name": "labs-46",
+   "family": "labs",
+   "n": 46,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 131,
+   "merit_factor": "8.0763",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-47": {
+   "name": "labs-47",
+   "family": "labs",
+   "n": 47,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 135,
+   "merit_factor": "8.1815",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-48": {
+   "name": "labs-48",
+   "family": "labs",
+   "n": 48,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 140,
+   "merit_factor": "8.2286",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-49": {
+   "name": "labs-49",
+   "family": "labs",
+   "n": 49,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 136,
+   "merit_factor": "8.8272",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-50": {
+   "name": "labs-50",
+   "family": "labs",
+   "n": 50,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 153,
+   "merit_factor": "8.1699",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-51": {
+   "name": "labs-51",
+   "family": "labs",
+   "n": 51,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 153,
+   "merit_factor": "8.5000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-52": {
+   "name": "labs-52",
+   "family": "labs",
+   "n": 52,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 166,
+   "merit_factor": "8.1446",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-53": {
+   "name": "labs-53",
+   "family": "labs",
+   "n": 53,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 170,
+   "merit_factor": "8.2618",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-54": {
+   "name": "labs-54",
+   "family": "labs",
+   "n": 54,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 175,
+   "merit_factor": "8.3314",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-55": {
+   "name": "labs-55",
+   "family": "labs",
+   "n": 55,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 171,
+   "merit_factor": "8.8450",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-56": {
+   "name": "labs-56",
+   "family": "labs",
+   "n": 56,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 192,
+   "merit_factor": "8.1667",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-57": {
+   "name": "labs-57",
+   "family": "labs",
+   "n": 57,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 188,
+   "merit_factor": "8.6410",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-58": {
+   "name": "labs-58",
+   "family": "labs",
+   "n": 58,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 197,
+   "merit_factor": "8.5381",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-59": {
+   "name": "labs-59",
+   "family": "labs",
+   "n": 59,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 205,
+   "merit_factor": "8.4902",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-60": {
+   "name": "labs-60",
+   "family": "labs",
+   "n": 60,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 218,
+   "merit_factor": "8.2569",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-61": {
+   "name": "labs-61",
+   "family": "labs",
+   "n": 61,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 226,
+   "merit_factor": "8.2323",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-62": {
+   "name": "labs-62",
+   "family": "labs",
+   "n": 62,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 235,
+   "merit_factor": "8.1787",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-63": {
+   "name": "labs-63",
+   "family": "labs",
+   "n": 63,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 207,
+   "merit_factor": "9.5870",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-64": {
+   "name": "labs-64",
+   "family": "labs",
+   "n": 64,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 208,
+   "merit_factor": "9.8462",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-65": {
+   "name": "labs-65",
+   "family": "labs",
+   "n": 65,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 240,
+   "merit_factor": "8.8021",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-66": {
+   "name": "labs-66",
+   "family": "labs",
+   "n": 66,
+   "tracks": [
+    "all",
+    "optimum-known"
+   ],
+   "best_known": 257,
+   "merit_factor": "8.4747",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-67": {
+   "name": "labs-67",
+   "family": "labs",
+   "n": 67,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 241,
+   "merit_factor": "9.3133",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-68": {
+   "name": "labs-68",
+   "family": "labs",
+   "n": 68,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 250,
+   "merit_factor": "9.2480",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-69": {
+   "name": "labs-69",
+   "family": "labs",
+   "n": 69,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 274,
+   "merit_factor": "8.6880",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-70": {
+   "name": "labs-70",
+   "family": "labs",
+   "n": 70,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 295,
+   "merit_factor": "8.3051",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-71": {
+   "name": "labs-71",
+   "family": "labs",
+   "n": 71,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 275,
+   "merit_factor": "9.1655",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-72": {
+   "name": "labs-72",
+   "family": "labs",
+   "n": 72,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 300,
+   "merit_factor": "8.6400",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-73": {
+   "name": "labs-73",
+   "family": "labs",
+   "n": 73,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 308,
+   "merit_factor": "8.6510",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-74": {
+   "name": "labs-74",
+   "family": "labs",
+   "n": 74,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 341,
+   "merit_factor": "8.0293",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-75": {
+   "name": "labs-75",
+   "family": "labs",
+   "n": 75,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 329,
+   "merit_factor": "8.5486",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-76": {
+   "name": "labs-76",
+   "family": "labs",
+   "n": 76,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 334,
+   "merit_factor": "8.6467",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-77": {
+   "name": "labs-77",
+   "family": "labs",
+   "n": 77,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 358,
+   "merit_factor": "8.2807",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-78": {
+   "name": "labs-78",
+   "family": "labs",
+   "n": 78,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 347,
+   "merit_factor": "8.7666",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-79": {
+   "name": "labs-79",
+   "family": "labs",
+   "n": 79,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 339,
+   "merit_factor": "9.2050",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-80": {
+   "name": "labs-80",
+   "family": "labs",
+   "n": 80,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 352,
+   "merit_factor": "9.0909",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-81": {
+   "name": "labs-81",
+   "family": "labs",
+   "n": 81,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 372,
+   "merit_factor": "8.8185",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-82": {
+   "name": "labs-82",
+   "family": "labs",
+   "n": 82,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 377,
+   "merit_factor": "8.9178",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-83": {
+   "name": "labs-83",
+   "family": "labs",
+   "n": 83,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 377,
+   "merit_factor": "9.1366",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-84": {
+   "name": "labs-84",
+   "family": "labs",
+   "n": 84,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 430,
+   "merit_factor": "8.2047",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-85": {
+   "name": "labs-85",
+   "family": "labs",
+   "n": 85,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 414,
+   "merit_factor": "8.7258",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-86": {
+   "name": "labs-86",
+   "family": "labs",
+   "n": 86,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 439,
+   "merit_factor": "8.4237",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-87": {
+   "name": "labs-87",
+   "family": "labs",
+   "n": 87,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 431,
+   "merit_factor": "8.7807",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-88": {
+   "name": "labs-88",
+   "family": "labs",
+   "n": 88,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 448,
+   "merit_factor": "8.6429",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-89": {
+   "name": "labs-89",
+   "family": "labs",
+   "n": 89,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 432,
+   "merit_factor": "9.1678",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-90": {
+   "name": "labs-90",
+   "family": "labs",
+   "n": 90,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 453,
+   "merit_factor": "8.9404",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-91": {
+   "name": "labs-91",
+   "family": "labs",
+   "n": 91,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 477,
+   "merit_factor": "8.6803",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-92": {
+   "name": "labs-92",
+   "family": "labs",
+   "n": 92,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 490,
+   "merit_factor": "8.6367",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-93": {
+   "name": "labs-93",
+   "family": "labs",
+   "n": 93,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 486,
+   "merit_factor": "8.8981",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-94": {
+   "name": "labs-94",
+   "family": "labs",
+   "n": 94,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 499,
+   "merit_factor": "8.8537",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-95": {
+   "name": "labs-95",
+   "family": "labs",
+   "n": 95,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 479,
+   "merit_factor": "9.4207",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-96": {
+   "name": "labs-96",
+   "family": "labs",
+   "n": 96,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 520,
+   "merit_factor": "8.8615",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-97": {
+   "name": "labs-97",
+   "family": "labs",
+   "n": 97,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 536,
+   "merit_factor": "8.7771",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-98": {
+   "name": "labs-98",
+   "family": "labs",
+   "n": 98,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 529,
+   "merit_factor": "9.0775",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-99": {
+   "name": "labs-99",
+   "family": "labs",
+   "n": 99,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 553,
+   "merit_factor": "8.8617",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-100": {
+   "name": "labs-100",
+   "family": "labs",
+   "n": 100,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 578,
+   "merit_factor": "8.6505",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-101": {
+   "name": "labs-101",
+   "family": "labs",
+   "n": 101,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 578,
+   "merit_factor": "8.8244",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-102": {
+   "name": "labs-102",
+   "family": "labs",
+   "n": 102,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 567,
+   "merit_factor": "9.1746",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-103": {
+   "name": "labs-103",
+   "family": "labs",
+   "n": 103,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 555,
+   "merit_factor": "9.5577",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-104": {
+   "name": "labs-104",
+   "family": "labs",
+   "n": 104,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 600,
+   "merit_factor": "9.0133",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-105": {
+   "name": "labs-105",
+   "family": "labs",
+   "n": 105,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 620,
+   "merit_factor": "8.8911",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-106": {
+   "name": "labs-106",
+   "family": "labs",
+   "n": 106,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 645,
+   "merit_factor": "8.7101",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-107": {
+   "name": "labs-107",
+   "family": "labs",
+   "n": 107,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 673,
+   "merit_factor": "8.5059",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-108": {
+   "name": "labs-108",
+   "family": "labs",
+   "n": 108,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 670,
+   "merit_factor": "8.7045",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-109": {
+   "name": "labs-109",
+   "family": "labs",
+   "n": 109,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 662,
+   "merit_factor": "8.9736",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-110": {
+   "name": "labs-110",
+   "family": "labs",
+   "n": 110,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 707,
+   "merit_factor": "8.5573",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-111": {
+   "name": "labs-111",
+   "family": "labs",
+   "n": 111,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 687,
+   "merit_factor": "8.9672",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-112": {
+   "name": "labs-112",
+   "family": "labs",
+   "n": 112,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 728,
+   "merit_factor": "8.6154",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-113": {
+   "name": "labs-113",
+   "family": "labs",
+   "n": 113,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 752,
+   "merit_factor": "8.4900",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-114": {
+   "name": "labs-114",
+   "family": "labs",
+   "n": 114,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 777,
+   "merit_factor": "8.3629",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-115": {
+   "name": "labs-115",
+   "family": "labs",
+   "n": 115,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 745,
+   "merit_factor": "8.8758",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-116": {
+   "name": "labs-116",
+   "family": "labs",
+   "n": 116,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 802,
+   "merit_factor": "8.3890",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-117": {
+   "name": "labs-117",
+   "family": "labs",
+   "n": 117,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 786,
+   "merit_factor": "8.7080",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-118": {
+   "name": "labs-118",
+   "family": "labs",
+   "n": 118,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 807,
+   "merit_factor": "8.6270",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Zhang et al. 2025 (arXiv:2504.00987), Table II"
+  },
+  "labs-119": {
+   "name": "labs-119",
+   "family": "labs",
+   "n": 119,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 835,
+   "merit_factor": "8.4796",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-120": {
+   "name": "labs-120",
+   "family": "labs",
+   "n": 120,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 872,
+   "merit_factor": "8.2569",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-121": {
+   "name": "labs-121",
+   "family": "labs",
+   "n": 121,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 844,
+   "merit_factor": "8.6736",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-122": {
+   "name": "labs-122",
+   "family": "labs",
+   "n": 122,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 885,
+   "merit_factor": "8.4090",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-123": {
+   "name": "labs-123",
+   "family": "labs",
+   "n": 123,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 893,
+   "merit_factor": "8.4709",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-124": {
+   "name": "labs-124",
+   "family": "labs",
+   "n": 124,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 922,
+   "merit_factor": "8.3384",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-125": {
+   "name": "labs-125",
+   "family": "labs",
+   "n": 125,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 846,
+   "merit_factor": "9.2346",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-126": {
+   "name": "labs-126",
+   "family": "labs",
+   "n": 126,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 875,
+   "merit_factor": "9.0720",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-127": {
+   "name": "labs-127",
+   "family": "labs",
+   "n": 127,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 887,
+   "merit_factor": "9.0919",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-128": {
+   "name": "labs-128",
+   "family": "labs",
+   "n": 128,
+   "tracks": [
+    "all",
+    "open"
+   ],
+   "best_known": 932,
+   "merit_factor": "8.7897",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-skew-3": {
+   "name": "labs-skew-3",
+   "family": "labs-skew",
+   "n": 3,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 1,
+   "merit_factor": "4.5000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-5": {
+   "name": "labs-skew-5",
+   "family": "labs-skew",
+   "n": 5,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 2,
+   "merit_factor": "6.2500",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-7": {
+   "name": "labs-skew-7",
+   "family": "labs-skew",
+   "n": 7,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 3,
+   "merit_factor": "8.1667",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-9": {
+   "name": "labs-skew-9",
+   "family": "labs-skew",
+   "n": 9,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 12,
+   "merit_factor": "3.3750",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-11": {
+   "name": "labs-skew-11",
+   "family": "labs-skew",
+   "n": 11,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 5,
+   "merit_factor": "12.1000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-13": {
+   "name": "labs-skew-13",
+   "family": "labs-skew",
+   "n": 13,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 6,
+   "merit_factor": "14.0833",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-15": {
+   "name": "labs-skew-15",
+   "family": "labs-skew",
+   "n": 15,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 15,
+   "merit_factor": "7.5000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-17": {
+   "name": "labs-skew-17",
+   "family": "labs-skew",
+   "n": 17,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 32,
+   "merit_factor": "4.5156",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-19": {
+   "name": "labs-skew-19",
+   "family": "labs-skew",
+   "n": 19,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 33,
+   "merit_factor": "5.4697",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-21": {
+   "name": "labs-skew-21",
+   "family": "labs-skew",
+   "n": 21,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 26,
+   "merit_factor": "8.4808",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-23": {
+   "name": "labs-skew-23",
+   "family": "labs-skew",
+   "n": 23,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 51,
+   "merit_factor": "5.1863",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-25": {
+   "name": "labs-skew-25",
+   "family": "labs-skew",
+   "n": 25,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 52,
+   "merit_factor": "6.0096",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-27": {
+   "name": "labs-skew-27",
+   "family": "labs-skew",
+   "n": 27,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 37,
+   "merit_factor": "9.8514",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-29": {
+   "name": "labs-skew-29",
+   "family": "labs-skew",
+   "n": 29,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 62,
+   "merit_factor": "6.7823",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-31": {
+   "name": "labs-skew-31",
+   "family": "labs-skew",
+   "n": 31,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 79,
+   "merit_factor": "6.0823",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-33": {
+   "name": "labs-skew-33",
+   "family": "labs-skew",
+   "n": 33,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 88,
+   "merit_factor": "6.1875",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-35": {
+   "name": "labs-skew-35",
+   "family": "labs-skew",
+   "n": 35,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 89,
+   "merit_factor": "6.8820",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-37": {
+   "name": "labs-skew-37",
+   "family": "labs-skew",
+   "n": 37,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 106,
+   "merit_factor": "6.4575",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-39": {
+   "name": "labs-skew-39",
+   "family": "labs-skew",
+   "n": 39,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 99,
+   "merit_factor": "7.6818",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-41": {
+   "name": "labs-skew-41",
+   "family": "labs-skew",
+   "n": 41,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 108,
+   "merit_factor": "7.7824",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-43": {
+   "name": "labs-skew-43",
+   "family": "labs-skew",
+   "n": 43,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 109,
+   "merit_factor": "8.4817",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-45": {
+   "name": "labs-skew-45",
+   "family": "labs-skew",
+   "n": 45,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 118,
+   "merit_factor": "8.5805",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-47": {
+   "name": "labs-skew-47",
+   "family": "labs-skew",
+   "n": 47,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 135,
+   "merit_factor": "8.1815",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 1"
+  },
+  "labs-skew-49": {
+   "name": "labs-skew-49",
+   "family": "labs-skew",
+   "n": 49,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 136,
+   "merit_factor": "8.8272",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-skew-51": {
+   "name": "labs-skew-51",
+   "family": "labs-skew",
+   "n": 51,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 153,
+   "merit_factor": "8.5000",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-skew-53": {
+   "name": "labs-skew-53",
+   "family": "labs-skew",
+   "n": 53,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 170,
+   "merit_factor": "8.2618",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-skew-55": {
+   "name": "labs-skew-55",
+   "family": "labs-skew",
+   "n": 55,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 171,
+   "merit_factor": "8.8450",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-skew-57": {
+   "name": "labs-skew-57",
+   "family": "labs-skew",
+   "n": 57,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 188,
+   "merit_factor": "8.6410",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-skew-59": {
+   "name": "labs-skew-59",
+   "family": "labs-skew",
+   "n": 59,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 205,
+   "merit_factor": "8.4902",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 2"
+  },
+  "labs-skew-61": {
+   "name": "labs-skew-61",
+   "family": "labs-skew",
+   "n": 61,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 230,
+   "merit_factor": "8.0891",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-63": {
+   "name": "labs-skew-63",
+   "family": "labs-skew",
+   "n": 63,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 271,
+   "merit_factor": "7.3229",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-65": {
+   "name": "labs-skew-65",
+   "family": "labs-skew",
+   "n": 65,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 272,
+   "merit_factor": "7.7665",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-67": {
+   "name": "labs-skew-67",
+   "family": "labs-skew",
+   "n": 67,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 241,
+   "merit_factor": "9.3133",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-69": {
+   "name": "labs-skew-69",
+   "family": "labs-skew",
+   "n": 69,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 282,
+   "merit_factor": "8.4415",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-71": {
+   "name": "labs-skew-71",
+   "family": "labs-skew",
+   "n": 71,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 275,
+   "merit_factor": "9.1655",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-73": {
+   "name": "labs-skew-73",
+   "family": "labs-skew",
+   "n": 73,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 348,
+   "merit_factor": "7.6566",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-75": {
+   "name": "labs-skew-75",
+   "family": "labs-skew",
+   "n": 75,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 341,
+   "merit_factor": "8.2478",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-77": {
+   "name": "labs-skew-77",
+   "family": "labs-skew",
+   "n": 77,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 358,
+   "merit_factor": "8.2807",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-79": {
+   "name": "labs-skew-79",
+   "family": "labs-skew",
+   "n": 79,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 407,
+   "merit_factor": "7.6671",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-81": {
+   "name": "labs-skew-81",
+   "family": "labs-skew",
+   "n": 81,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 400,
+   "merit_factor": "8.2012",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-83": {
+   "name": "labs-skew-83",
+   "family": "labs-skew",
+   "n": 83,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 377,
+   "merit_factor": "9.1366",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-85": {
+   "name": "labs-skew-85",
+   "family": "labs-skew",
+   "n": 85,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 442,
+   "merit_factor": "8.1731",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-87": {
+   "name": "labs-skew-87",
+   "family": "labs-skew",
+   "n": 87,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 451,
+   "merit_factor": "8.3914",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-89": {
+   "name": "labs-skew-89",
+   "family": "labs-skew",
+   "n": 89,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 484,
+   "merit_factor": "8.1829",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-91": {
+   "name": "labs-skew-91",
+   "family": "labs-skew",
+   "n": 91,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 477,
+   "merit_factor": "8.6803",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-93": {
+   "name": "labs-skew-93",
+   "family": "labs-skew",
+   "n": 93,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 502,
+   "merit_factor": "8.6145",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-95": {
+   "name": "labs-skew-95",
+   "family": "labs-skew",
+   "n": 95,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 479,
+   "merit_factor": "9.4207",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-97": {
+   "name": "labs-skew-97",
+   "family": "labs-skew",
+   "n": 97,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 536,
+   "merit_factor": "8.7771",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-99": {
+   "name": "labs-skew-99",
+   "family": "labs-skew",
+   "n": 99,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 577,
+   "merit_factor": "8.4931",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-101": {
+   "name": "labs-skew-101",
+   "family": "labs-skew",
+   "n": 101,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 578,
+   "merit_factor": "8.8244",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-103": {
+   "name": "labs-skew-103",
+   "family": "labs-skew",
+   "n": 103,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 555,
+   "merit_factor": "9.5577",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-105": {
+   "name": "labs-skew-105",
+   "family": "labs-skew",
+   "n": 105,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 620,
+   "merit_factor": "8.8911",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-107": {
+   "name": "labs-skew-107",
+   "family": "labs-skew",
+   "n": 107,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 677,
+   "merit_factor": "8.4557",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-109": {
+   "name": "labs-skew-109",
+   "family": "labs-skew",
+   "n": 109,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 662,
+   "merit_factor": "8.9736",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-111": {
+   "name": "labs-skew-111",
+   "family": "labs-skew",
+   "n": 111,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 687,
+   "merit_factor": "8.9672",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-113": {
+   "name": "labs-skew-113",
+   "family": "labs-skew",
+   "n": 113,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 752,
+   "merit_factor": "8.4900",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-115": {
+   "name": "labs-skew-115",
+   "family": "labs-skew",
+   "n": 115,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 745,
+   "merit_factor": "8.8758",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-117": {
+   "name": "labs-skew-117",
+   "family": "labs-skew",
+   "n": 117,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 786,
+   "merit_factor": "8.7080",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-119": {
+   "name": "labs-skew-119",
+   "family": "labs-skew",
+   "n": 119,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 835,
+   "merit_factor": "8.4796",
+   "status": "optimal",
+   "optimum_source": "Packebusch & Mertens 2016 (arXiv:1512.02475) (optimal among skew-symmetric sequences)",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016); Packebusch & Mertens 2016 (arXiv:1512.02475), Table 3"
+  },
+  "labs-skew-121": {
+   "name": "labs-skew-121",
+   "family": "labs-skew",
+   "n": 121,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 844,
+   "merit_factor": "8.6736",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-skew-123": {
+   "name": "labs-skew-123",
+   "family": "labs-skew",
+   "n": 123,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 893,
+   "merit_factor": "8.4709",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-skew-125": {
+   "name": "labs-skew-125",
+   "family": "labs-skew",
+   "n": 125,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 846,
+   "merit_factor": "9.2346",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  },
+  "labs-skew-127": {
+   "name": "labs-skew-127",
+   "family": "labs-skew",
+   "n": 127,
+   "tracks": [
+    "skew"
+   ],
+   "best_known": 887,
+   "merit_factor": "9.0919",
+   "status": "best-known",
+   "optimum_source": "",
+   "record_source": "Boskovic, Brglez, Brest, github.com/borkob/git_labs (results-2018, skew-symmetric); Knauer 2004 merit factor records, archived in github.com/borkob/git_labs (results-2016)"
+  }
+ },
+ "submissions": {
+  "2026-11-30_ls_qvsc-baselines": {
+   "meta": {
+    "method": "Steepest descent with restarts",
+    "authors": [
+     "QvsC maintainers"
+    ],
+    "paradigm": "classical",
+    "date": "2026-11-30",
+    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run",
+    "time_limit_s": 60,
+    "cost_units": [
+     "seconds",
+     "evaluations"
+    ],
+    "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
+    "description": "Steepest-descent local search (best single flip) from a random sequence until a local minimum, then a new random restart. A deliberately simple floor."
+   },
+   "energies": {
+    "labs-10": 13,
+    "labs-11": 5,
+    "labs-12": 10,
+    "labs-13": 6,
+    "labs-14": 19,
+    "labs-15": 15,
+    "labs-16": 24,
+    "labs-17": 32,
+    "labs-18": 25,
+    "labs-19": 29,
+    "labs-20": 26,
+    "labs-21": 26,
+    "labs-22": 39,
+    "labs-23": 47,
+    "labs-24": 36,
+    "labs-25": 36,
+    "labs-26": 45,
+    "labs-27": 37,
+    "labs-28": 50,
+    "labs-29": 62,
+    "labs-3": 1,
+    "labs-30": 59,
+    "labs-31": 67,
+    "labs-32": 64,
+    "labs-33": 64,
+    "labs-34": 65,
+    "labs-35": 73,
+    "labs-36": 82,
+    "labs-37": 86,
+    "labs-38": 87,
+    "labs-39": 99,
+    "labs-4": 2,
+    "labs-40": 108,
+    "labs-41": 108,
+    "labs-42": 101,
+    "labs-43": 109,
+    "labs-44": 122,
+    "labs-45": 118,
+    "labs-46": 131,
+    "labs-47": 135,
+    "labs-48": 140,
+    "labs-49": 136,
+    "labs-5": 2,
+    "labs-50": 153,
+    "labs-51": 161,
+    "labs-52": 166,
+    "labs-53": 178,
+    "labs-54": 199,
+    "labs-55": 171,
+    "labs-56": 208,
+    "labs-57": 228,
+    "labs-58": 221,
+    "labs-59": 213,
+    "labs-6": 7,
+    "labs-60": 222,
+    "labs-61": 262,
+    "labs-62": 275,
+    "labs-63": 271,
+    "labs-64": 276,
+    "labs-65": 284,
+    "labs-66": 313,
+    "labs-7": 3,
+    "labs-8": 8,
+    "labs-9": 12
+   }
+  },
+  "2026-11-30_mts-skew_qvsc-baselines": {
+   "meta": {
+    "method": "Memetic tabu search (skew-symmetric subspace)",
+    "authors": [
+     "QvsC maintainers"
+    ],
+    "paradigm": "classical",
+    "date": "2026-11-30",
+    "hardware": "Intel(R) Xeon(R) 6975P-C, 1 thread per run",
+    "time_limit_s": 300,
+    "cost_units": [
+     "seconds",
+     "evaluations"
+    ],
+    "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
+    "description": "Memetic algorithm with tabu-search improvement of every child, in the style of Gallardo, Cotta & Fernandez (2009). Population 100, one-point crossover with probability 0.9, tournament selection of size 2, bit-flip mutation with rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of the iterations.",
+    "reference": "https://doi.org/10.1016/j.asoc.2009.03.005"
+   },
+   "energies": {
+    "labs-skew-101": 578,
+    "labs-skew-103": 555,
+    "labs-skew-105": 620,
+    "labs-skew-107": 685,
+    "labs-skew-109": 758,
+    "labs-skew-11": 5,
+    "labs-skew-111": 687,
+    "labs-skew-113": 752,
+    "labs-skew-115": 745,
+    "labs-skew-117": 834,
+    "labs-skew-119": 835,
+    "labs-skew-121": 916,
+    "labs-skew-123": 909,
+    "labs-skew-125": 942,
+    "labs-skew-127": 1079,
+    "labs-skew-13": 6,
+    "labs-skew-15": 15,
+    "labs-skew-17": 32,
+    "labs-skew-19": 33,
+    "labs-skew-21": 26,
+    "labs-skew-23": 51,
+    "labs-skew-25": 52,
+    "labs-skew-27": 37,
+    "labs-skew-29": 62,
+    "labs-skew-3": 1,
+    "labs-skew-31": 79,
+    "labs-skew-33": 88,
+    "labs-skew-35": 89,
+    "labs-skew-37": 106,
+    "labs-skew-39": 99,
+    "labs-skew-41": 108,
+    "labs-skew-43": 109,
+    "labs-skew-45": 118,
+    "labs-skew-47": 135,
+    "labs-skew-49": 136,
+    "labs-skew-5": 2,
+    "labs-skew-51": 153,
+    "labs-skew-53": 170,
+    "labs-skew-55": 171,
+    "labs-skew-57": 188,
+    "labs-skew-59": 205,
+    "labs-skew-61": 230,
+    "labs-skew-63": 271,
+    "labs-skew-65": 272,
+    "labs-skew-67": 241,
+    "labs-skew-69": 282,
+    "labs-skew-7": 3,
+    "labs-skew-71": 275,
+    "labs-skew-73": 348,
+    "labs-skew-75": 341,
+    "labs-skew-77": 358,
+    "labs-skew-79": 407,
+    "labs-skew-81": 400,
+    "labs-skew-83": 377,
+    "labs-skew-85": 442,
+    "labs-skew-87": 451,
+    "labs-skew-89": 484,
+    "labs-skew-9": 12,
+    "labs-skew-91": 477,
+    "labs-skew-93": 502,
+    "labs-skew-95": 479,
+    "labs-skew-97": 536,
+    "labs-skew-99": 577
+   }
+  },
+  "2026-11-30_mts_qvsc-baselines": {
+   "meta": {
+    "method": "Memetic tabu search",
+    "authors": [
+     "QvsC maintainers"
+    ],
+    "paradigm": "classical",
+    "date": "2026-11-30",
+    "hardware": "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run",
+    "time_limit_s": 4800,
+    "scaling_unit": "evaluations",
+    "cost_units": [
+     "seconds",
+     "evaluations"
+    ],
+    "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
+    "description": "Memetic algorithm with tabu-search improvement of every child, in the style of Gallardo, Cotta & Fernandez (2009). Population 100, one-point crossover with probability 0.9, tournament selection of size 2, bit-flip mutation with rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of the iterations.",
+    "reference": "https://doi.org/10.1016/j.asoc.2009.03.005",
+    "notes": "Campaign run 46443638206 of the labs-baselines workflow. CPU per job: N 3-50, 61, 63, 64, 66, 67-128 AMD EPYC 7763; N 51-57, 60 AMD EPYC 9V74; N 59, 65 AMD EPYC 9V45; N 58 Intel Xeon 8370C; N 62 Intel Xeon 8573C. 16 runs per N for N <= 66, 4 runs per N for N >= 67."
+   },
+   "energies": {
+    "labs-10": 13,
+    "labs-100": 714,
+    "labs-101": 746,
+    "labs-102": 799,
+    "labs-103": 799,
+    "labs-104": 820,
+    "labs-105": 804,
+    "labs-106": 845,
+    "labs-107": 849,
+    "labs-108": 854,
+    "labs-109": 894,
+    "labs-11": 5,
+    "labs-110": 923,
+    "labs-111": 955,
+    "labs-112": 988,
+    "labs-113": 960,
+    "labs-114": 1009,
+    "labs-115": 1065,
+    "labs-116": 958,
+    "labs-117": 1062,
+    "labs-118": 1079,
+    "labs-119": 1119,
+    "labs-12": 10,
+    "labs-120": 1164,
+    "labs-121": 1152,
+    "labs-122": 1125,
+    "labs-123": 1217,
+    "labs-124": 1198,
+    "labs-125": 1230,
+    "labs-126": 1243,
+    "labs-127": 1275,
+    "labs-128": 1324,
+    "labs-13": 6,
+    "labs-14": 19,
+    "labs-15": 15,
+    "labs-16": 24,
+    "labs-17": 32,
+    "labs-18": 25,
+    "labs-19": 29,
+    "labs-20": 26,
+    "labs-21": 26,
+    "labs-22": 39,
+    "labs-23": 47,
+    "labs-24": 36,
+    "labs-25": 36,
+    "labs-26": 45,
+    "labs-27": 37,
+    "labs-28": 50,
+    "labs-29": 62,
+    "labs-3": 1,
+    "labs-30": 59,
+    "labs-31": 67,
+    "labs-32": 64,
+    "labs-33": 64,
+    "labs-34": 65,
+    "labs-35": 73,
+    "labs-36": 82,
+    "labs-37": 86,
+    "labs-38": 87,
+    "labs-39": 99,
+    "labs-4": 2,
+    "labs-40": 108,
+    "labs-41": 108,
+    "labs-42": 101,
+    "labs-43": 109,
+    "labs-44": 122,
+    "labs-45": 118,
+    "labs-46": 131,
+    "labs-47": 135,
+    "labs-48": 140,
+    "labs-49": 136,
+    "labs-5": 2,
+    "labs-50": 153,
+    "labs-51": 153,
+    "labs-52": 166,
+    "labs-53": 170,
+    "labs-54": 175,
+    "labs-55": 171,
+    "labs-56": 192,
+    "labs-57": 188,
+    "labs-58": 197,
+    "labs-59": 205,
+    "labs-6": 7,
+    "labs-60": 218,
+    "labs-61": 226,
+    "labs-62": 235,
+    "labs-63": 207,
+    "labs-64": 208,
+    "labs-65": 240,
+    "labs-66": 257,
+    "labs-67": 241,
+    "labs-68": 274,
+    "labs-69": 274,
+    "labs-7": 3,
+    "labs-70": 311,
+    "labs-71": 323,
+    "labs-72": 324,
+    "labs-73": 340,
+    "labs-74": 349,
+    "labs-75": 341,
+    "labs-76": 374,
+    "labs-77": 410,
+    "labs-78": 395,
+    "labs-79": 423,
+    "labs-8": 8,
+    "labs-80": 408,
+    "labs-81": 416,
+    "labs-82": 441,
+    "labs-83": 493,
+    "labs-84": 502,
+    "labs-85": 482,
+    "labs-86": 511,
+    "labs-87": 531,
+    "labs-88": 544,
+    "labs-89": 584,
+    "labs-9": 12,
+    "labs-90": 509,
+    "labs-91": 577,
+    "labs-92": 586,
+    "labs-93": 618,
+    "labs-94": 619,
+    "labs-95": 683,
+    "labs-96": 656,
+    "labs-97": 680,
+    "labs-98": 721,
+    "labs-99": 725
+   }
+  }
+ }
+}

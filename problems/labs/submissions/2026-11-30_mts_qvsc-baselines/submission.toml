@@ -1,0 +1,13 @@
+[submission]
+method = "Memetic tabu search"
+authors = ["QvsC maintainers"]
+paradigm = "classical"   # classical | quantum | hybrid
+date = "2026-11-30"
+hardware = "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run"
+time_limit_s = 4800   # per run for N <= 66 (each run stops at the optimum); 600 s per run for N = 67-128
+scaling_unit = "evaluations"   # the jobs ran on different CPU types, so seconds are not comparable across N groups
+cost_units = ["seconds", "evaluations"]   # columns time_to_target_s and evals_to_target
+code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines"
+description = "Memetic algorithm with tabu-search improvement of every child, in the style of Gallardo, Cotta & Fernandez (2009). Population 100, one-point crossover with probability 0.9, tournament selection of size 2, bit-flip mutation with rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of the iterations."
+reference = "https://doi.org/10.1016/j.asoc.2009.03.005"
+notes = "Campaign run 46443638206 of the labs-baselines workflow. CPU per job: N 3-50, 61, 63, 64, 66, 67-128 AMD EPYC 7763; N 51-57, 60 AMD EPYC 9V74; N 59, 65 AMD EPYC 9V45; N 58 Intel Xeon 8370C; N 62 Intel Xeon 8573C. 16 runs per N for N <= 66, 4 runs per N for N >= 67."
