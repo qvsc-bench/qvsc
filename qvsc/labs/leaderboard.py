@@ -172,8 +172,17 @@ def scaling(s: Submission, idx: dict, lo: int, hi: int, col: str, seed: int = 0)
         r = idx[name]
         if r["family"] == "labs" and lo <= r["n"] <= hi and any(x.get(col) not in (None, "") for x in rows):
             per_n[r["n"]] = rows
-    pts = [(n, median_cost(rows, col)) for n, rows in sorted(per_n.items())]
-    pts = [(n, c) for n, c in pts if c is not None and c > 0]
+    # Use N in increasing order and stop at the first N whose median is not defined (fewer than half of
+    # the runs reached the optimum): skipping such an N and fitting the larger, easier ones would bias b
+    # downwards. The N where the fit stops is reported as censored_at.
+    pts, censored_at = [], None
+    for n, rows in sorted(per_n.items()):
+        c = median_cost(rows, col)
+        if c is None:
+            censored_at = n
+            break
+        if c > 0:
+            pts.append((n, c))
     if len(pts) < MIN_POINTS:
         return None
     b = _fit(pts)
@@ -193,7 +202,14 @@ def scaling(s: Submission, idx: dict, lo: int, hi: int, col: str, seed: int = 0)
     ci = (boots[int(0.025 * len(boots))], boots[min(len(boots) - 1, int(0.975 * len(boots)))]) if len(boots) >= 100 else None
     ns = [n for n, _ in pts]
     return dict(b=b, ci=ci, n_min=min(ns), n_max=max(ns), points=len(pts),
-                runs=min(len(per_n[n]) for n in ns), window=f"{lo}-{hi}", skipped=skipped)
+                runs=min(len(per_n[n]) for n in ns), window=f"{lo}-{hi}", skipped=skipped,
+                censored_at=censored_at)
+
+
+def headline_unit(s: Submission) -> tuple[str, str]:
+    """Unit of the exponent shown in the main tables: scaling_unit in submission.toml
+    ("seconds", the default, or "evaluations"). Use evaluations when runs ran on different hardware."""
+    return ("evals_to_target", "evals") if s.meta.get("scaling_unit") == "evaluations" else ("time_to_target_s", "s")
 
 
 def summarize(subs, idx, track):
@@ -211,9 +227,10 @@ def summarize(subs, idx, track):
                    time_limit=s.meta.get("time_limit_s", ""), attempted=len(att), total=len(names),
                    hits=len(hit), ratio=ratio, tts=statistics.median(ttts) if ttts else None)
         if track in ("all", "optimum-known"):
+            col, unit = headline_unit(s)
             for lo, hi in WINDOWS:
-                sc = scaling(s, idx, lo, hi, "time_to_target_s")
-                row[f"b_{lo}_{hi}"] = None if sc is None else sc
+                sc = scaling(s, idx, lo, hi, col)
+                row[f"b_{lo}_{hi}"] = None if sc is None else {**sc, "unit": unit}
         rows.append(row)
     rows.sort(key=lambda r: (-r["hits"], -r["ratio"], -r["attempted"]))
     return rows
@@ -223,7 +240,7 @@ def _fmt_b(sc):
     if not sc:
         return "–"
     ci = f" [{sc['ci'][0]:.3f}, {sc['ci'][1]:.3f}]" if sc["ci"] else ""
-    cov = f" (N {sc['n_min']}–{sc['n_max']})"
+    cov = f" (N {sc['n_min']}–{sc['n_max']}, {sc.get('unit', 's')})"
     return f"{sc['b']:.3f}{ci}{cov}"
 
 
@@ -237,8 +254,9 @@ def write_markdown(subs, idx, path: Path):
          "> **Target** = the best-known energy (proven optimal for N ≤ 66, and for skew-symmetric N ≤ 119).",
          "> **Hits** = verified sequence at the target; **merit ratio** = mean F / F_best;",
          "> **time to target** = median over the hits of the per-instance median over runs (self-reported times).",
-         "> **b** = base of the exponential fit TTS ∝ b^N of the median time to target, with 95% bootstrap interval;",
-         "> the N range actually covered is in brackets. Hardware and time limits differ: read them before comparing.",
+         "> **b** = base of the exponential fit TTS ∝ b^N of the median cost to target, with 95% bootstrap interval;",
+         "> in brackets the N range actually covered and the unit (s = seconds, evals = energy evaluations or shots).",
+         "> Hardware and time limits differ: read them before comparing.",
          "> How to read these numbers: [README.md](README.md#how-the-leaderboard-works).", ""]
     for track, title in TRACKS:
         rows = summarize(subs, idx, track)
@@ -259,8 +277,10 @@ def write_markdown(subs, idx, path: Path):
           "Fit of the median cost to reach the proven optimum, family `labs`, in two units: wall-clock seconds and",
           "energy evaluations (machine independent). Exponents in different units, or from different hardware, are not",
           "directly comparable: read the unit before comparing.", "",
-          "| Submission | Window | Unit | b | 95% interval | N covered | Points | Runs per N |",
-          "|:--|:--|:--|--:|:--|:--|--:|--:|"]
+          "The fit stops at the first N where fewer than half of the runs reached the optimum within the time",
+          "limit (column *Stopped at*): the median time to solution there is only known to exceed the limit.", "",
+          "| Submission | Window | Unit | b | 95% interval | N covered | Points | Runs per N | Stopped at |",
+          "|:--|:--|:--|--:|:--|:--|--:|--:|--:|"]
     for s in subs:
         for lo, hi in WINDOWS:
             for col, unit in UNITS:
@@ -268,7 +288,7 @@ def write_markdown(subs, idx, path: Path):
                 if sc:
                     ci = f"[{sc['ci'][0]:.3f}, {sc['ci'][1]:.3f}]" if sc["ci"] else "–"
                     L.append(f"| {s.meta.get('method', s.id)} | {lo}–{hi} | {unit} | {sc['b']:.3f} | {ci} | "
-                             f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | {sc['runs']} |")
+                             f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | {sc['runs']} | {sc['censored_at'] or '–'} |")
     L += ["", "## Per-instance results", "",
           "Energy of the best verified sequence of each submission (bold: at the target). Lower is better.", "",
           "| Instance | N | Target E | F | Status | " + " | ".join(s.meta.get("method", s.id) for s in subs) + " |",

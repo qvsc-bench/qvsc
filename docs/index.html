@@ -191,13 +191,13 @@ const VIEWS = {
     note: `An instance is a sequence length N. Target: the best-known energy, proven optimal for N ≤ 66 (Packebusch &amp; Mertens 2016).
       Hits: lengths where the verified sequence reaches the target. Merit ratio: mean of F / F<sub>best</sub>.
       b: base of the fit TTS ∝ b<sup>N</sup> of the median time to reach the optimum, with 95% bootstrap interval and the N actually covered
-      (wall-clock seconds; the evaluation-count fit is in LEADERBOARD.md).
+      (s = wall-clock seconds, evals = energy evaluations or shots; both fits are in LEADERBOARD.md).
       <a href="https://github.com/qvsc-bench/qvsc/blob/main/problems/labs/README.md#how-the-leaderboard-works">How to read these numbers</a> ·
       <a href="https://github.com/qvsc-bench/qvsc/blob/main/problems/labs/LEADERBOARD.md">LEADERBOARD.md</a> ·
       raw data: <a href="data/labs.json">labs.json</a>.`
   }
 };
-const bfmt = b => b ? `${b.b.toFixed(3)}${b.ci ? ` [${b.ci[0].toFixed(2)}, ${b.ci[1].toFixed(2)}]` : ""} <span class="sub">(${b.n_min}–${b.n_max})</span>` : "–";
+const bfmt = b => b ? `${b.b.toFixed(3)}${b.ci ? ` [${b.ci[0].toFixed(2)}, ${b.ci[1].toFixed(2)}]` : ""} <span class="sub">(${b.n_min}–${b.n_max}, ${b.unit || "s"})</span>` : "–";
 const pill = p => `<span class="pill ${esc(p)}">${esc(p)}</span>`;
 
 function render() {
