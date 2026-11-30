@@ -6,6 +6,6 @@ build/
 dist/
 .cache/
 problems/maxcut/baselines/maxcut_heur
-data/
+/data/
 problems/ksat/baselines/exhaustive
 problems/labs/baselines/labs_heur
