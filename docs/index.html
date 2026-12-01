@@ -87,6 +87,7 @@ footer a{color:var(--muted)}
     <button role="tab" data-p="mis" aria-selected="true">Maximum Independent Set</button>
     <button role="tab" data-p="maxcut">Max-Cut</button>
     <button role="tab" data-p="ksat">K-SAT</button>
+    <button role="tab" data-p="labs">LABS</button>
   </div>
   <div class="versus" id="versus">
     <div class="side c"><div class="lab">Best classical</div><div class="big" id="vs-c">…</div><div class="sub" id="vs-c-sub"></div></div>
@@ -107,7 +108,7 @@ footer a{color:var(--muted)}
     <div class="card"><div class="status live">Live</div><h3>Maximum Independent Set</h3><p>143 instances. Native problem of Rydberg-atom processors on unit-disk graphs; one-line QUBO for annealers and QAOA.</p></div>
     <div class="card"><div class="status live">Live</div><h3>Max-Cut</h3><p>401 instances: G-set, Biq Mac, MQLib, D-Wave and IBM hardware graphs, QAOA families, and planted instances with a known optimum.</p></div>
     <div class="card"><div class="status live">Live</div><h3>K-SAT</h3><p>89,217 instances: random 3- and 4-SAT around the satisfiability threshold from RandCSPBench (Skenderi et al. 2026), SATLIB uf20-91, and the MAX 3-SAT instances run with QAOA on trapped-ion hardware.</p></div>
-    <div class="card"><div class="status planned">Planned</div><h3>LABS</h3><p>Low-autocorrelation binary sequences, used in recent quantum-advantage claims.</p></div>
+    <div class="card"><div class="status live">Live</div><h3>LABS</h3><p>Low-autocorrelation binary sequences, N = 3–128 (proven optima up to 66) plus a skew-symmetric track. Used in the QAOA scaling study of Shaydulin et al. (2024); the leaderboard reports the scaling exponent of the time to solution.</p></div>
   </div>
 </div></section>
 
@@ -115,9 +116,9 @@ footer a{color:var(--muted)}
   <h2>Submit a result</h2>
   <p>Results enter through a GitHub pull request. Quantum and hybrid entries are especially welcome; so are stronger classical solvers, which raise the bar for everyone.</p>
   <ol class="steps">
-    <li>Fork <a href="https://github.com/qvsc-bench/qvsc">qvsc-bench/qvsc</a> and add a folder under <code>problems/mis/submissions/</code>, <code>problems/maxcut/submissions/</code> or <code>problems/ksat/submissions/</code>.</li>
+    <li>Fork <a href="https://github.com/qvsc-bench/qvsc">qvsc-bench/qvsc</a> and add a folder under <code>problems/mis/submissions/</code>, <code>problems/maxcut/submissions/</code>, <code>problems/ksat/submissions/</code> or <code>problems/labs/submissions/</code>.</li>
     <li>Put in it a <code>submission.toml</code> (method, paradigm, hardware, time budget) and one <code>.sol</code> file per instance you solved.</li>
-    <li>Run <code>python -m qvsc.mis.leaderboard --check</code> (or <code>qvsc.maxcut</code>, <code>qvsc.ksat</code>) and open the pull request. On merge, the leaderboard updates itself.</li>
+    <li>Run <code>python -m qvsc.mis.leaderboard --check</code> (or <code>qvsc.maxcut</code>, <code>qvsc.ksat</code>, <code>qvsc.labs</code>) and open the pull request. On merge, the leaderboard updates itself.</li>
   </ol>
   <a class="btn primary" href="https://github.com/qvsc-bench/qvsc/blob/main/CONTRIBUTING.md">Submission guide</a>
   <a class="btn secondary" href="https://github.com/qvsc-bench/qvsc">View on GitHub</a>
@@ -179,8 +180,24 @@ const VIEWS = {
       <a href="https://github.com/qvsc-bench/qvsc/blob/main/problems/ksat/README.md#how-the-leaderboard-works">How to read these numbers</a> ·
       <a href="https://github.com/qvsc-bench/qvsc/blob/main/problems/ksat/LEADERBOARD.md">LEADERBOARD.md</a> ·
       raw data: <a href="data/ksat.json">ksat.json</a>.`
+  },
+  labs: {
+    head: ["#", "Method", "Paradigm", "Hits", "Attempted", "Merit ratio", "Time to target (s)", "b (N 28–40)", "b (N 28–66)", "Time limit (s)", "Hardware"],
+    num: [false, false, false, true, true, true, true, true, true, true, false],
+    row: r => [esc(r.method), pill(r.paradigm), r.hits, `${r.attempted}/${r.total}`, `${r.ratio.toFixed(2)}%`,
+               r.tts == null ? "–" : Number(r.tts).toPrecision(3), bfmt(r.b_28_40), bfmt(r.b_28_66), esc(r.time_limit), esc(r.hardware)],
+    score: r => `${r.hits} / ${r.total}`,
+    sub: r => `lengths at the best-known energy · merit ratio ${r.ratio.toFixed(2)}% · ${r.method}`,
+    note: `An instance is a sequence length N. Target: the best-known energy, proven optimal for N ≤ 66 (Packebusch &amp; Mertens 2016).
+      Hits: lengths where the verified sequence reaches the target. Merit ratio: mean of F / F<sub>best</sub>.
+      b: base of the fit TTS ∝ b<sup>N</sup> of the median time to reach the optimum, with 95% bootstrap interval and the N actually covered
+      (s = wall-clock seconds, evals = energy evaluations or shots; both fits are in LEADERBOARD.md).
+      <a href="https://github.com/qvsc-bench/qvsc/blob/main/problems/labs/README.md#how-the-leaderboard-works">How to read these numbers</a> ·
+      <a href="https://github.com/qvsc-bench/qvsc/blob/main/problems/labs/LEADERBOARD.md">LEADERBOARD.md</a> ·
+      raw data: <a href="data/labs.json">labs.json</a>.`
   }
 };
+const bfmt = b => b ? `${b.b.toFixed(3)}${b.ci ? ` [${b.ci[0].toFixed(2)}, ${b.ci[1].toFixed(2)}]` : ""} <span class="sub">(${b.n_min}–${b.n_max}, ${b.unit || "s"})</span>` : "–";
 const pill = p => `<span class="pill ${esc(p)}">${esc(p)}</span>`;
 
 function render() {
@@ -215,11 +232,11 @@ function show(problem) {
   PROBLEM = problem;
   if (CACHE[problem]) return render();
   fetch(`data/${problem}.json`).then(r => r.json()).then(d => { CACHE[problem] = d; render(); }).catch(() => {
-    document.getElementById("rows").innerHTML = `<tr class="empty"><td colspan="9">Could not load the leaderboard data. See <a href="data/${problem}.json">${problem}.json</a>.</td></tr>`;
+    document.getElementById("rows").innerHTML = `<tr class="empty"><td colspan="11">Could not load the leaderboard data. See <a href="data/${problem}.json">${problem}.json</a>.</td></tr>`;
   });
 }
 document.querySelectorAll("#ptabs button").forEach(b => b.onclick = () => { TRACK = "all"; show(b.dataset.p); });
-show(["#maxcut", "#ksat"].includes(location.hash) ? location.hash.slice(1) : "mis");
+show(["#maxcut", "#ksat", "#labs"].includes(location.hash) ? location.hash.slice(1) : "mis");
 </script>
 </body>
 </html>

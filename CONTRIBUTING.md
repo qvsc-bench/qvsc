@@ -7,10 +7,10 @@ solution from the file you send.
 Quantum and hybrid submissions are the reason this benchmark exists. Classical submissions are just as
 welcome: a stronger classical baseline raises the bar every quantum claim has to clear.
 
-Three problems are live: Maximum Independent Set (`problems/mis/`), Max-Cut (`problems/maxcut/`) and
-K-SAT (`problems/ksat/`). The steps below use MIS as the example; the other two work the same way,
-with the differences listed in [Max-Cut submissions](#max-cut-submissions) and
-[K-SAT submissions](#k-sat-submissions).
+Four problems are live: Maximum Independent Set (`problems/mis/`), Max-Cut (`problems/maxcut/`),
+K-SAT (`problems/ksat/`) and LABS (`problems/labs/`). The steps below use MIS as the example; the others
+work the same way, with the differences listed in [Max-Cut submissions](#max-cut-submissions),
+[K-SAT submissions](#k-sat-submissions) and [LABS submissions](#labs-submissions).
 
 ## 1. Create a folder
 
@@ -163,3 +163,32 @@ the RandCSPBench tracks, N = 16 to 128 fits current devices too.
 ## Questions
 
 Open an issue. If you are preparing a quantum run and want an instance subset or format that is not here yet, ask first: we would rather adapt the benchmark than lose a submission.
+
+## LABS submissions
+
+Same folder layout, under `problems/labs/submissions/<YYYY-MM-DD>_<method>_<team>/`, same `submission.toml`.
+An instance is a sequence length: `labs-N` (N = 3–128) or `labs-skew-N` (odd N = 3–127, skew-symmetric
+sequences only). There is nothing to download.
+
+* **`solutions/<instance>.sol`**: the best sequence you found, as `+`/`-` characters, as `0`/`1`
+  (1 = +1), or as whitespace-separated `+1`/`-1`. The checker recomputes the energy E = Σ_k C_k²
+  (for `labs-skew-N` it also checks that the sequence is skew-symmetric).
+
+  ```bash
+  python -m qvsc.labs.verify labs-64 solutions/labs-64.sol
+  ```
+
+* **`results.csv`** (optional, needed for the scaling exponent): one row per independent run,
+  `instance,seed,energy,target,reached,time_to_target_s,evals_to_target,total_time_s,total_evals`.
+  `reached` is 1 if the run reached the best-known energy of the instance. `time_to_target_s` is the
+  wall-clock time at which it did. `evals_to_target` is any count of the cost you can report in a
+  hardware-independent way: energy evaluations for classical methods, **shots** (circuit executions) for
+  quantum methods. Say which in `cost_units` in `submission.toml`.
+* Quantum entries: state whether the numbers come from hardware or from simulation (in `description`),
+  and the circuit depth and parameter-setting procedure. The scaling studies in the literature are
+  mostly noiseless simulations; they are welcome, but say so.
+* Validate with `python -m qvsc.labs.leaderboard --check`. Do not edit `problems/labs/LEADERBOARD.md`,
+  `docs/data/` or `problems/labs/instances/index.csv`.
+
+How your results are scored (hits, merit ratio, time to target, scaling exponent):
+[problems/labs/README.md](problems/labs/README.md#how-the-leaderboard-works).
