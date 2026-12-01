@@ -2,7 +2,7 @@
 pretty_name: "QvsC: Quantum vs Classical Optimization Benchmark"
 license: other
 license_name: qvsc-mixed
-license_link: LICENSES.md
+license_link: https://huggingface.co/datasets/qvsc-bench/qvsc/blob/main/LICENSES.md
 language:
   - en
 tags:
