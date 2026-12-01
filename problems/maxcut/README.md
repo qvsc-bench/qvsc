@@ -69,8 +69,8 @@ Rows are sorted by hits, then mean ratio, then number of attempted instances.
 ### How to read the mean ratio
 
 For each attempted instance we divide the verified cut by the instance's target, then average.
-Example: the target of G39 is 2,407. A run that finds a cut of 2,390 scores 2390 / 2407 = 99.29% on
-G39. A mean ratio of 99.78% means that the method's cuts are, on average, 0.22% below the best
+Example: the target of G39 is 2,408. A run that finds a cut of 2,390 scores 2390 / 2408 = 99.25% on
+G39. A mean ratio of 99.76% means that the method's cuts are, on average, 0.24% below the best
 values known.
 
 Three caveats:
@@ -97,7 +97,7 @@ one: not "how good is the final answer" but "how long until the answer reaches t
 computed only on the instances the method hits; on the others it never reached the target.
 
 Why not a looser threshold such as 99% of the target? On Max-Cut it does not discriminate: the
-reference simulated annealing reaches 99% of the target on 372 of 401 instances, with a median time
+reference simulated annealing reaches 99% of the target on 368 of 401 instances, with a median time
 of about 0.01 s. Only reaching the target itself separates good methods from very good ones.
 
 * It is computed from the submission's trajectory files (`trajectories/<instance>.traj`, one line

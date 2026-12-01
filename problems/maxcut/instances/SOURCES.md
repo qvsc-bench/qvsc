@@ -12,7 +12,7 @@ gzip-compressed, with `#` comment lines on top.
 
 | Family | Count | Origin | Reference values | Licence |
 |:--|--:|:--|:--|:--|
-| `gset` | 71 | G-set (Helmberg & Ye; generated with Rinaldi's `rudy`), [web.stanford.edu/~yyye/yyye/Gset](https://web.stanford.edu/~yyye/yyye/Gset/), downloaded from the public MQLib S3 bucket `mqlibinstances` | best of: Toshiba Simulated Bifurcation benchmark (2019), [arXiv:2505.18508](https://arxiv.org/abs/2505.18508) for G72/G77/G81, (both as tabulated in [KULeuven-MICAS/openising](https://github.com/KULeuven-MICAS/openising)), and the best of 37 heuristics in MQLib (Dunning, Gupta & Silberholz, *INFORMS J. Comput.* 30, 608, 2018); the largest of the three | see upstream (public benchmark) |
+| `gset` | 71 | G-set (Helmberg & Ye; generated with Rinaldi's `rudy`), [web.stanford.edu/~yyye/yyye/Gset](https://web.stanford.edu/~yyye/yyye/Gset/), downloaded from the public MQLib S3 bucket `mqlibinstances` | best published value, checked against the papers (see "G-set reference values" below); the source is given for each instance in `references.csv` | see upstream (public benchmark) |
 | `biqmac` | 178 | Max-Cut part of the [Biq Mac library](https://biqmac.aau.at/biqmaclib.html) (A. Wiegele, 2007): rudy graphs `g05`, `pm1s`, `pm1d`, `w01/05/09`, `pw01/05/09`; Ising chains `ising2.5/3.0`; toroidal grids `t2g`, `t3g` (F. Liers). From the MQLib S3 bucket | optimal values listed in the library (see Rendl, Rinaldi & Wiegele, *Math. Program.* 121, 307, 2010), as tabulated by openising; the library site was not reachable when this set was built | see upstream |
 | `mqlib` | 34 | The other Max-Cut instances of the MQLib "standard" library: 4 DIMACS-7 tori (`Torus_3_8_50`, `Torus_3_15_50`, `Torusg_3_8`, `Torusg_3_15`) and 30 3D spin glasses `sg3dl*` (Festa et al., 2002) | best of 37 heuristics in MQLib (`data/results.zip`) | see upstream |
 
@@ -25,6 +25,33 @@ only when a verified solution meets a bound proven in this repository (CP-SAT, e
 the planted construction).
 If a literature value is above what anyone can reproduce, the instance stays `below-reference`:
 that is information too.
+
+## G-set reference values
+
+Each G-set `reference_value` is the best cut we found published, read in the paper itself
+(checked on 1 December 2026):
+
+| Instances | Source |
+|:--|:--|
+| G1–G54 | column f_pre (best known in the literature) of Table 6 in F. Ma, J.-K. Hao, *Ann. Oper. Res.* 248, 365 (2017), [doi:10.1007/s10479-016-2234-0](https://doi.org/10.1007/s10479-016-2234-0) |
+| G60 | column MOH (the paper's own result) of the same Table 6 |
+| G55–G57, G63, G65–G67 | GES-PR in Table 3 of V.P. Shylo, F. Glover, I.V. Sergienko, *Cybern. Syst. Anal.* 51, 16 (2015) |
+| G58, G59, G61, G62, G64 | LPI in Table 3 of O. Goudet, A. Goëffon, J.-K. Hao, *Comput. Oper. Res.* (2024), [doi:10.1016/j.cor.2024.106684](https://doi.org/10.1016/j.cor.2024.106684) |
+| G70 (9,595) | C. Chen et al., [arXiv:2307.00783](https://arxiv.org/abs/2307.00783) (2023), as reported in K.M. Zick, [arXiv:2311.09275](https://arxiv.org/abs/2311.09275), Table II; also reached by LPI (Goudet et al. 2024, Table 3) |
+| G72, G77, G81 | Table I of K.M. Zick, [arXiv:2505.18508](https://arxiv.org/abs/2505.18508) (2025) |
+
+Notes:
+
+* G23 (13,344) was found only by Ma & Hao; Goudet et al. (2024, note 9) could not obtain the solution.
+* Two 2026 preprints report higher values that we have not yet verified: G64 = 8,753
+  ([arXiv:2605.30355](https://arxiv.org/abs/2605.30355)) and a new best for G63
+  ([arXiv:2606.25203](https://arxiv.org/abs/2606.25203)). They are not used here.
+* Until 1 December 2026 these values were taken from the table in
+  [KULeuven-MICAS/openising](https://github.com/KULeuven-MICAS/openising/blob/main/ising/benchmarks/G/README.md),
+  which turned out to list, for 68 of the 71 graphs, the cut that the Toshiba Simulated Bifurcation
+  Machine reached in 10 s in the 2019 benchmark (column `result` of
+  [this table](https://zenn.dev/fixstars/articles/sbm-max-cut-benchmark)), not the best known value
+  (column `target`). 25 values were too low, by 1 to 73.
 
 ## Hardware-native graphs
 

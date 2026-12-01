@@ -12,22 +12,22 @@
 
 | # | Method | Paradigm | Hits | Attempted | Mean ratio | Time to target (s) | Time limit (s) | Hardware | Submission |
 |--:|:--|:--|--:|--:|--:|--:|--:|:--|:--|
-| 1 | Simulated annealing | classical | 287 | 401/401 | 99.775% | 0.013 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
-| 2 | Tabu search (1-flip) | classical | 242 | 401/401 | 99.520% | 0.000403 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
-| 3 | Burer-Monteiro SDP + rounding | classical | 237 | 401/401 | 99.162% | 0.0021 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
+| 1 | Simulated annealing | classical | 285 | 401/401 | 99.761% | 0.0129 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
+| 2 | Tabu search (1-flip) | classical | 242 | 401/401 | 99.505% | 0.000403 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
+| 3 | Burer-Monteiro SDP + rounding | classical | 237 | 401/401 | 99.148% | 0.0021 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
 | 4 | OR-Tools CP-SAT | classical | 69 | 250/401 | 94.393% | – | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-27_cpsat_qvsc-baselines](submissions/2026-11-27_cpsat_qvsc-baselines) |
 | 5 | Exhaustive enumeration | classical | 16 | 16/401 | 100.000% | 1.25 | 0 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_exact_qvsc-baselines](submissions/2026-11-27_exact_qvsc-baselines) |
-| 6 | Greedy + 1-flip local search | classical | 8 | 401/401 | 89.373% | 0.0008 | 0 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
+| 6 | Greedy + 1-flip local search | classical | 8 | 401/401 | 89.361% | 0.0008 | 0 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
 
 ## Literature (G-set, Biq Mac, MQLib)
 
 | # | Method | Paradigm | Hits | Attempted | Mean ratio | Time to target (s) | Time limit (s) | Hardware | Submission |
 |--:|:--|:--|--:|--:|--:|--:|--:|:--|:--|
-| 1 | Simulated annealing | classical | 189 | 283/283 | 99.837% | 0.0101 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
-| 2 | Tabu search (1-flip) | classical | 173 | 283/283 | 99.709% | 0.000422 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
-| 3 | Burer-Monteiro SDP + rounding | classical | 169 | 283/283 | 99.142% | 0.00316 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
+| 1 | Simulated annealing | classical | 187 | 283/283 | 99.817% | 0.01 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
+| 2 | Tabu search (1-flip) | classical | 173 | 283/283 | 99.689% | 0.000422 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
+| 3 | Burer-Monteiro SDP + rounding | classical | 169 | 283/283 | 99.122% | 0.00316 | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
 | 4 | OR-Tools CP-SAT | classical | 29 | 182/283 | 94.831% | – | 10 | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-27_cpsat_qvsc-baselines](submissions/2026-11-27_cpsat_qvsc-baselines) |
-| 5 | Greedy + 1-flip local search | classical | 4 | 283/283 | 90.655% | 0.0066 | 0 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
+| 5 | Greedy + 1-flip local search | classical | 4 | 283/283 | 90.637% | 0.0066 | 0 | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
 
 ## Hardware-native graphs (Pegasus, Zephyr, heavy-hex)
 
@@ -263,7 +263,7 @@ Bold: the cut reaches the target. Status: *optimal* (best known = proven bound),
 | G11 | gset | 800 | 1600 | pm1 | 564 | 564 |  | best-known | 548 |  |  | 464 | **564** | **564** |
 | G12 | gset | 800 | 1600 | pm1 | 556 | 556 |  | best-known | 546 |  |  | 452 | **556** | 554 |
 | G13 | gset | 800 | 1600 | pm1 | 582 | 582 |  | best-known | 572 |  |  | 468 | **582** | 580 |
-| G14 | gset | 800 | 4694 | unit | 3063 | 3063 |  | best-known | 3036 |  |  | 2960 | **3063** | 3052 |
+| G14 | gset | 800 | 4694 | unit | 3064 | 3063 |  | below-reference | 3036 |  |  | 2960 | 3063 | 3052 |
 | G15 | gset | 800 | 4661 | unit | 3050 | 3049 |  | below-reference | 3025 |  |  | 2928 | 3049 | 3038 |
 | G16 | gset | 800 | 4672 | unit | 3052 | 3046 |  | below-reference | 3027 |  |  | 2938 | 3046 | 3040 |
 | G17 | gset | 800 | 4667 | unit | 3047 | 3047 |  | best-known | 3023 |  |  | 2939 | **3047** | 3036 |
@@ -286,10 +286,10 @@ Bold: the cut reaches the target. Status: *optimal* (best known = proven bound),
 | G47 | gset | 1000 | 9990 | unit | 6657 | 6656 |  | below-reference | 6614 |  |  | 6356 | 6656 | 6639 |
 | G51 | gset | 1000 | 5909 | unit | 3848 | 3841 |  | below-reference | 3812 |  |  | 3723 | 3841 | 3828 |
 | G52 | gset | 1000 | 5916 | unit | 3851 | 3849 |  | below-reference | 3818 |  |  | 3729 | 3849 | 3843 |
-| G53 | gset | 1000 | 5914 | unit | 3849 | 3844 |  | below-reference | 3816 |  |  | 3727 | 3844 | 3841 |
-| G54 | gset | 1000 | 5916 | unit | 3851 | 3845 |  | below-reference | 3814 |  |  | 3702 | 3845 | 3826 |
+| G53 | gset | 1000 | 5914 | unit | 3850 | 3844 |  | below-reference | 3816 |  |  | 3727 | 3844 | 3841 |
+| G54 | gset | 1000 | 5916 | unit | 3852 | 3845 |  | below-reference | 3814 |  |  | 3702 | 3845 | 3826 |
 | G22 | gset | 2000 | 19990 | unit | 13359 | 13358 |  | below-reference | 13235 |  |  | 12856 | 13358 | 13349 |
-| G23 | gset | 2000 | 19990 | unit | 13342 | 13333 |  | below-reference | 13231 |  |  | 12852 | 13333 | 13312 |
+| G23 | gset | 2000 | 19990 | unit | 13344 | 13333 |  | below-reference | 13231 |  |  | 12852 | 13333 | 13312 |
 | G24 | gset | 2000 | 19990 | unit | 13337 | 13335 |  | below-reference | 13210 |  |  | 12810 | 13335 | 13296 |
 | G25 | gset | 2000 | 19990 | unit | 13340 | 13330 |  | below-reference | 13218 |  |  | 12760 | 13330 | 13314 |
 | G26 | gset | 2000 | 19990 | unit | 13328 | 13319 |  | below-reference | 13216 |  |  | 12787 | 13319 | 13304 |
@@ -301,31 +301,31 @@ Bold: the cut reaches the target. Status: *optimal* (best known = proven bound),
 | G32 | gset | 2000 | 4000 | pm1 | 1410 | 1402 |  | below-reference | 1346 |  |  | 1154 | 1400 | 1402 |
 | G33 | gset | 2000 | 4000 | pm1 | 1382 | 1374 |  | below-reference | 1324 |  |  | 1112 | 1374 | 1366 |
 | G34 | gset | 2000 | 4000 | pm1 | 1384 | 1380 |  | below-reference | 1326 |  |  | 1124 | 1380 | 1380 |
-| G35 | gset | 2000 | 11778 | unit | 7680 | 7664 |  | below-reference | 7599 |  |  | 7380 | 7664 | 7651 |
-| G36 | gset | 2000 | 11766 | unit | 7675 | 7669 |  | below-reference | 7584 |  |  | 7391 | 7669 | 7635 |
-| G37 | gset | 2000 | 11785 | unit | 7685 | 7680 |  | below-reference | 7605 |  |  | 7399 | 7680 | 7643 |
-| G38 | gset | 2000 | 11779 | unit | 7686 | 7673 |  | below-reference | 7601 |  |  | 7411 | 7673 | 7628 |
-| G39 | gset | 2000 | 11778 | pm1 | 2407 | 2390 |  | below-reference | 2331 |  |  | 2047 | 2390 | 2353 |
+| G35 | gset | 2000 | 11778 | unit | 7687 | 7664 |  | below-reference | 7599 |  |  | 7380 | 7664 | 7651 |
+| G36 | gset | 2000 | 11766 | unit | 7680 | 7669 |  | below-reference | 7584 |  |  | 7391 | 7669 | 7635 |
+| G37 | gset | 2000 | 11785 | unit | 7691 | 7680 |  | below-reference | 7605 |  |  | 7399 | 7680 | 7643 |
+| G38 | gset | 2000 | 11779 | unit | 7688 | 7673 |  | below-reference | 7601 |  |  | 7411 | 7673 | 7628 |
+| G39 | gset | 2000 | 11778 | pm1 | 2408 | 2390 |  | below-reference | 2331 |  |  | 2047 | 2390 | 2353 |
 | G40 | gset | 2000 | 11766 | pm1 | 2400 | 2380 |  | below-reference | 2321 |  |  | 2048 | 2380 | 2363 |
-| G41 | gset | 2000 | 11785 | pm1 | 2404 | 2394 |  | below-reference | 2322 |  |  | 2062 | 2394 | 2387 |
-| G42 | gset | 2000 | 11779 | pm1 | 2475 | 2468 |  | below-reference | 2402 |  |  | 2073 | 2468 | 2425 |
+| G41 | gset | 2000 | 11785 | pm1 | 2405 | 2394 |  | below-reference | 2322 |  |  | 2062 | 2394 | 2387 |
+| G42 | gset | 2000 | 11779 | pm1 | 2481 | 2468 |  | below-reference | 2402 |  |  | 2073 | 2468 | 2425 |
 | G48 | gset | 3000 | 6000 | unit | 6000 | 6000 |  | best-known | **6000** |  |  | **6000** | **6000** | **6000** |
 | G49 | gset | 3000 | 6000 | unit | 6000 | 6000 |  | best-known | **6000** |  |  | **6000** | **6000** | **6000** |
 | G50 | gset | 3000 | 6000 | unit | 5880 | 5880 |  | best-known | 5866 |  |  | **5880** | **5880** | **5880** |
-| G55 | gset | 5000 | 12498 | unit | 10289 | 10273 |  | below-reference | 10124 |  |  | 9627 | 10273 | 10214 |
-| G56 | gset | 5000 | 12498 | pm1 | 4008 | 4002 |  | below-reference | 3846 |  |  | 3233 | 4002 | 3925 |
-| G57 | gset | 5000 | 10000 | pm1 | 3480 | 3466 |  | below-reference | 3294 |  |  | 2846 | 3466 | 3442 |
-| G58 | gset | 5000 | 29570 | unit | 19257 | 19227 |  | below-reference | 19007 |  |  | 18594 | 19227 | 19140 |
-| G59 | gset | 5000 | 29570 | pm1 | 6067 | 6020 |  | below-reference | 5822 |  |  | 5280 | 6020 | 5853 |
-| G60 | gset | 7000 | 17148 | unit | 14168 | 14153 |  | below-reference | 13942 |  |  | 13274 | 14153 | 14023 |
-| G61 | gset | 7000 | 17148 | pm1 | 5777 | 5771 |  | below-reference | 5555 |  |  | 4724 | 5771 | 5635 |
-| G62 | gset | 7000 | 14000 | pm1 | 4844 | 4818 |  | below-reference | 4580 |  |  | 3922 | 4818 | 4778 |
-| G63 | gset | 7000 | 41459 | unit | 26986 | 26951 |  | below-reference | 26644 |  |  | 26047 | 26951 | 26841 |
-| G64 | gset | 7000 | 41459 | pm1 | 8728 | 8720 |  | below-reference | 8376 |  |  | 7491 | 8720 | 8408 |
-| G65 | gset | 8000 | 16000 | pm1 | 5532 | 5498 |  | below-reference | 5232 |  |  | 4502 | 5498 | 5446 |
-| G66 | gset | 9000 | 18000 | pm1 | 6324 | 6294 |  | below-reference | 5964 |  |  | 5194 | 6294 | 6226 |
-| G67 | gset | 10000 | 20000 | pm1 | 6906 | 6892 |  | below-reference | 6518 |  |  | 5582 | 6892 | 6792 |
-| G70 | gset | 10000 | 9999 | unit | 9547 | 9547 |  | best-known | 9508 |  |  | 8948 | **9547** | 9264 |
+| G55 | gset | 5000 | 12498 | unit | 10299 | 10273 |  | below-reference | 10124 |  |  | 9627 | 10273 | 10214 |
+| G56 | gset | 5000 | 12498 | pm1 | 4017 | 4002 |  | below-reference | 3846 |  |  | 3233 | 4002 | 3925 |
+| G57 | gset | 5000 | 10000 | pm1 | 3494 | 3466 |  | below-reference | 3294 |  |  | 2846 | 3466 | 3442 |
+| G58 | gset | 5000 | 29570 | unit | 19294 | 19227 |  | below-reference | 19007 |  |  | 18594 | 19227 | 19140 |
+| G59 | gset | 5000 | 29570 | pm1 | 6088 | 6020 |  | below-reference | 5822 |  |  | 5280 | 6020 | 5853 |
+| G60 | gset | 7000 | 17148 | unit | 14190 | 14153 |  | below-reference | 13942 |  |  | 13274 | 14153 | 14023 |
+| G61 | gset | 7000 | 17148 | pm1 | 5799 | 5771 |  | below-reference | 5555 |  |  | 4724 | 5771 | 5635 |
+| G62 | gset | 7000 | 14000 | pm1 | 4872 | 4818 |  | below-reference | 4580 |  |  | 3922 | 4818 | 4778 |
+| G63 | gset | 7000 | 41459 | unit | 27045 | 26951 |  | below-reference | 26644 |  |  | 26047 | 26951 | 26841 |
+| G64 | gset | 7000 | 41459 | pm1 | 8752 | 8720 |  | below-reference | 8376 |  |  | 7491 | 8720 | 8408 |
+| G65 | gset | 8000 | 16000 | pm1 | 5562 | 5498 |  | below-reference | 5232 |  |  | 4502 | 5498 | 5446 |
+| G66 | gset | 9000 | 18000 | pm1 | 6364 | 6294 |  | below-reference | 5964 |  |  | 5194 | 6294 | 6226 |
+| G67 | gset | 10000 | 20000 | pm1 | 6950 | 6892 |  | below-reference | 6518 |  |  | 5582 | 6892 | 6792 |
+| G70 | gset | 10000 | 9999 | unit | 9595 | 9547 |  | below-reference | 9508 |  |  | 8948 | 9547 | 9264 |
 | G72 | gset | 10000 | 20000 | pm1 | 7008 | 6928 |  | below-reference | 6580 |  |  | 5648 | 6928 | 6848 |
 | G77 | gset | 14000 | 28000 | pm1 | 9940 | 9822 |  | below-reference | 9306 |  |  | 8072 | 9822 | 9714 |
 | G81 | gset | 20000 | 40000 | pm1 | 14060 | 13880 |  | below-reference | 13134 |  |  | 11382 | 13880 | 13734 |
