@@ -1,75 +1,75 @@
 name,family,mqlib_key,n,m,reference_value,reference_source,claimed_optimal,mqlib_best
-G1,gset,g001096.zip,800,19176,11624,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,11624
-G10,gset,g000589.zip,800,19176,2000,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2000
-G11,gset,g001380.zip,800,1600,564,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,560
-G12,gset,g001755.zip,800,1600,556,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,554
-G13,gset,g000274.zip,800,1600,582,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,578
-G14,gset,g000745.zip,800,4694,3063,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3055
-G15,gset,g001459.zip,800,4661,3050,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3038
-G16,gset,g002695.zip,800,4672,3052,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3042
-G17,gset,g001513.zip,800,4667,3047,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3032
-G18,gset,g002309.zip,800,4694,992,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,987
-G19,gset,g003248.zip,800,4661,906,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,903
-G2,gset,g000403.zip,800,19176,11620,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,11620
-G20,gset,g000352.zip,800,4672,941,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,941
-G21,gset,g002630.zip,800,4667,931,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,928
-G22,gset,g001410.zip,2000,19990,13359,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,13333
-G23,gset,g002039.zip,2000,19990,13342,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,13330
-G24,gset,g000545.zip,2000,19990,13337,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,13311
-G25,gset,g002669.zip,2000,19990,13340,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,13316
-G26,gset,g000363.zip,2000,19990,13328,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,13296
-G27,gset,g002911.zip,2000,19990,3341,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3319
-G28,gset,g002880.zip,2000,19990,3298,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3279
-G29,gset,g002018.zip,2000,19990,3405,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3378
-G3,gset,g000530.zip,800,19176,11622,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,11622
-G30,gset,g002099.zip,2000,19990,3413,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3393
-G31,gset,g000950.zip,2000,19990,3310,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3287
-G32,gset,g000027.zip,2000,4000,1410,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,1388
-G33,gset,g000513.zip,2000,4000,1382,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,1362
-G34,gset,g002478.zip,2000,4000,1384,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,1366
-G35,gset,g001666.zip,2000,11778,7680,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,7645
-G36,gset,g000228.zip,2000,11766,7675,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,7630
-G37,gset,g002623.zip,2000,11785,7685,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,7645
-G38,gset,g002728.zip,2000,11779,7686,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,7646
-G39,gset,g000218.zip,2000,11778,2407,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2378
-G4,gset,g002595.zip,800,19176,11646,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,11646
-G40,gset,g001532.zip,2000,11766,2400,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2359
-G41,gset,g001576.zip,2000,11785,2404,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2381
-G42,gset,g000953.zip,2000,11779,2475,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2458
-G43,gset,g000003.zip,1000,9990,6660,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6654
-G44,gset,g000533.zip,1000,9990,6650,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6642
-G45,gset,g002962.zip,1000,9990,6654,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6646
-G46,gset,g003190.zip,1000,9990,6649,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6639
-G47,gset,g002458.zip,1000,9990,6657,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6656
-G48,gset,g001686.zip,3000,6000,6000,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6000
-G49,gset,g001911.zip,3000,6000,6000,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6000
-G5,gset,g002461.zip,800,19176,11631,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,11631
-G50,gset,g001858.zip,3000,6000,5880,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,5880
-G51,gset,g000232.zip,1000,5909,3848,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3832
-G52,gset,g000938.zip,1000,5916,3851,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3831
-G53,gset,g001053.zip,1000,5914,3849,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3835
-G54,gset,g000632.zip,1000,5916,3851,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3837
-G55,gset,G55.zip,5000,12498,10289,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,10249
-G56,gset,G56.zip,5000,12498,4008,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3982
-G57,gset,G57.zip,5000,10000,3480,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,3424
-G58,gset,G58.zip,5000,29570,19257,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,19139
-G59,gset,G59.zip,5000,29570,6067,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,5959
-G6,gset,g002087.zip,800,19176,2178,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2178
-G60,gset,G60.zip,7000,17148,14168,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,14130
-G61,gset,G61.zip,7000,17148,5777,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,5744
-G62,gset,G62.zip,7000,14000,4844,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,4772
-G63,gset,G63.zip,7000,41459,26986,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,26835
-G64,gset,G64.zip,7000,41459,8728,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,8567
-G65,gset,G65.zip,8000,16000,5532,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,5458
-G66,gset,G66.zip,9000,18000,6324,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6234
-G67,gset,G67.zip,10000,20000,6906,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6818
-G7,gset,g001131.zip,800,19176,2006,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2006
-G70,gset,G70.zip,10000,9999,9522,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,9515
-G72,gset,G72.zip,10000,20000,7008,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,6866
-G77,gset,G77.zip,14000,28000,9940,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,9738
-G8,gset,g000856.zip,800,19176,2005,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2005
-G81,gset,G81.zip,20000,40000,14060,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,13772
-G9,gset,g000893.zip,800,19176,2054,Toshiba SB benchmark 2019; arXiv:2505.18508 for G72/G77/G81 (tabulated by KULeuven-MICAS/openising),,2054
+G1,gset,g001096.zip,800,19176,11624,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,11624
+G10,gset,g000589.zip,800,19176,2000,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2000
+G11,gset,g001380.zip,800,1600,564,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,560
+G12,gset,g001755.zip,800,1600,556,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,554
+G13,gset,g000274.zip,800,1600,582,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,578
+G14,gset,g000745.zip,800,4694,3064,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3055
+G15,gset,g001459.zip,800,4661,3050,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3038
+G16,gset,g002695.zip,800,4672,3052,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3042
+G17,gset,g001513.zip,800,4667,3047,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3032
+G18,gset,g002309.zip,800,4694,992,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,987
+G19,gset,g003248.zip,800,4661,906,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,903
+G2,gset,g000403.zip,800,19176,11620,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,11620
+G20,gset,g000352.zip,800,4672,941,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,941
+G21,gset,g002630.zip,800,4667,931,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,928
+G22,gset,g001410.zip,2000,19990,13359,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,13333
+G23,gset,g002039.zip,2000,19990,13344,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,13330
+G24,gset,g000545.zip,2000,19990,13337,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,13311
+G25,gset,g002669.zip,2000,19990,13340,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,13316
+G26,gset,g000363.zip,2000,19990,13328,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,13296
+G27,gset,g002911.zip,2000,19990,3341,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3319
+G28,gset,g002880.zip,2000,19990,3298,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3279
+G29,gset,g002018.zip,2000,19990,3405,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3378
+G3,gset,g000530.zip,800,19176,11622,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,11622
+G30,gset,g002099.zip,2000,19990,3413,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3393
+G31,gset,g000950.zip,2000,19990,3310,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3287
+G32,gset,g000027.zip,2000,4000,1410,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,1388
+G33,gset,g000513.zip,2000,4000,1382,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,1362
+G34,gset,g002478.zip,2000,4000,1384,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,1366
+G35,gset,g001666.zip,2000,11778,7687,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,7645
+G36,gset,g000228.zip,2000,11766,7680,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,7630
+G37,gset,g002623.zip,2000,11785,7691,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,7645
+G38,gset,g002728.zip,2000,11779,7688,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,7646
+G39,gset,g000218.zip,2000,11778,2408,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2378
+G4,gset,g002595.zip,800,19176,11646,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,11646
+G40,gset,g001532.zip,2000,11766,2400,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2359
+G41,gset,g001576.zip,2000,11785,2405,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2381
+G42,gset,g000953.zip,2000,11779,2481,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2458
+G43,gset,g000003.zip,1000,9990,6660,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,6654
+G44,gset,g000533.zip,1000,9990,6650,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,6642
+G45,gset,g002962.zip,1000,9990,6654,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,6646
+G46,gset,g003190.zip,1000,9990,6649,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,6639
+G47,gset,g002458.zip,1000,9990,6657,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,6656
+G48,gset,g001686.zip,3000,6000,6000,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,6000
+G49,gset,g001911.zip,3000,6000,6000,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,6000
+G5,gset,g002461.zip,800,19176,11631,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,11631
+G50,gset,g001858.zip,3000,6000,5880,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,5880
+G51,gset,g000232.zip,1000,5909,3848,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3832
+G52,gset,g000938.zip,1000,5916,3851,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3831
+G53,gset,g001053.zip,1000,5914,3850,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3835
+G54,gset,g000632.zip,1000,5916,3852,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,3837
+G55,gset,G55.zip,5000,12498,10299,"Shylo, Glover & Sergienko, Cybern. Syst. Anal. 51:16 (2015), Table 3 (GES-PR)",,10249
+G56,gset,G56.zip,5000,12498,4017,"Shylo, Glover & Sergienko, Cybern. Syst. Anal. 51:16 (2015), Table 3 (GES-PR)",,3982
+G57,gset,G57.zip,5000,10000,3494,"Shylo, Glover & Sergienko, Cybern. Syst. Anal. 51:16 (2015), Table 3 (GES-PR)",,3424
+G58,gset,G58.zip,5000,29570,19294,"Goudet, Goeffon & Hao, Comput. Oper. Res. (2024), doi:10.1016/j.cor.2024.106684, Table 3 (LPI)",,19139
+G59,gset,G59.zip,5000,29570,6088,"Goudet, Goeffon & Hao, Comput. Oper. Res. (2024), doi:10.1016/j.cor.2024.106684, Table 3 (LPI)",,5959
+G6,gset,g002087.zip,800,19176,2178,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2178
+G60,gset,G60.zip,7000,17148,14190,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column MOH)",,14130
+G61,gset,G61.zip,7000,17148,5799,"Goudet, Goeffon & Hao, Comput. Oper. Res. (2024), doi:10.1016/j.cor.2024.106684, Table 3 (LPI)",,5744
+G62,gset,G62.zip,7000,14000,4872,"Goudet, Goeffon & Hao, Comput. Oper. Res. (2024), doi:10.1016/j.cor.2024.106684, Table 3 (LPI)",,4772
+G63,gset,G63.zip,7000,41459,27045,"Shylo, Glover & Sergienko, Cybern. Syst. Anal. 51:16 (2015), Table 3 (GES-PR)",,26835
+G64,gset,G64.zip,7000,41459,8752,"Goudet, Goeffon & Hao, Comput. Oper. Res. (2024), doi:10.1016/j.cor.2024.106684, Table 3 (LPI)",,8567
+G65,gset,G65.zip,8000,16000,5562,"Shylo, Glover & Sergienko, Cybern. Syst. Anal. 51:16 (2015), Table 3 (GES-PR)",,5458
+G66,gset,G66.zip,9000,18000,6364,"Shylo, Glover & Sergienko, Cybern. Syst. Anal. 51:16 (2015), Table 3 (GES-PR)",,6234
+G67,gset,G67.zip,10000,20000,6950,"Shylo, Glover & Sergienko, Cybern. Syst. Anal. 51:16 (2015), Table 3 (GES-PR)",,6818
+G7,gset,g001131.zip,800,19176,2006,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2006
+G70,gset,G70.zip,10000,9999,9595,"Chen et al., arXiv:2307.00783 (2023), as reported by Zick, arXiv:2311.09275 (Table II) and Goudet et al. 2024 (Table 3)",,9515
+G72,gset,G72.zip,10000,20000,7008,"Zick, arXiv:2505.18508 (2025), Table I (Cosm)",,6866
+G77,gset,G77.zip,14000,28000,9940,"Zick, arXiv:2505.18508 (2025), Table I (Cosm)",,9738
+G8,gset,g000856.zip,800,19176,2005,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2005
+G81,gset,G81.zip,20000,40000,14060,"Zick, arXiv:2505.18508 (2025), Table I (Cosm)",,13772
+G9,gset,g000893.zip,800,19176,2054,"Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",,2054
 Torus_3_15_50,mqlib,g000474.zip,3375,10125,2968,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2968
 Torus_3_8_50,mqlib,g000942.zip,512,1536,456,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,456
 Torusg_3_15,mqlib,g000770.zip,3375,10125,282534518,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,282534518
