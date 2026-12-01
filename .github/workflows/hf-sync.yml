@@ -1,0 +1,42 @@
+name: sync to Hugging Face
+# Copies the dataset to huggingface.co/datasets/qvsc-bench/qvsc after every push to main whose
+# validation passed. GitHub stays the source of truth; see qvsc/hf_export.py for what is copied.
+# Needs the repository secret HF_TOKEN (a Hugging Face token with write access to the qvsc-bench
+# organisation). Without it the job builds the folder, says so, and uploads nothing.
+on:
+  workflow_run:
+    workflows: ["validate submissions"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hf-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the dataset folder
+        env:
+          GITHUB_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: python -m qvsc.hf_export --out build/hf
+      - name: Upload to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GITHUB_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::notice::HF_TOKEN secret not set: dataset built but not uploaded"
+            exit 0
+          fi
+          pip install --quiet "huggingface_hub>=0.30"
+          python -m qvsc.hf_export --out build/hf --push --message "Sync from GitHub ${GITHUB_SHA::12}"

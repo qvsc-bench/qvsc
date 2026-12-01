@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24590733.svg)](https://doi.org/10.5281/zenodo.24590733)
 
-[Leaderboard](https://qvsc-bench.github.io/qvsc/) · [Submit results](CONTRIBUTING.md) · [MIS track](problems/mis/README.md) · [Max-Cut track](problems/maxcut/README.md) · [K-SAT track](problems/ksat/README.md)
+[Leaderboard](https://qvsc-bench.github.io/qvsc/) · [Dataset on Hugging Face](https://huggingface.co/datasets/qvsc-bench/qvsc) · [Submit results](CONTRIBUTING.md) · [MIS track](problems/mis/README.md) · [Max-Cut track](problems/maxcut/README.md) · [K-SAT track](problems/ksat/README.md)
 
 Claims of quantum advantage in combinatorial optimisation are hard to check. Instances differ
 between papers, classical baselines are often weak, and reported numbers can rarely be reproduced.
@@ -93,6 +93,21 @@ python -m qvsc.maxcut.leaderboard --check
 python -m qvsc.ksat.leaderboard --check --instances data/ksat
 ```
 
+## Data on Hugging Face
+
+The same data is copied to [huggingface.co/datasets/qvsc-bench/qvsc](https://huggingface.co/datasets/qvsc-bench/qvsc)
+after every merge on `main`, for anyone who prefers `huggingface_hub` or 🤗 Datasets:
+
+```python
+from huggingface_hub import snapshot_download
+path = snapshot_download("qvsc-bench/qvsc", repo_type="dataset", allow_patterns="maxcut/*")
+```
+
+The copy holds the MIS and Max-Cut graphs, the LABS reference sequences, the indexes, all submissions
+and the leaderboard data; for K-SAT only the index and the results, since the formulas stay with their
+publishers. This repository remains the reference: submissions are pull requests here. How the copy is
+built: [hf/SETUP.md](hf/SETUP.md).
+
 ## Submitting results
 
 Open a pull request that adds one folder under `problems/<problem>/submissions/`.
@@ -107,6 +122,7 @@ qvsc/                Python package: one subpackage per problem (qvsc.mis, qvsc.
 problems/mis/        instances, baselines, submissions and leaderboard for Maximum Independent Set
 problems/maxcut/     the same for Max-Cut (plus instance generators in qvsc.maxcut.generators)
 problems/ksat/       K-SAT: instance index (files are downloaded from their sources), reference results, submissions
+hf/                  dataset card and setup of the Hugging Face copy (built by qvsc/hf_export.py)
 docs/                landing page and leaderboard (GitHub Pages); docs/data/*.json is generated
 tests/               unit tests
 ```
