@@ -182,7 +182,7 @@ def merge(parts: list[Path], into: Path) -> None:
     """Merge folders written by this script (shards, or the two branch_reduce configurations) into one
     submission folder. When an instance was run more than once, keep the best run (see _rank)."""
     idx = load_index()
-    tomls, cpus, best = set(), set(), {}
+    tomls, cpus, best, runs = set(), set(), {}, []
     for p in parts:
         text = (p / "submission.toml").read_text(encoding="utf-8")
         hw = re.search(r'^hardware = "(.*)"$', text, re.M).group(1)
@@ -191,6 +191,7 @@ def merge(parts: list[Path], into: Path) -> None:
         for r in csv.DictReader(open(p / "results.csv", encoding="utf-8")):
             r["_dir"] = p
             r["cpu"] = r.get("cpu") or cpu   # shards may run on different machines: keep the CPU per instance
+            runs.append(r)
             if r["instance"] not in best or _rank(r) < _rank(best[r["instance"]]):
                 best[r["instance"]] = r
     if len(tomls) != 1:
@@ -205,6 +206,11 @@ def merge(parts: list[Path], into: Path) -> None:
         if r.get("reported_size") and sol.exists():
             shutil.copy(sol, into / "solutions" / sol.name)
     write_results(into, list(best.values()), sorted(idx, key=str.lower))
+    if len(runs) > len(best):   # some instances were run more than once: keep every run for the record
+        with open(into / "all_runs.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n", extrasaction="ignore")
+            w.writeheader()
+            w.writerows(sorted(runs, key=lambda r: (r["instance"].lower(), r.get("config", ""))))
     print(f"merged {len(parts)} folders, {len(best)} instances -> {into}")
 
 
