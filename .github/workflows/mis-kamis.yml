@@ -1,0 +1,139 @@
+name: MIS KaMIS reference runs
+# Reference runs of KaMIS (third_party/KaMIS) on every MIS instance, on GitHub-hosted runners.
+# Triggered by a push to the branch `mis-kamis-runs` (or by hand). Each job runs one slice of the
+# instances with one KaMIS program, two instances at a time; the last job merges the slices into three
+# submission folders (problems/mis/kamis/README.md explains the protocol) and checks them with the
+# leaderboard validator. The merged folders are uploaded as the artifact `mis-kamis-submissions`.
+on:
+  push:
+    branches: [mis-kamis-runs]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  RUN_DATE: "2026-12-03"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: redumis-01, algo: redumis, args: "--time 600 --shard 1/12" }
+          - { name: redumis-02, algo: redumis, args: "--time 600 --shard 2/12" }
+          - { name: redumis-03, algo: redumis, args: "--time 600 --shard 3/12" }
+          - { name: redumis-04, algo: redumis, args: "--time 600 --shard 4/12" }
+          - { name: redumis-05, algo: redumis, args: "--time 600 --shard 5/12" }
+          - { name: redumis-06, algo: redumis, args: "--time 600 --shard 6/12" }
+          - { name: redumis-07, algo: redumis, args: "--time 600 --shard 7/12" }
+          - { name: redumis-08, algo: redumis, args: "--time 600 --shard 8/12" }
+          - { name: redumis-09, algo: redumis, args: "--time 600 --shard 9/12" }
+          - { name: redumis-10, algo: redumis, args: "--time 600 --shard 10/12" }
+          - { name: redumis-11, algo: redumis, args: "--time 600 --shard 11/12" }
+          - { name: redumis-12, algo: redumis, args: "--time 600 --shard 12/12" }
+          - { name: online-mis-01, algo: online_mis, args: "--time 600 --shard 1/12" }
+          - { name: online-mis-02, algo: online_mis, args: "--time 600 --shard 2/12" }
+          - { name: online-mis-03, algo: online_mis, args: "--time 600 --shard 3/12" }
+          - { name: online-mis-04, algo: online_mis, args: "--time 600 --shard 4/12" }
+          - { name: online-mis-05, algo: online_mis, args: "--time 600 --shard 5/12" }
+          - { name: online-mis-06, algo: online_mis, args: "--time 600 --shard 6/12" }
+          - { name: online-mis-07, algo: online_mis, args: "--time 600 --shard 7/12" }
+          - { name: online-mis-08, algo: online_mis, args: "--time 600 --shard 8/12" }
+          - { name: online-mis-09, algo: online_mis, args: "--time 600 --shard 9/12" }
+          - { name: online-mis-10, algo: online_mis, args: "--time 600 --shard 10/12" }
+          - { name: online-mis-11, algo: online_mis, args: "--time 600 --shard 11/12" }
+          - { name: online-mis-12, algo: online_mis, args: "--time 600 --shard 12/12" }
+          - { name: br-normal-01, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 1/24" }
+          - { name: br-normal-02, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 2/24" }
+          - { name: br-normal-03, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 3/24" }
+          - { name: br-normal-04, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 4/24" }
+          - { name: br-normal-05, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 5/24" }
+          - { name: br-normal-06, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 6/24" }
+          - { name: br-normal-07, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 7/24" }
+          - { name: br-normal-08, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 8/24" }
+          - { name: br-normal-09, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 9/24" }
+          - { name: br-normal-10, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 10/24" }
+          - { name: br-normal-11, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 11/24" }
+          - { name: br-normal-12, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 12/24" }
+          - { name: br-normal-13, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 13/24" }
+          - { name: br-normal-14, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 14/24" }
+          - { name: br-normal-15, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 15/24" }
+          - { name: br-normal-16, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 16/24" }
+          - { name: br-normal-17, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 17/24" }
+          - { name: br-normal-18, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 18/24" }
+          - { name: br-normal-19, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 19/24" }
+          - { name: br-normal-20, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 20/24" }
+          - { name: br-normal-21, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 21/24" }
+          - { name: br-normal-22, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 22/24" }
+          - { name: br-normal-23, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 23/24" }
+          - { name: br-normal-24, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 24/24" }
+          - { name: br-dense-01, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 1/24" }
+          - { name: br-dense-02, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 2/24" }
+          - { name: br-dense-03, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 3/24" }
+          - { name: br-dense-04, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 4/24" }
+          - { name: br-dense-05, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 5/24" }
+          - { name: br-dense-06, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 6/24" }
+          - { name: br-dense-07, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 7/24" }
+          - { name: br-dense-08, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 8/24" }
+          - { name: br-dense-09, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 9/24" }
+          - { name: br-dense-10, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 10/24" }
+          - { name: br-dense-11, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 11/24" }
+          - { name: br-dense-12, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 12/24" }
+          - { name: br-dense-13, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 13/24" }
+          - { name: br-dense-14, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 14/24" }
+          - { name: br-dense-15, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 15/24" }
+          - { name: br-dense-16, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 16/24" }
+          - { name: br-dense-17, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 17/24" }
+          - { name: br-dense-18, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 18/24" }
+          - { name: br-dense-19, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 19/24" }
+          - { name: br-dense-20, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 20/24" }
+          - { name: br-dense-21, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 21/24" }
+          - { name: br-dense-22, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 22/24" }
+          - { name: br-dense-23, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 23/24" }
+          - { name: br-dense-24, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 24/24" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build KaMIS
+        run: problems/mis/kamis/build.sh
+      - name: Run
+        run: python problems/mis/kamis/run_kamis.py ${{ matrix.algo }} ${{ matrix.args }} --jobs 2 --date $RUN_DATE --logs --out runs/${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mis-kamis-${{ matrix.name }}
+          path: runs/
+  merge:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mis-kamis-*
+          path: runs
+          merge-multiple: true
+      - name: Merge the slices into submission folders
+        run: |
+          S=problems/mis/submissions
+          python problems/mis/kamis/run_kamis.py --merge runs/redumis-* --into $S/${RUN_DATE}_kamis-redumis_qvsc-baselines
+          python problems/mis/kamis/run_kamis.py --merge runs/online-mis-* --into $S/${RUN_DATE}_kamis-online-mis_qvsc-baselines
+          python problems/mis/kamis/run_kamis.py --merge runs/br-* --into $S/${RUN_DATE}_kamis-branch-reduce_qvsc-baselines
+      - name: Validate
+        run: python -m qvsc.mis.leaderboard --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mis-kamis-submissions
+          path: problems/mis/submissions/*_kamis-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mis-kamis-logs
+          path: runs/*/logs/

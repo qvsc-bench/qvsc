@@ -7,6 +7,16 @@
   "review-qbench": "Quantum benchmark set of Marino, Buffoni & Zavalnij (2026)",
   "review-evil": "EVIL set"
  },
+ "certification": {
+  "instances": 143,
+  "optimal": 133,
+  "open": 10,
+  "by_source": {
+   "cpsat": 111,
+   "construction": 85,
+   "qoblib": 40
+  }
+ },
  "tracks": {
   "all": [
    {
@@ -175,7 +185,10 @@
    "best_known": 28,
    "status": "optimal",
    "upper_bound": 28,
-   "record_source": "2026-11-25_arw_ils_misbench-baselines",
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
+   "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "7017403a05bc8b6f8e5a87228786141d10c7a336c381a63b327321fd6fdf9755",
    "origin": "https://github.com/zbogdan/qbenchmarks",
    "license": "see upstream"
@@ -193,7 +206,10 @@
    "best_known": 18,
    "status": "optimal",
    "upper_bound": 18,
-   "record_source": "2026-11-25_arw_ils_misbench-baselines",
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
+   "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "6fcaeed93369d06047dbb3c086696d1b9bef1d08a600439cf930e422a29448a1",
    "origin": "https://github.com/zbogdan/qbenchmarks",
    "license": "see upstream"
@@ -211,7 +227,10 @@
    "best_known": 38,
    "status": "optimal",
    "upper_bound": 38,
-   "record_source": "2026-11-25_arw_ils_misbench-baselines",
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
+   "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "7f6dcc1afa75c6a45ff5fb8238a421363764f0934bf01f263fb061a9dc637831",
    "origin": "https://github.com/zbogdan/qbenchmarks",
    "license": "see upstream"
@@ -229,7 +248,10 @@
    "best_known": 20,
    "status": "optimal",
    "upper_bound": 20,
-   "record_source": "2026-11-25_arw_ils_misbench-baselines",
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
+   "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "021aa8ee804b4fcb1120b16e79c4132eaece5db4f19e7533b27cc04e2de5ea35",
    "origin": "https://github.com/zbogdan/qbenchmarks",
    "license": "see upstream"
@@ -247,7 +269,10 @@
    "best_known": 32,
    "status": "optimal",
    "upper_bound": 32,
-   "record_source": "2026-11-25_arw_ils_misbench-baselines",
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
+   "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "18b8489ce8dd8d7516ebeac050e6b9a4509b289aec09501134e57a90702e08b8",
    "origin": "https://github.com/zbogdan/qbenchmarks",
    "license": "see upstream"
@@ -265,7 +290,10 @@
    "best_known": 4,
    "status": "optimal",
    "upper_bound": 4,
-   "record_source": "2026-11-25_arw_ils_misbench-baselines",
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
+   "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "acaf6f6f15051430fa236191440d39db700a4ae69d0f171cea5fd7ec76fe402b",
    "origin": "https://github.com/zbogdan/qbenchmarks",
    "license": "see upstream"
@@ -283,7 +311,10 @@
    "best_known": 8,
    "status": "optimal",
    "upper_bound": 8,
-   "record_source": "2026-11-25_arw_ils_misbench-baselines",
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
+   "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "b62731890a23259c8accc5c6d183c222ad529273cf211c6cb92c32bab501239b",
    "origin": "https://github.com/zbogdan/qbenchmarks",
    "license": "see upstream"
@@ -301,7 +332,10 @@
    "best_known": 14,
    "status": "optimal",
    "upper_bound": 14,
-   "record_source": "2026-11-25_arw_ils_misbench-baselines",
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
+   "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "fc65fab9435f9c54bf474c6f1eb3443652b3f416035826ff1afe43338033e5d0",
    "origin": "https://github.com/zbogdan/qbenchmarks",
    "license": "see upstream"
@@ -319,6 +353,10 @@
    "best_known": 80,
    "status": "optimal",
    "upper_bound": 80,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "511d68ea884ef96ce1931ee95297f1fba8315ba7b428019ded93c10dbafd60ae",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -337,6 +375,10 @@
    "best_known": 90,
    "status": "optimal",
    "upper_bound": 90,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "fd193b97f26d7229edd738ed365fe76784adb925425e4c0beadefe9fb382aa68",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -355,6 +397,10 @@
    "best_known": 50,
    "status": "optimal",
    "upper_bound": 50,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "4b8835cdaf36d5d4f3122285ea20b784a8617782073558c2824b854ec8b56e60",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -373,6 +419,10 @@
    "best_known": 40,
    "status": "optimal",
    "upper_bound": 40,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "df798c5d65c1243fbfe7506668d974d195258a4a6d9484e0b22e3703c246b46e",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -391,6 +441,10 @@
    "best_known": 16,
    "status": "optimal",
    "upper_bound": 16,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "30d044b3f94f9b5d0c2124dd8051164173630a35d6ad93b9943029346a2656db",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -409,6 +463,10 @@
    "best_known": 18,
    "status": "optimal",
    "upper_bound": 18,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "d05a08a770863f0d519f31581808b4d6fdfee7ae7b4739d1816ccd1fac860d3b",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -427,6 +485,10 @@
    "best_known": 42,
    "status": "optimal",
    "upper_bound": 42,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "f474330fe7ad5eb5a1cf5a88cf97a2a102be9697882d49d5288f2940ead44473",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -445,6 +507,10 @@
    "best_known": 42,
    "status": "optimal",
    "upper_bound": 42,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "7b504884a0c22ae10b34676c7f9318a2c8379d94654bcfc86ece84cf46afbd54",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -463,6 +529,10 @@
    "best_known": 80,
    "status": "optimal",
    "upper_bound": 80,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "713ef9c549a5136b06c5434e06b1f05858b5bd9324907b0f7aceab68466fe21b",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -481,6 +551,10 @@
    "best_known": 70,
    "status": "optimal",
    "upper_bound": 70,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "88fe16587feadea31588eb3eab3677ca86b252ad6e9319e543912191eb1e75bb",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -499,6 +573,10 @@
    "best_known": 48,
    "status": "optimal",
    "upper_bound": 48,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "8ef6835220401ece5aca07994e2477e2b210c500e8408626fb354f8c34c1114a",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -517,6 +595,10 @@
    "best_known": 10,
    "status": "optimal",
    "upper_bound": 10,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "138397b493d47097c86f4022199ebe5eadf2bea7a768ec0141da219b3a1ec7a1",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -536,6 +618,10 @@
    "best_known": 20,
    "status": "optimal",
    "upper_bound": 20,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "7b23d0699279e6ed0fe9f1df11d2161656646b489de116d4706699d1f896b109",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -554,6 +640,10 @@
    "best_known": 96,
    "status": "optimal",
    "upper_bound": 96,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "d661d00cf35fd793cfd80b7434b108774a68fda5363ad29c04910cea83d5e23b",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -572,6 +662,10 @@
    "best_known": 60,
    "status": "optimal",
    "upper_bound": 60,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "3f5efc190017e335afd2e1ca6e85b486c2138b659a3b97672c87d0489ea9c859",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -591,6 +685,10 @@
    "best_known": 48,
    "status": "optimal",
    "upper_bound": 48,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "72834eb25421a056d5469aec505988df7201678383123a039a3febfad3c6ccf3",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -610,6 +708,10 @@
    "best_known": 22,
    "status": "optimal",
    "upper_bound": 22,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "c79425a5c79008b717d35efc22d36b5bb9223511b755d505a20217167d555297",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -629,6 +731,10 @@
    "best_known": 20,
    "status": "optimal",
    "upper_bound": 20,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "85a9cfe4278a0a844623bc27d26785e5bb30bd09b514607f62777035b0eb05f6",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -647,6 +753,10 @@
    "best_known": 49,
    "status": "optimal",
    "upper_bound": 49,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "8b42ee9a722892ad1b77f81aac641e4f592d4bd1ca06dec81d65a893c2ef5159",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -665,6 +775,10 @@
    "best_known": 49,
    "status": "optimal",
    "upper_bound": 49,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "a5fabfa6623baae67c546b17b84272e2c27245551b2dba94377c14a243f75f12",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -682,6 +796,10 @@
    "best_known": 12,
    "status": "optimal",
    "upper_bound": 12,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "db4786865a761e1f374c0fd9bcc181abf263a9c19ab7e686bf1c40b0fd0d47e2",
    "origin": "https://github.com/zbogdan/evil2",
@@ -699,6 +817,10 @@
    "best_known": 60,
    "status": "optimal",
    "upper_bound": 60,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "50f7b4d06a5e60603da01829a3a68af6c7f3610263e62b92e824339461d5f7fb",
    "origin": "https://github.com/zbogdan/evil2",
@@ -716,6 +838,10 @@
    "best_known": 24,
    "status": "optimal",
    "upper_bound": 24,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "32b26aac303133e0296040699ded65adeedc51faf87511b2872c593e374ec577",
    "origin": "https://github.com/zbogdan/evil2",
@@ -733,6 +859,10 @@
    "best_known": 28,
    "status": "optimal",
    "upper_bound": 28,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "b16342346cd211b7220eedc63c41f2b36e85e319daa75a41e96b2b6f79deb92c",
    "origin": "https://github.com/zbogdan/evil2",
@@ -750,6 +880,10 @@
    "best_known": 30,
    "status": "optimal",
    "upper_bound": 30,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "7eec03ccc12e9293d1cfb43b304469a314c3beb203c870861197f59e6b118113",
    "origin": "https://github.com/zbogdan/evil2",
@@ -767,6 +901,10 @@
    "best_known": 72,
    "status": "optimal",
    "upper_bound": 72,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "224e80854a310a73a01f3a7030ccffcc4661d552ffa564c6ae9ad8b45dfcb004",
    "origin": "https://github.com/zbogdan/evil2",
@@ -784,6 +922,10 @@
    "best_known": 16,
    "status": "optimal",
    "upper_bound": 16,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "6f4c55e942832355e8020fe589bbff72275697ab52dea04703eb120cef5fa97e",
    "origin": "https://github.com/zbogdan/evil2",
@@ -801,6 +943,10 @@
    "best_known": 34,
    "status": "optimal",
    "upper_bound": 34,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "1d5dda5379780349307ce14f14763ef52653191448fb02bba4d425e732dd7ea5",
    "origin": "https://github.com/zbogdan/evil2",
@@ -818,6 +964,10 @@
    "best_known": 32,
    "status": "optimal",
    "upper_bound": 32,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "1e706aa5f262d327d8d1073cd22c2f7e8d715ee95c0e5221de10b4db34cb5743",
    "origin": "https://github.com/zbogdan/evil2",
@@ -835,6 +985,10 @@
    "best_known": 84,
    "status": "optimal",
    "upper_bound": 84,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "caebd69bd5ef4b62d29e52dd602b7b0b5cd5568acd63b10a30234f37b560682a",
    "origin": "https://github.com/zbogdan/evil2",
@@ -852,6 +1006,10 @@
    "best_known": 40,
    "status": "optimal",
    "upper_bound": 40,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "096800bb0c31737c728fca47781c77fdb81b209b508c9fc7e805fc0edca59138",
    "origin": "https://github.com/zbogdan/evil2",
@@ -869,6 +1027,10 @@
    "best_known": 20,
    "status": "optimal",
    "upper_bound": 20,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "4b298194ac4df531f8a3786a6c44de1648012a79e6e54e302f2b77c1481e408d",
    "origin": "https://github.com/zbogdan/evil2",
@@ -886,6 +1048,10 @@
    "best_known": 40,
    "status": "optimal",
    "upper_bound": 40,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "59fa5d506babe29c6cbc55d383ddaa96b9d35bf0cfc7a9003909fe7d7c6a07f8",
    "origin": "https://github.com/zbogdan/evil2",
@@ -903,6 +1069,10 @@
    "best_known": 96,
    "status": "optimal",
    "upper_bound": 96,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "8d70a4338bf4cdc08cea94343396dc06a4f35d7a4fdf65b4318576a35c0109ed",
    "origin": "https://github.com/zbogdan/evil2",
@@ -920,6 +1090,9 @@
    "best_known": 40,
    "status": "optimal",
    "upper_bound": 40,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "32b0efab42888d621c55e68ed03c43c0fac580226a5378eb456a1fe19c8da187",
    "origin": "https://github.com/zbogdan/evil2",
@@ -937,6 +1110,9 @@
    "best_known": 46,
    "status": "optimal",
    "upper_bound": 46,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "6dd900ff6e4d96b80442475b20309d6cc6e7f3de437ba11171100576ac489570",
    "origin": "https://github.com/zbogdan/evil2",
@@ -954,6 +1130,10 @@
    "best_known": 120,
    "status": "optimal",
    "upper_bound": 120,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "d149dbfa82e5dfdbc50c3eb2a53a8f7b7cdb8a1304bea567859f66d25a567945",
    "origin": "https://github.com/zbogdan/evil2",
@@ -971,6 +1151,9 @@
    "best_known": 60,
    "status": "optimal",
    "upper_bound": 60,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "cbd04de1b0b36c14e9534e3dd3b293d16ed8da570d53d480a1560ab5bfbd8173",
    "origin": "https://github.com/zbogdan/evil2",
@@ -988,6 +1171,10 @@
    "best_known": 30,
    "status": "optimal",
    "upper_bound": 30,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "c9fabf3682fa599c8fd65d2ae81bf9fb1c4704697faf21231a73affc4e3d4d58",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1005,6 +1192,9 @@
    "best_known": 60,
    "status": "optimal",
    "upper_bound": 60,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "348f4ac9b7711f0250172e1b2b96f262e2efef79f612446e12cf0ba949bb3835",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1022,6 +1212,9 @@
    "best_known": 60,
    "status": "optimal",
    "upper_bound": 60,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "c8bafcd032a5cac24b25952a310bbb191a9f9e6cd4a0e3d405e198137338aae5",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1039,6 +1232,9 @@
    "best_known": 160,
    "status": "optimal",
    "upper_bound": 160,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "09ac2fc9656ff13edb6995ccd00ceb26792b3c538c41dc19be33b860b8d90e00",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1056,6 +1252,9 @@
    "best_known": 80,
    "status": "optimal",
    "upper_bound": 80,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "27c0cff8a9da67108894012135754eb79dde54c7a9f6886ebc48dfc464485302",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1073,6 +1272,10 @@
    "best_known": 40,
    "status": "optimal",
    "upper_bound": 40,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "5223511f055009fd4beb8d7cc557ca616eccb88e4afecaac21dd6820be69450f",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1090,6 +1293,9 @@
    "best_known": 80,
    "status": "optimal",
    "upper_bound": 80,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "93955ca214cf6d220b92ce30b097fc08fc0c79bbf96acc58fcb4ee6ad678a658",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1108,6 +1314,10 @@
    "best_known": 8,
    "status": "optimal",
    "upper_bound": 8,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "9141ad14031064a4fdf861888a7829ca00d770bb8fd497ed721141e5f0021d7e",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1125,6 +1335,9 @@
    "best_known": 200,
    "status": "optimal",
    "upper_bound": 200,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "66b4166ec346791939f8ec071e82703f6768dffb6472f8d5d3f767a56ceee857",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1142,6 +1355,9 @@
    "best_known": 80,
    "status": "optimal",
    "upper_bound": 80,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "5d15e0337fc0ef3383c09d3fc27921d9bced282b56add0d4ecb02692a23a91fe",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1160,6 +1376,10 @@
    "best_known": 10,
    "status": "optimal",
    "upper_bound": 10,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "eedacd9061a000e5a6ebf195f244d54b2fe3607ef92e2e1db5d74e915e7483c1",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1177,6 +1397,9 @@
    "best_known": 100,
    "status": "optimal",
    "upper_bound": 100,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "e073bae46ffe690fcf2ecc9fb4cd28180af71243f5912bb74e451544e9988a73",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1194,6 +1417,9 @@
    "best_known": 50,
    "status": "optimal",
    "upper_bound": 50,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "a3079109219b64e3b1efc735ba96d7072078e3e240edb0f0126cae5a63400339",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1212,6 +1438,10 @@
    "best_known": 10,
    "status": "optimal",
    "upper_bound": 10,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "68e85b31b866b3d731c9de9ccf3393bc7876fb1bf1277abcc84e70d443ca5b1f",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1230,6 +1460,10 @@
    "best_known": 48,
    "status": "optimal",
    "upper_bound": 48,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "b3e1bfde4f2403ef8d074c1d5a8ddf6ebcc2fa4f15a17e81d01844e83a558539",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1248,6 +1482,10 @@
    "best_known": 54,
    "status": "optimal",
    "upper_bound": 54,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "b7387c0b88ced28067d5d0dfd137404fa1f51acf68d5a889f5f953c3db8960f2",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1266,6 +1504,10 @@
    "best_known": 30,
    "status": "optimal",
    "upper_bound": 30,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "518ec546393585e26c5db3df47f7e403f7b672fc6055c8dbde2d886482a46791",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1284,6 +1526,10 @@
    "best_known": 24,
    "status": "optimal",
    "upper_bound": 24,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "4c02a12d0c7f512510ccc7f0a8004ade317ea64ee701c201288e76e725769154",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1301,6 +1547,10 @@
    "best_known": 240,
    "status": "optimal",
    "upper_bound": 240,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "e97c2afe17482842690b8b63de68f872dd40fe472e743192afd44cd0c1ee764e",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1318,6 +1568,9 @@
    "best_known": 100,
    "status": "optimal",
    "upper_bound": 100,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "a048856f26046f46b85061ee9c0c280d791a7279a4fa3a4be7ddb80475f62736",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1336,6 +1589,10 @@
    "best_known": 48,
    "status": "optimal",
    "upper_bound": 48,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "6a5bc541f392c1cbc24c39aaf801c159cc3444efdfef7b1ce2fb700ba35e2394",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1354,6 +1611,10 @@
    "best_known": 42,
    "status": "optimal",
    "upper_bound": 42,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "93f9ddbe40ba812ca2d6634a7fbaf7b233c8933b57bd948d88f1384d7273f1f5",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1371,6 +1632,9 @@
    "best_known": 120,
    "status": "optimal",
    "upper_bound": 120,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "49115b37a3d669ee5da9e3ee928a2ba38c6b9485032e8ab8bf29526c9befb7ad",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1389,6 +1653,10 @@
    "best_known": 6,
    "status": "optimal",
    "upper_bound": 6,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "46eb39f366d511baf9b0aa9c818c59ce45ecd040139db87038d4f9dae8706e73",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1406,6 +1674,9 @@
    "best_known": 60,
    "status": "optimal",
    "upper_bound": 60,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "e4a7ad2fd9b977d3243b7d39861dda8180a90e21bde9cc50fe21347c6c1c3d59",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1423,6 +1694,10 @@
    "best_known": 280,
    "status": "optimal",
    "upper_bound": 280,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "9e4fb61c036e88e444dd372893c07accd68f71a2fbac3fafddb35d55200be670",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1441,6 +1716,10 @@
    "best_known": 12,
    "status": "optimal",
    "upper_bound": 12,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "c7375bd53c6b9cad6349646b98e3f5779abe17df528c04d424a80a59a072e486",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1459,6 +1738,10 @@
    "best_known": 28,
    "status": "optimal",
    "upper_bound": 28,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "74ec1ec7ecc65b9957adc31455202644a54c451b7d1d7988afb10f06f77c40a7",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1477,6 +1760,10 @@
    "best_known": 28,
    "status": "optimal",
    "upper_bound": 28,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "b2e8351d7b536515187b222f99f9fc77f6476fc118f988b1dddaadc748db388a",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1494,6 +1781,9 @@
    "best_known": 120,
    "status": "optimal",
    "upper_bound": 120,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "c3593d35fee157f1849e2d96d3768c0c4dff266e81d2c6d3dcffbc96cd729e38",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1512,6 +1802,10 @@
    "best_known": 12,
    "status": "optimal",
    "upper_bound": 12,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "a2d065039530d1504aea082d1edd787675d8fca719cea201846e119aecca9215",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1529,6 +1823,9 @@
    "best_known": 120,
    "status": "optimal",
    "upper_bound": 120,
+   "bound_source": [
+    "construction"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "52f17deadf0ac700a9910316feee1f3ae9380e7a7085815b035320130a9744f0",
    "origin": "https://github.com/zbogdan/evil2",
@@ -1547,6 +1844,10 @@
    "best_known": 32,
    "status": "optimal",
    "upper_bound": 32,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "bceeb61c405cedcab1950b75999249953cac341ada2e13386221ffcfc3a27fa3",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1565,6 +1866,10 @@
    "best_known": 14,
    "status": "optimal",
    "upper_bound": 14,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "711bcbcf98b6b1ff1fdf77b96998db842808488723a74193bc186326e2b74ed7",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1583,6 +1888,10 @@
    "best_known": 64,
    "status": "optimal",
    "upper_bound": 64,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "543fe3250f50c2e851e2a59594d5bb007c5f1ccb881108dad48549e90888eb4d",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1601,6 +1910,10 @@
    "best_known": 72,
    "status": "optimal",
    "upper_bound": 72,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "74fae5e30a6232ec3e2df6a8a605fcba39b5335d68f3730bbf9513890011424e",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1619,6 +1932,10 @@
    "best_known": 40,
    "status": "optimal",
    "upper_bound": 40,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "49f868e11a19b1d9839e69b5a031e837507b1daf2753f2c804a4fba9f1f1237d",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1637,6 +1954,10 @@
    "best_known": 32,
    "status": "optimal",
    "upper_bound": 32,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "d4b072c392cb04718be873706bee3d532d5962756b56fbf28c145454a0bac842",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1655,6 +1976,10 @@
    "best_known": 14,
    "status": "optimal",
    "upper_bound": 14,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "def33c7aa1a8d6b3c735ea79c5e20a282612f1d05544d8e2b24cdcd95a7e2cd9",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1673,6 +1998,10 @@
    "best_known": 64,
    "status": "optimal",
    "upper_bound": 64,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "aa7127820a91b51092f5471814c78c15613e384bcbf1a9935aa07c68f9b281fd",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1691,6 +2020,10 @@
    "best_known": 56,
    "status": "optimal",
    "upper_bound": 56,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "9af5dc2b70d0e8050e1b331f745b8225801bf42a10305ad9e130e56868c21e5e",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1709,6 +2042,10 @@
    "best_known": 35,
    "status": "optimal",
    "upper_bound": 35,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "0a4627584b0fcff5a5bcb499170c3cc522b5481483d560d20d487931464328d7",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1727,6 +2064,10 @@
    "best_known": 35,
    "status": "optimal",
    "upper_bound": 35,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "77cadf2eb7a604d8414dc527e1184e413032543b9ead4a669c08890740f55788",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1745,6 +2086,10 @@
    "best_known": 8,
    "status": "optimal",
    "upper_bound": 8,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "cd29c496e3216db5666f473be7f5deccf666ad5852e4bd502004e67a0e1ed764",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1763,6 +2108,10 @@
    "best_known": 40,
    "status": "optimal",
    "upper_bound": 40,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "5ec514fe57cb889c28dea130a7f8349494cd7e5f7a6d69fa8b2c13792e48a860",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1781,6 +2130,10 @@
    "best_known": 16,
    "status": "optimal",
    "upper_bound": 16,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "4dac12c913fb1c2aa4963fe8aa8ad9ee350712007a407cfa13fc7207d53d2cea",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1799,6 +2152,10 @@
    "best_known": 18,
    "status": "optimal",
    "upper_bound": 18,
+   "bound_source": [
+    "construction",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "construction (omega in generator header)",
    "sha256": "066c56cb9d6dcbeb539a3bad392fe2fcb90106b5323136fdba4f4cbf76a99d71",
    "origin": "https://github.com/zbogdan/qbenchmarks",
@@ -1816,6 +2173,10 @@
    "best_known": 13,
    "status": "optimal",
    "upper_bound": 13,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "cf801985004cf19cfd837dce9c79bb964415e466f9e4432d2792ea92f6be8f6b",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1832,6 +2193,10 @@
    "best_known": 6,
    "status": "optimal",
    "upper_bound": 6,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "1982202c989d22b7cdc7c25f12485b2a47ccefc441d4257afebcd9d2514161d6",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1848,6 +2213,10 @@
    "best_known": 12,
    "status": "optimal",
    "upper_bound": 12,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "f51694e641f2bc1c46e44bcac4add4a1e66fe0f32a3f6da1488b0e2ea13cbf26",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1864,6 +2233,10 @@
    "best_known": 9,
    "status": "optimal",
    "upper_bound": 9,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "64307013eca5d9137618e49aaf5f2b724df48701b7a32714658814dff5118cbb",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1880,6 +2253,10 @@
    "best_known": 8,
    "status": "optimal",
    "upper_bound": 8,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "67b61bf357eca61f5255d80c07210d4c9302a0cd6a392f42d000b6f2db8594b6",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1896,6 +2273,9 @@
    "best_known": 27,
    "status": "optimal",
    "upper_bound": 27,
+   "bound_source": [
+    "qoblib"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "147bd73c8bae7350180c1854bbcdbf1d32c5207e924a1d5c898ec270651708f6",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1912,6 +2292,9 @@
    "best_known": 23,
    "status": "optimal",
    "upper_bound": 23,
+   "bound_source": [
+    "qoblib"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "7c336156ad1e1672f6f38e8cb7196f34346d18652030b1406e570d8f8071dd8a",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1928,6 +2311,10 @@
    "best_known": 18,
    "status": "optimal",
    "upper_bound": 18,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "64a846de9cce05e4d647af9393e93f782f4d49353065126d8e56479c93f84c39",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1946,6 +2333,10 @@
    "best_known": 34,
    "status": "optimal",
    "upper_bound": 34,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "dbc5874ce79458755ec52afb0378dafd18a6983abb71136dd548cfd57fc8bb9a",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1962,6 +2353,7 @@
    "best_known": 18,
    "status": "best-known",
    "upper_bound": null,
+   "bound_source": [],
    "record_source": "qoblib:20250715_Abs2_Schicker",
    "sha256": "81b702958030452544fbba7766a524249da74f4111630327a2cbaae5211b995f",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1978,6 +2370,9 @@
    "best_known": 57,
    "status": "best-known",
    "upper_bound": 126,
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:20250715_Abs2_Schicker",
    "sha256": "7b070a43868b0ed90deee52c5d1f8e583c30d1c7e25377869eb1ecb45f35a033",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -1995,6 +2390,10 @@
    "best_known": 17,
    "status": "optimal",
    "upper_bound": 17,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "4df900ef3d1859e253178c5c3f172b99b2002d6efa41611c887feeb65a3fafbc",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2012,6 +2411,10 @@
    "best_known": 60,
    "status": "optimal",
    "upper_bound": 60,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "48d05795d489ac3dafab21af3ed9fd98ec0b84288d5c4bccec1dc0c13b9301c2",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2028,6 +2431,10 @@
    "best_known": 88,
    "status": "optimal",
    "upper_bound": 88,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "9eedfdc72324bac1007710e0093db252f478e68130f2a2fee6eebf4b06c70953",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2045,6 +2452,10 @@
    "best_known": 55,
    "status": "optimal",
    "upper_bound": 55,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "588993346788c3ba58a4d30cd84b86f22433aeaf5a977995e941b775b997316c",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2061,6 +2472,10 @@
    "best_known": 78,
    "status": "optimal",
    "upper_bound": 78,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "b29cf5fa63b9669a0ef16a922cbdad4c0684ab379739ea28027b0c7c4c27d496",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2078,6 +2493,10 @@
    "best_known": 10,
    "status": "optimal",
    "upper_bound": 10,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "9d255c3211e5238f683a60eb8787e0609be020c57c53defc6ebd93d83064f442",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2095,6 +2514,10 @@
    "best_known": 16,
    "status": "optimal",
    "upper_bound": 16,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "70b024679099baa763bf3e695823156cc9343d5f74c74185e73511dbcdd698a7",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2111,6 +2534,7 @@
    "best_known": 97,
    "status": "best-known",
    "upper_bound": null,
+   "bound_source": [],
    "record_source": "qoblib:20261102_NuMVC_Canli",
    "sha256": "d09bed62cba7bab9e5d9011d7e48598e267ebfd53448f42990cfbe27eaf78d48",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2127,6 +2551,10 @@
    "best_known": 45,
    "status": "optimal",
    "upper_bound": 45,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "440d0fc6cd5ac2d82be0aa776c114a3936719179fcadf8893719c5b5b9b15662",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2143,6 +2571,10 @@
    "best_known": 50,
    "status": "optimal",
    "upper_bound": 50,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "c8b822e61b221535067143b42b5765ea9d43206c6f40485e486fd4ea89481a35",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2159,6 +2591,10 @@
    "best_known": 53,
    "status": "optimal",
    "upper_bound": 53,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:20260806_ParallelILS_Hegade",
    "sha256": "27a708e05cb3bb34b49b7d61ad9fac0f57f803fb4b7cdca9b20cb72ed8b3861e",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2175,6 +2611,10 @@
    "best_known": 59,
    "status": "optimal",
    "upper_bound": 59,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "b1a723112d4b24c7269dbac78b0bc66e07504ffb0a65a6143b9bd4ee2ef6162e",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2191,6 +2631,10 @@
    "best_known": 44,
    "status": "optimal",
    "upper_bound": 44,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "f0ab3fe91a05d50d6c37fca16f8aeb8dcf340406618f9114a513d47bc74fc83c",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2207,6 +2651,9 @@
    "best_known": 40,
    "status": "best-known",
    "upper_bound": 48,
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:20250715_Abs2_Schicker",
    "sha256": "9c04e6ab4beea565d7d2e5ffd721dd9e1e24787b2334b98ae6c7c2955a0d3bb6",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2224,6 +2671,10 @@
    "best_known": 2,
    "status": "optimal",
    "upper_bound": 2,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "823d647bd1b2077db96509d89dac3519cde6d544f1668cfc8d014a4b3c70f2bd",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2241,6 +2692,10 @@
    "best_known": 12,
    "status": "optimal",
    "upper_bound": 12,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "e22763e2c9b545b5da1e02c0d2d7f7afbb871f98af46a10d7c0007a27fc82efb",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2258,6 +2713,10 @@
    "best_known": 13,
    "status": "optimal",
    "upper_bound": 13,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "e721f69014d1d5c939bb321ce7e9598bef706abea450ccd43eaaec6714129eac",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2275,6 +2734,10 @@
    "best_known": 6,
    "status": "optimal",
    "upper_bound": 6,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "b781cb5690d413684a3ae5e87e56226934bdb20732a4031f608644f4909826a3",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2291,6 +2754,10 @@
    "best_known": 9,
    "status": "optimal",
    "upper_bound": 9,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "7c4b89224e4b3bb1834cb4711406534c502f916874f1d4e1ed26e29931c8fbaf",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2308,6 +2775,10 @@
    "best_known": 15,
    "status": "optimal",
    "upper_bound": 15,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "5e37a9bbc10fd357a84051015a26dbdbd4eddd767cf1108b6f2f1fea305ce80c",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2325,6 +2796,10 @@
    "best_known": 7,
    "status": "optimal",
    "upper_bound": 7,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "9d98197cb2ab51e34d2b45d9897d2163f281838c5a960f6d11b05d4482123c84",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2342,6 +2817,10 @@
    "best_known": 5,
    "status": "optimal",
    "upper_bound": 5,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "0fc70999e557e08b543202b8b2155bf4c88ac3b0e1e7f4c9e717831e7259b14f",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2359,6 +2838,10 @@
    "best_known": 20,
    "status": "optimal",
    "upper_bound": 20,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "64eacc3ac2abd9d67c9477f7169c9d5b22b7983cc573dba7fa964f27e3d407bb",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2375,6 +2858,10 @@
    "best_known": 11,
    "status": "optimal",
    "upper_bound": 11,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "da8ce4d3973b8c8feadb6ac944bbd35709a433413bbc66437bf58542f31bb386",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2391,6 +2878,7 @@
    "best_known": 59,
    "status": "best-known",
    "upper_bound": null,
+   "bound_source": [],
    "record_source": "qoblib:20250715_Abs2_Schicker",
    "sha256": "8c4eb421c22bd5d0a3b963be0e2825e09e29f7915c10384af8ee3988dc40b61d",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2408,6 +2896,10 @@
    "best_known": 4,
    "status": "optimal",
    "upper_bound": 4,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "4159bfafe8afb4dfb8171892640fe8058caf595034caeff3044fd496a75a9dd4",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2425,6 +2917,10 @@
    "best_known": 3,
    "status": "optimal",
    "upper_bound": 3,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "3dba418569f5b0c1a40e7e189f9e700b08afd49baa4d468e4cec88f389f3342d",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2441,6 +2937,9 @@
    "best_known": 12,
    "status": "optimal",
    "upper_bound": 12,
+   "bound_source": [
+    "qoblib"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "08f9691807d05e00a61cfdcf24360864a830ef82123dc2ddd71d8d2069f3694a",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2457,6 +2956,9 @@
    "best_known": 94,
    "status": "optimal",
    "upper_bound": 94,
+   "bound_source": [
+    "qoblib"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "7c5812597119dfbe43f85fd24af447ac36f7213d7ce1216f9503793e086a39b2",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2473,6 +2975,9 @@
    "best_known": 117,
    "status": "best-known",
    "upper_bound": 301,
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:20260806_ParallelILS_Hegade",
    "sha256": "cdc6a45b7a54b447cf81656fb1e355fe5d23d6eaa631073a7c1a72da144df724",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2489,6 +2994,9 @@
    "best_known": 91,
    "status": "best-known",
    "upper_bound": 156,
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:20260806_ParallelILS_Hegade",
    "sha256": "644093340fb95093f22de5d4aef8da706f19870ca273ee4bbf0ed2695d4d50a0",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2506,6 +3014,10 @@
    "best_known": 16,
    "status": "optimal",
    "upper_bound": 16,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "db7c5d897b3e6be149a5ec34816cce14f923de5e6038e70b3cdbcb763a273d2a",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2524,6 +3036,10 @@
    "best_known": 10,
    "status": "optimal",
    "upper_bound": 10,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "22f504e40f26480e8659b061bf1057f8e5c33d6a01d31dc3e107dd8db85328ea",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2542,6 +3058,10 @@
    "best_known": 18,
    "status": "optimal",
    "upper_bound": 18,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "3276cb85cce3f26537c81864fac5784c82b789a8f7099e9dabc8c160df35b0f8",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2560,6 +3080,10 @@
    "best_known": 5,
    "status": "optimal",
    "upper_bound": 5,
+   "bound_source": [
+    "qoblib",
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "d4fecc26d97b78b0b09bf64ee8385d5d1af54ba0a4e7e71737d959c7075ffabd",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2576,6 +3100,9 @@
    "best_known": 282,
    "status": "best-known",
    "upper_bound": 314,
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:20250715_Abs2_Schicker",
    "sha256": "278e60ed7a4e612e549020316f9f7166c3270c23b26e0b0202e437707b27e3ff",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2592,6 +3119,9 @@
    "best_known": 499,
    "status": "best-known",
    "upper_bound": 602,
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:20250715_Abs2_Schicker",
    "sha256": "8ae5e3ab6e04f3d6e0e5a8023ea93d6c18e59fbbca418dbb8421cad034bdb2b0",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2608,6 +3138,9 @@
    "best_known": 24,
    "status": "optimal",
    "upper_bound": 24,
+   "bound_source": [
+    "qoblib"
+   ],
    "record_source": "qoblib:reference",
    "sha256": "5a83edebb10022a652dd5ba11f218ed4de90840fbfd559b3021a225f32f146d1",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
@@ -2624,6 +3157,9 @@
    "best_known": 198,
    "status": "best-known",
    "upper_bound": 337,
+   "bound_source": [
+    "2026-11-25_cpsat_qvsc-baselines"
+   ],
    "record_source": "qoblib:20260806_ParallelILS_Hegade",
    "sha256": "85d10e083c4bfaa9d22af4b82cd95dae64b54ed3c3ce54ac7c378754afb25177",
    "origin": "https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library",
