@@ -1,0 +1,44 @@
+# QvsC reference run: KaMIS branch_reduce (commit 2e4b386) time_limit=3600 seed=1 reduction_style=dense
+# size = 41
+# status = timeout
+38
+80
+86
+111
+147
+150
+170
+200
+216
+250
+261
+290
+312
+316
+348
+359
+398
+416
+422
+459
+467
+503
+514
+529
+549
+569
+605
+627
+632
+692
+719
+738
+764
+792
+800
+830
+842
+881
+883
+917
+937

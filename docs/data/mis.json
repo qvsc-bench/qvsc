@@ -13,12 +13,25 @@
   "open": 10,
   "by_source": {
    "cpsat": 111,
+   "kamis-branch-reduce": 98,
    "construction": 85,
    "qoblib": 40
   }
  },
  "tracks": {
   "all": [
+   {
+    "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+    "method": "KaMIS ReduMIS",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 600,
+    "attempted": 143,
+    "total": 143,
+    "hits": 133,
+    "gap": 0.2642031157968626
+   },
    {
     "id": "2026-11-25_arw_ils_qvsc-baselines",
     "method": "ARW iterated local search",
@@ -30,6 +43,30 @@
     "total": 143,
     "hits": 132,
     "gap": 0.3177876425811758
+   },
+   {
+    "id": "2026-12-03_kamis-online-mis_qvsc-baselines",
+    "method": "KaMIS OnlineMIS",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 600,
+    "attempted": 143,
+    "total": 143,
+    "hits": 128,
+    "gap": 0.6220325708642169
+   },
+   {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 3600,
+    "attempted": 143,
+    "total": 143,
+    "hits": 125,
+    "gap": 0.8469321540425357
    },
    {
     "id": "2026-11-25_cpsat_qvsc-baselines",
@@ -82,6 +119,42 @@
     "gap": 0.0
    },
    {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 3600,
+    "attempted": 78,
+    "total": 78,
+    "hits": 78,
+    "gap": 0.0
+   },
+   {
+    "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+    "method": "KaMIS ReduMIS",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 600,
+    "attempted": 78,
+    "total": 78,
+    "hits": 78,
+    "gap": 0.0
+   },
+   {
+    "id": "2026-12-03_kamis-online-mis_qvsc-baselines",
+    "method": "KaMIS OnlineMIS",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 600,
+    "attempted": 78,
+    "total": 78,
+    "hits": 76,
+    "gap": 0.1201923076923077
+   },
+   {
     "id": "2026-11-25_greedy_qvsc-baselines",
     "method": "Minimum-degree greedy",
     "paradigm": "classical",
@@ -120,6 +193,42 @@
     "gap": 0.0
    },
    {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 3600,
+    "attempted": 61,
+    "total": 61,
+    "hits": 61,
+    "gap": 0.0
+   },
+   {
+    "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+    "method": "KaMIS ReduMIS",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 600,
+    "attempted": 61,
+    "total": 61,
+    "hits": 61,
+    "gap": 0.0
+   },
+   {
+    "id": "2026-12-03_kamis-online-mis_qvsc-baselines",
+    "method": "KaMIS OnlineMIS",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 600,
+    "attempted": 61,
+    "total": 61,
+    "hits": 60,
+    "gap": 0.05122950819672131
+   },
+   {
     "id": "2026-11-25_greedy_qvsc-baselines",
     "method": "Minimum-degree greedy",
     "paradigm": "classical",
@@ -144,6 +253,42 @@
     "total": 40,
     "hits": 40,
     "gap": 0.0
+   },
+   {
+    "id": "2026-12-03_kamis-online-mis_qvsc-baselines",
+    "method": "KaMIS OnlineMIS",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 600,
+    "attempted": 40,
+    "total": 40,
+    "hits": 40,
+    "gap": 0.0
+   },
+   {
+    "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+    "method": "KaMIS ReduMIS",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 600,
+    "attempted": 40,
+    "total": 40,
+    "hits": 40,
+    "gap": 0.0
+   },
+   {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit": 3600,
+    "attempted": 40,
+    "total": 40,
+    "hits": 38,
+    "gap": 0.12916666666666665
    },
    {
     "id": "2026-11-25_cpsat_qvsc-baselines",
@@ -186,7 +331,8 @@
    "status": "optimal",
    "upper_bound": 28,
    "bound_source": [
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "7017403a05bc8b6f8e5a87228786141d10c7a336c381a63b327321fd6fdf9755",
@@ -207,7 +353,8 @@
    "status": "optimal",
    "upper_bound": 18,
    "bound_source": [
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "6fcaeed93369d06047dbb3c086696d1b9bef1d08a600439cf930e422a29448a1",
@@ -228,7 +375,8 @@
    "status": "optimal",
    "upper_bound": 38,
    "bound_source": [
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "7f6dcc1afa75c6a45ff5fb8238a421363764f0934bf01f263fb061a9dc637831",
@@ -249,7 +397,8 @@
    "status": "optimal",
    "upper_bound": 20,
    "bound_source": [
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "021aa8ee804b4fcb1120b16e79c4132eaece5db4f19e7533b27cc04e2de5ea35",
@@ -270,7 +419,8 @@
    "status": "optimal",
    "upper_bound": 32,
    "bound_source": [
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "18b8489ce8dd8d7516ebeac050e6b9a4509b289aec09501134e57a90702e08b8",
@@ -291,7 +441,8 @@
    "status": "optimal",
    "upper_bound": 4,
    "bound_source": [
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "acaf6f6f15051430fa236191440d39db700a4ae69d0f171cea5fd7ec76fe402b",
@@ -312,7 +463,8 @@
    "status": "optimal",
    "upper_bound": 8,
    "bound_source": [
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "b62731890a23259c8accc5c6d183c222ad529273cf211c6cb92c32bab501239b",
@@ -333,7 +485,8 @@
    "status": "optimal",
    "upper_bound": 14,
    "bound_source": [
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "2026-11-25_arw_ils_qvsc-baselines",
    "sha256": "fc65fab9435f9c54bf474c6f1eb3443652b3f416035826ff1afe43338033e5d0",
@@ -355,7 +508,8 @@
    "upper_bound": 80,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "511d68ea884ef96ce1931ee95297f1fba8315ba7b428019ded93c10dbafd60ae",
@@ -377,7 +531,8 @@
    "upper_bound": 90,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "fd193b97f26d7229edd738ed365fe76784adb925425e4c0beadefe9fb382aa68",
@@ -399,7 +554,8 @@
    "upper_bound": 50,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "4b8835cdaf36d5d4f3122285ea20b784a8617782073558c2824b854ec8b56e60",
@@ -421,7 +577,8 @@
    "upper_bound": 40,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "df798c5d65c1243fbfe7506668d974d195258a4a6d9484e0b22e3703c246b46e",
@@ -443,7 +600,8 @@
    "upper_bound": 16,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "30d044b3f94f9b5d0c2124dd8051164173630a35d6ad93b9943029346a2656db",
@@ -465,7 +623,8 @@
    "upper_bound": 18,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "d05a08a770863f0d519f31581808b4d6fdfee7ae7b4739d1816ccd1fac860d3b",
@@ -487,7 +646,8 @@
    "upper_bound": 42,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "f474330fe7ad5eb5a1cf5a88cf97a2a102be9697882d49d5288f2940ead44473",
@@ -509,7 +669,8 @@
    "upper_bound": 42,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "7b504884a0c22ae10b34676c7f9318a2c8379d94654bcfc86ece84cf46afbd54",
@@ -531,7 +692,8 @@
    "upper_bound": 80,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "713ef9c549a5136b06c5434e06b1f05858b5bd9324907b0f7aceab68466fe21b",
@@ -553,7 +715,8 @@
    "upper_bound": 70,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "88fe16587feadea31588eb3eab3677ca86b252ad6e9319e543912191eb1e75bb",
@@ -575,7 +738,8 @@
    "upper_bound": 48,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "8ef6835220401ece5aca07994e2477e2b210c500e8408626fb354f8c34c1114a",
@@ -597,7 +761,8 @@
    "upper_bound": 10,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "138397b493d47097c86f4022199ebe5eadf2bea7a768ec0141da219b3a1ec7a1",
@@ -620,7 +785,8 @@
    "upper_bound": 20,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "7b23d0699279e6ed0fe9f1df11d2161656646b489de116d4706699d1f896b109",
@@ -642,7 +808,8 @@
    "upper_bound": 96,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "d661d00cf35fd793cfd80b7434b108774a68fda5363ad29c04910cea83d5e23b",
@@ -664,7 +831,8 @@
    "upper_bound": 60,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "3f5efc190017e335afd2e1ca6e85b486c2138b659a3b97672c87d0489ea9c859",
@@ -687,7 +855,8 @@
    "upper_bound": 48,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "72834eb25421a056d5469aec505988df7201678383123a039a3febfad3c6ccf3",
@@ -710,7 +879,8 @@
    "upper_bound": 22,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "c79425a5c79008b717d35efc22d36b5bb9223511b755d505a20217167d555297",
@@ -733,7 +903,8 @@
    "upper_bound": 20,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "85a9cfe4278a0a844623bc27d26785e5bb30bd09b514607f62777035b0eb05f6",
@@ -755,7 +926,8 @@
    "upper_bound": 49,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "8b42ee9a722892ad1b77f81aac641e4f592d4bd1ca06dec81d65a893c2ef5159",
@@ -777,7 +949,8 @@
    "upper_bound": 49,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "a5fabfa6623baae67c546b17b84272e2c27245551b2dba94377c14a243f75f12",
@@ -798,7 +971,8 @@
    "upper_bound": 12,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "db4786865a761e1f374c0fd9bcc181abf263a9c19ab7e686bf1c40b0fd0d47e2",
@@ -819,7 +993,8 @@
    "upper_bound": 60,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "50f7b4d06a5e60603da01829a3a68af6c7f3610263e62b92e824339461d5f7fb",
@@ -840,7 +1015,8 @@
    "upper_bound": 24,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "32b26aac303133e0296040699ded65adeedc51faf87511b2872c593e374ec577",
@@ -861,7 +1037,8 @@
    "upper_bound": 28,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "b16342346cd211b7220eedc63c41f2b36e85e319daa75a41e96b2b6f79deb92c",
@@ -903,7 +1080,8 @@
    "upper_bound": 72,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "224e80854a310a73a01f3a7030ccffcc4661d552ffa564c6ae9ad8b45dfcb004",
@@ -966,7 +1144,8 @@
    "upper_bound": 32,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "1e706aa5f262d327d8d1073cd22c2f7e8d715ee95c0e5221de10b4db34cb5743",
@@ -987,7 +1166,8 @@
    "upper_bound": 84,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "caebd69bd5ef4b62d29e52dd602b7b0b5cd5568acd63b10a30234f37b560682a",
@@ -1071,7 +1251,8 @@
    "upper_bound": 96,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "8d70a4338bf4cdc08cea94343396dc06a4f35d7a4fdf65b4318576a35c0109ed",
@@ -1132,7 +1313,8 @@
    "upper_bound": 120,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "d149dbfa82e5dfdbc50c3eb2a53a8f7b7cdb8a1304bea567859f66d25a567945",
@@ -1316,7 +1498,8 @@
    "upper_bound": 8,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "9141ad14031064a4fdf861888a7829ca00d770bb8fd497ed721141e5f0021d7e",
@@ -1378,7 +1561,8 @@
    "upper_bound": 10,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "eedacd9061a000e5a6ebf195f244d54b2fe3607ef92e2e1db5d74e915e7483c1",
@@ -1440,7 +1624,8 @@
    "upper_bound": 10,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "68e85b31b866b3d731c9de9ccf3393bc7876fb1bf1277abcc84e70d443ca5b1f",
@@ -1462,7 +1647,8 @@
    "upper_bound": 48,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "b3e1bfde4f2403ef8d074c1d5a8ddf6ebcc2fa4f15a17e81d01844e83a558539",
@@ -1484,7 +1670,8 @@
    "upper_bound": 54,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "b7387c0b88ced28067d5d0dfd137404fa1f51acf68d5a889f5f953c3db8960f2",
@@ -1506,7 +1693,8 @@
    "upper_bound": 30,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "518ec546393585e26c5db3df47f7e403f7b672fc6055c8dbde2d886482a46791",
@@ -1528,7 +1716,8 @@
    "upper_bound": 24,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "4c02a12d0c7f512510ccc7f0a8004ade317ea64ee701c201288e76e725769154",
@@ -1591,7 +1780,8 @@
    "upper_bound": 48,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "6a5bc541f392c1cbc24c39aaf801c159cc3444efdfef7b1ce2fb700ba35e2394",
@@ -1613,7 +1803,8 @@
    "upper_bound": 42,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "93f9ddbe40ba812ca2d6634a7fbaf7b233c8933b57bd948d88f1384d7273f1f5",
@@ -1655,7 +1846,8 @@
    "upper_bound": 6,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "46eb39f366d511baf9b0aa9c818c59ce45ecd040139db87038d4f9dae8706e73",
@@ -1718,7 +1910,8 @@
    "upper_bound": 12,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "c7375bd53c6b9cad6349646b98e3f5779abe17df528c04d424a80a59a072e486",
@@ -1740,7 +1933,8 @@
    "upper_bound": 28,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "74ec1ec7ecc65b9957adc31455202644a54c451b7d1d7988afb10f06f77c40a7",
@@ -1762,7 +1956,8 @@
    "upper_bound": 28,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "b2e8351d7b536515187b222f99f9fc77f6476fc118f988b1dddaadc748db388a",
@@ -1804,7 +1999,8 @@
    "upper_bound": 12,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "a2d065039530d1504aea082d1edd787675d8fca719cea201846e119aecca9215",
@@ -1846,7 +2042,8 @@
    "upper_bound": 32,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "bceeb61c405cedcab1950b75999249953cac341ada2e13386221ffcfc3a27fa3",
@@ -1868,7 +2065,8 @@
    "upper_bound": 14,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "711bcbcf98b6b1ff1fdf77b96998db842808488723a74193bc186326e2b74ed7",
@@ -1890,7 +2088,8 @@
    "upper_bound": 64,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "543fe3250f50c2e851e2a59594d5bb007c5f1ccb881108dad48549e90888eb4d",
@@ -1912,7 +2111,8 @@
    "upper_bound": 72,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "74fae5e30a6232ec3e2df6a8a605fcba39b5335d68f3730bbf9513890011424e",
@@ -1934,7 +2134,8 @@
    "upper_bound": 40,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "49f868e11a19b1d9839e69b5a031e837507b1daf2753f2c804a4fba9f1f1237d",
@@ -1956,7 +2157,8 @@
    "upper_bound": 32,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "d4b072c392cb04718be873706bee3d532d5962756b56fbf28c145454a0bac842",
@@ -1978,7 +2180,8 @@
    "upper_bound": 14,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "def33c7aa1a8d6b3c735ea79c5e20a282612f1d05544d8e2b24cdcd95a7e2cd9",
@@ -2000,7 +2203,8 @@
    "upper_bound": 64,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "aa7127820a91b51092f5471814c78c15613e384bcbf1a9935aa07c68f9b281fd",
@@ -2022,7 +2226,8 @@
    "upper_bound": 56,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "9af5dc2b70d0e8050e1b331f745b8225801bf42a10305ad9e130e56868c21e5e",
@@ -2044,7 +2249,8 @@
    "upper_bound": 35,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "0a4627584b0fcff5a5bcb499170c3cc522b5481483d560d20d487931464328d7",
@@ -2066,7 +2272,8 @@
    "upper_bound": 35,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "77cadf2eb7a604d8414dc527e1184e413032543b9ead4a669c08890740f55788",
@@ -2088,7 +2295,8 @@
    "upper_bound": 8,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "cd29c496e3216db5666f473be7f5deccf666ad5852e4bd502004e67a0e1ed764",
@@ -2110,7 +2318,8 @@
    "upper_bound": 40,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "5ec514fe57cb889c28dea130a7f8349494cd7e5f7a6d69fa8b2c13792e48a860",
@@ -2132,7 +2341,8 @@
    "upper_bound": 16,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "4dac12c913fb1c2aa4963fe8aa8ad9ee350712007a407cfa13fc7207d53d2cea",
@@ -2154,7 +2364,8 @@
    "upper_bound": 18,
    "bound_source": [
     "construction",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "construction (omega in generator header)",
    "sha256": "066c56cb9d6dcbeb539a3bad392fe2fcb90106b5323136fdba4f4cbf76a99d71",
@@ -2175,7 +2386,8 @@
    "upper_bound": 13,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "cf801985004cf19cfd837dce9c79bb964415e466f9e4432d2792ea92f6be8f6b",
@@ -2195,7 +2407,8 @@
    "upper_bound": 6,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "1982202c989d22b7cdc7c25f12485b2a47ccefc441d4257afebcd9d2514161d6",
@@ -2215,7 +2428,8 @@
    "upper_bound": 12,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "f51694e641f2bc1c46e44bcac4add4a1e66fe0f32a3f6da1488b0e2ea13cbf26",
@@ -2235,7 +2449,8 @@
    "upper_bound": 9,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "64307013eca5d9137618e49aaf5f2b724df48701b7a32714658814dff5118cbb",
@@ -2255,7 +2470,8 @@
    "upper_bound": 8,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "67b61bf357eca61f5255d80c07210d4c9302a0cd6a392f42d000b6f2db8594b6",
@@ -2313,7 +2529,8 @@
    "upper_bound": 18,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "64a846de9cce05e4d647af9393e93f782f4d49353065126d8e56479c93f84c39",
@@ -2335,7 +2552,8 @@
    "upper_bound": 34,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "dbc5874ce79458755ec52afb0378dafd18a6983abb71136dd548cfd57fc8bb9a",
@@ -2392,7 +2610,8 @@
    "upper_bound": 17,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "4df900ef3d1859e253178c5c3f172b99b2002d6efa41611c887feeb65a3fafbc",
@@ -2413,7 +2632,8 @@
    "upper_bound": 60,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "48d05795d489ac3dafab21af3ed9fd98ec0b84288d5c4bccec1dc0c13b9301c2",
@@ -2433,7 +2653,8 @@
    "upper_bound": 88,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "9eedfdc72324bac1007710e0093db252f478e68130f2a2fee6eebf4b06c70953",
@@ -2454,7 +2675,8 @@
    "upper_bound": 55,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "588993346788c3ba58a4d30cd84b86f22433aeaf5a977995e941b775b997316c",
@@ -2474,7 +2696,8 @@
    "upper_bound": 78,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "b29cf5fa63b9669a0ef16a922cbdad4c0684ab379739ea28027b0c7c4c27d496",
@@ -2495,7 +2718,8 @@
    "upper_bound": 10,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "9d255c3211e5238f683a60eb8787e0609be020c57c53defc6ebd93d83064f442",
@@ -2516,7 +2740,8 @@
    "upper_bound": 16,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "70b024679099baa763bf3e695823156cc9343d5f74c74185e73511dbcdd698a7",
@@ -2633,7 +2858,8 @@
    "upper_bound": 44,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "f0ab3fe91a05d50d6c37fca16f8aeb8dcf340406618f9114a513d47bc74fc83c",
@@ -2673,7 +2899,8 @@
    "upper_bound": 2,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "823d647bd1b2077db96509d89dac3519cde6d544f1668cfc8d014a4b3c70f2bd",
@@ -2694,7 +2921,8 @@
    "upper_bound": 12,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "e22763e2c9b545b5da1e02c0d2d7f7afbb871f98af46a10d7c0007a27fc82efb",
@@ -2715,7 +2943,8 @@
    "upper_bound": 13,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "e721f69014d1d5c939bb321ce7e9598bef706abea450ccd43eaaec6714129eac",
@@ -2736,7 +2965,8 @@
    "upper_bound": 6,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "b781cb5690d413684a3ae5e87e56226934bdb20732a4031f608644f4909826a3",
@@ -2756,7 +2986,8 @@
    "upper_bound": 9,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "7c4b89224e4b3bb1834cb4711406534c502f916874f1d4e1ed26e29931c8fbaf",
@@ -2777,7 +3008,8 @@
    "upper_bound": 15,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "5e37a9bbc10fd357a84051015a26dbdbd4eddd767cf1108b6f2f1fea305ce80c",
@@ -2798,7 +3030,8 @@
    "upper_bound": 7,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "9d98197cb2ab51e34d2b45d9897d2163f281838c5a960f6d11b05d4482123c84",
@@ -2819,7 +3052,8 @@
    "upper_bound": 5,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "0fc70999e557e08b543202b8b2155bf4c88ac3b0e1e7f4c9e717831e7259b14f",
@@ -2840,7 +3074,8 @@
    "upper_bound": 20,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "64eacc3ac2abd9d67c9477f7169c9d5b22b7983cc573dba7fa964f27e3d407bb",
@@ -2860,7 +3095,8 @@
    "upper_bound": 11,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "da8ce4d3973b8c8feadb6ac944bbd35709a433413bbc66437bf58542f31bb386",
@@ -2898,7 +3134,8 @@
    "upper_bound": 4,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "4159bfafe8afb4dfb8171892640fe8058caf595034caeff3044fd496a75a9dd4",
@@ -2919,7 +3156,8 @@
    "upper_bound": 3,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "3dba418569f5b0c1a40e7e189f9e700b08afd49baa4d468e4cec88f389f3342d",
@@ -2938,7 +3176,8 @@
    "status": "optimal",
    "upper_bound": 12,
    "bound_source": [
-    "qoblib"
+    "qoblib",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "08f9691807d05e00a61cfdcf24360864a830ef82123dc2ddd71d8d2069f3694a",
@@ -3016,7 +3255,8 @@
    "upper_bound": 16,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "db7c5d897b3e6be149a5ec34816cce14f923de5e6038e70b3cdbcb763a273d2a",
@@ -3038,7 +3278,8 @@
    "upper_bound": 10,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "22f504e40f26480e8659b061bf1057f8e5c33d6a01d31dc3e107dd8db85328ea",
@@ -3060,7 +3301,8 @@
    "upper_bound": 18,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "3276cb85cce3f26537c81864fac5784c82b789a8f7099e9dabc8c160df35b0f8",
@@ -3082,7 +3324,8 @@
    "upper_bound": 5,
    "bound_source": [
     "qoblib",
-    "2026-11-25_cpsat_qvsc-baselines"
+    "2026-11-25_cpsat_qvsc-baselines",
+    "2026-12-03_kamis-branch-reduce_qvsc-baselines"
    ],
    "record_source": "qoblib:reference",
    "sha256": "d4fecc26d97b78b0b09bf64ee8385d5d1af54ba0a4e7e71737d959c7075ffabd",
@@ -3639,6 +3882,490 @@
     "socfb-trinity100": 472,
     "sorrell4": 21,
     "sorrell7": 178
+   }
+  },
+  "2026-12-03_kamis-branch-reduce_qvsc-baselines": {
+   "meta": {
+    "method": "KaMIS branch-and-reduce (exact)",
+    "authors": [
+     "QvsC maintainers"
+    ],
+    "paradigm": "classical",
+    "date": "2026-12-03",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit_s": 3600,
+    "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis",
+    "solver": "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS",
+    "description": "Exact branch-and-reduce for maximum weight independent set (KaMIS v3.2, program weighted_branch_reduce), run with all weights equal to 1, twice per instance: with the reductions for sparse graphs (normal) and for dense graphs (dense), each with the time limit below. An instance is solved when either run finishes: the result is then optimal and results.csv gives its size as upper_bound (column config says which run). Otherwise the larger of the two sets found so far is reported, with no bound.",
+    "reference": "https://arxiv.org/abs/1810.10834",
+    "exact": true
+   },
+   "sizes": {
+    "C125-9": 34,
+    "C4000-5": 17,
+    "C500-9": 52,
+    "MANN-a9": 3,
+    "R_1000_005_1": 109,
+    "R_500_005_1": 87,
+    "a265032_1et-128": 28,
+    "a265032_1et-64": 18,
+    "a265032_1tc-128": 38,
+    "a265032_1tc-64": 20,
+    "aves-sparrow-social": 13,
+    "brock200-1": 6,
+    "brock200-2": 12,
+    "brock200-3": 9,
+    "brock200-4": 8,
+    "brock400-1": 24,
+    "brock800-1": 20,
+    "c-fat200-1": 18,
+    "chesapeake": 17,
+    "es60fst01": 60,
+    "es60fst02": 88,
+    "es60fst03": 55,
+    "es60fst04": 78,
+    "evil-N100-p98-g136x10": 80,
+    "evil-N100-p98-g150x10": 90,
+    "evil-N100-p98-g50634x5": 50,
+    "evil-N100-p98-myc5x20": 40,
+    "evil-N100-p98-s3m25x4": 16,
+    "evil-N108-p98-chv12x9": 18,
+    "evil-N108-p98-g33896x6": 42,
+    "evil-N108-p98-g33918x6": 42,
+    "evil-N110-p98-g32559x10": 80,
+    "evil-N110-p98-g32565x10": 70,
+    "evil-N114-p98-g33920x6": 48,
+    "evil-N115-p98-myc23x5": 10,
+    "evil-N120-p98-chv12x10": 20,
+    "evil-N120-p98-g136x12": 96,
+    "evil-N120-p98-g50634x6": 60,
+    "evil-N120-p98-myc5x24": 48,
+    "evil-N121-p98-myc11x11": 22,
+    "evil-N125-p98-s3m25x5": 20,
+    "evil-N126-p98-g33896x7": 49,
+    "evil-N126-p98-g33918x7": 49,
+    "evil-N138-p98-myc23x6": 12,
+    "evil-N150-p98-myc5x30": 60,
+    "evil-N150-p98-s3m25x6": 24,
+    "evil-N154-p98-myc11x14": 28,
+    "evil-N180-p98-chv12x15": 30,
+    "evil-N180-p98-myc5x36": 72,
+    "evil-N184-p98-myc23x8": 16,
+    "evil-N187-p98-myc11x17": 34,
+    "evil-N200-p98-s3m25x8": 32,
+    "evil-N210-p98-myc5x42": 84,
+    "evil-N220-p98-myc11x20": 40,
+    "evil-N230-p98-myc23x10": 20,
+    "evil-N240-p98-chv12x20": 40,
+    "evil-N240-p98-myc5x48": 96,
+    "evil-N250-p98-s3m25x10": 40,
+    "evil-N253-p98-myc11x23": 46,
+    "evil-N300-p98-myc5x60": 120,
+    "evil-N330-p98-myc11x30": 60,
+    "evil-N345-p98-myc23x15": 30,
+    "evil-N360-p98-chv12x30": 60,
+    "evil-N375-p98-s3m25x15": 60,
+    "evil-N400-p98-myc5x80": 160,
+    "evil-N440-p98-myc11x40": 80,
+    "evil-N460-p98-myc23x20": 40,
+    "evil-N480-p98-chv12x40": 80,
+    "evil-N50-p98-s3m25x2": 8,
+    "evil-N500-p98-myc5x100": 200,
+    "evil-N500-p98-s3m25x20": 80,
+    "evil-N55-p98-myc11x5": 10,
+    "evil-N550-p98-myc11x50": 100,
+    "evil-N575-p98-myc23x25": 50,
+    "evil-N60-p98-chv12x5": 10,
+    "evil-N60-p98-g136x6": 48,
+    "evil-N60-p98-g150x6": 54,
+    "evil-N60-p98-g50634x3": 30,
+    "evil-N60-p98-myc5x12": 24,
+    "evil-N600-p98-myc5x120": 240,
+    "evil-N625-p98-s3m25x25": 99,
+    "evil-N66-p98-g32559x6": 48,
+    "evil-N66-p98-g32565x6": 42,
+    "evil-N660-p98-myc11x60": 120,
+    "evil-N69-p98-myc23x3": 6,
+    "evil-N690-p98-myc23x30": 60,
+    "evil-N700-p98-myc5x140": 280,
+    "evil-N72-p98-chv12x6": 12,
+    "evil-N72-p98-g33896x4": 28,
+    "evil-N72-p98-g33918x4": 28,
+    "evil-N720-p98-chv12x60": 120,
+    "evil-N75-p98-s3m25x3": 12,
+    "evil-N750-p98-s3m25x30": 115,
+    "evil-N76-p98-g33920x4": 32,
+    "evil-N77-p98-myc11x7": 14,
+    "evil-N80-p98-g136x8": 64,
+    "evil-N80-p98-g150x8": 72,
+    "evil-N80-p98-g50634x4": 40,
+    "evil-N80-p98-myc5x16": 32,
+    "evil-N84-p98-chv12x7": 14,
+    "evil-N88-p98-g32559x8": 64,
+    "evil-N88-p98-g32565x8": 56,
+    "evil-N90-p98-g33896x5": 35,
+    "evil-N90-p98-g33918x5": 35,
+    "evil-N92-p98-myc23x4": 8,
+    "evil-N95-p98-g33920x5": 40,
+    "evil-N96-p98-chv12x8": 16,
+    "evil-N99-p98-myc11x9": 18,
+    "farm": 10,
+    "football": 16,
+    "frb100-40": 90,
+    "frb45-21-3": 41,
+    "frb50-23-3": 46,
+    "frb53-24-1": 49,
+    "frb59-26-2": 53,
+    "gen200_p0-9_44": 44,
+    "hamming10-4": 38,
+    "hamming6-2-comp": 32,
+    "hamming6-2": 2,
+    "hamming6-4-comp": 4,
+    "hamming6-4": 12,
+    "ibm32": 13,
+    "insecta-ant-colony1-day38": 6,
+    "insecta-ant-colony3-day09": 9,
+    "johnson16-2-4-comp": 8,
+    "johnson16-2-4": 15,
+    "johnson8-2-4": 7,
+    "johnson8-4-4-comp": 14,
+    "johnson8-4-4": 5,
+    "karate": 20,
+    "keller4": 11,
+    "keller6": 54,
+    "mammalia-kangaroo-interactions": 4,
+    "p_hat1500-1": 12,
+    "p_hat1500-3": 94,
+    "sloane_1dc_128": 16,
+    "sloane_1dc_64": 10,
+    "sloane_1zc_128": 18,
+    "sloane_2dc_128": 5,
+    "socfb-haverford76": 282,
+    "socfb-trinity100": 498,
+    "sorrell4": 23,
+    "sorrell7": 185
+   }
+  },
+  "2026-12-03_kamis-online-mis_qvsc-baselines": {
+   "meta": {
+    "method": "KaMIS OnlineMIS",
+    "authors": [
+     "QvsC maintainers"
+    ],
+    "paradigm": "classical",
+    "date": "2026-12-03",
+    "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit_s": 600,
+    "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis",
+    "solver": "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS",
+    "description": "Iterated local search (ARW) that removes high-degree vertices and applies reductions on the fly (KaMIS v3.2, program online_mis). Heuristic: no optimality proof.",
+    "reference": "https://doi.org/10.1007/978-3-319-38851-9_9"
+   },
+   "sizes": {
+    "C125-9": 34,
+    "C4000-5": 17,
+    "C500-9": 55,
+    "MANN-a9": 3,
+    "R_1000_005_1": 107,
+    "R_500_005_1": 90,
+    "a265032_1et-128": 28,
+    "a265032_1et-64": 18,
+    "a265032_1tc-128": 38,
+    "a265032_1tc-64": 20,
+    "aves-sparrow-social": 13,
+    "brock200-1": 6,
+    "brock200-2": 12,
+    "brock200-3": 9,
+    "brock200-4": 8,
+    "brock400-1": 24,
+    "brock800-1": 21,
+    "c-fat200-1": 18,
+    "chesapeake": 17,
+    "es60fst01": 60,
+    "es60fst02": 88,
+    "es60fst03": 55,
+    "es60fst04": 78,
+    "evil-N100-p98-g136x10": 80,
+    "evil-N100-p98-g150x10": 90,
+    "evil-N100-p98-g50634x5": 50,
+    "evil-N100-p98-myc5x20": 40,
+    "evil-N100-p98-s3m25x4": 16,
+    "evil-N108-p98-chv12x9": 18,
+    "evil-N108-p98-g33896x6": 42,
+    "evil-N108-p98-g33918x6": 42,
+    "evil-N110-p98-g32559x10": 80,
+    "evil-N110-p98-g32565x10": 70,
+    "evil-N114-p98-g33920x6": 48,
+    "evil-N115-p98-myc23x5": 10,
+    "evil-N120-p98-chv12x10": 20,
+    "evil-N120-p98-g136x12": 96,
+    "evil-N120-p98-g50634x6": 60,
+    "evil-N120-p98-myc5x24": 48,
+    "evil-N121-p98-myc11x11": 22,
+    "evil-N125-p98-s3m25x5": 20,
+    "evil-N126-p98-g33896x7": 49,
+    "evil-N126-p98-g33918x7": 49,
+    "evil-N138-p98-myc23x6": 12,
+    "evil-N150-p98-myc5x30": 60,
+    "evil-N150-p98-s3m25x6": 24,
+    "evil-N154-p98-myc11x14": 28,
+    "evil-N180-p98-chv12x15": 30,
+    "evil-N180-p98-myc5x36": 72,
+    "evil-N184-p98-myc23x8": 16,
+    "evil-N187-p98-myc11x17": 34,
+    "evil-N200-p98-s3m25x8": 32,
+    "evil-N210-p98-myc5x42": 84,
+    "evil-N220-p98-myc11x20": 40,
+    "evil-N230-p98-myc23x10": 20,
+    "evil-N240-p98-chv12x20": 40,
+    "evil-N240-p98-myc5x48": 96,
+    "evil-N250-p98-s3m25x10": 40,
+    "evil-N253-p98-myc11x23": 46,
+    "evil-N300-p98-myc5x60": 120,
+    "evil-N330-p98-myc11x30": 60,
+    "evil-N345-p98-myc23x15": 30,
+    "evil-N360-p98-chv12x30": 60,
+    "evil-N375-p98-s3m25x15": 60,
+    "evil-N400-p98-myc5x80": 160,
+    "evil-N440-p98-myc11x40": 80,
+    "evil-N460-p98-myc23x20": 40,
+    "evil-N480-p98-chv12x40": 80,
+    "evil-N50-p98-s3m25x2": 8,
+    "evil-N500-p98-myc5x100": 200,
+    "evil-N500-p98-s3m25x20": 80,
+    "evil-N55-p98-myc11x5": 10,
+    "evil-N550-p98-myc11x50": 100,
+    "evil-N575-p98-myc23x25": 50,
+    "evil-N60-p98-chv12x5": 10,
+    "evil-N60-p98-g136x6": 48,
+    "evil-N60-p98-g150x6": 54,
+    "evil-N60-p98-g50634x3": 30,
+    "evil-N60-p98-myc5x12": 24,
+    "evil-N600-p98-myc5x120": 240,
+    "evil-N625-p98-s3m25x25": 100,
+    "evil-N66-p98-g32559x6": 48,
+    "evil-N66-p98-g32565x6": 42,
+    "evil-N660-p98-myc11x60": 120,
+    "evil-N69-p98-myc23x3": 6,
+    "evil-N690-p98-myc23x30": 60,
+    "evil-N700-p98-myc5x140": 280,
+    "evil-N72-p98-chv12x6": 12,
+    "evil-N72-p98-g33896x4": 28,
+    "evil-N72-p98-g33918x4": 28,
+    "evil-N720-p98-chv12x60": 120,
+    "evil-N75-p98-s3m25x3": 12,
+    "evil-N750-p98-s3m25x30": 120,
+    "evil-N76-p98-g33920x4": 31,
+    "evil-N77-p98-myc11x7": 14,
+    "evil-N80-p98-g136x8": 64,
+    "evil-N80-p98-g150x8": 72,
+    "evil-N80-p98-g50634x4": 40,
+    "evil-N80-p98-myc5x16": 32,
+    "evil-N84-p98-chv12x7": 14,
+    "evil-N88-p98-g32559x8": 64,
+    "evil-N88-p98-g32565x8": 56,
+    "evil-N90-p98-g33896x5": 35,
+    "evil-N90-p98-g33918x5": 35,
+    "evil-N92-p98-myc23x4": 8,
+    "evil-N95-p98-g33920x5": 40,
+    "evil-N96-p98-chv12x8": 16,
+    "evil-N99-p98-myc11x9": 18,
+    "farm": 10,
+    "football": 15,
+    "frb100-40": 93,
+    "frb45-21-3": 42,
+    "frb50-23-3": 48,
+    "frb53-24-1": 49,
+    "frb59-26-2": 56,
+    "gen200_p0-9_44": 40,
+    "hamming10-4": 40,
+    "hamming6-2-comp": 32,
+    "hamming6-2": 2,
+    "hamming6-4-comp": 4,
+    "hamming6-4": 12,
+    "ibm32": 13,
+    "insecta-ant-colony1-day38": 6,
+    "insecta-ant-colony3-day09": 9,
+    "johnson16-2-4-comp": 8,
+    "johnson16-2-4": 15,
+    "johnson8-2-4": 7,
+    "johnson8-4-4-comp": 14,
+    "johnson8-4-4": 5,
+    "karate": 20,
+    "keller4": 11,
+    "keller6": 59,
+    "mammalia-kangaroo-interactions": 4,
+    "p_hat1500-1": 12,
+    "p_hat1500-3": 94,
+    "sloane_1dc_128": 16,
+    "sloane_1dc_64": 10,
+    "sloane_1zc_128": 18,
+    "sloane_2dc_128": 5,
+    "socfb-haverford76": 282,
+    "socfb-trinity100": 499,
+    "sorrell4": 24,
+    "sorrell7": 189
+   }
+  },
+  "2026-12-03_kamis-redumis_qvsc-baselines": {
+   "meta": {
+    "method": "KaMIS ReduMIS",
+    "authors": [
+     "QvsC maintainers"
+    ],
+    "paradigm": "classical",
+    "date": "2026-12-03",
+    "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "time_limit_s": 600,
+    "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis",
+    "solver": "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS",
+    "description": "Evolutionary algorithm that alternates exact reductions with a memetic search on the reduced graph (KaMIS v3.2, program redumis, default configuration). Heuristic: no optimality proof.",
+    "reference": "https://doi.org/10.1007/s10732-017-9337-x"
+   },
+   "sizes": {
+    "C125-9": 34,
+    "C4000-5": 17,
+    "C500-9": 57,
+    "MANN-a9": 3,
+    "R_1000_005_1": 116,
+    "R_500_005_1": 91,
+    "a265032_1et-128": 28,
+    "a265032_1et-64": 18,
+    "a265032_1tc-128": 38,
+    "a265032_1tc-64": 20,
+    "aves-sparrow-social": 13,
+    "brock200-1": 6,
+    "brock200-2": 12,
+    "brock200-3": 9,
+    "brock200-4": 8,
+    "brock400-1": 25,
+    "brock800-1": 21,
+    "c-fat200-1": 18,
+    "chesapeake": 17,
+    "es60fst01": 60,
+    "es60fst02": 88,
+    "es60fst03": 55,
+    "es60fst04": 78,
+    "evil-N100-p98-g136x10": 80,
+    "evil-N100-p98-g150x10": 90,
+    "evil-N100-p98-g50634x5": 50,
+    "evil-N100-p98-myc5x20": 40,
+    "evil-N100-p98-s3m25x4": 16,
+    "evil-N108-p98-chv12x9": 18,
+    "evil-N108-p98-g33896x6": 42,
+    "evil-N108-p98-g33918x6": 42,
+    "evil-N110-p98-g32559x10": 80,
+    "evil-N110-p98-g32565x10": 70,
+    "evil-N114-p98-g33920x6": 48,
+    "evil-N115-p98-myc23x5": 10,
+    "evil-N120-p98-chv12x10": 20,
+    "evil-N120-p98-g136x12": 96,
+    "evil-N120-p98-g50634x6": 60,
+    "evil-N120-p98-myc5x24": 48,
+    "evil-N121-p98-myc11x11": 22,
+    "evil-N125-p98-s3m25x5": 20,
+    "evil-N126-p98-g33896x7": 49,
+    "evil-N126-p98-g33918x7": 49,
+    "evil-N138-p98-myc23x6": 12,
+    "evil-N150-p98-myc5x30": 60,
+    "evil-N150-p98-s3m25x6": 24,
+    "evil-N154-p98-myc11x14": 28,
+    "evil-N180-p98-chv12x15": 30,
+    "evil-N180-p98-myc5x36": 72,
+    "evil-N184-p98-myc23x8": 16,
+    "evil-N187-p98-myc11x17": 34,
+    "evil-N200-p98-s3m25x8": 32,
+    "evil-N210-p98-myc5x42": 84,
+    "evil-N220-p98-myc11x20": 40,
+    "evil-N230-p98-myc23x10": 20,
+    "evil-N240-p98-chv12x20": 40,
+    "evil-N240-p98-myc5x48": 96,
+    "evil-N250-p98-s3m25x10": 40,
+    "evil-N253-p98-myc11x23": 46,
+    "evil-N300-p98-myc5x60": 120,
+    "evil-N330-p98-myc11x30": 60,
+    "evil-N345-p98-myc23x15": 30,
+    "evil-N360-p98-chv12x30": 60,
+    "evil-N375-p98-s3m25x15": 60,
+    "evil-N400-p98-myc5x80": 160,
+    "evil-N440-p98-myc11x40": 80,
+    "evil-N460-p98-myc23x20": 40,
+    "evil-N480-p98-chv12x40": 80,
+    "evil-N50-p98-s3m25x2": 8,
+    "evil-N500-p98-myc5x100": 200,
+    "evil-N500-p98-s3m25x20": 80,
+    "evil-N55-p98-myc11x5": 10,
+    "evil-N550-p98-myc11x50": 100,
+    "evil-N575-p98-myc23x25": 50,
+    "evil-N60-p98-chv12x5": 10,
+    "evil-N60-p98-g136x6": 48,
+    "evil-N60-p98-g150x6": 54,
+    "evil-N60-p98-g50634x3": 30,
+    "evil-N60-p98-myc5x12": 24,
+    "evil-N600-p98-myc5x120": 240,
+    "evil-N625-p98-s3m25x25": 100,
+    "evil-N66-p98-g32559x6": 48,
+    "evil-N66-p98-g32565x6": 42,
+    "evil-N660-p98-myc11x60": 120,
+    "evil-N69-p98-myc23x3": 6,
+    "evil-N690-p98-myc23x30": 60,
+    "evil-N700-p98-myc5x140": 280,
+    "evil-N72-p98-chv12x6": 12,
+    "evil-N72-p98-g33896x4": 28,
+    "evil-N72-p98-g33918x4": 28,
+    "evil-N720-p98-chv12x60": 120,
+    "evil-N75-p98-s3m25x3": 12,
+    "evil-N750-p98-s3m25x30": 120,
+    "evil-N76-p98-g33920x4": 32,
+    "evil-N77-p98-myc11x7": 14,
+    "evil-N80-p98-g136x8": 64,
+    "evil-N80-p98-g150x8": 72,
+    "evil-N80-p98-g50634x4": 40,
+    "evil-N80-p98-myc5x16": 32,
+    "evil-N84-p98-chv12x7": 14,
+    "evil-N88-p98-g32559x8": 64,
+    "evil-N88-p98-g32565x8": 56,
+    "evil-N90-p98-g33896x5": 35,
+    "evil-N90-p98-g33918x5": 35,
+    "evil-N92-p98-myc23x4": 8,
+    "evil-N95-p98-g33920x5": 40,
+    "evil-N96-p98-chv12x8": 16,
+    "evil-N99-p98-myc11x9": 18,
+    "farm": 10,
+    "football": 16,
+    "frb100-40": 95,
+    "frb45-21-3": 44,
+    "frb50-23-3": 48,
+    "frb53-24-1": 51,
+    "frb59-26-2": 58,
+    "gen200_p0-9_44": 44,
+    "hamming10-4": 40,
+    "hamming6-2-comp": 32,
+    "hamming6-2": 2,
+    "hamming6-4-comp": 4,
+    "hamming6-4": 12,
+    "ibm32": 13,
+    "insecta-ant-colony1-day38": 6,
+    "insecta-ant-colony3-day09": 9,
+    "johnson16-2-4-comp": 8,
+    "johnson16-2-4": 15,
+    "johnson8-2-4": 7,
+    "johnson8-4-4-comp": 14,
+    "johnson8-4-4": 5,
+    "karate": 20,
+    "keller4": 11,
+    "keller6": 59,
+    "mammalia-kangaroo-interactions": 4,
+    "p_hat1500-1": 12,
+    "p_hat1500-3": 94,
+    "sloane_1dc_128": 16,
+    "sloane_1dc_64": 10,
+    "sloane_1zc_128": 18,
+    "sloane_2dc_128": 5,
+    "socfb-haverford76": 282,
+    "socfb-trinity100": 499,
+    "sorrell4": 24,
+    "sorrell7": 195
    }
   }
  }

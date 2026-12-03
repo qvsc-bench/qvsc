@@ -54,6 +54,32 @@ The exact commands are in [`.github/workflows/mis-kamis.yml`](../../../.github/w
   `instances/index.csv` lists every independent source of each bound (construction of the EVIL graphs,
   QOBLIB, CP-SAT, KaMIS), so a reader can see which optima are confirmed by more than one method.
 
+## Results of the reference runs (3 December 2026)
+
+Tables and figures: [`notebooks/mis_kamis.ipynb`](../../../notebooks/mis_kamis.ipynb); per-instance values:
+the `results.csv` of each submission folder and [`../LEADERBOARD.md`](../LEADERBOARD.md).
+
+* **Exact solver.** Branch-and-reduce proves the optimum of 98 of the 143 instances within one hour:
+  all 78 instances of the quantum-scale track (at most 12 s each, median 0.005 s), all 8 `codes` and
+  `dimacs-comp` graphs, 58 of the 85 EVIL graphs (none of the 27 unsolved ones has fewer than 180 vertices)
+  and 32 of the 50 QOBLIB graphs. The dense-graph reductions solve every instance the sparse-graph ones
+  solve, plus 3 more; on the 95 instances both solve, the two optima agree (`all_runs.csv`).
+* **Agreement with the other sources.** Every optimum proved by KaMIS equals the value already known
+  from construction, QOBLIB or CP-SAT: no conflict. For `p_hat1500-1` KaMIS is the first proof in QvsC
+  besides QOBLIB's report.
+* **No new records.** KaMIS does not improve any best-known value, and the 10 open instances stay open.
+* **Heuristics.** ReduMIS (600 s) reaches the best-known value on 133 of 143 instances, OnlineMIS (600 s)
+  on 128, against 132 for the QvsC ARW local search with 10 s. ReduMIS finds larger sets than ARW on
+  `frb59-26-2`, `frb100-40`, `R_500_005_1` and `sorrell4`, smaller ones on `R_1000_005_1` and `sorrell7`.
+  Where ReduMIS misses the best-known value (10 instances, all among the larger QOBLIB graphs) it is
+  short by 1 to 3 vertices.
+
+**Caveat on times.** GitHub assigns runners with different CPU models (AMD EPYC 7763, 9V45, 9V74; Intel
+Xeon 6973P-C, 6975P-C, Platinum 8370C and 8573C); column `cpu` of `results.csv` gives the one used for
+each instance, and two instances shared a 4-vCPU runner. Times are therefore indicative: good enough to
+separate milliseconds from minutes, not for a fine comparison between solvers or instances. For the
+same reason, the heuristics, which stop on wall-clock time, may find different sets on other machines.
+
 ## Running it yourself
 
 ```bash

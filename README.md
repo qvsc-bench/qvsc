@@ -33,10 +33,12 @@ it shows that too.
 ## Current leaderboard (MIS)
 
 On all 78 MIS instances of the quantum-scale track (graphs with at most 128 vertices, the size used in
-current quantum-hardware experiments), a 250-line classical local search reaches the optimum, and
-CP-SAT proves that it is the optimum. The bar a quantum claim has to clear is therefore
-**speed and scale**, not solution quality on small graphs. Full tables: [web](https://qvsc-bench.github.io/qvsc/)
-or [problems/mis/LEADERBOARD.md](problems/mis/LEADERBOARD.md).
+current quantum-hardware experiments), a 250-line classical local search reaches the optimum, and the
+exact branch-and-reduce solver of [KaMIS](problems/mis/kamis/README.md) proves it on one CPU thread in at
+most 12 s per instance (median 0.005 s). The bar a quantum claim has to clear is therefore
+**speed and scale**, not solution quality on small graphs. Over all 143 instances, 133 have a proven
+optimum, most of them confirmed by two or three independent sources; 10 are still open. Full tables:
+[web](https://qvsc-bench.github.io/qvsc/) or [problems/mis/LEADERBOARD.md](problems/mis/LEADERBOARD.md).
 
 ## Current leaderboard (Max-Cut)
 
