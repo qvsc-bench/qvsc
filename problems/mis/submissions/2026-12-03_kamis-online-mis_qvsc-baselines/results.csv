@@ -1,0 +1,144 @@
+instance,reported_size,time_to_best_s,total_time_s,seed,upper_bound,status,config,cpu
+a265032_1et-128,28,0.000,600.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+a265032_1et-64,18,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+a265032_1tc-128,38,0.017,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+a265032_1tc-64,20,0.014,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+aves-sparrow-social,13,0.000,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+brock200-1,6,0.675,600.006,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+brock200-2,12,0.293,600.006,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+brock200-3,9,0.433,600.006,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+brock200-4,8,0.691,600.006,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+brock400-1,24,0.168,600.005,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+brock800-1,21,1.232,600.030,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+c-fat200-1,18,0.038,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+C125-9,34,0.031,600.004,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+C4000-5,17,47.436,600.898,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+C500-9,55,0.080,600.007,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+chesapeake,17,0.021,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+es60fst01,60,0.000,0.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+es60fst02,88,0.012,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+es60fst03,55,0.009,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+es60fst04,78,0.008,600.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N100-p98-g136x10,80,0.000,0.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N100-p98-g150x10,90,0.000,0.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N100-p98-g50634x5,50,0.000,0.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N100-p98-myc5x20,40,0.010,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N100-p98-s3m25x4,16,0.000,600.003,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+evil-N108-p98-chv12x9,18,0.000,600.003,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N108-p98-g33896x6,42,0.014,600.003,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N108-p98-g33918x6,42,0.024,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N110-p98-g32559x10,80,0.000,0.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N110-p98-g32565x10,70,0.000,0.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N114-p98-g33920x6,48,0.023,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N115-p98-myc23x5,10,0.000,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N120-p98-chv12x10,20,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N120-p98-g136x12,96,0.000,0.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N120-p98-g50634x6,60,0.000,0.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N120-p98-myc5x24,48,0.013,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N121-p98-myc11x11,22,0.000,600.002,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+evil-N125-p98-s3m25x5,20,0.000,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N126-p98-g33896x7,49,0.017,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N126-p98-g33918x7,49,0.016,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N138-p98-myc23x6,12,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N150-p98-myc5x30,60,0.011,600.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N150-p98-s3m25x6,24,0.000,600.003,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+evil-N154-p98-myc11x14,28,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N180-p98-chv12x15,30,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N180-p98-myc5x36,72,0.013,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N184-p98-myc23x8,16,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N187-p98-myc11x17,34,0.000,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N200-p98-s3m25x8,32,0.000,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N210-p98-myc5x42,84,0.017,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N220-p98-myc11x20,40,0.000,600.003,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N230-p98-myc23x10,20,0.000,600.009,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N240-p98-chv12x20,40,0.000,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N240-p98-myc5x48,96,0.018,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N250-p98-s3m25x10,40,0.030,600.005,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N253-p98-myc11x23,46,0.000,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N300-p98-myc5x60,120,0.012,600.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N330-p98-myc11x30,60,0.000,600.006,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N345-p98-myc23x15,30,0.000,600.003,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N360-p98-chv12x30,60,0.000,600.004,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N375-p98-s3m25x15,60,0.030,600.003,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N400-p98-myc5x80,160,0.013,600.005,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N440-p98-myc11x40,80,0.030,600.005,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N460-p98-myc23x20,40,0.000,600.006,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N480-p98-chv12x40,80,0.039,600.008,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N50-p98-s3m25x2,8,0.000,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N500-p98-myc5x100,200,0.026,600.005,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N500-p98-s3m25x20,80,0.049,600.004,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N55-p98-myc11x5,10,0.000,600.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N550-p98-myc11x50,100,0.039,600.007,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N575-p98-myc23x25,50,0.000,600.004,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N60-p98-chv12x5,10,0.000,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N60-p98-g136x6,48,0.000,0.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N60-p98-g150x6,54,0.000,0.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N60-p98-g50634x3,30,0.000,0.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N60-p98-myc5x12,24,0.000,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N600-p98-myc5x120,240,0.033,600.003,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+evil-N625-p98-s3m25x25,100,0.054,600.006,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+evil-N66-p98-g32559x6,48,0.000,0.003,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+evil-N66-p98-g32565x6,42,0.000,0.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N660-p98-myc11x60,120,0.026,600.005,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N69-p98-myc23x3,6,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N690-p98-myc23x30,60,0.000,600.006,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N700-p98-myc5x140,280,0.034,600.005,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N72-p98-chv12x6,12,0.000,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N72-p98-g33896x4,28,0.019,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N72-p98-g33918x4,28,0.017,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N720-p98-chv12x60,120,0.043,600.005,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N75-p98-s3m25x3,12,0.000,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N750-p98-s3m25x30,120,201.650,600.008,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N76-p98-g33920x4,31,0.027,600.002,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+evil-N77-p98-myc11x7,14,0.000,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N80-p98-g136x8,64,0.000,0.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N80-p98-g150x8,72,0.000,0.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N80-p98-g50634x4,40,0.000,0.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N80-p98-myc5x16,32,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N84-p98-chv12x7,14,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N88-p98-g32559x8,64,0.000,0.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N88-p98-g32565x8,56,0.000,0.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N90-p98-g33896x5,35,0.024,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N90-p98-g33918x5,35,0.000,600.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+evil-N92-p98-myc23x4,8,0.000,600.005,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N95-p98-g33920x5,40,0.019,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+evil-N96-p98-chv12x8,16,0.000,600.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+evil-N99-p98-myc11x9,18,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+farm,10,0.000,0.002,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+football,15,0.000,0.002,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+frb100-40,93,9.015,600.102,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+frb45-21-3,42,0.197,600.014,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+frb50-23-3,48,0.320,600.020,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+frb53-24-1,49,0.293,600.020,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+frb59-26-2,56,0.388,600.030,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+gen200_p0-9_44,40,0.041,600.005,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+hamming10-4,40,259.907,600.021,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+hamming6-2,2,0.000,600.003,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+hamming6-2-comp,32,0.010,600.002,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+hamming6-4,12,0.000,600.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+hamming6-4-comp,4,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ibm32,13,0.000,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+insecta-ant-colony1-day38,6,0.127,600.004,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+insecta-ant-colony3-day09,9,0.000,600.004,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+johnson16-2-4,15,0.000,600.006,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+johnson16-2-4-comp,8,0.000,600.006,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+johnson8-2-4,7,0.000,600.002,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+johnson8-4-4,5,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+johnson8-4-4-comp,14,0.015,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+karate,20,0.000,0.002,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+keller4,11,0.175,600.004,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+keller6,59,3.307,600.128,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+mammalia-kangaroo-interactions,4,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+MANN-a9,3,0.000,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+p_hat1500-1,12,119.552,600.171,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+p_hat1500-3,94,0.758,600.050,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+R_1000_005_1,107,0.083,600.007,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+R_500_005_1,90,0.044,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+sloane_1dc_128,16,0.065,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+sloane_1dc_64,10,0.042,600.003,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+sloane_1zc_128,18,0.044,600.004,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+sloane_2dc_128,5,0.000,600.003,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+socfb-haverford76,282,0.155,600.020,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+socfb-trinity100,499,0.126,600.025,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+sorrell4,24,4.714,600.057,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+sorrell7,189,0.059,600.016,1,,time limit,default,AMD EPYC 7763 64-Core Processor

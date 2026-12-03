@@ -1,0 +1,52 @@
+# QvsC reference run: KaMIS branch_reduce (commit 2e4b386) time_limit=3600 seed=1 reduction_style=dense
+# size = 48
+# status = optimal
+# upper_bound = 48
+1
+4
+5
+6
+7
+14
+16
+18
+21
+23
+24
+25
+29
+30
+32
+34
+37
+39
+41
+44
+46
+47
+56
+57
+59
+60
+64
+72
+75
+76
+78
+79
+81
+85
+88
+89
+90
+92
+94
+102
+103
+108
+111
+112
+113
+116
+117
+120
