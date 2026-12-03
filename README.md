@@ -124,6 +124,8 @@ problems/maxcut/     the same for Max-Cut (plus instance generators in qvsc.maxc
 problems/ksat/       K-SAT: instance index (files are downloaded from their sources), reference results, submissions
 hf/                  dataset card and setup of the Hugging Face copy (built by qvsc/hf_export.py)
 docs/                landing page and leaderboard (GitHub Pages); docs/data/*.json is generated
+notebooks/           notebooks that rebuild the analyses from the submission folders
+third_party/         external solvers copied at a fixed commit (KaMIS), so that every result can be rerun
 tests/               unit tests
 ```
 

@@ -48,7 +48,11 @@ submission finds 49, its gap there is 2%.
 
 The best-known value is not always the optimum. An instance is `optimal` when the best-known value
 matches a proven upper bound (from an exact solver, or known by construction as for the EVIL graphs),
-`best-known` otherwise. When a submission finds a larger set, the best-known value moves to it and
+`best-known` otherwise. Column `bound_source` of `instances/index.csv` (and "Upper bound from" in the
+per-instance table) lists every source that proves the upper bound: `construction` (EVIL graphs),
+`qoblib` (reported optimal by QOBLIB) and the exact-solver submissions (CP-SAT, KaMIS branch-and-reduce)
+that reach the same bound. An optimum confirmed by several independent sources is more trustworthy
+than one resting on a single solver. When a submission finds a larger set, the best-known value moves to it and
 every other submission's gap on that instance grows. Running times are reported by the submitter.
 
 The Max-Cut track goes one step further and keeps literature values in a separate column, so that
@@ -80,14 +84,19 @@ python problems/mis/scripts/run_baselines.py arw_ils --time 10 --jobs 4
 | `arw_ils` | iterated local search with (1,2)-swaps (Andrade, Resende & Werneck 2012), ~250 lines of C++ | a strong, simple heuristic: the first bar a quantum claim should clear |
 | `cpsat` | Google OR-Tools CP-SAT on the edge formulation | a widely used free exact solver; also certifies optima |
 
-The baselines are deliberately simple. Stronger classical solvers (KaMIS, NuMVC, ReduMIS,
-exact clique solvers) are welcome as ordinary submissions.
+The baselines are deliberately simple. The classical **reference** is KaMIS (Karlsruhe Maximum
+Independent Sets): its heuristics ReduMIS and OnlineMIS and its exact branch-and-reduce solver run on
+every instance as three submissions, and the exact solver adds proven optima. The KaMIS source code is
+copied in the repository at a fixed commit, so every number can be reproduced: see
+[`kamis/README.md`](kamis/README.md). Other strong classical solvers (NuMVC, exact clique solvers, ...)
+are welcome as ordinary submissions.
 
 ## Layout
 
 ```
 instances/      graphs (*.gph.gz), index.csv (sizes, best known, hashes), SOURCES.md
 baselines/      greedy.py, arw_ils.cpp, cpsat.py
+kamis/          build.sh and run_kamis.py: the KaMIS reference runs (source code in third_party/KaMIS)
 scripts/        import_sources.py (rebuild instances), run_baselines.py
 submissions/    one folder per submitted method
 LEADERBOARD.md  generated, do not edit
