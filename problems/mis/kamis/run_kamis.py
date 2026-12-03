@@ -48,7 +48,7 @@ from qvsc.mis.graph import read_dimacs, write_metis, write_solution  # noqa: E40
 from qvsc.mis.registry import instance_path, load_index  # noqa: E402
 
 KAMIS_COMMIT = "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
-FIELDS = ["instance", "reported_size", "time_to_best_s", "total_time_s", "seed", "upper_bound", "status", "config"]
+FIELDS = ["instance", "reported_size", "time_to_best_s", "total_time_s", "seed", "upper_bound", "status", "config", "cpu"]
 
 META = {
     "redumis": dict(
@@ -182,22 +182,24 @@ def merge(parts: list[Path], into: Path) -> None:
     """Merge folders written by this script (shards, or the two branch_reduce configurations) into one
     submission folder. When an instance was run more than once, keep the best run (see _rank)."""
     idx = load_index()
-    tomls, cpus, best = set(), [], {}
+    tomls, cpus, best = set(), set(), {}
     for p in parts:
         text = (p / "submission.toml").read_text(encoding="utf-8")
         hw = re.search(r'^hardware = "(.*)"$', text, re.M).group(1)
-        cpus += [c for c in [hw.split(",")[0]] if c not in cpus]   # shards may run on different CPUs
+        cpu, rest = hw.split(",", 1) if "," in hw else (hw, "")
         tomls.add(re.sub(r'^hardware = ".*"$', "hardware = {}", text, flags=re.M))
         for r in csv.DictReader(open(p / "results.csv", encoding="utf-8")):
             r["_dir"] = p
+            r["cpu"] = r.get("cpu") or cpu   # shards may run on different machines: keep the CPU per instance
             if r["instance"] not in best or _rank(r) < _rank(best[r["instance"]]):
                 best[r["instance"]] = r
     if len(tomls) != 1:
         raise SystemExit(f"the folders disagree on submission.toml ({len(tomls)} versions): not merging")
+    cpus = sorted({r["cpu"] for r in best.values()})
+    where = cpus[0] if len(cpus) == 1 else f"{len(cpus)} CPU models, see column cpu of results.csv"
     (into / "solutions").mkdir(parents=True, exist_ok=True)
-    rest = hw.split(",", 1)[1] if "," in hw else ""
-    hardware = f'hardware = "{" or ".join(cpus)},{rest}"'
-    (into / "submission.toml").write_text(tomls.pop().replace("hardware = {}", hardware), encoding="utf-8")
+    (into / "submission.toml").write_text(tomls.pop().replace("hardware = {}", f'hardware = "{where},{rest}"'),
+                                          encoding="utf-8")
     for name, r in best.items():
         sol = r["_dir"] / "solutions" / f"{name}.sol"
         if r.get("reported_size") and sol.exists():
@@ -256,6 +258,8 @@ def main(argv=None) -> int:
 
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         rows = list(ex.map(job, names))
+    for r in rows:
+        r["cpu"] = cpu_name()
     write_results(out, rows, sorted(idx, key=str.lower))
     hardware = f"{cpu_name()}, 1 thread per instance, {a.jobs} instances in parallel on {os.cpu_count()} logical CPUs"
     write_toml(out, a.algo, a.time, a.date, hardware)

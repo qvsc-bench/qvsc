@@ -87,7 +87,9 @@ class MergeTest(unittest.TestCase):
                 (f / "solutions" / "karate.sol").write_text(name)
             mod.merge([d / "n", d / "dn"], d / "out")
             self.assertEqual((d / "out/solutions/karate.sol").read_text(), "dn")
-            self.assertIn('hardware = "CPU n or CPU dn, 1 thread"', (d / "out/submission.toml").read_text())
+            self.assertIn('hardware = "CPU dn, 1 thread"', (d / "out/submission.toml").read_text())
+            res = list(csv.DictReader(open(d / "out/results.csv")))
+            self.assertEqual(res[0]["cpu"], "CPU dn")
 
 
 if __name__ == "__main__":
