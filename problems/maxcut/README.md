@@ -54,41 +54,44 @@ solution file reaches a higher value.
 
 ### The columns
 
-For each submission and track:
+Each track shows the main table that every problem of QvsC shares (columns, definitions and examples:
+[METRICS.md](../../METRICS.md)). For Max-Cut:
 
-| Column | Meaning |
+| Column | Meaning for Max-Cut |
 |:--|:--|
-| **Hits** | number of instances where the submitted cut is at least the target |
+| **At target** | instances where the submitted cut is at least the target / instances in the track |
 | **Attempted** | instances with a solution file in the submission / instances in the track |
-| **Mean ratio** | average of cut / target over the attempted instances (see below) |
-| **Time to target** | median *time-to-target* over the hits: the wall-clock time at which the run first reached the target |
-| **Time limit** | the budget per instance declared by the submitter |
+| **Mean gap** | average of (target − cut) / target over the attempted instances (see below) |
+| **Median time to target** | median *time-to-target* over the instances at target: the wall-clock time at which the run first reached the target |
+| **Budget** | the time limit per instance declared by the submitter |
 
-Rows are sorted by hits, then mean ratio, then number of attempted instances.
+Rows are sorted by instances at target, then mean gap, then time. There is no Max-Cut-specific table:
+the usual cut / target ratio is contained in the gap.
 
-### How to read the mean ratio
+### How to read the mean gap
 
-For each attempted instance we divide the verified cut by the instance's target, then average.
-Example: the target of G39 is 2,408. A run that finds a cut of 2,390 scores 2390 / 2408 = 99.25% on
-G39. A mean ratio of 99.76% means that the method's cuts are, on average, 0.24% below the best
-values known.
+For each attempted instance we take the distance of the verified cut from the instance's target,
+divided by the target, then average. Example: the target of G39 is 2,408. A run that finds a cut of
+2,390 has a gap of (2408 − 2390) / 2408 = 0.75% on G39. Papers on Max-Cut often quote the ratio
+cut / target instead (99.25% here): the mean gap is exactly 100% minus the mean ratio. A mean gap of
+0.24% means that the method's cuts are, on average, 0.24% below the best values known.
 
 Three caveats:
 
 1. **It is relative to the target, not to the true optimum.** Where the optimum is not known,
-   100% means "as good as the best value known", not "optimal". The target is certainly the optimum
+   0% means "as good as the best value known", not "optimal". The target is certainly the optimum
    only for planted instances, for instances with status `optimal`, and (on the authors' word) for
    the Biq Mac optimal values.
-2. **It compresses differences.** On Max-Cut even trivial methods cut most of the weight (the
-   greedy baseline averages about 89%), so the gap between 99.2% and 99.8% is large in practice.
-   Read the mean ratio together with hits.
+2. **It looks small.** On Max-Cut even trivial methods cut most of the weight (the greedy baseline
+   has a mean gap of about 11%), so the difference between 0.8% and 0.2% is large in practice.
+   Read the mean gap together with the instances at target.
 3. **It moves with the target.** When a submission raises a best-known value, the target goes up
-   and every other submission's ratio on that instance goes down. This is intended: the leaderboard
+   and every other submission's gap on that instance grows. This is intended: the leaderboard
    always measures the distance from the best value known.
 
-This is not the approximation ratio of approximation-algorithm theory (cut / optimum, guaranteed in
-the worst case, e.g. 0.878 for Goemans–Williamson): it is an empirical average over a fixed set of
-instances.
+The ratio cut / target is not the approximation ratio of approximation-algorithm theory (cut / optimum,
+guaranteed in the worst case, e.g. 0.878 for Goemans–Williamson): it is an empirical average over a
+fixed set of instances.
 
 ### How to read the time to target
 

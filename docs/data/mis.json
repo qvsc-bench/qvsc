@@ -27,10 +27,16 @@
     "authors": "QvsC maintainers",
     "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
+    "budget": "600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 133,
+    "with_target": 143,
     "attempted": 143,
     "total": 143,
-    "hits": 133,
-    "gap": 0.2642031157968626
+    "gap": 0.2642031157968626,
+    "tts": 10.293,
+    "tts_n": 133
    },
    {
     "id": "2026-11-25_arw_ils_qvsc-baselines",
@@ -39,10 +45,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 10,
+    "budget": "10 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 132,
+    "with_target": 143,
     "attempted": 143,
     "total": 143,
-    "hits": 132,
-    "gap": 0.3177876425811758
+    "gap": 0.3177876425811758,
+    "tts": 0.0,
+    "tts_n": 132
    },
    {
     "id": "2026-12-03_kamis-online-mis_qvsc-baselines",
@@ -51,10 +63,16 @@
     "authors": "QvsC maintainers",
     "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
+    "budget": "600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 128,
+    "with_target": 143,
     "attempted": 143,
     "total": 143,
-    "hits": 128,
-    "gap": 0.6220325708642169
+    "gap": 0.6220325708642169,
+    "tts": 0.0,
+    "tts_n": 128
    },
    {
     "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
@@ -63,10 +81,16 @@
     "authors": "QvsC maintainers",
     "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 125,
+    "with_target": 143,
     "attempted": 143,
     "total": 143,
-    "hits": 125,
-    "gap": 0.8469321540425357
+    "gap": 0.8469321540425357,
+    "tts": 0.010499999999999999,
+    "tts_n": 98
    },
    {
     "id": "2026-11-25_cpsat_qvsc-baselines",
@@ -75,10 +99,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit": 30,
+    "budget": "30 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 122,
+    "with_target": 143,
     "attempted": 138,
     "total": 143,
-    "hits": 122,
-    "gap": 0.8363241314991393
+    "gap": 0.8363241314991393,
+    "tts": null,
+    "tts_n": 0
    },
    {
     "id": "2026-11-25_greedy_qvsc-baselines",
@@ -87,10 +117,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
+    "budget": "none (runs to completion)",
+    "source": "verified",
+    "verified": true,
+    "hits": 87,
+    "with_target": 143,
     "attempted": 143,
     "total": 143,
-    "hits": 87,
-    "gap": 3.8446980066580663
+    "gap": 3.8446980066580663,
+    "tts": 0.0005,
+    "tts_n": 87
    }
   ],
   "quantum-scale": [
@@ -101,22 +137,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 10,
+    "budget": "10 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 78,
+    "with_target": 78,
     "attempted": 78,
     "total": 78,
-    "hits": 78,
-    "gap": 0.0
-   },
-   {
-    "id": "2026-11-25_cpsat_qvsc-baselines",
-    "method": "OR-Tools CP-SAT (edge formulation)",
-    "paradigm": "classical",
-    "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
-    "time_limit": 30,
-    "attempted": 78,
-    "total": 78,
-    "hits": 78,
-    "gap": 0.0
+    "gap": 0.0,
+    "tts": 0.0,
+    "tts_n": 78
    },
    {
     "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
@@ -125,10 +155,16 @@
     "authors": "QvsC maintainers",
     "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 78,
+    "with_target": 78,
     "attempted": 78,
     "total": 78,
-    "hits": 78,
-    "gap": 0.0
+    "gap": 0.0,
+    "tts": 0.005,
+    "tts_n": 78
    },
    {
     "id": "2026-12-03_kamis-redumis_qvsc-baselines",
@@ -137,10 +173,34 @@
     "authors": "QvsC maintainers",
     "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
+    "budget": "600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 78,
+    "with_target": 78,
     "attempted": 78,
     "total": 78,
+    "gap": 0.0,
+    "tts": 0.0785,
+    "tts_n": 78
+   },
+   {
+    "id": "2026-11-25_cpsat_qvsc-baselines",
+    "method": "OR-Tools CP-SAT (edge formulation)",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
+    "time_limit": 30,
+    "budget": "30 s",
+    "source": "verified",
+    "verified": true,
     "hits": 78,
-    "gap": 0.0
+    "with_target": 78,
+    "attempted": 78,
+    "total": 78,
+    "gap": 0.0,
+    "tts": null,
+    "tts_n": 0
    },
    {
     "id": "2026-12-03_kamis-online-mis_qvsc-baselines",
@@ -149,10 +209,16 @@
     "authors": "QvsC maintainers",
     "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
+    "budget": "600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 76,
+    "with_target": 78,
     "attempted": 78,
     "total": 78,
-    "hits": 76,
-    "gap": 0.1201923076923077
+    "gap": 0.1201923076923077,
+    "tts": 0.0,
+    "tts_n": 76
    },
    {
     "id": "2026-11-25_greedy_qvsc-baselines",
@@ -161,10 +227,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
+    "budget": "none (runs to completion)",
+    "source": "verified",
+    "verified": true,
+    "hits": 59,
+    "with_target": 78,
     "attempted": 78,
     "total": 78,
-    "hits": 59,
-    "gap": 2.168748853567518
+    "gap": 2.168748853567518,
+    "tts": 0.0002,
+    "tts_n": 59
    }
   ],
   "review-qbench": [
@@ -175,22 +247,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 10,
+    "budget": "10 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 61,
+    "with_target": 61,
     "attempted": 61,
     "total": 61,
-    "hits": 61,
-    "gap": 0.0
-   },
-   {
-    "id": "2026-11-25_cpsat_qvsc-baselines",
-    "method": "OR-Tools CP-SAT (edge formulation)",
-    "paradigm": "classical",
-    "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
-    "time_limit": 30,
-    "attempted": 61,
-    "total": 61,
-    "hits": 61,
-    "gap": 0.0
+    "gap": 0.0,
+    "tts": 0.0,
+    "tts_n": 61
    },
    {
     "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
@@ -199,10 +265,16 @@
     "authors": "QvsC maintainers",
     "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 61,
+    "with_target": 61,
     "attempted": 61,
     "total": 61,
-    "hits": 61,
-    "gap": 0.0
+    "gap": 0.0,
+    "tts": 0.006,
+    "tts_n": 61
    },
    {
     "id": "2026-12-03_kamis-redumis_qvsc-baselines",
@@ -211,10 +283,34 @@
     "authors": "QvsC maintainers",
     "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
+    "budget": "600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 61,
+    "with_target": 61,
     "attempted": 61,
     "total": 61,
+    "gap": 0.0,
+    "tts": 0.069,
+    "tts_n": 61
+   },
+   {
+    "id": "2026-11-25_cpsat_qvsc-baselines",
+    "method": "OR-Tools CP-SAT (edge formulation)",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
+    "time_limit": 30,
+    "budget": "30 s",
+    "source": "verified",
+    "verified": true,
     "hits": 61,
-    "gap": 0.0
+    "with_target": 61,
+    "attempted": 61,
+    "total": 61,
+    "gap": 0.0,
+    "tts": null,
+    "tts_n": 0
    },
    {
     "id": "2026-12-03_kamis-online-mis_qvsc-baselines",
@@ -223,10 +319,16 @@
     "authors": "QvsC maintainers",
     "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
+    "budget": "600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 60,
+    "with_target": 61,
     "attempted": 61,
     "total": 61,
-    "hits": 60,
-    "gap": 0.05122950819672131
+    "gap": 0.05122950819672131,
+    "tts": 0.0,
+    "tts_n": 60
    },
    {
     "id": "2026-11-25_greedy_qvsc-baselines",
@@ -235,10 +337,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
+    "budget": "none (runs to completion)",
+    "source": "verified",
+    "verified": true,
+    "hits": 47,
+    "with_target": 61,
     "attempted": 61,
     "total": 61,
-    "hits": 47,
-    "gap": 1.8980337317555724
+    "gap": 1.8980337317555724,
+    "tts": 0.0002,
+    "tts_n": 47
    }
   ],
   "review-evil": [
@@ -249,10 +357,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 10,
+    "budget": "10 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 40,
+    "with_target": 40,
     "attempted": 40,
     "total": 40,
-    "hits": 40,
-    "gap": 0.0
+    "gap": 0.0,
+    "tts": 0.0,
+    "tts_n": 40
    },
    {
     "id": "2026-12-03_kamis-online-mis_qvsc-baselines",
@@ -261,10 +375,16 @@
     "authors": "QvsC maintainers",
     "hardware": "4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
+    "budget": "600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 40,
+    "with_target": 40,
     "attempted": 40,
     "total": 40,
-    "hits": 40,
-    "gap": 0.0
+    "gap": 0.0,
+    "tts": 0.0055,
+    "tts_n": 40
    },
    {
     "id": "2026-12-03_kamis-redumis_qvsc-baselines",
@@ -273,10 +393,16 @@
     "authors": "QvsC maintainers",
     "hardware": "6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
+    "budget": "600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 40,
+    "with_target": 40,
     "attempted": 40,
     "total": 40,
-    "hits": 40,
-    "gap": 0.0
+    "gap": 0.0,
+    "tts": 14.563500000000001,
+    "tts_n": 40
    },
    {
     "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
@@ -285,10 +411,16 @@
     "authors": "QvsC maintainers",
     "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 38,
+    "with_target": 40,
     "attempted": 40,
     "total": 40,
-    "hits": 38,
-    "gap": 0.12916666666666665
+    "gap": 0.12916666666666665,
+    "tts": 12.014,
+    "tts_n": 13
    },
    {
     "id": "2026-11-25_cpsat_qvsc-baselines",
@@ -297,10 +429,16 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit": 30,
+    "budget": "30 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 38,
+    "with_target": 40,
     "attempted": 40,
     "total": 40,
-    "hits": 38,
-    "gap": 0.22083333333333335
+    "gap": 0.22083333333333335,
+    "tts": null,
+    "tts_n": 0
    },
    {
     "id": "2026-11-25_greedy_qvsc-baselines",
@@ -309,10 +447,94 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
+    "budget": "none (runs to completion)",
+    "source": "verified",
+    "verified": true,
+    "hits": 25,
+    "with_target": 40,
     "attempted": 40,
     "total": 40,
-    "hits": 25,
-    "gap": 1.2727182539682542
+    "gap": 1.2727182539682542,
+    "tts": 0.0013,
+    "tts_n": 25
+   }
+  ]
+ },
+ "specific": {
+  "all": [
+   {
+    "title": "Targets of this track",
+    "head": [
+     "Target",
+     "Instances"
+    ],
+    "rows": [
+     [
+      "proven optimum (best known = proven upper bound)",
+      133
+     ],
+     [
+      "best known, optimality open",
+      10
+     ]
+    ]
+   }
+  ],
+  "quantum-scale": [
+   {
+    "title": "Targets of this track",
+    "head": [
+     "Target",
+     "Instances"
+    ],
+    "rows": [
+     [
+      "proven optimum (best known = proven upper bound)",
+      78
+     ],
+     [
+      "best known, optimality open",
+      0
+     ]
+    ]
+   }
+  ],
+  "review-qbench": [
+   {
+    "title": "Targets of this track",
+    "head": [
+     "Target",
+     "Instances"
+    ],
+    "rows": [
+     [
+      "proven optimum (best known = proven upper bound)",
+      61
+     ],
+     [
+      "best known, optimality open",
+      0
+     ]
+    ]
+   }
+  ],
+  "review-evil": [
+   {
+    "title": "Targets of this track",
+    "head": [
+     "Target",
+     "Instances"
+    ],
+    "rows": [
+     [
+      "proven optimum (best known = proven upper bound)",
+      40
+     ],
+     [
+      "best known, optimality open",
+      0
+     ]
+    ]
    }
   ]
  },

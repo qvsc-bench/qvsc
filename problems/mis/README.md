@@ -34,17 +34,22 @@ Each instance has a **best-known** value (`best_known` in `instances/index.csv`)
 of three places, recorded in the `record_source` column: the value reported by QOBLIB for its
 instances (`qoblib:...`), the clique number known by construction for the EVIL graphs
 (`construction ...`), or a submission to QvsC whose solution file CI has verified (the submission's
-folder name). For each submission and track the leaderboard shows:
+folder name). The best-known value is the **target** of the instance.
 
-| Column | Meaning |
+Each track opens with the main table that every problem of QvsC shares (columns, definitions and
+examples: [METRICS.md](../../METRICS.md)). For MIS:
+
+| Column | Meaning for MIS |
 |:--|:--|
-| **Hits** | instances where the submitted set is as large as the best-known value |
+| **At target** | instances where the submitted set is as large as the best-known value / instances in the track |
 | **Attempted** | instances with a solution file in the submission / instances in the track |
 | **Mean gap** | average of (best known − size) / best known over the attempted instances; 0% means best-known everywhere |
-| **Time limit** | the budget per instance declared by the submitter |
+| **Median time to target** | median of `time_to_best_s` (results.csv) over the instances at target |
+| **Budget** | the time limit per instance declared by the submitter |
 
-Rows are sorted by hits, then mean gap. Example: if the best known on an instance is 50 and a
-submission finds 49, its gap there is 2%.
+Rows are sorted by instances at target, then mean gap, then time. Example: if the best known on an
+instance is 50 and a submission finds 49, its gap there is 2%. Below the main table, specific to MIS:
+how many targets of the track are proven optima (and, at the end, the sources of the proofs).
 
 The best-known value is not always the optimum. An instance is `optimal` when the best-known value
 matches a proven upper bound (from an exact solver, or known by construction as for the EVIL graphs),
