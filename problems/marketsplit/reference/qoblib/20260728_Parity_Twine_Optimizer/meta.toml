@@ -1,0 +1,11 @@
+# Imported from QOBLIB by problems/marketsplit/scripts/import_qoblib.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 01-marketsplit/submissions/20260728_Parity_Twine_Optimizer
+[submission]
+method = "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)"
+paradigm = "quantum"
+authors = ["ParityQC Team"]
+hardware = "ibm_boston (IBM QPU, 100,000 shots) + Apple M3"
+budget = "5 runs; QPU time ≈ 30 s per instance"
+reference = "QOBLIB submission 2026-07-28"
+time_field = "Time to Solution"
+source = "published solutions, rechecked"

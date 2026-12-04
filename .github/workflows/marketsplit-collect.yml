@@ -1,0 +1,41 @@
+name: Market Split collect results
+# Takes the per-shard artifacts of a finished "Market Split baseline campaign" run, merges them into
+# submission folders with problems/marketsplit/scripts/merge_runs.py, validates them and commits them to
+# the branch `marketsplit-results`, so that they can be reviewed and merged like any other submission.
+# Triggered by a push to `marketsplit-collect` (set RUN_ID first).
+on:
+  push:
+    branches: [marketsplit-collect]
+permissions:
+  contents: write
+  actions: read
+env:
+  RUN_ID: "0"
+  RUN_DATE: "2026-12-04"
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: marketsplit-*
+          path: runs
+          merge-multiple: true
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ github.token }}
+      - name: Merge the shards into submission folders
+        run: python problems/marketsplit/scripts/merge_runs.py runs --date $RUN_DATE --team qvsc-baselines --time 3600
+      - name: Validate and rebuild the Market Split leaderboard
+        run: python -m qvsc.marketsplit.leaderboard
+      - name: Commit to marketsplit-results
+        run: |
+          git config user.name "qvsc-bot"
+          git config user.email "qvsc-bot@users.noreply.github.com"
+          git checkout -b marketsplit-results
+          git add problems/marketsplit/submissions problems/marketsplit/LEADERBOARD.md docs/data/marketsplit.json
+          git commit -m "Market Split: baseline submissions from workflow run $RUN_ID"
+          git push -f origin marketsplit-results

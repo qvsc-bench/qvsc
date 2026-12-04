@@ -1,0 +1,12 @@
+# Imported from QOBLIB by problems/marketsplit/scripts/import_qoblib.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 01-marketsplit/submissions/20250715_Lattice_Wassermann
+[submission]
+method = "solvediophant (BKZ-40 + enumeration)"
+paradigm = "classical"
+authors = ["A. Wassermann (Univ. Bayreuth)"]
+hardware = "Intel Xeon E-2288G, 1 core"
+budget = "until solved (QOBLIB)"
+reference = "arXiv:2508.08702; QOBLIB submission 2025-07-15"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+note = "Time = 'Total Runtime' of the QOBLIB summary files (no separate time to the first solution is given); for the instances where the solver enumerated all solutions it includes that enumeration."

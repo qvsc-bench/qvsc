@@ -13,6 +13,7 @@ tags:
   - max-cut
   - k-sat
   - labs
+  - market-split
   - qaoa
   - quantum-annealing
   - qubo
@@ -36,6 +37,10 @@ configs:
     data_files:
       - split: test
         path: labs/instances/index.csv
+  - config_name: marketsplit
+    data_files:
+      - split: test
+        path: marketsplit/instances/index.csv
   - config_name: mis-results
     data_files:
       - split: test
@@ -52,6 +57,10 @@ configs:
     data_files:
       - split: test
         path: labs/results.csv
+  - config_name: marketsplit-results
+    data_files:
+      - split: test
+        path: marketsplit/results.csv
 ---
 
 # QvsC: Quantum vs Classical Optimization Benchmark
@@ -74,6 +83,7 @@ DOI of the first release (v0.1.0), to cite QvsC: [10.5281/zenodo.24590733](https
 | Max-Cut (`maxcut`) | $maxcut_instances | yes: every graph | $maxcut_submissions ($maxcut_results) |
 | K-SAT (`ksat`) | $ksat_instances | **no**: index and reference results only (see below) | $ksat_submissions ($ksat_results) |
 | LABS (`labs`) | $labs_instances | none needed: an instance is a sequence length N | $labs_submissions ($labs_results) |
+| Market Split (`marketsplit`) | $marketsplit_instances | yes: every A, b (QOBLIB and hidden) | $marketsplit_submissions ($marketsplit_results) |
 
 The dataset viewer shows one table per problem (the instance index) and one per problem with the
 results of every submission (`*-results`). The files themselves are organised as on GitHub, without
@@ -93,6 +103,10 @@ ksat/submissions/ ...              ksat/results.csv
 labs/instances/index.csv           one row per length N (+ references.csv: a sequence for each reference energy)
 labs/reference/                    the published tables the reference sequences were read from
 labs/submissions/ ...              labs/results.csv
+marketsplit/instances/index.csv    one row per instance (+ hidden.csv: SHA-256 of each hidden planted solution)
+marketsplit/instances/<family>/<name>.dat.gz
+marketsplit/reference/qoblib/      QOBLIB submissions: meta.toml, results.csv.gz (with the published solutions)
+marketsplit/submissions/ ...       marketsplit/results.csv
 leaderboard/<problem>.json         the data behind the web leaderboard
 ```
 
@@ -108,6 +122,8 @@ licence and the meaning of every column of the index. Please read it before usin
   `uf20-91` formulas are on the [SATLIB site](https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html).
   `python -m qvsc.ksat.fetch` (from the GitHub repository) downloads them from these sources and
   checks each formula against the `cnf_sha256` column.
+* **The planted solutions of the 72 hidden Market Split instances**, for the same reason: only their
+  SHA-256 is published, in `marketsplit/instances/hidden.csv`.
 * **The planted Max-Cut solutions and the secret they are generated from.** The 28 planted graphs are
   here, with their optimum value. The hidden optimal cut of each one is not published: `planted.csv`
   holds only its SHA-256, so that it can be revealed later and checked against a value fixed in

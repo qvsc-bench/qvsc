@@ -1,0 +1,336 @@
+"""Validate every Market Split submission and build the static leaderboard.
+
+    python -m qvsc.marketsplit.leaderboard --check   # CI on pull requests: validate only
+    python -m qvsc.marketsplit.leaderboard           # also write LEADERBOARD.md + docs/data/marketsplit.json
+
+Two kinds of rows:
+
+* **QvsC submissions**: problems/marketsplit/submissions/<YYYY-MM-DD>_<method>_<team>/ with
+  submission.toml, solutions/<instance>.sol (the best x found) and, optionally, results.csv with
+  instance,time_to_target_s,total_time_s (self-reported; time_to_target_s empty if not reached). An
+  instance listed in results.csv without a solution file counts as attempted and not at target, with
+  unknown gap (exact solvers give no x when they do not finish); the row then has no mean gap.
+* **QOBLIB submissions**: imported by problems/marketsplit/scripts/import_qoblib.py into
+  problems/marketsplit/reference/qoblib/. Where QOBLIB has the solutions, QvsC recomputes every
+  residual ("published solutions, rechecked"); where it has none, the rows are "reported (QOBLIB)".
+
+Target: a solution with A x = b (every instance is feasible). Main table: see qvsc/table.py, with
+gap of an instance = sum_i |b_i - (Ax)_i| / sum_i b_i (0 exactly at the target).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import json
+import statistics
+import sys
+import tomllib
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+from .. import table
+from .instance import Instance, read_instance, read_solution
+from .registry import (INDEX, PROBLEM_DIR, REFERENCE_DIR, ROOT, TRACKS, instance_path, load_hidden,
+                       load_index)
+from .verify import Verdict, verify
+
+REQUIRED = ["method", "authors", "paradigm", "date", "hardware", "time_limit_s"]
+PARADIGMS = {"classical", "quantum", "hybrid"}
+BANDS = [(3, 7), (8, 11), (12, 15)]
+
+
+@dataclass
+class Entry:
+    id: str
+    meta: dict
+    source: str = "verified"
+    verdicts: dict[str, Verdict] = field(default_factory=dict)   # recomputed from a solution
+    reported: dict[str, bool] = field(default_factory=dict)     # reported solved, no solution
+    tts: dict[str, float] = field(default_factory=dict)         # time to target (s), self-reported
+    runs: dict[str, tuple[int, int]] = field(default_factory=dict)  # (runs at target, runs), reported
+    qpu: dict[str, float] = field(default_factory=dict)
+    errors: list[str] = field(default_factory=list)
+
+    def attempted(self) -> set[str]:
+        return set(self.verdicts) | set(self.reported)
+
+    def at_target(self, name: str) -> bool:
+        v = self.verdicts.get(name)
+        return v.feasible if v is not None else self.reported.get(name, False)
+
+
+@lru_cache(maxsize=None)
+def instance(name: str) -> Instance:
+    return read_instance(instance_path(name))
+
+
+def _float(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------- QOBLIB submissions
+
+def load_qoblib(idx: dict) -> list[Entry]:
+    out = []
+    for d in sorted((REFERENCE_DIR / "qoblib").glob("*/")):
+        meta = tomllib.loads((d / "meta.toml").read_text(encoding="utf-8"))["submission"]
+        meta = {**meta, "time_limit_s": meta.get("budget", "")}
+        e = Entry(f"qoblib:{d.name}", meta, source=meta["source"])
+        with gzip.open(d / "results.csv.gz", "rt", encoding="ascii") as fh:
+            for r in csv.DictReader(fh):
+                name = r["instance"]
+                if name not in idx:
+                    e.errors.append(f"unknown instance {name}")
+                    continue
+                if r["solution"]:
+                    x = [int(c) for c in r["solution"]]
+                    v = verify(instance(name), x)
+                    if not v.valid:
+                        e.errors.append(f"{name}: " + "; ".join(v.errors))
+                        continue
+                    e.verdicts[name] = v
+                else:
+                    e.reported[name] = (_float(r["successful_runs"]) or 0) > 0
+                runs, succ = _float(r["runs"]), _float(r["successful_runs"])
+                if runs:
+                    e.runs[name] = (int(succ or 0), int(runs))
+                t, q = _float(r["time_s"]), _float(r["qpu_s"])
+                if t is not None and e.at_target(name):
+                    e.tts[name] = t
+                if q is not None:
+                    e.qpu[name] = q
+        out.append(e)
+    return out
+
+
+# ---------------------------------------------------------------- QvsC submissions
+
+def load_submission(folder: Path, idx: dict) -> Entry:
+    e = Entry(folder.name, {})
+    p = folder / "submission.toml"
+    if not p.exists():
+        e.errors.append("missing submission.toml")
+        return e
+    try:
+        e.meta = tomllib.loads(p.read_text(encoding="utf-8")).get("submission", {})
+    except tomllib.TOMLDecodeError as err:
+        e.errors.append(f"submission.toml: {err}")
+        return e
+    for k in REQUIRED:
+        if k not in e.meta:
+            e.errors.append(f"submission.toml: missing field '{k}'")
+    if e.meta.get("paradigm") not in PARADIGMS:
+        e.errors.append(f"submission.toml: paradigm must be one of {sorted(PARADIGMS)}")
+    sols = sorted((folder / "solutions").glob("*.sol"))
+    if not sols:
+        e.errors.append("no solutions/*.sol files")
+    for s in sols:
+        name = s.stem
+        if name not in idx:
+            e.errors.append(f"{s.name}: unknown instance '{name}'")
+            continue
+        inst = instance(name)
+        try:
+            v = verify(inst, read_solution(s, inst.n))
+        except ValueError as err:
+            e.errors.append(f"{s.name}: {err}")
+            continue
+        if not v.valid:
+            e.errors.append(f"{s.name}: " + "; ".join(v.errors))
+            continue
+        e.verdicts[name] = v
+    res = folder / "results.csv"
+    if res.exists():
+        for r in csv.DictReader(open(res, encoding="utf-8")):
+            name = r.get("instance", "")
+            if name not in idx:
+                e.errors.append(f"results.csv: unknown instance '{name}'")
+                continue
+            if name not in e.verdicts:
+                e.reported[name] = False  # attempted, no x submitted (exact solver that did not finish)
+            t = _float(r.get("time_to_target_s"))
+            if t is not None:
+                if not e.at_target(name):
+                    e.errors.append(f"results.csv {name}: time_to_target_s given but solutions/{name}.sol "
+                                    "does not satisfy A x = b")
+                    continue
+                e.tts[name] = t
+    return e
+
+
+# ---------------------------------------------------------------- tables
+
+def summarize(entries: list[Entry], idx: dict, track: str) -> list[dict]:
+    names = [n for n, r in idx.items() if track in r["tracks"]]
+    rows = []
+    for e in entries:
+        att = [n for n in names if n in e.attempted()]
+        if not att:
+            continue
+        hit = [n for n in att if e.at_target(n)]
+        # gap: recomputed where there is a solution; 0 for a reported success; unknown for a reported
+        # failure without a solution (then the row has no mean gap)
+        gaps, unknown = [], False
+        for n in att:
+            if n in e.verdicts:
+                gaps.append(e.verdicts[n].l1 / sum(instance(n).b))
+            elif e.reported[n]:
+                gaps.append(0.0)
+            else:
+                unknown = True
+        misses = [e.verdicts[n] for n in att if n in e.verdicts and not e.verdicts[n].feasible]
+        bands = {}
+        for lo, hi in BANDS:
+            bn = [n for n in names if lo <= idx[n]["m"] <= hi]
+            if bn:
+                bands[f"{lo}-{hi}"] = (sum(1 for n in hit if lo <= idx[n]["m"] <= hi),
+                                       sum(1 for n in att if lo <= idx[n]["m"] <= hi), len(bn))
+        rs = [e.runs[n] for n in att if n in e.runs]
+        extra = dict(bands=bands,
+                     miss_l2=statistics.fmean(v.l2 for v in misses) if misses else None,
+                     miss_rows=statistics.fmean(v.violated for v in misses) if misses else None,
+                     runs_ok=sum(a for a, _ in rs), runs_all=sum(b for _, b in rs),
+                     qpu=statistics.median(e.qpu[n] for n in att if n in e.qpu) if any(n in e.qpu for n in att) else None,
+                     note=e.meta.get("note", ""), reference=e.meta.get("reference", ""),
+                     time_resolution=e.meta.get("time_resolution"))
+        rows.append(table.row(id=e.id, meta=e.meta, attempted=att, total=len(names), with_target=len(names),
+                              hit=hit, gaps=[] if unknown else gaps,
+                              times=[e.tts[n] for n in hit if n in e.tts], source=e.source,
+                              verified=e.source == "verified", **extra))
+    return table.rank(rows)
+
+
+def specific(entries, idx, track) -> list[dict]:
+    rows = summarize(entries, idx, track)
+    if not rows:
+        return []
+    bands = [b for b in (f"{lo}-{hi}" for lo, hi in BANDS) if any(b in r["bands"] for r in rows)]
+    head = ["Method"] + [f"At target, m = {b.replace('-', '–')}" for b in bands] + \
+        ["Misses: mean violated rows", "Misses: mean Σ r²", "Runs with A x = b", "Median QPU time (s)"]
+
+    def band(r, b):
+        if b not in r["bands"]:
+            return "–"
+        h, a, t = r["bands"][b]
+        return f"{h}/{t}" + (f" ({a} attempted)" if a != t else "")
+
+    return [{"title": "Specific to Market Split",
+             "note": "At target per range of m (instances at target / instances of the range). For the attempted "
+                     "instances not at target: mean number of violated rows and mean Σ_i r_i², with r = b − A x "
+                     "(the objective of the QUBO model of QOBLIB). Runs with A x = b: over all runs, as reported "
+                     "by the submitters (QOBLIB columns '# Successful Runs' / '# Runs'). QPU time: median over the "
+                     "attempted instances, as reported.",
+             "head": head,
+             "rows": [[r["method"]] + [band(r, b) for b in bands] +
+                      ["–" if r["miss_rows"] is None else f"{r['miss_rows']:.2f}",
+                       "–" if r["miss_l2"] is None else f"{r['miss_l2']:.1f}",
+                       f"{r['runs_ok']}/{r['runs_all']}" if r["runs_all"] else "–",
+                       "–" if r["qpu"] is None else f"{r['qpu']:.3g}"] for r in rows]}]
+
+
+def link(r) -> str:
+    if r["id"].startswith("qoblib:"):
+        sub = r["id"].split(":", 1)[1]
+        return (f"[QOBLIB {sub}](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/{sub})")
+    return f"[{r['id']}](submissions/{r['id']})"
+
+
+def write_markdown(entries, idx, path: Path):
+    L = ["# QvsC leaderboard: Market Split", "",
+         "> Auto-generated by `python -m qvsc.marketsplit.leaderboard` — do not edit by hand.",
+         "> **Target** = a binary x with A x = b (every instance is feasible: QOBLIB checked it, and the hidden",
+         "> instances are feasible by construction). Gap of an instance = Σ_i |b_i − (Ax)_i| / Σ_i b_i.",
+         ">", *table.LEGEND,
+         ">", "> How to read these numbers, and where each row comes from: [README.md](README.md).", ""]
+    for track, title in TRACKS:
+        rows = summarize(entries, idx, track)
+        if not rows:
+            continue
+        L += [f"## {title}", ""] + table.markdown(rows, link) + [""]
+        for spec in specific(entries, idx, track):
+            L += table.specific_markdown(spec) + [""]
+        notes = [f"* **{r['method']}**: {r['note']}" for r in rows if r.get("note")]
+        if notes:
+            L += ["Notes:", ""] + notes + [""]
+    L += ["## Per-instance results", "",
+          "✓ = A x = b; a number = Σ|b − A x| of the submitted x (lower is better); R = reported solved, no "
+          "solution published; ✗ = reported not solved, no solution published; empty = not attempted.", ""]
+    cols = [e for e in entries if e.attempted()]
+    L += ["| Instance | m | n | D | Track | " + " | ".join(e.meta.get("method", e.id) for e in cols) + " |",
+          "|:--|--:|--:|--:|:--|" + ":-:|" * len(cols)]
+    for name in sorted(idx, key=lambda n: (idx[n]["family"] != "qoblib", n)):
+        r = idx[name]
+        cells = []
+        for e in cols:
+            if name in e.verdicts:
+                v = e.verdicts[name]
+                cells.append("✓" if v.feasible else str(v.l1))
+            elif name in e.reported:
+                cells.append("R" if e.reported[name] else "✗")
+            else:
+                cells.append("")
+        L.append(f"| {name} | {r['m']} | {r['n']} | {r['D']} | {r['tracks'][-1]} | " + " | ".join(cells) + " |")
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def write_site(entries, idx, folder: Path):
+    folder.mkdir(parents=True, exist_ok=True)
+    data = {"problem": "marketsplit", "title": "Market Split",
+            "track_titles": dict(TRACKS),
+            "tracks": {t: summarize(entries, idx, t) for t, _ in TRACKS},
+            "specific": {t: specific(entries, idx, t) for t, _ in TRACKS},
+            "instances": idx}
+    (folder / "marketsplit.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
+
+
+def check_index(idx: dict) -> list[str]:
+    errs = []
+    hidden = load_hidden()
+    for name, r in idx.items():
+        p = instance_path(name, r["family"])
+        if not p.exists():
+            errs.append(f"missing instance file {p.relative_to(ROOT)}")
+            continue
+        inst = instance(name)
+        if (inst.m, inst.n) != (r["m"], r["n"]):
+            errs.append(f"{name}: index says {r['m']}x{r['n']}, file is {inst.m}x{inst.n}")
+        if r["family"] == "hidden" and name not in hidden:
+            errs.append(f"{name}: hidden instance without a row in hidden.csv")
+    return errs
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="validate only, write nothing")
+    a = ap.parse_args(argv)
+    idx = load_index(INDEX)
+    errs = check_index(idx)
+    for err in errs:
+        print("[INVALID]", err)
+    entries = load_qoblib(idx)
+    folders = sorted(f for f in (PROBLEM_DIR / "submissions").iterdir() if f.is_dir()) \
+        if (PROBLEM_DIR / "submissions").exists() else []
+    entries += [load_submission(f, idx) for f in folders]
+    for e in entries:
+        hits = sum(1 for n in e.attempted() if e.at_target(n))
+        print(f"[{'INVALID' if e.errors else 'ok'}] {e.id}: {len(e.attempted())} instances, {hits} with A x = b")
+        for err in e.errors:
+            print("    -", err)
+    if errs or any(e.errors for e in entries):
+        return 1
+    if a.check:
+        return 0
+    write_markdown(entries, idx, PROBLEM_DIR / "LEADERBOARD.md")
+    write_site(entries, idx, ROOT / "docs" / "data")
+    print("wrote problems/marketsplit/LEADERBOARD.md and docs/data/marketsplit.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

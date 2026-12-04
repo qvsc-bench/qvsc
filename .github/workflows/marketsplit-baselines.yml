@@ -1,0 +1,123 @@
+name: Market Split baseline campaign
+# Baseline runs for the Market Split track on GitHub-hosted runners (4 vCPU, 16 GB each), every
+# instance (156 QOBLIB + 72 hidden) with a wall-clock limit of 3600 s per instance. Triggered by a push to
+# the branch `marketsplit-runs` (or by hand). Each job runs one shard of the instances with one algorithm
+# (problems/marketsplit/scripts/run_baselines.py explains the protocol and the parallelism) and uploads its
+# outputs as an artifact; the workflow "Market Split collect results" merges them into submission folders.
+on:
+  push:
+    branches: [marketsplit-runs]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: sa-01, algo: sa, shard: "1/12" }
+          - { name: sa-02, algo: sa, shard: "2/12" }
+          - { name: sa-03, algo: sa, shard: "3/12" }
+          - { name: sa-04, algo: sa, shard: "4/12" }
+          - { name: sa-05, algo: sa, shard: "5/12" }
+          - { name: sa-06, algo: sa, shard: "6/12" }
+          - { name: sa-07, algo: sa, shard: "7/12" }
+          - { name: sa-08, algo: sa, shard: "8/12" }
+          - { name: sa-09, algo: sa, shard: "9/12" }
+          - { name: sa-10, algo: sa, shard: "10/12" }
+          - { name: sa-11, algo: sa, shard: "11/12" }
+          - { name: sa-12, algo: sa, shard: "12/12" }
+          - { name: cpsat-01, algo: cpsat, shard: "1/24" }
+          - { name: cpsat-02, algo: cpsat, shard: "2/24" }
+          - { name: cpsat-03, algo: cpsat, shard: "3/24" }
+          - { name: cpsat-04, algo: cpsat, shard: "4/24" }
+          - { name: cpsat-05, algo: cpsat, shard: "5/24" }
+          - { name: cpsat-06, algo: cpsat, shard: "6/24" }
+          - { name: cpsat-07, algo: cpsat, shard: "7/24" }
+          - { name: cpsat-08, algo: cpsat, shard: "8/24" }
+          - { name: cpsat-09, algo: cpsat, shard: "9/24" }
+          - { name: cpsat-10, algo: cpsat, shard: "10/24" }
+          - { name: cpsat-11, algo: cpsat, shard: "11/24" }
+          - { name: cpsat-12, algo: cpsat, shard: "12/24" }
+          - { name: cpsat-13, algo: cpsat, shard: "13/24" }
+          - { name: cpsat-14, algo: cpsat, shard: "14/24" }
+          - { name: cpsat-15, algo: cpsat, shard: "15/24" }
+          - { name: cpsat-16, algo: cpsat, shard: "16/24" }
+          - { name: cpsat-17, algo: cpsat, shard: "17/24" }
+          - { name: cpsat-18, algo: cpsat, shard: "18/24" }
+          - { name: cpsat-19, algo: cpsat, shard: "19/24" }
+          - { name: cpsat-20, algo: cpsat, shard: "20/24" }
+          - { name: cpsat-21, algo: cpsat, shard: "21/24" }
+          - { name: cpsat-22, algo: cpsat, shard: "22/24" }
+          - { name: cpsat-23, algo: cpsat, shard: "23/24" }
+          - { name: cpsat-24, algo: cpsat, shard: "24/24" }
+          - { name: sd2-01, algo: sd2, shard: "1/24" }
+          - { name: sd2-02, algo: sd2, shard: "2/24" }
+          - { name: sd2-03, algo: sd2, shard: "3/24" }
+          - { name: sd2-04, algo: sd2, shard: "4/24" }
+          - { name: sd2-05, algo: sd2, shard: "5/24" }
+          - { name: sd2-06, algo: sd2, shard: "6/24" }
+          - { name: sd2-07, algo: sd2, shard: "7/24" }
+          - { name: sd2-08, algo: sd2, shard: "8/24" }
+          - { name: sd2-09, algo: sd2, shard: "9/24" }
+          - { name: sd2-10, algo: sd2, shard: "10/24" }
+          - { name: sd2-11, algo: sd2, shard: "11/24" }
+          - { name: sd2-12, algo: sd2, shard: "12/24" }
+          - { name: sd2-13, algo: sd2, shard: "13/24" }
+          - { name: sd2-14, algo: sd2, shard: "14/24" }
+          - { name: sd2-15, algo: sd2, shard: "15/24" }
+          - { name: sd2-16, algo: sd2, shard: "16/24" }
+          - { name: sd2-17, algo: sd2, shard: "17/24" }
+          - { name: sd2-18, algo: sd2, shard: "18/24" }
+          - { name: sd2-19, algo: sd2, shard: "19/24" }
+          - { name: sd2-20, algo: sd2, shard: "20/24" }
+          - { name: sd2-21, algo: sd2, shard: "21/24" }
+          - { name: sd2-22, algo: sd2, shard: "22/24" }
+          - { name: sd2-23, algo: sd2, shard: "23/24" }
+          - { name: sd2-24, algo: sd2, shard: "24/24" }
+          - { name: ss-01, algo: ss, shard: "1/24" }
+          - { name: ss-02, algo: ss, shard: "2/24" }
+          - { name: ss-03, algo: ss, shard: "3/24" }
+          - { name: ss-04, algo: ss, shard: "4/24" }
+          - { name: ss-05, algo: ss, shard: "5/24" }
+          - { name: ss-06, algo: ss, shard: "6/24" }
+          - { name: ss-07, algo: ss, shard: "7/24" }
+          - { name: ss-08, algo: ss, shard: "8/24" }
+          - { name: ss-09, algo: ss, shard: "9/24" }
+          - { name: ss-10, algo: ss, shard: "10/24" }
+          - { name: ss-11, algo: ss, shard: "11/24" }
+          - { name: ss-12, algo: ss, shard: "12/24" }
+          - { name: ss-13, algo: ss, shard: "13/24" }
+          - { name: ss-14, algo: ss, shard: "14/24" }
+          - { name: ss-15, algo: ss, shard: "15/24" }
+          - { name: ss-16, algo: ss, shard: "16/24" }
+          - { name: ss-17, algo: ss, shard: "17/24" }
+          - { name: ss-18, algo: ss, shard: "18/24" }
+          - { name: ss-19, algo: ss, shard: "19/24" }
+          - { name: ss-20, algo: ss, shard: "20/24" }
+          - { name: ss-21, algo: ss, shard: "21/24" }
+          - { name: ss-22, algo: ss, shard: "22/24" }
+          - { name: ss-23, algo: ss, shard: "23/24" }
+          - { name: ss-24, algo: ss, shard: "24/24" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GMP and OR-Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libgmp-dev
+          pip install --quiet "ortools>=9.10"
+      - name: Build the baselines
+        run: problems/marketsplit/baselines/build.sh
+      - name: Run
+        run: python problems/marketsplit/scripts/run_baselines.py --algo ${{ matrix.algo }} --shard ${{ matrix.shard }} --time 3600 --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marketsplit-${{ matrix.name }}
+          path: runs/
