@@ -1,6 +1,6 @@
 # How QvsC presents results
 
-Every track of every problem (MIS, Max-Cut, K-SAT, LABS) opens with the **same main table**: same
+Every track of every problem (MIS, Max-Cut, K-SAT, LABS, Market Split) opens with the **same main table**: same
 columns, same definitions, same order. What makes sense for one problem only is shown **below** the
 main table, in a table titled "Specific to ...". The code is in [`qvsc/table.py`](qvsc/table.py) and is
 shared by the four leaderboards (`LEADERBOARD.md` of each problem, the web page, `docs/data/*.json`).
@@ -16,6 +16,7 @@ problem, and each problem's README explains it in detail:
 | Max-Cut | larger of the best cut verified in QvsC and the best value in the literature; for planted instances, the optimum known by construction | maximise |
 | K-SAT | proven optimum (unsatisfied clauses) if known; otherwise 0 unsatisfied clauses, on the instances known to be satisfiable | minimise |
 | LABS | best-known energy (proven optimal for N ≤ 66, and for skew-symmetric N ≤ 119) | minimise |
+| Market Split | A x = b exactly (every instance is feasible), i.e. residual Σ\|b − A x\| = 0 | minimise the residual |
 
 The target is the best value *known*, not always the proven optimum, and it moves when a submission
 finds a better solution. On K-SAT an instance that nobody has satisfied (and whose optimum is not
@@ -45,6 +46,7 @@ The gap of one instance is the distance between the value found and the target, 
 | MIS | (target − size) / target | target |
 | Max-Cut | (target − cut) / target | target |
 | LABS | (E − E_target) / E_target | target |
+| Market Split | Σ_i \|b_i − (Ax)_i\| / Σ_i b_i | Σ_i b_i (the target residual is 0, so it cannot be the scale) |
 | K-SAT | (unsatisfied clauses − target) / M | number of clauses M (the target is usually 0, so it cannot be the scale) |
 
 So the gap is never negative, it is 0 exactly at the target, and **lower is better** whether the
@@ -79,6 +81,7 @@ was submitted. Where the times come from:
 | Max-Cut | first point at or above the target in `trajectories/<instance>.traj`, else `time_to_best_s` |
 | K-SAT | run time to the first satisfying (or optimal) assignment, as reported |
 | LABS | median over the independent runs of `results.csv`, when at least half of them reached the target |
+| Market Split | time to the first x with A x = b, as reported (`results.csv`, or the QOBLIB summary files) |
 
 QvsC does not use a looser threshold such as "time to 99% of the target": on these instances it does
 not discriminate between methods (on Max-Cut simulated annealing reaches 99% of the target on 368 of
@@ -94,3 +97,4 @@ Shown below the main table of each track:
 | Max-Cut | none: the mean gap already contains the usual cut / target ratio |
 | K-SAT | the metrics of the RandCSPBench paper: score S (solved / known satisfiable among the attempted instances), residual energy (unsatisfied clauses / M on the instances *not* solved), score S by N; the shots of the QAOA hardware runs |
 | LABS | merit ratio F / F_best; scaling exponent b of the time to solution (fit TTS ∝ b^N) |
+| Market Split | instances at target per range of m; for the misses, violated rows and Σ r² (the QUBO objective); runs with A x = b out of all runs; QPU time |
