@@ -109,3 +109,19 @@ def write_solution(vertices, path: str | Path, header: list[str] = ()) -> None:
     vs = sorted(int(v) for v in vertices)
     lines = [f"# {h}" for h in header] + [str(v) for v in vs]
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_metis(g: Graph, path: str | Path) -> None:
+    """Write a graph in METIS format (the input format of KaMIS).
+
+    Header 'n m', then one line per vertex with its 1-based neighbours in increasing order,
+    as KaMIS requires (its graphchecker rejects unsorted adjacency lists)."""
+    adj: list[list[int]] = [[] for _ in range(g.n)]
+    for u, v in g.edges:
+        adj[u].append(v + 1)
+        adj[v].append(u + 1)
+    with open(path, "w", encoding="ascii") as fh:
+        fh.write(f"{g.n} {g.m}\n")
+        for nb in adj:
+            nb.sort()
+            fh.write(" ".join(map(str, nb)) + "\n")

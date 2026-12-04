@@ -1,0 +1,43 @@
+# QvsC reference run: KaMIS online_mis (commit 2e4b386) time_limit=600 seed=1 default
+# size = 40
+# status = time limit
+2
+5
+8
+19
+28
+35
+39
+44
+45
+49
+50
+52
+55
+65
+70
+75
+77
+79
+86
+88
+90
+95
+100
+103
+133
+139
+144
+145
+146
+156
+162
+173
+174
+175
+177
+178
+179
+185
+193
+199

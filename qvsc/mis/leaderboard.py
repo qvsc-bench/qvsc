@@ -100,15 +100,43 @@ def update_records(subs: list[Submission], idx: dict) -> list[str]:
         if s.meta.get("exact"):  # proven bounds from exact solvers (maintainer-reviewed)
             for name, t in s.times.items():
                 ub = t.get("upper_bound")
-                if name in idx and ub:
-                    r, ub = idx[name], int(ub)
-                    if r["upper_bound"] is None or ub < r["upper_bound"]:
-                        r["upper_bound"] = ub
-                        changes.append(f"{name}: upper bound {ub} ({s.id})")
-                    if r["best_known"] == r["upper_bound"] and r["status"] != "optimal":
-                        r["status"] = "optimal"
-                        changes.append(f"{name}: proven optimal ({s.id})")
+                if name not in idx or not ub:
+                    continue
+                r, ub = idx[name], int(ub)
+                if r["upper_bound"] is None or ub < r["upper_bound"]:
+                    r["upper_bound"], r["bound_source"] = ub, [s.id]
+                    changes.append(f"{name}: upper bound {ub} ({s.id})")
+                elif ub == r["upper_bound"] and s.id not in r["bound_source"]:
+                    r["bound_source"].append(s.id)  # an independent confirmation of the same bound
+                if r["best_known"] == r["upper_bound"] and r["status"] != "optimal":
+                    r["status"] = "optimal"
+                    changes.append(f"{name}: proven optimal ({s.id})")
     return changes
+
+
+def bound_conflicts(subs: list[Submission], idx: dict) -> list[str]:
+    """A proven upper bound below a verified solution means an exact solver is wrong: report it."""
+    out = []
+    for s in subs:
+        if not s.meta.get("exact"):
+            continue
+        for name, t in s.times.items():
+            if name in idx and t.get("upper_bound") and int(t["upper_bound"]) < idx[name]["best_known"]:
+                out.append(f"{s.id}: {name}: claimed upper bound {t['upper_bound']} is below the verified "
+                           f"solution of size {idx[name]['best_known']} ({idx[name]['record_source']})")
+    return out
+
+
+def certification_summary(idx: dict) -> dict:
+    """How many instances have a proven optimum, and from which kind of source."""
+    def kind(src):
+        return src if src in ("construction", "qoblib") else src.split("_", 2)[1] if src.count("_") >= 2 else src
+    opt = [r for r in idx.values() if r["status"] == "optimal"]
+    by_kind: dict[str, int] = {}
+    for r in opt:
+        for k in sorted({kind(x) for x in r["bound_source"]}):
+            by_kind[k] = by_kind.get(k, 0) + 1
+    return {"instances": len(idx), "optimal": len(opt), "open": len(idx) - len(opt), "by_source": by_kind}
 
 
 def summarize(subs, idx, track):
@@ -134,6 +162,13 @@ def write_markdown(subs, idx, path: Path):
          "> **Hits** = instances where the submission matches the best-known value; **gap** = mean relative",
          "> distance from the best-known value over the instances the submission attempted.",
          "> Time limits and hardware differ between submissions: read them before comparing.", ""]
+    cs = certification_summary(idx)
+    L += ["## Proven optima", "",
+          f"{cs['optimal']} of {cs['instances']} instances have a proven optimum (best known = proven upper bound); "
+          f"{cs['open']} are open. Sources of the proofs (an instance proved by several sources counts once for each):", "",
+          "| Source | Instances |", "|:--|--:|"]
+    L += [f"| {k} | {v} |" for k, v in sorted(cs["by_source"].items(), key=lambda kv: -kv[1])]
+    L.append("")
     for track, title in TRACKS:
         rows = summarize(subs, idx, track)
         if not rows:
@@ -147,15 +182,16 @@ def write_markdown(subs, idx, path: Path):
                      f"[{r['id']}](submissions/{r['id']}) |")
         L.append("")
     L += ["## Per-instance results", "",
-          "| Instance | Family | n | m | Best known | Status | " + " | ".join(s.meta.get("method", s.id) for s in subs) + " |",
-          "|:--|:--|--:|--:|--:|:--|" + "--:|" * len(subs)]
+          "| Instance | Family | n | m | Best known | Status | Upper bound from | " + " | ".join(s.meta.get("method", s.id) for s in subs) + " |",
+          "|:--|:--|--:|--:|--:|:--|:--|" + "--:|" * len(subs)]
     for name in sorted(idx, key=lambda n: (idx[n]["family"], idx[n]["n"], n.lower())):
         r = idx[name]
         cells = []
         for s in subs:
             v = s.sizes.get(name)
             cells.append("" if v is None else (f"**{v}**" if v >= r["best_known"] else str(v)))
-        L.append(f"| {name} | {r['family']} | {r['n']} | {r['m']} | {r['best_known']} | {r['status']} | " + " | ".join(cells) + " |")
+        bound = ", ".join(r["bound_source"]) if r["upper_bound"] is not None else ""
+        L.append(f"| {name} | {r['family']} | {r['n']} | {r['m']} | {r['best_known']} | {r['status']} | {bound} | " + " | ".join(cells) + " |")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
@@ -165,6 +201,7 @@ def write_site(subs, idx, folder: Path):
     data = {"problem": "mis",
             "title": "Maximum Independent Set",
             "track_titles": dict(TRACKS),
+            "certification": certification_summary(idx),
             "tracks": {t: summarize(subs, idx, t) for t, _ in TRACKS},
             "instances": idx,
             "submissions": {s.id: {"meta": s.meta, "sizes": s.sizes} for s in subs}}
@@ -189,6 +226,11 @@ def main(argv=None) -> int:
     changes = update_records(subs, idx)
     for c in changes:
         print("record:", c)
+    conflicts = bound_conflicts(subs, idx)
+    for c in conflicts:
+        print("CONFLICT:", c)
+    if conflicts:
+        return 1
     if a.check:
         return 0
     save_index(idx, INDEX)

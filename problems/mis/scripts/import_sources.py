@@ -42,7 +42,7 @@ def main():
     rows: dict[str, dict] = {}
     by_hash: dict[str, str] = {}
 
-    def add(name, family, g, best, status, src, origin, lic, comments, tracks=()):
+    def add(name, family, g, best, status, src, origin, lic, comments, tracks=(), bound=""):
         h = graph_hash(g)
         if h in by_hash:
             print(f"skip {family}/{name}: same graph as {by_hash[h]}")
@@ -57,7 +57,7 @@ def main():
         by_hash[h] = name
         rows[name] = dict(name=name, family=family, tracks=sorted(tr), n=g.n, m=g.m, best_known=best,
                           status=status, upper_bound=best if status == "optimal" else None,
-                          record_source=src, sha256=h, origin=origin, license=lic)
+                          bound_source=[bound] if status == "optimal" else [], record_source=src, sha256=h, origin=origin, license=lic)
         print(f"add  {family}/{name}: n={g.n} m={g.m} best={best} ({status})")
 
     # 1) QOBLIB MIS (already MIS instances)
@@ -67,7 +67,7 @@ def main():
         status = "optimal" if r["stato"] == "optimal" else "best-known"
         add(p.stem, "qoblib", read_dimacs(p), int(r["migliore_noto"]), status,
             "qoblib:" + r["fonte"], QOBLIB_URL, "see QOBLIB",
-            [f"QvsC instance {p.stem}", f"source: QOBLIB problem 07 ({QOBLIB_URL})"])
+            [f"QvsC instance {p.stem}", f"source: QOBLIB problem 07 ({QOBLIB_URL})"], bound="qoblib")
 
     # 2) EVIL max-clique graphs (qbenchmarks small ones + evil2 test set), complemented
     evil_files = {}
@@ -83,7 +83,7 @@ def main():
             "construction (omega in generator header)", url, "AFL-3.0",
             [f"QvsC instance {name}", f"complement of the max-clique graph {p.name} ({url})",
              "EVIL generator by S. Szabo and B. Zavalnij, Academic Free License 3.0",
-             f"alpha = omega(original) = {om}"], tracks)
+             f"alpha = omega(original) = {om}"], tracks, bound="construction")
 
     # 3) other qbenchmarks graphs (coding theory + DIMACS), complemented
     for p in sorted(a.qbench.glob("*.clq")):
