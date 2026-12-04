@@ -72,7 +72,21 @@ that exhaustive search solves in under 0.1 s. Full tables:
 [problems/ksat/LEADERBOARD.md](problems/ksat/LEADERBOARD.md); how to read them:
 [problems/ksat/README.md](problems/ksat/README.md#how-the-leaderboard-works).
 
-No quantum submission yet on MIS and Max-Cut, and none on K-SAT beyond the published QAOA runs.
+## Current leaderboard (LABS)
+
+On LABS the question is how fast the time to solution grows with the sequence length N, not only which
+method finds the best sequence. The reference memetic tabu search (one CPU thread, 16 runs per N) reaches
+the proven optimum at every length N = 3–66 (64 of 64 at target) and its median cost to the optimum grows
+as **1.399^N** (95% interval [1.365, 1.420], energy evaluations, N = 28–60), slightly above the 1.34^N
+reported in the literature for the original implementation. For comparison,
+[Shaydulin et al. (2024)](https://arxiv.org/abs/2308.02342) report 1.46^N for QAOA at depth p = 12 in
+noiseless simulation, and 1.21^N only when QAOA is combined with quantum minimum finding, which needs a
+fault-tolerant computer. Beyond the proven optima (N = 67–128) short single-thread runs reach the
+best-known energy at 2 of 62 lengths (mean gap 25.5%): those records come from much longer runs on many
+cores or GPUs. Full tables: [problems/labs/LEADERBOARD.md](problems/labs/LEADERBOARD.md); how to read them:
+[problems/labs/README.md](problems/labs/README.md#how-the-leaderboard-works).
+
+No quantum submission yet on MIS, Max-Cut and LABS, and none on K-SAT beyond the published QAOA runs.
 **Be the first:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quick start
