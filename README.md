@@ -30,6 +30,14 @@ it shows that too.
 | [K-SAT](problems/ksat/README.md) | **live** | 89,217 | random 3- and 4-SAT around the satisfiability threshold from RandCSPBench (Skenderi et al. 2026), plus SATLIB uf20-91 and the MAX 3-SAT instances run with QAOA on trapped-ion hardware; one qubit per variable |
 | [LABS](problems/labs/README.md) (low-autocorrelation binary sequences) | **live** | 189 | one instance per length N = 3–128 (proven optima up to 66) plus a skew-symmetric track; the problem of the QAOA scaling study of Shaydulin et al. (2024). The leaderboard reports the scaling exponent of the time to solution |
 
+## How results are presented
+
+Every track of every problem opens with the same main table: instances **at target** (the best value
+known for each instance), instances **attempted**, **mean gap** from the target (0% = always at target,
+lower is better, for maximisation and minimisation alike), **median time to target**, budget and
+hardware. What only makes sense for one problem (proven optima for MIS, the paper's score S for K-SAT,
+the scaling exponent for LABS) is shown below it. Definitions and examples: [METRICS.md](METRICS.md).
+
 ## Current leaderboard (MIS)
 
 On all 78 MIS instances of the quantum-scale track (graphs with at most 128 vertices, the size used in
@@ -120,7 +128,7 @@ so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Repository layout
 
 ```
-qvsc/                Python package: one subpackage per problem (qvsc.mis, qvsc.maxcut, qvsc.ksat: I/O, checker, leaderboard)
+qvsc/                Python package: one subpackage per problem (qvsc.mis, qvsc.maxcut, qvsc.ksat, qvsc.labs: I/O, checker, leaderboard); qvsc/table.py: the main results table shared by all problems
 problems/mis/        instances, baselines, submissions and leaderboard for Maximum Independent Set
 problems/maxcut/     the same for Max-Cut (plus instance generators in qvsc.maxcut.generators)
 problems/ksat/       K-SAT: instance index (files are downloaded from their sources), reference results, submissions

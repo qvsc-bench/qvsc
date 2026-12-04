@@ -65,13 +65,23 @@ target is the best skew-symmetric energy.
 Every energy is recomputed from the submitted sequence. A sequence below a proven optimum is rejected
 (and would be worth a bug report).
 
+Each track opens with the main table that every problem of QvsC shares (columns, definitions and
+examples: [METRICS.md](../../METRICS.md)). For LABS:
+
+| Column | Meaning for LABS |
+|:--|:--|
+| **At target** | lengths where the verified sequence reaches the target energy / lengths in the track |
+| **Attempted** | lengths with a solution file / lengths in the track |
+| **Mean gap** | mean over the attempted lengths of (E − E_target) / E_target. 0% = every sequence at the target |
+| **Median time to target** | for each length at target, the median over runs of the wall-clock time to reach the target; then the median over those lengths |
+| **Budget** | the time limit declared by the submitter (see its `submission.toml`) |
+
+Below it, specific to LABS:
+
 | Column | Meaning |
 |:--|:--|
-| **Hits** | lengths where the verified sequence reaches the target energy |
-| **Attempted** | lengths with a solution file / lengths in the track |
-| **Merit ratio** | mean over the attempted lengths of F / F_best = E_best / E. 100% = every sequence at the target |
-| **Time to target** | for each hit, the median over runs of the wall-clock time to reach the target; then the median over the hits |
-| **b, N 28–40** and **b, N 28–66** | the scaling exponent, below |
+| **Merit ratio** | mean over the attempted lengths of F / F_best = E_best / E (the merit factor is F = N² / 2E). 100% = every sequence at the target |
+| **b, N 28–40** and **b, N 28–66** | the scaling exponent, below (on the tracks with proven optima) |
 
 ### The scaling exponent
 

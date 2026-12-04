@@ -94,16 +94,32 @@ and the benchmark does not try to tell which.
 
 ### The columns
 
-| Column | Meaning |
+Each track opens with the main table that every problem of QvsC shares (columns, definitions and
+examples: [METRICS.md](../../METRICS.md)). For K-SAT:
+
+| Column | Meaning for K-SAT |
 |:--|:--|
-| **Solved** | instances solved / instances attempted |
-| **Score S** | solved / known satisfiable, over the attempted instances, in %. This is the score of the paper's Table 1 |
-| **Residual energy** | mean of (unsatisfied clauses / M) over the attempted instances the method did *not* solve. This is the RE of the paper's Table 1 |
-| **Time to solution** | median, over the solved instances, of the run time until the first satisfying (or optimal) assignment |
+| **Source** | `reported (paper)`, `published samples, rechecked` or `verified`, as above |
+| **At target** | instances solved / instances of the track with a known target |
+| **Attempted** | instances with a result / instances in the track |
+| **Mean gap** | mean of (unsatisfied clauses − target) / M over the attempted instances with a known target, in %. M (the number of clauses) is the scale because the target is usually 0 |
+| **Median time to target** | median, over the solved instances, of the run time until the first satisfying (or optimal) assignment |
 | **Budget** | the algorithm's budget (steps, iterations, or wall-clock time per instance) |
 
-Rows are sorted by number solved, then by score, then by time. On the RandCSPBench tracks every
-reference row attempts every instance, so this is also the order by score.
+Rows are sorted by instances solved, then mean gap, then time.
+
+Below it, specific to K-SAT, the metrics of the paper (Sec. 2.3, Table 1), so that its numbers can be
+checked directly:
+
+| Column | Meaning |
+|:--|:--|
+| **Score S** | solved / known satisfiable, over the attempted instances, in %. This is the score of the paper's Table 1. When a method attempts every instance (all RandCSPBench rows) it equals "At target" as a percentage |
+| **Residual energy** | mean of (unsatisfied clauses / M) over the attempted instances the method did *not* solve. This is the RE of the paper's Table 1 |
+| **N=...** | score S restricted to the instances with N variables |
+
+The mean gap and the residual energy differ in which instances they average over: the gap averages over
+all attempted instances with a known target (solved ones count 0), the residual energy only over the
+unsolved ones, satisfiable or not.
 
 ### How to read the score S
 

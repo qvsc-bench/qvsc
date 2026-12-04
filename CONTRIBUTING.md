@@ -106,7 +106,7 @@ Same folder layout, under `problems/maxcut/submissions/<YYYY-MM-DD>_<method>_<te
 * Validate with `python -m qvsc.maxcut.leaderboard --check`. Do not edit `problems/maxcut/LEADERBOARD.md`,
   `docs/data/` or `problems/maxcut/instances/index.csv`.
 
-How your results are scored (target, hits, mean ratio, time-to-target):
+How your results are scored (target, instances at target, mean gap, time to target; the main table is the same for every problem, see [METRICS.md](METRICS.md)):
 [problems/maxcut/README.md](problems/maxcut/README.md#how-the-leaderboard-works).
 
 For annealers: the hardware-native instances (`pegasus`, `zephyr`, and the planted instances on those
@@ -143,7 +143,7 @@ The instances are not in the repository: download them first with
 * Validate with `python -m qvsc.ksat.leaderboard --check --instances data/ksat`. Do not edit
   `problems/ksat/LEADERBOARD.md`, `docs/data/` or `problems/ksat/instances/index.csv.gz`.
 
-How your results are scored (score S, residual energy, time to solution, as in Skenderi et al. 2026):
+How your results are scored (main table common to every problem, see [METRICS.md](METRICS.md); below it score S and residual energy as in Skenderi et al. 2026):
 [problems/ksat/README.md](problems/ksat/README.md#how-the-leaderboard-works).
 
 For gate-based devices: the `qaoa-hardware` track has the 17 instances (N = 6 to 22) that Pelofske et
@@ -190,5 +190,5 @@ sequences only). There is nothing to download.
 * Validate with `python -m qvsc.labs.leaderboard --check`. Do not edit `problems/labs/LEADERBOARD.md`,
   `docs/data/` or `problems/labs/instances/index.csv`.
 
-How your results are scored (hits, merit ratio, time to target, scaling exponent):
+How your results are scored (main table common to every problem, see [METRICS.md](METRICS.md); below it merit ratio and scaling exponent):
 [problems/labs/README.md](problems/labs/README.md#how-the-leaderboard-works).
