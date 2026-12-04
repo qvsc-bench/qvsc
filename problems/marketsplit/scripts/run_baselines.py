@@ -8,7 +8,8 @@ Algorithms (build them first with problems/marketsplit/baselines/build.sh):
     sd2    solvediophant as in Wassermann's QOBLIB runs (QOBLIB/start_parallel.bash of the upstream repo):
            BKZ with block size 40, then two enumerations in parallel, depth-first (-t1) and limited
            discrepancy search (-lds20 -t1); the first to find a solution wins. 2 instances at a time
-    ss     Schroeppel-Shamir of Kempke & Koch, CPU build, 2 OpenMP threads, 2 instances at a time
+    ss     Schroeppel-Shamir of Kempke & Koch, CPU build, 2 OpenMP threads, 2 instances at a time, at most
+           6 GB of address space per process
 
 Every solver reads the instance without its comment lines (QOBLIB writes the planted solution of the
 m >= 8 instances in a comment). The time limit is wall clock per instance; a run that exceeds it by
@@ -27,6 +28,7 @@ import csv
 import os
 import platform
 import re
+import resource
 import subprocess
 import sys
 import tempfile
@@ -43,6 +45,14 @@ from qvsc.marketsplit.verify import verify  # noqa: E402
 BIN = ROOT / "problems" / "marketsplit" / "baselines" / "bin"
 PARALLEL = {"sa": 4, "cpsat": 2, "sd2": 2, "ss": 2}
 GRACE = 60
+# Address-space limit of each Schroeppel-Shamir process: its lists grow quickly with m, and a runner that
+# runs out of memory is shut down with everything it computed. With the limit the process fails alone
+# (status "exit ..."), and the instance counts as attempted and not solved.
+SS_MEM_BYTES = 6 * 1024 ** 3
+
+
+def _limit_memory():
+    resource.setrlimit(resource.RLIMIT_AS, (SS_MEM_BYTES, SS_MEM_BYTES))
 
 
 def cpu_model() -> str:
@@ -114,7 +124,7 @@ def run_one(algo: str, name: str, limit: float, workdir: Path) -> dict:
     elif algo == "ss":
         env = {**os.environ, "OMP_NUM_THREADS": "2"}
         p = subprocess.Popen([str(BIN / "markshare_main"), "-f", str(dat)], stdout=open(w / "ss.log", "w"),
-                             stderr=subprocess.STDOUT, cwd=w, env=env)
+                             stderr=subprocess.STDOUT, cwd=w, env=env, preexec_fn=_limit_memory)
         try:
             p.wait(timeout=limit)
         except subprocess.TimeoutExpired:
@@ -125,8 +135,8 @@ def run_one(algo: str, name: str, limit: float, workdir: Path) -> dict:
             x = first_binary_line(sol.read_text(), inst.n)
             if x is not None:
                 tt, status = sol.stat().st_mtime - t0_wall, "solved"
-        if x is None and p.returncode not in (0, None, -9):
-            status = f"exit {p.returncode}"
+        if x is None and p.returncode not in (0, None) and not (p.returncode == -9 and time.perf_counter() - t0 >= limit):
+            status = f"exit {p.returncode} (memory limit {SS_MEM_BYTES // 1024 ** 3} GB?)"
     total = time.perf_counter() - t0
     l1 = ""
     if x is not None:

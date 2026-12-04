@@ -10,7 +10,8 @@ permissions:
   contents: write
   actions: read
 env:
-  RUN_ID: "0"
+  RUN_ID: "0"      # marketsplit-baselines.yml (its ss-* shards are ignored, see below)
+  RUN_ID_SS: "0"   # marketsplit-ss-rerun.yml
   RUN_DATE: "2026-12-04"
 jobs:
   collect:
@@ -22,10 +23,24 @@ jobs:
           python-version: "3.12"
       - uses: actions/download-artifact@v4
         with:
-          pattern: marketsplit-*
+          pattern: marketsplit-[!s]*
           path: runs
           merge-multiple: true
           run-id: ${{ env.RUN_ID }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: marketsplit-s[ad]*
+          path: runs
+          merge-multiple: true
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: marketsplit-ssfix-*
+          path: runs
+          merge-multiple: true
+          run-id: ${{ env.RUN_ID_SS }}
           github-token: ${{ github.token }}
       - name: Merge the shards into submission folders
         run: python problems/marketsplit/scripts/merge_runs.py runs --date $RUN_DATE --team qvsc-baselines --time 3600
@@ -37,5 +52,5 @@ jobs:
           git config user.email "qvsc-bot@users.noreply.github.com"
           git checkout -b marketsplit-results
           git add problems/marketsplit/submissions problems/marketsplit/LEADERBOARD.md docs/data/marketsplit.json
-          git commit -m "Market Split: baseline submissions from workflow run $RUN_ID"
+          git commit -m "Market Split: baseline submissions from workflow runs $RUN_ID and $RUN_ID_SS"
           git push -f origin marketsplit-results
