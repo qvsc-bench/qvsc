@@ -1,0 +1,29 @@
+name: Market Split smoke test
+# Short check of the four baselines on a few small instances (results as annotations). Branch marketsplit-smoke only.
+on:
+  push:
+    branches: [marketsplit-smoke]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        algo: [sd2, ss, sa, cpsat]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libgmp-dev
+          pip install --quiet "ortools>=9.10"
+      - run: problems/marketsplit/baselines/build.sh
+      - name: Run
+        run: |
+          python problems/marketsplit/scripts/run_baselines.py --algo ${{ matrix.algo }} --time 120 --out runs \
+            --only ms_03_050_002 ms_04_100_003 ms_06_050_001 ms_08_050_000 msh_10_050_000 > out.txt 2>&1 || true
+          while read -r l; do echo "::notice title=${{ matrix.algo }}::$l"; done < out.txt
+          for f in runs/*/*/*.log /tmp/*/*/*.log; do [ -f "$f" ] && tail -3 "$f" | while read -r l; do echo "::notice title=log::$l"; done; done || true
