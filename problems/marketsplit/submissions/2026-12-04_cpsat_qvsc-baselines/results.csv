@@ -1,0 +1,229 @@
+instance,status,time_to_target_s,total_time_s,best_l1,cpu
+ms_03_050_002,solved,0.064,0.617,0,AMD EPYC 9V74 80-Core Processor
+ms_03_050_005,solved,0.024,0.527,0,AMD EPYC 9V74 80-Core Processor
+ms_03_050_007,solved,0.085,0.404,0,AMD EPYC 9V45 96-Core Processor
+ms_03_050_009,solved,0.078,0.775,0,AMD EPYC 7763 64-Core Processor
+ms_03_100_001,solved,0.014,0.416,0,AMD EPYC 9V45 96-Core Processor
+ms_03_100_012,solved,0.164,0.923,0,AMD EPYC 9V74 80-Core Processor
+ms_03_100_019,solved,0.051,0.572,0,AMD EPYC 9V74 80-Core Processor
+ms_03_100_022,solved,0.271,0.742,0,Intel(R) Xeon(R) 6975P-C
+ms_03_200_050,solved,0.129,0.614,0,AMD EPYC 9V74 80-Core Processor
+ms_03_200_068,solved,0.365,0.864,0,AMD EPYC 7763 64-Core Processor
+ms_03_200_161,solved,0.064,0.382,0,AMD EPYC 9V45 96-Core Processor
+ms_03_200_177,solved,0.075,0.569,0,AMD EPYC 9V45 96-Core Processor
+ms_04_050_001,solved,1.714,2.274,0,AMD EPYC 9V74 80-Core Processor
+ms_04_050_003,solved,70.498,71.102,0,Intel(R) Xeon(R) 6975P-C
+ms_04_050_004,solved,4.068,4.592,0,AMD EPYC 7763 64-Core Processor
+ms_04_050_005,solved,9.376,9.830,0,Intel(R) Xeon(R) 6975P-C
+ms_04_100_003,solved,12.819,13.298,0,AMD EPYC 9V74 80-Core Processor
+ms_04_100_009,solved,19.308,19.790,0,AMD EPYC 7763 64-Core Processor
+ms_04_100_013,solved,5.505,5.928,0,AMD EPYC 9V74 80-Core Processor
+ms_04_100_015,solved,6.482,6.939,0,AMD EPYC 7763 64-Core Processor
+ms_04_200_030,solved,409.011,409.472,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_04_200_150,solved,20.279,20.807,0,AMD EPYC 7763 64-Core Processor
+ms_04_200_174,solved,35.744,36.175,0,AMD EPYC 9V74 80-Core Processor
+ms_04_200_176,solved,29.093,29.603,0,AMD EPYC 7763 64-Core Processor
+ms_05_050_001,timeout,,3600.000,1,AMD EPYC 9V74 80-Core Processor
+ms_05_050_002,solved,179.437,179.932,0,AMD EPYC 9V74 80-Core Processor
+ms_05_050_003,solved,307.995,308.329,0,AMD EPYC 9V45 96-Core Processor
+ms_05_050_004,solved,809.093,809.766,0,AMD EPYC 7763 64-Core Processor
+ms_05_100_003,timeout,,3600.000,2,AMD EPYC 9V45 96-Core Processor
+ms_05_100_006,timeout,,3600.000,3,AMD EPYC 9V74 80-Core Processor
+ms_05_100_013,timeout,,3600.000,2,AMD EPYC 9V74 80-Core Processor
+ms_05_100_015,solved,2528.018,2528.500,0,Intel(R) Xeon(R) 6975P-C
+ms_05_200_070,timeout,,3600.000,6,AMD EPYC 9V74 80-Core Processor
+ms_05_200_095,timeout,,3600.000,6,AMD EPYC 7763 64-Core Processor
+ms_05_200_180,timeout,,3600.000,5,AMD EPYC 9V45 96-Core Processor
+ms_05_200_199,timeout,,3600.000,3,AMD EPYC 9V45 96-Core Processor
+ms_06_050_001,timeout,,3600.000,2,AMD EPYC 9V74 80-Core Processor
+ms_06_050_002,timeout,,3600.000,2,Intel(R) Xeon(R) 6975P-C
+ms_06_050_003,timeout,,3600.000,3,AMD EPYC 7763 64-Core Processor
+ms_06_050_004,timeout,,3600.000,1,Intel(R) Xeon(R) 6975P-C
+ms_06_100_002,timeout,,3600.000,6,AMD EPYC 9V74 80-Core Processor
+ms_06_100_003,timeout,,3600.000,4,AMD EPYC 7763 64-Core Processor
+ms_06_100_005,timeout,,3600.000,3,AMD EPYC 9V74 80-Core Processor
+ms_06_100_010,timeout,,3600.000,4,AMD EPYC 7763 64-Core Processor
+ms_06_200_077,timeout,,3600.000,9,INTEL(R) XEON(R) PLATINUM 8573C
+ms_06_200_104,timeout,,3600.000,12,AMD EPYC 7763 64-Core Processor
+ms_06_200_240,timeout,,3600.000,6,AMD EPYC 9V74 80-Core Processor
+ms_06_200_289,timeout,,3600.000,6,AMD EPYC 7763 64-Core Processor
+ms_07_050_001,timeout,,3600.000,5,AMD EPYC 9V74 80-Core Processor
+ms_07_050_002,timeout,,3600.000,4,AMD EPYC 9V74 80-Core Processor
+ms_07_050_003,timeout,,3600.000,3,AMD EPYC 9V45 96-Core Processor
+ms_07_050_004,timeout,,3600.000,4,AMD EPYC 7763 64-Core Processor
+ms_07_100_002,timeout,,3600.000,7,AMD EPYC 9V45 96-Core Processor
+ms_07_100_003,timeout,,3600.000,10,AMD EPYC 9V74 80-Core Processor
+ms_07_100_005,timeout,,3600.000,13,AMD EPYC 9V74 80-Core Processor
+ms_07_100_006,timeout,,3600.000,13,Intel(R) Xeon(R) 6975P-C
+ms_07_200_248,timeout,,3600.000,15,AMD EPYC 9V74 80-Core Processor
+ms_07_200_370,timeout,,3600.000,17,AMD EPYC 7763 64-Core Processor
+ms_07_200_398,timeout,,3600.000,19,AMD EPYC 9V45 96-Core Processor
+ms_07_200_500,timeout,,3600.000,19,AMD EPYC 9V45 96-Core Processor
+ms_08_050_000,timeout,,3600.000,6,AMD EPYC 9V74 80-Core Processor
+ms_08_050_001,timeout,,3600.000,6,Intel(R) Xeon(R) 6975P-C
+ms_08_050_002,timeout,,3600.000,6,AMD EPYC 7763 64-Core Processor
+ms_08_050_003,timeout,,3600.000,7,Intel(R) Xeon(R) 6975P-C
+ms_08_100_000,timeout,,3600.000,12,AMD EPYC 9V74 80-Core Processor
+ms_08_100_001,timeout,,3600.000,17,AMD EPYC 7763 64-Core Processor
+ms_08_100_002,timeout,,3600.000,15,AMD EPYC 9V74 80-Core Processor
+ms_08_100_003,timeout,,3600.000,15,AMD EPYC 7763 64-Core Processor
+ms_08_200_000,timeout,,3600.000,22,INTEL(R) XEON(R) PLATINUM 8573C
+ms_08_200_001,timeout,,3600.000,29,AMD EPYC 7763 64-Core Processor
+ms_08_200_002,timeout,,3600.000,27,AMD EPYC 9V74 80-Core Processor
+ms_08_200_003,timeout,,3600.000,32,AMD EPYC 7763 64-Core Processor
+ms_09_050_000,timeout,,3600.000,13,AMD EPYC 9V74 80-Core Processor
+ms_09_050_001,timeout,,3600.000,9,AMD EPYC 9V74 80-Core Processor
+ms_09_050_002,timeout,,3600.000,10,AMD EPYC 9V45 96-Core Processor
+ms_09_050_003,timeout,,3600.000,14,AMD EPYC 7763 64-Core Processor
+ms_09_100_000,timeout,,3600.000,30,AMD EPYC 9V45 96-Core Processor
+ms_09_100_001,timeout,,3600.000,24,AMD EPYC 9V74 80-Core Processor
+ms_09_100_002,timeout,,3600.000,25,AMD EPYC 9V74 80-Core Processor
+ms_09_100_003,timeout,,3600.000,32,Intel(R) Xeon(R) 6975P-C
+ms_09_200_000,timeout,,3600.000,48,AMD EPYC 9V74 80-Core Processor
+ms_09_200_001,timeout,,3600.000,48,AMD EPYC 7763 64-Core Processor
+ms_09_200_002,timeout,,3600.000,30,AMD EPYC 9V45 96-Core Processor
+ms_09_200_003,timeout,,3600.000,43,AMD EPYC 9V45 96-Core Processor
+ms_10_050_000,timeout,,3600.000,20,AMD EPYC 9V74 80-Core Processor
+ms_10_050_001,timeout,,3600.000,18,Intel(R) Xeon(R) 6975P-C
+ms_10_050_002,timeout,,3600.000,17,AMD EPYC 7763 64-Core Processor
+ms_10_050_003,timeout,,3600.000,11,Intel(R) Xeon(R) 6975P-C
+ms_10_100_000,timeout,,3600.000,33,AMD EPYC 9V74 80-Core Processor
+ms_10_100_001,timeout,,3600.000,34,AMD EPYC 7763 64-Core Processor
+ms_10_100_002,timeout,,3600.000,37,AMD EPYC 9V74 80-Core Processor
+ms_10_100_003,timeout,,3600.000,38,AMD EPYC 7763 64-Core Processor
+ms_10_200_000,timeout,,3600.000,62,INTEL(R) XEON(R) PLATINUM 8573C
+ms_10_200_001,timeout,,3600.000,89,AMD EPYC 7763 64-Core Processor
+ms_10_200_002,timeout,,3600.000,46,AMD EPYC 9V74 80-Core Processor
+ms_10_200_003,timeout,,3600.000,75,AMD EPYC 7763 64-Core Processor
+ms_11_050_000,timeout,,3600.000,18,AMD EPYC 9V74 80-Core Processor
+ms_11_050_001,timeout,,3600.000,17,AMD EPYC 9V74 80-Core Processor
+ms_11_050_002,timeout,,3600.000,22,AMD EPYC 9V45 96-Core Processor
+ms_11_050_003,timeout,,3600.000,26,AMD EPYC 7763 64-Core Processor
+ms_11_100_000,timeout,,3600.000,41,AMD EPYC 9V45 96-Core Processor
+ms_11_100_001,timeout,,3600.000,51,AMD EPYC 9V74 80-Core Processor
+ms_11_100_002,timeout,,3600.000,49,AMD EPYC 9V74 80-Core Processor
+ms_11_100_003,timeout,,3600.000,43,Intel(R) Xeon(R) 6975P-C
+ms_11_200_000,timeout,,3600.000,105,AMD EPYC 9V74 80-Core Processor
+ms_11_200_001,timeout,,3600.000,97,AMD EPYC 7763 64-Core Processor
+ms_11_200_002,timeout,,3600.000,81,AMD EPYC 9V45 96-Core Processor
+ms_11_200_003,timeout,,3600.000,95,AMD EPYC 9V45 96-Core Processor
+ms_12_050_000,timeout,,3600.000,31,AMD EPYC 9V74 80-Core Processor
+ms_12_050_001,timeout,,3600.000,30,Intel(R) Xeon(R) 6975P-C
+ms_12_050_002,timeout,,3600.000,33,AMD EPYC 7763 64-Core Processor
+ms_12_050_003,timeout,,3600.000,31,Intel(R) Xeon(R) 6975P-C
+ms_12_100_000,timeout,,3600.000,53,AMD EPYC 9V74 80-Core Processor
+ms_12_100_001,timeout,,3600.000,51,AMD EPYC 7763 64-Core Processor
+ms_12_100_002,timeout,,3600.000,67,AMD EPYC 9V74 80-Core Processor
+ms_12_100_003,timeout,,3600.000,56,AMD EPYC 7763 64-Core Processor
+ms_12_200_000,timeout,,3600.000,136,INTEL(R) XEON(R) PLATINUM 8573C
+ms_12_200_001,timeout,,3600.000,129,AMD EPYC 7763 64-Core Processor
+ms_12_200_002,timeout,,3600.000,93,AMD EPYC 9V74 80-Core Processor
+ms_12_200_003,timeout,,3600.000,109,AMD EPYC 7763 64-Core Processor
+ms_13_050_000,timeout,,3600.000,41,AMD EPYC 9V74 80-Core Processor
+ms_13_050_001,timeout,,3600.000,44,AMD EPYC 9V74 80-Core Processor
+ms_13_050_002,timeout,,3600.000,42,AMD EPYC 9V45 96-Core Processor
+ms_13_050_003,timeout,,3600.000,41,AMD EPYC 7763 64-Core Processor
+ms_13_100_000,timeout,,3600.000,76,AMD EPYC 9V45 96-Core Processor
+ms_13_100_001,timeout,,3600.000,83,AMD EPYC 9V74 80-Core Processor
+ms_13_100_002,timeout,,3600.000,91,AMD EPYC 9V74 80-Core Processor
+ms_13_100_003,timeout,,3600.000,69,Intel(R) Xeon(R) 6975P-C
+ms_13_200_000,timeout,,3600.000,134,AMD EPYC 9V74 80-Core Processor
+ms_13_200_001,timeout,,3600.000,131,AMD EPYC 7763 64-Core Processor
+ms_13_200_002,timeout,,3600.000,154,AMD EPYC 9V45 96-Core Processor
+ms_13_200_003,timeout,,3600.000,177,AMD EPYC 9V45 96-Core Processor
+ms_14_050_000,timeout,,3600.000,49,AMD EPYC 9V74 80-Core Processor
+ms_14_050_001,timeout,,3600.000,45,Intel(R) Xeon(R) 6975P-C
+ms_14_050_002,timeout,,3600.000,43,AMD EPYC 7763 64-Core Processor
+ms_14_050_003,timeout,,3600.000,49,Intel(R) Xeon(R) 6975P-C
+ms_14_100_000,timeout,,3600.000,82,AMD EPYC 9V74 80-Core Processor
+ms_14_100_001,timeout,,3600.000,91,AMD EPYC 7763 64-Core Processor
+ms_14_100_002,timeout,,3600.000,99,AMD EPYC 9V74 80-Core Processor
+ms_14_100_003,timeout,,3600.000,92,AMD EPYC 7763 64-Core Processor
+ms_14_200_000,timeout,,3600.000,217,INTEL(R) XEON(R) PLATINUM 8573C
+ms_14_200_001,timeout,,3600.000,166,AMD EPYC 7763 64-Core Processor
+ms_14_200_002,timeout,,3600.000,211,AMD EPYC 9V74 80-Core Processor
+ms_14_200_003,timeout,,3600.000,211,AMD EPYC 7763 64-Core Processor
+ms_15_050_000,timeout,,3600.000,76,AMD EPYC 9V74 80-Core Processor
+ms_15_050_001,timeout,,3600.000,88,AMD EPYC 9V74 80-Core Processor
+ms_15_050_002,timeout,,3600.000,102,AMD EPYC 9V45 96-Core Processor
+ms_15_050_003,timeout,,3600.000,77,AMD EPYC 7763 64-Core Processor
+ms_15_100_000,timeout,,3600.000,216,AMD EPYC 9V45 96-Core Processor
+ms_15_100_001,timeout,,3600.000,214,AMD EPYC 9V74 80-Core Processor
+ms_15_100_002,timeout,,3600.000,217,AMD EPYC 9V74 80-Core Processor
+ms_15_100_003,timeout,,3600.000,206,Intel(R) Xeon(R) 6975P-C
+ms_15_200_000,timeout,,3600.000,354,AMD EPYC 9V74 80-Core Processor
+ms_15_200_001,timeout,,3600.000,465,AMD EPYC 7763 64-Core Processor
+ms_15_200_002,timeout,,3600.000,332,AMD EPYC 9V45 96-Core Processor
+ms_15_200_003,timeout,,3600.000,434,AMD EPYC 9V45 96-Core Processor
+msh_10_050_000,timeout,,3600.000,14,AMD EPYC 9V74 80-Core Processor
+msh_10_050_001,timeout,,3600.000,18,Intel(R) Xeon(R) 6975P-C
+msh_10_050_002,timeout,,3600.000,7,AMD EPYC 7763 64-Core Processor
+msh_10_050_003,timeout,,3600.000,16,Intel(R) Xeon(R) 6975P-C
+msh_10_100_000,timeout,,3600.000,32,AMD EPYC 9V74 80-Core Processor
+msh_10_100_001,timeout,,3600.000,37,AMD EPYC 7763 64-Core Processor
+msh_10_100_002,timeout,,3600.000,34,AMD EPYC 9V74 80-Core Processor
+msh_10_100_003,timeout,,3600.000,37,AMD EPYC 7763 64-Core Processor
+msh_10_200_000,timeout,,3600.000,66,INTEL(R) XEON(R) PLATINUM 8573C
+msh_10_200_001,timeout,,3600.000,56,AMD EPYC 7763 64-Core Processor
+msh_10_200_002,timeout,,3600.000,68,AMD EPYC 9V74 80-Core Processor
+msh_10_200_003,timeout,,3600.000,74,AMD EPYC 7763 64-Core Processor
+msh_11_050_000,timeout,,3600.000,20,AMD EPYC 9V74 80-Core Processor
+msh_11_050_001,timeout,,3600.000,25,AMD EPYC 9V74 80-Core Processor
+msh_11_050_002,timeout,,3600.000,21,AMD EPYC 9V45 96-Core Processor
+msh_11_050_003,timeout,,3600.000,20,AMD EPYC 7763 64-Core Processor
+msh_11_100_000,timeout,,3600.000,49,AMD EPYC 9V45 96-Core Processor
+msh_11_100_001,timeout,,3600.000,42,AMD EPYC 9V74 80-Core Processor
+msh_11_100_002,timeout,,3600.000,41,AMD EPYC 9V74 80-Core Processor
+msh_11_100_003,timeout,,3600.000,54,Intel(R) Xeon(R) 6975P-C
+msh_11_200_000,timeout,,3600.000,100,AMD EPYC 9V74 80-Core Processor
+msh_11_200_001,timeout,,3600.000,91,AMD EPYC 7763 64-Core Processor
+msh_11_200_002,timeout,,3600.000,90,AMD EPYC 9V45 96-Core Processor
+msh_11_200_003,timeout,,3600.000,73,AMD EPYC 9V45 96-Core Processor
+msh_12_050_000,timeout,,3600.000,32,AMD EPYC 9V74 80-Core Processor
+msh_12_050_001,timeout,,3600.000,30,Intel(R) Xeon(R) 6975P-C
+msh_12_050_002,timeout,,3600.000,32,AMD EPYC 7763 64-Core Processor
+msh_12_050_003,timeout,,3600.000,31,Intel(R) Xeon(R) 6975P-C
+msh_12_100_000,timeout,,3600.000,72,AMD EPYC 9V74 80-Core Processor
+msh_12_100_001,timeout,,3600.000,61,AMD EPYC 7763 64-Core Processor
+msh_12_100_002,timeout,,3600.000,45,AMD EPYC 9V74 80-Core Processor
+msh_12_100_003,timeout,,3600.000,61,AMD EPYC 7763 64-Core Processor
+msh_12_200_000,timeout,,3600.000,139,INTEL(R) XEON(R) PLATINUM 8573C
+msh_12_200_001,timeout,,3600.000,130,AMD EPYC 7763 64-Core Processor
+msh_12_200_002,timeout,,3600.000,138,AMD EPYC 9V74 80-Core Processor
+msh_12_200_003,timeout,,3600.000,126,AMD EPYC 7763 64-Core Processor
+msh_13_050_000,timeout,,3600.000,42,AMD EPYC 9V74 80-Core Processor
+msh_13_050_001,timeout,,3600.000,36,AMD EPYC 9V74 80-Core Processor
+msh_13_050_002,timeout,,3600.000,41,AMD EPYC 9V45 96-Core Processor
+msh_13_050_003,timeout,,3600.000,33,AMD EPYC 7763 64-Core Processor
+msh_13_100_000,timeout,,3600.000,76,AMD EPYC 9V45 96-Core Processor
+msh_13_100_001,timeout,,3600.000,52,AMD EPYC 9V74 80-Core Processor
+msh_13_100_002,timeout,,3600.000,80,AMD EPYC 9V74 80-Core Processor
+msh_13_100_003,timeout,,3600.000,82,Intel(R) Xeon(R) 6975P-C
+msh_13_200_000,timeout,,3600.000,167,AMD EPYC 9V74 80-Core Processor
+msh_13_200_001,timeout,,3600.000,173,AMD EPYC 7763 64-Core Processor
+msh_13_200_002,timeout,,3600.000,160,AMD EPYC 9V45 96-Core Processor
+msh_13_200_003,timeout,,3600.000,159,AMD EPYC 9V45 96-Core Processor
+msh_14_050_000,timeout,,3600.000,51,AMD EPYC 9V74 80-Core Processor
+msh_14_050_001,timeout,,3600.000,47,Intel(R) Xeon(R) 6975P-C
+msh_14_050_002,timeout,,3600.000,54,AMD EPYC 7763 64-Core Processor
+msh_14_050_003,timeout,,3600.000,49,Intel(R) Xeon(R) 6975P-C
+msh_14_100_000,timeout,,3600.000,107,AMD EPYC 9V74 80-Core Processor
+msh_14_100_001,timeout,,3600.000,92,AMD EPYC 7763 64-Core Processor
+msh_14_100_002,timeout,,3600.000,92,AMD EPYC 9V74 80-Core Processor
+msh_14_100_003,timeout,,3600.000,96,AMD EPYC 7763 64-Core Processor
+msh_14_200_000,timeout,,3600.000,178,INTEL(R) XEON(R) PLATINUM 8573C
+msh_14_200_001,timeout,,3600.000,197,AMD EPYC 7763 64-Core Processor
+msh_14_200_002,timeout,,3600.000,195,AMD EPYC 9V74 80-Core Processor
+msh_14_200_003,timeout,,3600.000,209,AMD EPYC 7763 64-Core Processor
+msh_15_050_000,timeout,,3600.000,103,AMD EPYC 9V74 80-Core Processor
+msh_15_050_001,timeout,,3600.000,102,AMD EPYC 9V74 80-Core Processor
+msh_15_050_002,timeout,,3600.000,92,AMD EPYC 9V45 96-Core Processor
+msh_15_050_003,timeout,,3600.000,118,AMD EPYC 7763 64-Core Processor
+msh_15_100_000,timeout,,3600.000,213,AMD EPYC 9V45 96-Core Processor
+msh_15_100_001,timeout,,3600.000,198,AMD EPYC 9V74 80-Core Processor
+msh_15_100_002,timeout,,3600.000,201,AMD EPYC 9V74 80-Core Processor
+msh_15_100_003,timeout,,3600.000,171,Intel(R) Xeon(R) 6975P-C
+msh_15_200_000,timeout,,3600.000,399,AMD EPYC 9V74 80-Core Processor
+msh_15_200_001,timeout,,3600.000,399,AMD EPYC 7763 64-Core Processor
+msh_15_200_002,timeout,,3600.000,429,AMD EPYC 9V45 96-Core Processor
+msh_15_200_003,timeout,,3600.000,428,AMD EPYC 9V45 96-Core Processor
