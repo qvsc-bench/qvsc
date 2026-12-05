@@ -10,8 +10,8 @@ permissions:
   contents: write
   actions: read
 env:
-  RUN_ID: "0"      # marketsplit-baselines.yml (its ss-* shards are ignored, see below)
-  RUN_ID_SS: "0"   # marketsplit-ss-rerun.yml
+  RUN_ID: "47297992976"      # marketsplit-baselines.yml (its ss-* shards are ignored, see below)
+  RUN_ID_SS: "47316928574"   # marketsplit-ss-rerun.yml
   RUN_DATE: "2026-12-04"
 jobs:
   collect:
