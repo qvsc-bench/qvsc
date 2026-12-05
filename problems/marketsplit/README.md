@@ -162,7 +162,50 @@ with **3,600 s per instance**:
   restarts until the time limit. It shows what a classical heuristic does on the same model as the
   quantum rows.
 
-The analysis of the campaign is in [`notebooks/marketsplit.ipynb`](../../notebooks/marketsplit.ipynb).
+## Results of the baseline campaign (December 2026)
+
+One run per instance, 3,600 s, on GitHub-hosted runners (4 vCPU, 16 GB; the CPU model varies from job to
+job and is recorded per instance in each `results.csv`). Every x was rechecked by the verifier. Tables:
+[LEADERBOARD.md](LEADERBOARD.md); every number below is rebuilt by
+[`notebooks/marketsplit.ipynb`](../../notebooks/marketsplit.ipynb).
+
+| Method | QOBLIB (156) | of which `solved` (115) | `open` (41) | `hidden` (72) |
+|:--|--:|--:|--:|--:|
+| solvediophant, QvsC rerun | 102 | 100 | 2 | 19 |
+| Schroeppel–Shamir, CPU build | 71 | 71 | 0 | 0 |
+| SA on the QUBO model | 30 | 30 | 0 | 0 |
+| CP-SAT | 28 | 28 | 0 | 0 |
+
+* **The lattice method goes furthest.** The rerun of solvediophant solves every QOBLIB instance up to
+  m = 9, then 8, 4, 4 and 2 of the 12 instances with m = 10, 11, 12 and 13, and none with m = 14–15. On
+  the 99 instances that both solved, it takes about 1.5 times as long as the author's own runs (median
+  ratio over the instances where his time is at least 1 s), which is consistent with a different machine
+  and two processes sharing it. The 15 instances that Wassermann solved and the rerun did not all took him
+  more than 2,500 s, up to 1.3 million seconds.
+* **Two open QOBLIB instances solved.** `ms_13_050_001` (417 s) and `ms_13_050_003` (273 s). The
+  solver received the instances without the comment that holds the planted solution, and both
+  solutions differ from the planted one (in 58 and 61 of the 120 variables), so these instances have
+  more than one solution. No solution found by a solver was in QOBLIB for them (commit `55384509`).
+* **Hidden instances.** solvediophant solves 19 of 72: 9, 6, 3, 1, 0, 0 for m = 10…15, mostly with
+  D = 50. Four of the 19 solutions are the planted one (their SHA-256 matches `hidden.csv`); the other 15
+  are different solutions. No other baseline solves a hidden instance.
+* **Schroeppel–Shamir on CPU** solves everything up to m = 7, 10 of 12 with m = 8 and 1 with m = 9. Its
+  memory is capped at 6 GB per process on the runners; from m = 10 the program aborts within about a
+  minute (status `exit -6`), so these rows say nothing about its reach at m ≥ 10. The authors' GPU version
+  (QOBLIB row) solves 96 instances, up to m = 11.
+* **General-purpose methods stop at m = 5.** CP-SAT and simulated annealing on the QUBO model solve all
+  instances with m = 3–4 and 4 (CP-SAT) or 6 (SA) of the 12 with m = 5, then none. Their best x is close
+  in total (mean gap of the misses between 0.03% and 0.4% of Σ b, depending on m) but violates almost every row. A small residual says little about
+  the distance to a solution, which is why the tables rank by *at target* first.
+* **The IBM instances.** On the 16 instances of the IBM hybrid submission (m = 7–10, D = 200), the rerun
+  of the lattice solver alone solves 13 within the hour (all of m = 7–9 and `ms_10_200_002`), and on 11 of
+  the 12 with m = 7–9 its time is below the runtime reported by IBM. IBM reached A x = b on all 16, in 65
+  of its 80 runs; Wassermann's runs, with no time limit, also solved all 16. The IBM times exclude
+  hyperparameter tuning and the basis search, and the hardware differs, so this comparison is indicative
+  only.
+
+These results do not show that no quantum method can do better: they set the classical bar that a
+quantum or hybrid submission should be compared with, on the same instances.
 
 ## Layout
 

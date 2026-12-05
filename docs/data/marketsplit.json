@@ -53,6 +53,49 @@
     "time_resolution": null
    },
    {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 102,
+    "with_target": 156,
+    "attempted": 156,
+    "total": 156,
+    "gap": null,
+    "tts": 3.335,
+    "tts_n": 102,
+    "bands": {
+     "3-7": [
+      60,
+      60,
+      60
+     ],
+     "8-11": [
+      36,
+      48,
+      48
+     ],
+     "12-15": [
+      6,
+      48,
+      48
+     ]
+    },
+    "miss_l2": null,
+    "miss_rows": null,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
     "id": "qoblib:20250715_SchroeppelShamir_Kempke",
     "method": "Schroeppel\u2013Shamir, CPU+GPU",
     "paradigm": "classical",
@@ -93,6 +136,49 @@
     "qpu": null,
     "note": "Run times as listed in the QOBLIB results.csv of the submission; no solutions were published.",
     "reference": "arXiv:2507.05045; QOBLIB submission 2025-07-15",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+    "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 71,
+    "with_target": 156,
+    "attempted": 156,
+    "total": 156,
+    "gap": null,
+    "tts": 2.016,
+    "tts_n": 71,
+    "bands": {
+     "3-7": [
+      60,
+      60,
+      60
+     ],
+     "8-11": [
+      11,
+      48,
+      48
+     ],
+     "12-15": [
+      0,
+      48,
+      48
+     ]
+    },
+    "miss_l2": null,
+    "miss_rows": null,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
     "time_resolution": null
    },
    {
@@ -179,6 +265,92 @@
     "qpu": null,
     "note": "",
     "reference": "QOBLIB submission 2024-12-22 (QOBLIB paper baseline)",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_sa-qubo_qvsc-baselines",
+    "method": "Simulated annealing on the QUBO model",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 30,
+    "with_target": 156,
+    "attempted": 156,
+    "total": 156,
+    "gap": 0.14581381131352697,
+    "tts": 5.8155,
+    "tts_n": 30,
+    "bands": {
+     "3-7": [
+      30,
+      60,
+      60
+     ],
+     "8-11": [
+      0,
+      48,
+      48
+     ],
+     "12-15": [
+      0,
+      48,
+      48
+     ]
+    },
+    "miss_l2": 1029.2460317460318,
+    "miss_rows": 9.095238095238095,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_cpsat_qvsc-baselines",
+    "method": "OR-Tools CP-SAT (slack minimisation)",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 28,
+    "with_target": 156,
+    "attempted": 156,
+    "total": 156,
+    "gap": 0.1333662205327378,
+    "tts": 4.7865,
+    "tts_n": 28,
+    "bands": {
+     "3-7": [
+      28,
+      60,
+      60
+     ],
+     "8-11": [
+      0,
+      48,
+      48
+     ],
+     "12-15": [
+      0,
+      48,
+      48
+     ]
+    },
+    "miss_l2": 1416.359375,
+    "miss_rows": 8.4140625,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
     "time_resolution": null
    },
    {
@@ -356,6 +528,49 @@
     "time_resolution": null
    },
    {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 100,
+    "with_target": 115,
+    "attempted": 115,
+    "total": 115,
+    "gap": null,
+    "tts": 3.1864999999999997,
+    "tts_n": 100,
+    "bands": {
+     "3-7": [
+      60,
+      60,
+      60
+     ],
+     "8-11": [
+      36,
+      48,
+      48
+     ],
+     "12-15": [
+      4,
+      7,
+      7
+     ]
+    },
+    "miss_l2": null,
+    "miss_rows": null,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
     "id": "qoblib:20250715_SchroeppelShamir_Kempke",
     "method": "Schroeppel\u2013Shamir, CPU+GPU",
     "paradigm": "classical",
@@ -396,6 +611,49 @@
     "qpu": null,
     "note": "Run times as listed in the QOBLIB results.csv of the submission; no solutions were published.",
     "reference": "arXiv:2507.05045; QOBLIB submission 2025-07-15",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+    "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 71,
+    "with_target": 115,
+    "attempted": 115,
+    "total": 115,
+    "gap": null,
+    "tts": 2.016,
+    "tts_n": 71,
+    "bands": {
+     "3-7": [
+      60,
+      60,
+      60
+     ],
+     "8-11": [
+      11,
+      48,
+      48
+     ],
+     "12-15": [
+      0,
+      7,
+      7
+     ]
+    },
+    "miss_l2": null,
+    "miss_rows": null,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
     "time_resolution": null
    },
    {
@@ -482,6 +740,92 @@
     "qpu": null,
     "note": "",
     "reference": "QOBLIB submission 2024-12-22 (QOBLIB paper baseline)",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_sa-qubo_qvsc-baselines",
+    "method": "Simulated annealing on the QUBO model",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 30,
+    "with_target": 115,
+    "attempted": 115,
+    "total": 115,
+    "gap": 0.10891265533632624,
+    "tts": 5.8155,
+    "tts_n": 30,
+    "bands": {
+     "3-7": [
+      30,
+      60,
+      60
+     ],
+     "8-11": [
+      0,
+      48,
+      48
+     ],
+     "12-15": [
+      0,
+      7,
+      7
+     ]
+    },
+    "miss_l2": 292.2705882352941,
+    "miss_rows": 7.141176470588236,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_cpsat_qvsc-baselines",
+    "method": "OR-Tools CP-SAT (slack minimisation)",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 28,
+    "with_target": 115,
+    "attempted": 115,
+    "total": 115,
+    "gap": 0.08908298488658004,
+    "tts": 4.7865,
+    "tts_n": 28,
+    "bands": {
+     "3-7": [
+      28,
+      60,
+      60
+     ],
+     "8-11": [
+      0,
+      48,
+      48
+     ],
+     "12-15": [
+      0,
+      7,
+      7
+     ]
+    },
+    "miss_l2": 239.77011494252875,
+    "miss_rows": 6.413793103448276,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
     "time_resolution": null
    },
    {
@@ -614,8 +958,294 @@
     "time_resolution": null
    }
   ],
-  "open": [],
-  "hidden": []
+  "open": [
+   {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 2,
+    "with_target": 41,
+    "attempted": 41,
+    "total": 41,
+    "gap": null,
+    "tts": 344.9585,
+    "tts_n": 2,
+    "bands": {
+     "12-15": [
+      2,
+      41,
+      41
+     ]
+    },
+    "miss_l2": null,
+    "miss_rows": null,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_sa-qubo_qvsc-baselines",
+    "method": "Simulated annealing on the QUBO model",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 0,
+    "with_target": 41,
+    "attempted": 41,
+    "total": 41,
+    "gap": 0.24931705368860216,
+    "tts": null,
+    "tts_n": 0,
+    "bands": {
+     "12-15": [
+      0,
+      41,
+      41
+     ]
+    },
+    "miss_l2": 2557.121951219512,
+    "miss_rows": 13.146341463414634,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_cpsat_qvsc-baselines",
+    "method": "OR-Tools CP-SAT (slack minimisation)",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 0,
+    "with_target": 41,
+    "attempted": 41,
+    "total": 41,
+    "gap": 0.25757529612561925,
+    "tts": null,
+    "tts_n": 0,
+    "bands": {
+     "12-15": [
+      0,
+      41,
+      41
+     ]
+    },
+    "miss_l2": 3913.0243902439024,
+    "miss_rows": 12.658536585365853,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+    "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 0,
+    "with_target": 41,
+    "attempted": 41,
+    "total": 41,
+    "gap": null,
+    "tts": null,
+    "tts_n": 0,
+    "bands": {
+     "12-15": [
+      0,
+      41,
+      41
+     ]
+    },
+    "miss_l2": null,
+    "miss_rows": null,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   }
+  ],
+  "hidden": [
+   {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 19,
+    "with_target": 72,
+    "attempted": 72,
+    "total": 72,
+    "gap": null,
+    "tts": 90.891,
+    "tts_n": 19,
+    "bands": {
+     "8-11": [
+      15,
+      24,
+      24
+     ],
+     "12-15": [
+      4,
+      48,
+      48
+     ]
+    },
+    "miss_l2": null,
+    "miss_rows": null,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_cpsat_qvsc-baselines",
+    "method": "OR-Tools CP-SAT (slack minimisation)",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 0,
+    "with_target": 72,
+    "attempted": 72,
+    "total": 72,
+    "gap": 0.2208207698435976,
+    "tts": null,
+    "tts_n": 0,
+    "bands": {
+     "8-11": [
+      0,
+      24,
+      24
+     ],
+     "12-15": [
+      0,
+      48,
+      48
+     ]
+    },
+    "miss_l2": 2545.9583333333335,
+    "miss_rows": 11.36111111111111,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_sa-qubo_qvsc-baselines",
+    "method": "Simulated annealing on the QUBO model",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 0,
+    "with_target": 72,
+    "attempted": 72,
+    "total": 72,
+    "gap": 0.23153420895352678,
+    "tts": null,
+    "tts_n": 0,
+    "bands": {
+     "8-11": [
+      0,
+      24,
+      24
+     ],
+     "12-15": [
+      0,
+      48,
+      48
+     ]
+    },
+    "miss_l2": 1805.0972222222222,
+    "miss_rows": 11.63888888888889,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+    "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+    "paradigm": "classical",
+    "authors": "QvsC baselines",
+    "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
+    "time_limit": 3600,
+    "budget": "3600 s",
+    "source": "verified",
+    "verified": true,
+    "hits": 0,
+    "with_target": 72,
+    "attempted": 72,
+    "total": 72,
+    "gap": null,
+    "tts": null,
+    "tts_n": 0,
+    "bands": {
+     "8-11": [
+      0,
+      24,
+      24
+     ],
+     "12-15": [
+      0,
+      48,
+      48
+     ]
+    },
+    "miss_l2": null,
+    "miss_rows": null,
+    "runs_ok": 0,
+    "runs_all": 0,
+    "qpu": null,
+    "note": "",
+    "reference": "",
+    "time_resolution": null
+   }
+  ]
  },
  "specific": {
   "qoblib": [
@@ -644,6 +1274,16 @@
       "\u2013"
      ],
      [
+      "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+      "60/60",
+      "36/48",
+      "6/48",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
       "Schroeppel\u2013Shamir, CPU+GPU",
       "60/60",
       "36/48 (36 attempted)",
@@ -651,6 +1291,16 @@
       "\u2013",
       "\u2013",
       "96/96",
+      "\u2013"
+     ],
+     [
+      "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+      "60/60",
+      "11/48",
+      "0/48",
+      "\u2013",
+      "\u2013",
+      "\u2013",
       "\u2013"
      ],
      [
@@ -671,6 +1321,26 @@
       "3.00",
       "8.2",
       "42/60",
+      "\u2013"
+     ],
+     [
+      "Simulated annealing on the QUBO model",
+      "30/60",
+      "0/48",
+      "0/48",
+      "9.10",
+      "1029.2",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "OR-Tools CP-SAT (slack minimisation)",
+      "28/60",
+      "0/48",
+      "0/48",
+      "8.41",
+      "1416.4",
+      "\u2013",
       "\u2013"
      ],
      [
@@ -732,6 +1402,16 @@
       "\u2013"
      ],
      [
+      "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+      "60/60",
+      "36/48",
+      "4/7",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
       "Schroeppel\u2013Shamir, CPU+GPU",
       "60/60",
       "36/48 (36 attempted)",
@@ -739,6 +1419,16 @@
       "\u2013",
       "\u2013",
       "96/96",
+      "\u2013"
+     ],
+     [
+      "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+      "60/60",
+      "11/48",
+      "0/7",
+      "\u2013",
+      "\u2013",
+      "\u2013",
       "\u2013"
      ],
      [
@@ -759,6 +1449,26 @@
       "3.00",
       "8.2",
       "42/60",
+      "\u2013"
+     ],
+     [
+      "Simulated annealing on the QUBO model",
+      "30/60",
+      "0/48",
+      "0/7",
+      "7.14",
+      "292.3",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "OR-Tools CP-SAT (slack minimisation)",
+      "28/60",
+      "0/48",
+      "0/7",
+      "6.41",
+      "239.8",
+      "\u2013",
       "\u2013"
      ],
      [
@@ -794,8 +1504,107 @@
     ]
    }
   ],
-  "open": [],
-  "hidden": []
+  "open": [
+   {
+    "title": "Specific to Market Split",
+    "note": "At target per range of m (instances at target / instances of the range). For the attempted instances not at target: mean number of violated rows and mean \u03a3_i r_i\u00b2, with r = b \u2212 A x (the objective of the QUBO model of QOBLIB). Runs with A x = b: over all runs, as reported by the submitters (QOBLIB columns '# Successful Runs' / '# Runs'). QPU time: median over the attempted instances, as reported.",
+    "head": [
+     "Method",
+     "At target, m = 12\u201315",
+     "Misses: mean violated rows",
+     "Misses: mean \u03a3 r\u00b2",
+     "Runs with A x = b",
+     "Median QPU time (s)"
+    ],
+    "rows": [
+     [
+      "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+      "2/41",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Simulated annealing on the QUBO model",
+      "0/41",
+      "13.15",
+      "2557.1",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "OR-Tools CP-SAT (slack minimisation)",
+      "0/41",
+      "12.66",
+      "3913.0",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+      "0/41",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ]
+    ]
+   }
+  ],
+  "hidden": [
+   {
+    "title": "Specific to Market Split",
+    "note": "At target per range of m (instances at target / instances of the range). For the attempted instances not at target: mean number of violated rows and mean \u03a3_i r_i\u00b2, with r = b \u2212 A x (the objective of the QUBO model of QOBLIB). Runs with A x = b: over all runs, as reported by the submitters (QOBLIB columns '# Successful Runs' / '# Runs'). QPU time: median over the attempted instances, as reported.",
+    "head": [
+     "Method",
+     "At target, m = 8\u201311",
+     "At target, m = 12\u201315",
+     "Misses: mean violated rows",
+     "Misses: mean \u03a3 r\u00b2",
+     "Runs with A x = b",
+     "Median QPU time (s)"
+    ],
+    "rows": [
+     [
+      "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+      "15/24",
+      "4/48",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "OR-Tools CP-SAT (slack minimisation)",
+      "0/24",
+      "0/48",
+      "11.36",
+      "2546.0",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Simulated annealing on the QUBO model",
+      "0/24",
+      "0/48",
+      "11.64",
+      "1805.1",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+      "0/24",
+      "0/48",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ]
+    ]
+   }
+  ]
  },
  "instances": {
   "ms_03_050_002": {

@@ -46,5 +46,9 @@ made and does **not** contain the solution.
 
 [`hidden.csv`](hidden.csv) gives, for each instance, the SHA-256 of its planted solution written as one
 line of n characters 0/1 followed by a newline. The solutions and the secret are kept by the maintainers
-outside the repository; publishing a solution later lets anyone check it against this hash. The script
-that builds the Hugging Face copy refuses to export any file with one of these hashes.
+outside the repository; publishing a solution later lets anyone check it against this hash. The column
+`found_by` names the submission whose solution file is the planted solution, when a solver found it without
+the secret (December 2026: solvediophant found it on `msh_10_200_000`, `msh_10_200_001`, `msh_10_200_003`
+and `msh_11_100_002`); such a solution is a published result. The leaderboard check requires every planted
+solution in a submission to be declared there, and the script that builds the Hugging Face copy refuses to
+export any file with the hash of an undeclared one.

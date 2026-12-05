@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE.parents[3]))
 
 from qvsc.marketsplit.generators import planted  # noqa: E402
 from qvsc.marketsplit.instance import format_instance, format_solution  # noqa: E402
-from qvsc.marketsplit.registry import HIDDEN, INDEX, INSTANCE_DIR, ROOT, load_index, save_index, tracks_for  # noqa: E402
+from qvsc.marketsplit.registry import HIDDEN, INDEX, INSTANCE_DIR, ROOT, load_hidden, load_index, save_index, tracks_for  # noqa: E402
 
 MS = range(10, 16)
 DS = (50, 100, 200)
@@ -47,6 +47,7 @@ def main(argv=None) -> int:
     out = INSTANCE_DIR / "hidden"
     out.mkdir(parents=True, exist_ok=True)
     idx = load_index() if INDEX.exists() else {}
+    found = {n: r.get("found_by", "") for n, r in load_hidden().items()}   # kept across rebuilds
     rows = []
     for m in MS:
         for D in DS:
@@ -65,7 +66,8 @@ def main(argv=None) -> int:
                     fh.write(raw)
                 sol = format_solution(x).encode("ascii")
                 (a.private / f"{name}.sol").write_bytes(sol)
-                rows.append(dict(name=name, m=m, n=n, D=D, solution_sha256=hashlib.sha256(sol).hexdigest()))
+                rows.append(dict(name=name, m=m, n=n, D=D, solution_sha256=hashlib.sha256(sol).hexdigest(),
+                                 found_by=found.get(name, "")))
                 idx[name] = dict(name=name, family="hidden", m=m, n=n, D=D, tracks=tracks_for("hidden", ""),
                                  generator="planted", blind="", blind_source="",
                                  sha256=hashlib.sha256(raw).hexdigest())

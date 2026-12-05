@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import statistics
 import sys
@@ -302,6 +303,19 @@ def check_index(idx: dict) -> list[str]:
             errs.append(f"{name}: index says {r['m']}x{r['n']}, file is {inst.m}x{inst.n}")
         if r["family"] == "hidden" and name not in hidden:
             errs.append(f"{name}: hidden instance without a row in hidden.csv")
+    # a submitted file that is a planted hidden solution must be declared in hidden.csv (found_by),
+    # and a declared one must be there
+    planted = {h["solution_sha256"]: n for n, h in hidden.items()}
+    for sol in sorted((PROBLEM_DIR / "submissions").glob("*/solutions/msh_*.sol")):
+        name = planted.get(hashlib.sha256(sol.read_bytes()).hexdigest())
+        if name and hidden[name].get("found_by") != sol.parent.parent.name:
+            errs.append(f"{sol.relative_to(ROOT)} is the planted solution of {name}: set found_by in hidden.csv")
+    for name, h in hidden.items():
+        f = h.get("found_by")
+        if f:
+            sol = PROBLEM_DIR / "submissions" / f / "solutions" / f"{name}.sol"
+            if not sol.exists() or hashlib.sha256(sol.read_bytes()).hexdigest() != h["solution_sha256"]:
+                errs.append(f"hidden.csv: {name} found_by {f}, but that submission has no such solution")
     return errs
 
 

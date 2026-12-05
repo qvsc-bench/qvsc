@@ -90,7 +90,9 @@ def planted_hashes() -> set[str]:
     out = set()
     for path in (PROBLEMS / "maxcut" / "instances" / "planted.csv", PROBLEMS / "marketsplit" / "instances" / "hidden.csv"):
         if path.exists():
-            out |= {r["solution_sha256"].lower() for r in read_csv(path)}
+            # a hidden solution found by a published submission without the secret (column found_by of
+            # marketsplit/instances/hidden.csv) is a published result, no longer secret
+            out |= {r["solution_sha256"].lower() for r in read_csv(path) if not r.get("found_by")}
     return out
 
 

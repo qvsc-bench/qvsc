@@ -73,6 +73,21 @@ that exhaustive search solves in under 0.1 s. Full tables:
 [problems/ksat/LEADERBOARD.md](problems/ksat/LEADERBOARD.md); how to read them:
 [problems/ksat/README.md](problems/ksat/README.md#how-the-leaderboard-works).
 
+## Current leaderboard (Market Split)
+
+Market Split asks for a 0/1 vector x with A x = b; QvsC has the 156 instances of
+[QOBLIB](https://github.com/ZIB-AOPT/QOBLIB) and 72 hidden ones whose solution is kept secret. Lattice
+methods lead: rerun by QvsC with one hour per instance on a 4-vCPU runner, A. Wassermann's lattice
+solver reaches A x = b on 102 of the 156 QOBLIB instances, including 2 of the 41 that no published
+solver had solved, and on 19 of the 72 hidden ones (up to m = 13 rows). General-purpose methods stop
+much earlier: CP-SAT and simulated annealing on the QUBO model that quantum methods use solve nothing
+beyond m = 5 (n = 40 variables), although their best x misses b by only 0.1–0.3% on average. The published
+runs on IBM quantum processors are a QAOA experiment that solved 3 instances with m = 3, and a hybrid
+method that solved 16 instances with m = 7–10 after a classical lattice reduction, the same tool that
+solves 13 of those 16 on its own within the hour. Full tables:
+[problems/marketsplit/LEADERBOARD.md](problems/marketsplit/LEADERBOARD.md); how to read them:
+[problems/marketsplit/README.md](problems/marketsplit/README.md#how-the-leaderboard-works).
+
 No quantum submission yet on MIS and Max-Cut, and none on K-SAT beyond the published QAOA runs.
 **Be the first:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 

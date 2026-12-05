@@ -1,0 +1,9 @@
+[submission]
+method = "OR-Tools CP-SAT (slack minimisation)"
+authors = ["QvsC baselines"]
+paradigm = "classical"
+date = 2026-12-04
+hardware = "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)"
+time_limit_s = 3600
+code = "problems/marketsplit/baselines/cpsat.py"
+notes = "a_i.x + p_i - q_i = b_i, minimise sum(p_i + q_i); 2 search workers per instance; stops when the residual is 0."

@@ -63,8 +63,11 @@ class HfExportTest(unittest.TestCase):
     def test_marketsplit_hidden_hashes_are_guarded(self):
         import csv
         with open(hf_export.PROBLEMS / "marketsplit" / "instances" / "hidden.csv") as fh:
-            digests = {r["solution_sha256"] for r in csv.DictReader(fh)}
-        self.assertEqual(len(digests), 72)
+            rows = list(csv.DictReader(fh))
+        self.assertEqual(len(rows), 72)
+        # only solutions found by a published submission (found_by) may be exported
+        self.assertLessEqual(sum(1 for r in rows if r["found_by"]), 4)
+        digests = {r["solution_sha256"] for r in rows if not r["found_by"]}
         self.assertTrue(digests <= hf_export.planted_hashes())
 
     def test_refuses_secret_names(self):

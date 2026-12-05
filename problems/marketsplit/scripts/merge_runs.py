@@ -39,8 +39,11 @@ META = {
     "ss": dict(method="Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun", folder="schroeppel-shamir-cpu",
                code="third_party/MarketShareGpu; problems/marketsplit/scripts/run_baselines.py",
                notes="The algorithm of arXiv:2507.05045 compiled without CUDA (the authors report the CPU-only "
-                     "variant to be about 10x slower than CPU+GPU); 2 OpenMP threads per instance. An instance "
-                     "without a solution has no x, so its gap is unknown."),
+                     "variant to be about 10x slower than CPU+GPU); 2 OpenMP threads per instance, memory capped "
+                     "at 6 GB per process. From m = 10 the program aborts within about a "
+                     "minute (SIGABRT, status 'exit -6' in results.csv), as the C++ runtime does when an allocation "
+                     "beyond the cap fails (on ms_09_050_003 it aborted the same way after 3,265 s). An instance without a solution has "
+                     "no x, so its gap is unknown."),
 }
 
 
