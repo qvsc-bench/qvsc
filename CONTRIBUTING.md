@@ -7,10 +7,11 @@ solution from the file you send.
 Quantum and hybrid submissions are the reason this benchmark exists. Classical submissions are just as
 welcome: a stronger classical baseline raises the bar every quantum claim has to clear.
 
-Four problems are live: Maximum Independent Set (`problems/mis/`), Max-Cut (`problems/maxcut/`),
-K-SAT (`problems/ksat/`) and LABS (`problems/labs/`). The steps below use MIS as the example; the others
-work the same way, with the differences listed in [Max-Cut submissions](#max-cut-submissions),
-[K-SAT submissions](#k-sat-submissions) and [LABS submissions](#labs-submissions).
+Five problems are live: Maximum Independent Set (`problems/mis/`), Max-Cut (`problems/maxcut/`),
+K-SAT (`problems/ksat/`), LABS (`problems/labs/`) and Market Split (`problems/marketsplit/`). The steps
+below use MIS as the example; the others work the same way, with the differences listed in
+[Max-Cut submissions](#max-cut-submissions), [K-SAT submissions](#k-sat-submissions),
+[LABS submissions](#labs-submissions) and [Market Split submissions](#market-split-submissions).
 
 ## 1. Create a folder
 
@@ -192,3 +193,31 @@ sequences only). There is nothing to download.
 
 How your results are scored (main table common to every problem, see [METRICS.md](METRICS.md); below it merit ratio and scaling exponent):
 [problems/labs/README.md](problems/labs/README.md#how-the-leaderboard-works).
+
+## Market Split submissions
+
+Same folder layout, under `problems/marketsplit/submissions/<YYYY-MM-DD>_<method>_<team>/`, same
+`submission.toml`. Instances are in `problems/marketsplit/instances/` (`qoblib/` and `hidden/`, QOBLIB
+`.dat` format, gzipped).
+
+* **`solutions/<instance>.sol`**: the best x you found, as n characters `0`/`1` on one line (spaces
+  allowed), one value per line, or QOBLIB/Gurobi `x#j v` lines. Send it also when A x = b is not reached:
+  the checker recomputes the residual and the gap.
+
+  ```bash
+  python -m qvsc.marketsplit.verify problems/marketsplit/instances/qoblib/ms_08_050_000.dat.gz solutions/ms_08_050_000.sol
+  ```
+
+* **`results.csv`** (recommended): `instance,time_to_target_s,total_time_s`, one row per instance you
+  attempted; leave `time_to_target_s` empty if A x = b was not reached. An instance listed here without a
+  solution file counts as attempted and not solved (exact solvers that stop without an x).
+* The instance files of QOBLIB with m ≥ 8 end with a comment that contains the planted solution: strip
+  comments before giving the instance to your solver, and say in `description` that you did. On the
+  `hidden` instances the solution is not public.
+* Quantum entries: state the model (QUBO, other encoding), shots, QPU time, and every classical pre- or
+  post-processing step (lattice reduction, local search, ...). These steps can do most of the work on
+  this problem; the leaderboard lists a method that relies on them as *hybrid*.
+* Validate with `python -m qvsc.marketsplit.leaderboard --check`. Do not edit
+  `problems/marketsplit/LEADERBOARD.md`, `docs/data/` or `problems/marketsplit/instances/index.csv`.
+
+How your results are scored: [problems/marketsplit/README.md](problems/marketsplit/README.md#how-the-leaderboard-works).

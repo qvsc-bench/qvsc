@@ -1,0 +1,12 @@
+# Imported from QOBLIB by problems/marketsplit/scripts/import_qoblib.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 01-marketsplit/submissions/20260826_QHybrid_Verma
+[submission]
+method = "Lattice pre-conditioning + variational quantum sampling (IBM)"
+paradigm = "hybrid"
+authors = ["D. Verma, K. Dasgupta, D. Phan, J. Kalagnanam (IBM)"]
+hardware = "ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max"
+budget = "5 runs per instance"
+reference = "QOBLIB submission 2026-08-26"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+note = "Listed by QOBLIB as 'Quantum Hardware'; QvsC lists it as hybrid because a classical lattice reduction (fpylll) prepares the problem before the quantum sampling. Reported times are averages over the successful runs and exclude hyperparameter and basis-search time (authors' README)."

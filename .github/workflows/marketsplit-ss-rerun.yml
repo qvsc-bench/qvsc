@@ -1,0 +1,36 @@
+name: Market Split baseline campaign (Schroeppel-Shamir rerun)
+# Same as marketsplit-baselines.yml, Schroeppel-Shamir shards only, with the 6 GB memory limit per process
+# added after the first campaign: there, a Schroeppel-Shamir process that ran out of memory shut down
+# its runner and the shard's results were lost. Triggered by a push to `marketsplit-runs-ss`.
+on:
+  push:
+    branches: [marketsplit-runs-ss]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    name: ss-${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GMP and OR-Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libgmp-dev
+          pip install --quiet "ortools>=9.10"
+      - name: Build the baselines
+        run: problems/marketsplit/baselines/build.sh
+      - name: Run
+        run: python problems/marketsplit/scripts/run_baselines.py --algo ss --shard ${{ matrix.shard }}/24 --time 3600 --out runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marketsplit-ssfix-${{ matrix.shard }}
+          path: runs/

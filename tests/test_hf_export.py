@@ -27,14 +27,14 @@ class HfExportTest(unittest.TestCase):
         meta = card.split("---", 2)[1]
         link = next(l for l in meta.splitlines() if l.startswith("license_link:")).split(":", 1)[1].strip()
         self.assertTrue(link.startswith("https://"), link)
-        for p in ("mis", "maxcut", "ksat", "labs"):
+        for p in ("mis", "maxcut", "ksat", "labs", "marketsplit"):
             self.assertIn(f"path: {p}/", card)
 
     def test_config_files_exist(self):
         for path in ("mis/instances/index.csv", "maxcut/instances/index.csv", "ksat/instances/index.csv.gz",
-                     "labs/instances/index.csv", "LICENSES.md", "LICENSE", "CITATION.cff"):
+                     "labs/instances/index.csv", "marketsplit/instances/index.csv", "LICENSES.md", "LICENSE", "CITATION.cff"):
             self.assertTrue((self.out / path).exists(), path)
-        for p in ("mis", "maxcut", "ksat", "labs"):
+        for p in ("mis", "maxcut", "ksat", "labs", "marketsplit"):
             with open(self.out / p / "results.csv", newline="") as fh:
                 rows = list(csv.DictReader(fh))
             self.assertEqual(len(rows), self.stats[f"{p}_results"])
@@ -59,6 +59,13 @@ class HfExportTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 hf_export.safety_check([bad], self.out)
         bad.unlink()
+
+    def test_marketsplit_hidden_hashes_are_guarded(self):
+        import csv
+        with open(hf_export.PROBLEMS / "marketsplit" / "instances" / "hidden.csv") as fh:
+            digests = {r["solution_sha256"] for r in csv.DictReader(fh)}
+        self.assertEqual(len(digests), 72)
+        self.assertTrue(digests <= hf_export.planted_hashes())
 
     def test_refuses_secret_names(self):
         with self.assertRaises(SystemExit):

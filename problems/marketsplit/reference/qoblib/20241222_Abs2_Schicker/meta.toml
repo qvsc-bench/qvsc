@@ -1,0 +1,11 @@
+# Imported from QOBLIB by problems/marketsplit/scripts/import_qoblib.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 01-marketsplit/submissions/20241222_Abs2_Schicker
+[submission]
+method = "ABS2 (GPU QUBO solver)"
+paradigm = "classical"
+authors = ["M. Schicker (ZIB)"]
+hardware = "4× NVIDIA Tesla V100"
+budget = "600 s"
+reference = "QOBLIB submission 2024-12-22 (QOBLIB paper baseline)"
+time_field = "Time to Solution"
+source = "published solutions, rechecked"

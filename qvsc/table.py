@@ -90,11 +90,12 @@ def fmt_gap(g) -> str:
     return f"{g:.2f}%" if g >= 0.01 else f"{g:.4f}%"
 
 
-def fmt_time(t) -> str:
-    """A median of 0 means below the resolution of the submitted times (at most 1 ms in QvsC)."""
+def fmt_time(t, resolution=None) -> str:
+    """A median of 0 means below the resolution of the submitted times (at most 1 ms in QvsC, unless the
+    row states a coarser resolution, e.g. times reported in whole seconds)."""
     if t is None:
         return "–"
-    return "< 0.001" if t == 0 else f"{t:.3g}"
+    return f"< {resolution or 0.001:g}" if t == 0 else f"{t:.3g}"
 
 
 def markdown(rows: list[dict], link) -> list[str]:
@@ -102,7 +103,7 @@ def markdown(rows: list[dict], link) -> list[str]:
     L = ["| " + " | ".join(HEAD) + " |", "|" + "|".join(ALIGN) + "|"]
     for i, r in enumerate(rows, 1):
         L.append(f"| {i} | {r['method']} | {r['paradigm']} | {r['source']} | {r['hits']}/{r['with_target']} | "
-                 f"{r['attempted']}/{r['total']} | {fmt_gap(r['gap'])} | {fmt_time(r['tts'])} | {r['budget']} | "
+                 f"{r['attempted']}/{r['total']} | {fmt_gap(r['gap'])} | {fmt_time(r['tts'], r.get('time_resolution'))} | {r['budget']} | "
                  f"{r['hardware']} | {link(r)} |")
     return L
 
