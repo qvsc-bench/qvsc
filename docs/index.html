@@ -145,13 +145,18 @@ const COMMON = `Same columns for every problem. <b>At target</b>: instances wher
       out of the instances of the track with a known target. <b>Mean gap</b>: mean of |value − target| / scale over the attempted instances,
       in %; 0 means always at target, lower is better. <b>Median time to target</b>: median, over the instances at target, of the time at
       which the run first reached the target (self-reported; "&lt; 0.001" = below the resolution of the submitted times).
-      <b>Source</b>: "verified" when QvsC recomputed the values from the submitted solutions.
+      <b>Source</b>: "verified" when QvsC recomputed the values from the submitted solutions; "published samples, rechecked" when
+      QvsC recomputed them from the shots or solutions the authors published; "reported" when taken from the paper (the link opens the
+      paper at the page of the table or figure).
       Budgets and hardware differ between rows: read them before comparing.`;
 const gh = p => `https://github.com/qvsc-bench/qvsc/blob/main/problems/${p}`;
 const links = p => `<a href="${gh(p)}/README.md#how-the-leaderboard-works">How to read these numbers</a> ·
       per-instance results: <a href="${gh(p)}/LEADERBOARD.md">LEADERBOARD.md</a> · raw data: <a href="data/${p}.json">${p}.json</a>.`;
 const NOTES = {
-  mis: `Target: the best-known independent-set size (proven optimal for most instances). Gap = (target − size) / target.`,
+  mis: `Target: the best-known independent-set size (proven optimal for most instances). Gap = (target − size) / target.
+      The track <a href="#mis/rydberg-udg">Rydberg-native unit-disk graphs</a> collects the graphs of the published neutral-atom experiments;
+      quantum and hybrid rows from the literature are explained in the
+      <a href="https://github.com/qvsc-bench/qvsc/blob/main/problems/mis/README.md#quantum-and-hybrid-results-from-the-literature">README</a>.`,
   maxcut: `Target: the larger of the best cut verified here and the best value published in the literature
       (for planted instances: the optimum, known by construction). Gap = (target − cut) / target, i.e. 100% minus the usual cut/target ratio.`,
   ksat: `Instances and reference results: RandCSPBench, <a href="https://arxiv.org/abs/2602.18419">Skenderi et al. (2026)</a>;
@@ -170,7 +175,8 @@ const HEAD = ["#", "Method", "Paradigm", "Source", "At target", "Attempted", "Me
 const NUM = [false, false, false, false, true, true, true, true, false, false];
 const fgap = g => g == null ? "–" : g === 0 ? "0%" : g < 0.001 ? "&lt; 0.001%" : g >= 0.01 ? `${g.toFixed(2)}%` : `${g.toFixed(4)}%`;
 const ftime = (t, res) => t == null ? "–" : t === 0 ? `&lt; ${res || 0.001}` : Number(t).toPrecision(3);
-const cells = r => [esc(r.method), pill(r.paradigm), esc(r.source), `${r.hits}/${r.with_target}`, `${r.attempted}/${r.total}`,
+const srcCell = r => r.link ? `<a href="${esc(r.link)}" title="${esc(r.where || "")}">${esc(r.source)}</a>${r.where ? `<br><small>${esc(r.where)}</small>` : ""}` : esc(r.source);
+const cells = r => [esc(r.method), pill(r.paradigm), srcCell(r), `${r.hits}/${r.with_target}`, `${r.attempted}/${r.total}`,
                     fgap(r.gap), ftime(r.tts, r.time_resolution), esc(r.budget), esc(r.hardware)];
 const score = r => `${r.hits} / ${r.with_target}`;
 const subline = r => `instances at target · mean gap ${fgap(r.gap).replace("&lt;", "<")} · ${r.method}`;
@@ -196,7 +202,7 @@ function render() {
   if (!tracks.includes(TRACK)) TRACK = tracks[0] || "all";
   document.getElementById("tabs").innerHTML = tracks
     .map(t => `<button role="tab" data-t="${esc(t)}" aria-selected="${t === TRACK}">${esc(titles[t] || t)}</button>`).join("");
-  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { TRACK = b.dataset.t; render(); });
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { TRACK = b.dataset.t; history.replaceState(null, "", `#${PROBLEM}/${TRACK}`); render(); });
   document.getElementById("head").innerHTML = "<tr>" + HEAD.map((h, i) => `<th${NUM[i] ? ' class="num"' : ""}>${h}</th>`).join("") + "</tr>";
 
   const rows = D.tracks[TRACK] || [], cols = HEAD.length;
@@ -223,7 +229,16 @@ function show(problem) {
   });
 }
 document.querySelectorAll("#ptabs button").forEach(b => b.onclick = () => { TRACK = "all"; show(b.dataset.p); });
-show(["#maxcut", "#ksat", "#labs", "#marketsplit"].includes(location.hash) ? location.hash.slice(1) : "mis");
+// Deep links: #<problem> or #<problem>/<track>, e.g. #mis/rydberg-udg
+const [HP, HT] = location.hash.slice(1).split("/");
+if (HT) TRACK = decodeURIComponent(HT);
+show(["mis", "maxcut", "ksat", "labs", "marketsplit"].includes(HP) ? HP : "mis");
+window.addEventListener("hashchange", () => {
+  const [p, t] = location.hash.slice(1).split("/");
+  if (!["mis", "maxcut", "ksat", "labs", "marketsplit"].includes(p)) return;
+  TRACK = t ? decodeURIComponent(t) : "all"; show(p);
+  document.getElementById("leaderboard").scrollIntoView();
+});
 </script>
 </body>
 </html>

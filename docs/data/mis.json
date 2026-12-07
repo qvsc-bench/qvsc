@@ -148,8 +148,8 @@
     "gap": 0.0,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=14",
+    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
     "note": "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set."
    },
@@ -170,8 +170,8 @@
     "gap": 0.33550342928048343,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=4",
+    "where": "Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every measured configuration of the experiment of Fig. 3, as published, without the paper's post-processing: QvsC keeps the shots that are independent sets and reports the largest. A graph measured with several sweeps pools all of them."
    },
@@ -214,8 +214,8 @@
     "gap": null,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 4; P_MIS from Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=6",
+    "where": "Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
     "platform": "neutral atoms (Rydberg)",
     "note": "No shots published for these graphs: at target when the published P_MIS (post-processed, best sweep duration) is above 0; otherwise the size reached is not known, so the row has no mean gap."
    },
@@ -280,8 +280,8 @@
     "gap": 0.0,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
     "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0."
    },
@@ -324,8 +324,8 @@
     "gap": 0.4938698236669535,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code",
     "platform": "neutral atoms (Rydberg)",
     "note": "QvsC applies the authors' own fixup (remove one end of each conflicting edge, then add free vertices by increasing degree) to the published shots. On the four graphs of Table I this reproduces the published QAA P_MIS exactly (35.2%, 0.8%, 0.7%, 0%)."
    },
@@ -387,11 +387,11 @@
     "with_target": 390,
     "attempted": 43,
     "total": 390,
-    "gap": null,
+    "gap": 9.254415978004378,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
     "platform": "neutral atoms (Rydberg)",
     "note": "Shots with an atom-loading error are discarded by the authors; QvsC keeps the remaining shots that are independent sets and reports the largest."
    },
@@ -434,8 +434,8 @@
     "gap": 0.0,
     "tts": null,
     "tts_n": 0,
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -478,8 +478,8 @@
     "gap": 1.2340996168582374,
     "tts": null,
     "tts_n": 0,
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -500,8 +500,8 @@
     "gap": 3.830651340996168,
     "tts": null,
     "tts_n": 0,
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -572,6 +572,28 @@
     "note": "QOBLIB: Quantum Hardware. Samples are classically post-processed (QOBLIB workflow, step 3)."
    },
    {
+    "id": "ref:literature/angara26-table2",
+    "method": "Reductions + QAOA p = 1 + classical post-processing pipeline (IBM)",
+    "paradigm": "hybrid",
+    "authors": "P. P. Angara, L. F. Rivera, U. Stege, H. M\u00fcller (Univ. Victoria), I. Shehzad (IBM Quantum)",
+    "hardware": "ibm_quebec (IBM Heron r2, 156 qubits) + CPU",
+    "time_limit": "as in the paper",
+    "budget": "as in the paper",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 6,
+    "with_target": 390,
+    "attempted": 10,
+    "total": 390,
+    "gap": 3.0192307692307696,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
+    "where": "Table II, p. 10 (rows with P = MAX IS)",
+    "platform": "superconducting (IBM)",
+    "note": "End-to-end pipeline: classical reductions, QAOA on the reduced graph (skipped when the reductions solve the instance: farm, football), classical post-processing to a feasible set; size of that set (column |Sol|). No solutions published, so not rechecked."
+   },
+   {
     "id": "ref:literature/rava25-aquila-qaoa",
     "method": "QAOA on QuEra Aquila, raw samples",
     "paradigm": "quantum",
@@ -588,8 +610,8 @@
     "gap": 5.192118226600985,
     "tts": null,
     "tts_n": 0,
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -636,6 +658,50 @@
     "where": "",
     "platform": "CPU",
     "note": ""
+   },
+   {
+    "id": "ref:literature/angara26-table1",
+    "method": "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+    "paradigm": "hybrid",
+    "authors": "P. P. Angara, L. F. Rivera, U. Stege, H. M\u00fcller (Univ. Victoria), I. Shehzad (IBM Quantum)",
+    "hardware": "ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator",
+    "time_limit": "sampling 268\u2013606 s per instance on the QPU",
+    "budget": "sampling 268\u2013606 s per instance on the QPU",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 4,
+    "with_target": 390,
+    "attempted": 11,
+    "total": 390,
+    "gap": 8.856209150326798,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
+    "where": "Table I, p. 10",
+    "platform": "superconducting (IBM)",
+    "note": "Best sampled solution of QAOA (p = 1) on the max-profit-cover reformulation, mapped back to an independent set by classical post-processing; size of that set as in Table I (column Best). No solutions published, so not rechecked. aves-sparrow-social appears twice in Table I with the same values."
+   },
+   {
+    "id": "ref:literature/perseguers25-hlinear",
+    "method": "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+    "paradigm": "hybrid",
+    "authors": "S. Perseguers (Gradiom)",
+    "hardware": "QuEra Aquila (neutral atoms), t_f = 4 \u00b5s",
+    "time_limit": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "budget": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 3,
+    "with_target": 390,
+    "attempted": 4,
+    "total": 390,
+    "gap": null,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
+    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "platform": "neutral atoms (Rydberg)",
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
    },
    {
     "id": "ref:qoblib/20260624_QctrlSolver_Maller",
@@ -768,6 +834,28 @@
     "where": "",
     "platform": "simulator",
     "note": "QOBLIB: Quantum Simulator (a classical computer simulates the circuit)."
+   },
+   {
+    "id": "ref:literature/perseguers25-linear",
+    "method": "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+    "paradigm": "hybrid",
+    "authors": "S. Perseguers (Gradiom)",
+    "hardware": "QuEra Aquila (neutral atoms), t_f = 4 \u00b5s",
+    "time_limit": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "budget": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 1,
+    "with_target": 390,
+    "attempted": 4,
+    "total": 390,
+    "gap": null,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
+    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "platform": "neutral atoms (Rydberg)",
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
    },
    {
     "id": "ref:qoblib/20260308_Arvak_Hinderink",
@@ -1124,6 +1212,28 @@
     "note": "QOBLIB: Quantum Hardware. Samples are classically post-processed (QOBLIB workflow, step 3)."
    },
    {
+    "id": "ref:literature/angara26-table2",
+    "method": "Reductions + QAOA p = 1 + classical post-processing pipeline (IBM)",
+    "paradigm": "hybrid",
+    "authors": "P. P. Angara, L. F. Rivera, U. Stege, H. M\u00fcller (Univ. Victoria), I. Shehzad (IBM Quantum)",
+    "hardware": "ibm_quebec (IBM Heron r2, 156 qubits) + CPU",
+    "time_limit": "as in the paper",
+    "budget": "as in the paper",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 6,
+    "with_target": 78,
+    "attempted": 8,
+    "total": 78,
+    "gap": 1.5340909090909092,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
+    "where": "Table II, p. 10 (rows with P = MAX IS)",
+    "platform": "superconducting (IBM)",
+    "note": "End-to-end pipeline: classical reductions, QAOA on the reduced graph (skipped when the reductions solve the instance: farm, football), classical post-processing to a feasible set; size of that set (column |Sol|). No solutions published, so not rechecked."
+   },
+   {
     "id": "ref:qoblib/20260804_HSQC_Hegade",
     "method": "HSQC (Kipu Quantum)",
     "paradigm": "hybrid",
@@ -1144,6 +1254,28 @@
     "where": "",
     "platform": "superconducting (IBM)",
     "note": "QOBLIB: Quantum Hardware. Hybrid sequential quantum computing: quantum sampling alternated with classical optimisation (method papers arXiv:2405.13898, 2505.08663)."
+   },
+   {
+    "id": "ref:literature/angara26-table1",
+    "method": "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+    "paradigm": "hybrid",
+    "authors": "P. P. Angara, L. F. Rivera, U. Stege, H. M\u00fcller (Univ. Victoria), I. Shehzad (IBM Quantum)",
+    "hardware": "ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator",
+    "time_limit": "sampling 268\u2013606 s per instance on the QPU",
+    "budget": "sampling 268\u2013606 s per instance on the QPU",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 4,
+    "with_target": 78,
+    "attempted": 11,
+    "total": 78,
+    "gap": 8.856209150326798,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
+    "where": "Table I, p. 10",
+    "platform": "superconducting (IBM)",
+    "note": "Best sampled solution of QAOA (p = 1) on the max-profit-cover reformulation, mapped back to an independent set by classical post-processing; size of that set as in Table I (column Best). No solutions published, so not rechecked. aves-sparrow-social appears twice in Table I with the same values."
    },
    {
     "id": "ref:qoblib/20260709_SA_QBridge",
@@ -1740,6 +1872,28 @@
     "where": "",
     "platform": "superconducting (IBM)",
     "note": "QOBLIB: Quantum Hardware. Listed as hybrid because the Fire Opal solver post-processes the samples classically (Q-CTRL documentation). Runtimes reported in minutes, converted to seconds."
+   },
+   {
+    "id": "ref:literature/angara26-table1",
+    "method": "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+    "paradigm": "hybrid",
+    "authors": "P. P. Angara, L. F. Rivera, U. Stege, H. M\u00fcller (Univ. Victoria), I. Shehzad (IBM Quantum)",
+    "hardware": "ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator",
+    "time_limit": "sampling 268\u2013606 s per instance on the QPU",
+    "budget": "sampling 268\u2013606 s per instance on the QPU",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 0,
+    "with_target": 61,
+    "attempted": 3,
+    "total": 61,
+    "gap": 14.400871459694988,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
+    "where": "Table I, p. 10",
+    "platform": "superconducting (IBM)",
+    "note": "Best sampled solution of QAOA (p = 1) on the max-profit-cover reformulation, mapped back to an independent set by classical post-processing; size of that set as in Table I (column Best). No solutions published, so not rechecked. aves-sparrow-social appears twice in Table I with the same values."
    }
   ],
   "review-evil": [
@@ -1894,8 +2048,8 @@
     "gap": 0.0,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=14",
+    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
     "note": "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set."
    },
@@ -1916,8 +2070,8 @@
     "gap": 0.33550342928048343,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=4",
+    "where": "Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every measured configuration of the experiment of Fig. 3, as published, without the paper's post-processing: QvsC keeps the shots that are independent sets and reports the largest. A graph measured with several sweeps pools all of them."
    },
@@ -1938,8 +2092,8 @@
     "gap": null,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 4; P_MIS from Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=6",
+    "where": "Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
     "platform": "neutral atoms (Rydberg)",
     "note": "No shots published for these graphs: at target when the published P_MIS (post-processed, best sweep duration) is above 0; otherwise the size reached is not known, so the row has no mean gap."
    },
@@ -1960,8 +2114,8 @@
     "gap": 0.0,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
     "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0."
    },
@@ -1982,8 +2136,8 @@
     "gap": 0.4938698236669535,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code",
     "platform": "neutral atoms (Rydberg)",
     "note": "QvsC applies the authors' own fixup (remove one end of each conflicting edge, then add free vertices by increasing degree) to the published shots. On the four graphs of Table I this reproduces the published QAA P_MIS exactly (35.2%, 0.8%, 0.7%, 0%)."
    },
@@ -2001,11 +2155,11 @@
     "with_target": 247,
     "attempted": 43,
     "total": 247,
-    "gap": null,
+    "gap": 9.254415978004378,
     "tts": null,
     "tts_n": 0,
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
     "platform": "neutral atoms (Rydberg)",
     "note": "Shots with an atom-loading error are discarded by the authors; QvsC keeps the remaining shots that are independent sets and reports the largest."
    },
@@ -2026,8 +2180,8 @@
     "gap": 0.0,
     "tts": null,
     "tts_n": 0,
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -2048,8 +2202,8 @@
     "gap": 1.2340996168582374,
     "tts": null,
     "tts_n": 0,
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -2070,8 +2224,8 @@
     "gap": 3.830651340996168,
     "tts": null,
     "tts_n": 0,
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -2092,10 +2246,54 @@
     "gap": 5.192118226600985,
     "tts": null,
     "tts_n": 0,
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
+   },
+   {
+    "id": "ref:literature/perseguers25-hlinear",
+    "method": "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+    "paradigm": "hybrid",
+    "authors": "S. Perseguers (Gradiom)",
+    "hardware": "QuEra Aquila (neutral atoms), t_f = 4 \u00b5s",
+    "time_limit": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "budget": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 3,
+    "with_target": 247,
+    "attempted": 4,
+    "total": 247,
+    "gap": null,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
+    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "platform": "neutral atoms (Rydberg)",
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
+   },
+   {
+    "id": "ref:literature/perseguers25-linear",
+    "method": "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+    "paradigm": "hybrid",
+    "authors": "S. Perseguers (Gradiom)",
+    "hardware": "QuEra Aquila (neutral atoms), t_f = 4 \u00b5s",
+    "time_limit": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "budget": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 1,
+    "with_target": 247,
+    "attempted": 4,
+    "total": 247,
+    "gap": null,
+    "tts": null,
+    "tts_n": 0,
+    "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
+    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "platform": "neutral atoms (Rydberg)",
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
    }
   ]
  },
@@ -2142,6 +2340,26 @@
      "--:"
     ],
     "rows": [
+     [
+      "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+      "hybrid",
+      "neutral atoms (Rydberg)",
+      4,
+      3,
+      "0 (median \u2013 s)",
+      "0 (median \u2013 s)",
+      "0 (median \u2013 s)"
+     ],
+     [
+      "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+      "hybrid",
+      "neutral atoms (Rydberg)",
+      4,
+      1,
+      "0 (median \u2013 s)",
+      "0 (median \u2013 s)",
+      "0 (median \u2013 s)"
+     ],
      [
       "Arvak PCE (qubit-compressed variational, statevector simulator)",
       "hybrid",
@@ -2283,6 +2501,16 @@
       "2 (median < 0.001 s)"
      ],
      [
+      "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+      "hybrid",
+      "superconducting (IBM)",
+      11,
+      4,
+      "11 (median 0.094 s)",
+      "11 (median < 0.001 s)",
+      "11 (median < 0.001 s)"
+     ],
+     [
       "QAOA p \u2264 3, best sample (statevector simulator)",
       "quantum",
       "simulator",
@@ -2351,6 +2579,16 @@
       "15 (median 0.062 s)",
       "15 (median < 0.001 s)",
       "15 (median < 0.001 s)"
+     ],
+     [
+      "Reductions + QAOA p = 1 + classical post-processing pipeline (IBM)",
+      "hybrid",
+      "superconducting (IBM)",
+      10,
+      6,
+      "10 (median 0.052 s)",
+      "10 (median < 0.001 s)",
+      "10 (median < 0.001 s)"
      ],
      [
       "Reductions + QAOA p = 15 (MPS simulator)",
@@ -2576,6 +2814,16 @@
       "2 (median < 0.001 s)"
      ],
      [
+      "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+      "hybrid",
+      "superconducting (IBM)",
+      11,
+      4,
+      "11 (median 0.094 s)",
+      "11 (median < 0.001 s)",
+      "11 (median < 0.001 s)"
+     ],
+     [
       "QAOA p \u2264 3, best sample (statevector simulator)",
       "quantum",
       "simulator",
@@ -2604,6 +2852,16 @@
       "13 (median 0.064 s)",
       "13 (median < 0.001 s)",
       "13 (median < 0.001 s)"
+     ],
+     [
+      "Reductions + QAOA p = 1 + classical post-processing pipeline (IBM)",
+      "hybrid",
+      "superconducting (IBM)",
+      8,
+      6,
+      "8 (median 0.0555 s)",
+      "8 (median < 0.001 s)",
+      "8 (median < 0.001 s)"
      ]
     ]
    }
@@ -2701,6 +2959,16 @@
       "1 (median < 0.001 s)"
      ],
      [
+      "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+      "hybrid",
+      "superconducting (IBM)",
+      3,
+      0,
+      "3 (median 22.1 s)",
+      "3 (median 1.44 s)",
+      "3 (median 0.0001 s)"
+     ],
+     [
       "Reductions + QAOA marginals, greedy (IBM)",
       "hybrid",
       "superconducting (IBM)",
@@ -2774,6 +3042,26 @@
      "--:"
     ],
     "rows": [
+     [
+      "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+      "hybrid",
+      "neutral atoms (Rydberg)",
+      4,
+      3,
+      "0 (median \u2013 s)",
+      "0 (median \u2013 s)",
+      "0 (median \u2013 s)"
+     ],
+     [
+      "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+      "hybrid",
+      "neutral atoms (Rydberg)",
+      4,
+      1,
+      "0 (median \u2013 s)",
+      "0 (median \u2013 s)",
+      "0 (median \u2013 s)"
+     ],
      [
       "QAA on Pasqal Fresnel, raw samples",
       "quantum",
@@ -11466,6 +11754,71 @@
    "reported": {},
    "source": "verified"
   },
+  "ref:literature/angara26-table1": {
+   "meta": {
+    "method": "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+    "paradigm": "hybrid",
+    "authors": [
+     "P. P. Angara, L. F. Rivera, U. Stege, H. M\u00fcller (Univ. Victoria), I. Shehzad (IBM Quantum)"
+    ],
+    "hardware": "ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator",
+    "budget": "sampling 268\u2013606 s per instance on the QPU",
+    "source": "reported (paper)",
+    "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
+    "where": "Table I, p. 10",
+    "reference": "https://arxiv.org/abs/2604.25162",
+    "platform": "superconducting (IBM)",
+    "note": "Best sampled solution of QAOA (p = 1) on the max-profit-cover reformulation, mapped back to an independent set by classical post-processing; size of that set as in Table I (column Best). No solutions published, so not rechecked. aves-sparrow-social appears twice in Table I with the same values.",
+    "time_limit_s": "sampling 268\u2013606 s per instance on the QPU"
+   },
+   "sizes": {},
+   "reported": {
+    "C125-9": 28,
+    "aves-sparrow-social": 13,
+    "chesapeake": 16,
+    "es60fst01": 56,
+    "farm": 10,
+    "insecta-ant-colony1-day38": 5,
+    "karate": 20,
+    "mammalia-kangaroo-interactions": 4,
+    "sloane_1dc_128": 12,
+    "sloane_1dc_64": 8,
+    "sloane_1zc_128": 17
+   },
+   "source": "reported (paper)"
+  },
+  "ref:literature/angara26-table2": {
+   "meta": {
+    "method": "Reductions + QAOA p = 1 + classical post-processing pipeline (IBM)",
+    "paradigm": "hybrid",
+    "authors": [
+     "P. P. Angara, L. F. Rivera, U. Stege, H. M\u00fcller (Univ. Victoria), I. Shehzad (IBM Quantum)"
+    ],
+    "hardware": "ibm_quebec (IBM Heron r2, 156 qubits) + CPU",
+    "budget": "as in the paper",
+    "source": "reported (paper)",
+    "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
+    "where": "Table II, p. 10 (rows with P = MAX IS)",
+    "reference": "https://arxiv.org/abs/2604.25162",
+    "platform": "superconducting (IBM)",
+    "note": "End-to-end pipeline: classical reductions, QAOA on the reduced graph (skipped when the reductions solve the instance: farm, football), classical post-processing to a feasible set; size of that set (column |Sol|). No solutions published, so not rechecked.",
+    "time_limit_s": "as in the paper"
+   },
+   "sizes": {},
+   "reported": {
+    "chesapeake": 17,
+    "es60fst01": 60,
+    "es60fst02": 79,
+    "es60fst03": 51,
+    "es60fst04": 72,
+    "farm": 10,
+    "football": 16,
+    "insecta-ant-colony1-day38": 6,
+    "karate": 19,
+    "mammalia-kangaroo-interactions": 4
+   },
+   "source": "reported (paper)"
+  },
   "ref:literature/ebadi22-fig4": {
    "meta": {
     "method": "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
@@ -11476,8 +11829,8 @@
     "hardware": "289-atom \u2078\u2077Rb Rydberg array (Harvard/QuEra), 2021",
     "budget": "7 sweep durations",
     "source": "reported (paper)",
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 4; P_MIS from Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=6",
+    "where": "Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
     "platform": "neutral atoms (Rydberg)",
     "note": "No shots published for these graphs: at target when the published P_MIS (post-processed, best sweep duration) is above 0; otherwise the size reached is not known, so the row has no mean gap.",
     "time_limit_s": "7 sweep durations"
@@ -11569,8 +11922,8 @@
     "hardware": "289-atom \u2078\u2077Rb Rydberg array (Harvard/QuEra), 2021",
     "budget": "all shots of all sweeps of the graph",
     "source": "published samples, rechecked",
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=14",
+    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
     "note": "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set.",
     "time_limit_s": "all shots of all sweeps of the graph"
@@ -11705,9 +12058,10 @@
     "hardware": "289-atom \u2078\u2077Rb Rydberg array (Harvard/QuEra), 2021",
     "budget": "all shots of all sweeps of the graph",
     "source": "published samples, rechecked",
-    "link": "https://doi.org/10.1126/science.abo6587",
-    "where": "Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
+    "link": "https://arxiv.org/pdf/2202.09372v1#page=4",
+    "where": "Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
     "platform": "neutral atoms (Rydberg)",
+    "reference": "https://doi.org/10.1126/science.abo6587",
     "note": "Every measured configuration of the experiment of Fig. 3, as published, without the paper's post-processing: QvsC keeps the shots that are independent sets and reports the largest. A graph measured with several sweeps pools all of them.",
     "time_limit_s": "all shots of all sweeps of the graph"
    },
@@ -11831,6 +12185,58 @@
    "reported": {},
    "source": "published samples, rechecked"
   },
+  "ref:literature/perseguers25-hlinear": {
+   "meta": {
+    "method": "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+    "paradigm": "hybrid",
+    "authors": [
+     "S. Perseguers (Gradiom)"
+    ],
+    "hardware": "QuEra Aquila (neutral atoms), t_f = 4 \u00b5s",
+    "budget": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "source": "reported (paper)",
+    "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
+    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "reference": "https://doi.org/10.1103/PhysRevApplied.23.064023",
+    "platform": "neutral atoms (Rydberg)",
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked.",
+    "time_limit_s": "720 shots per graph (about 380 with a correctly filled lattice)"
+   },
+   "sizes": {},
+   "reported": {
+    "aquila137-hp1.478": 45,
+    "aquila137-hp14.12": 47,
+    "aquila137-hp125": 46,
+    "aquila137-hp1435": null
+   },
+   "source": "reported (paper)"
+  },
+  "ref:literature/perseguers25-linear": {
+   "meta": {
+    "method": "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+    "paradigm": "hybrid",
+    "authors": [
+     "S. Perseguers (Gradiom)"
+    ],
+    "hardware": "QuEra Aquila (neutral atoms), t_f = 4 \u00b5s",
+    "budget": "720 shots per graph (about 380 with a correctly filled lattice)",
+    "source": "reported (paper)",
+    "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
+    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "reference": "https://doi.org/10.1103/PhysRevApplied.23.064023",
+    "platform": "neutral atoms (Rydberg)",
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked.",
+    "time_limit_s": "720 shots per graph (about 380 with a correctly filled lattice)"
+   },
+   "sizes": {},
+   "reported": {
+    "aquila137-hp1.478": 45,
+    "aquila137-hp14.12": null,
+    "aquila137-hp125": null,
+    "aquila137-hp1435": null
+   },
+   "source": "reported (paper)"
+  },
   "ref:literature/rava25-aquila-qaa": {
    "meta": {
     "method": "QAA on QuEra Aquila, raw samples",
@@ -11841,8 +12247,8 @@
     "hardware": "QuEra Aquila",
     "budget": "all runs of the paper (3 days; 4 durations for QAA)",
     "source": "published samples, rechecked",
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
@@ -11876,8 +12282,8 @@
     "hardware": "QuEra Aquila",
     "budget": "all runs of the paper (3 days; 4 durations for QAA)",
     "source": "published samples, rechecked",
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
@@ -11911,8 +12317,8 @@
     "hardware": "Pasqal Fresnel",
     "budget": "all runs of the paper (3 days; 4 durations for QAA)",
     "source": "published samples, rechecked",
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
@@ -11947,8 +12353,8 @@
     "hardware": "Pasqal Fresnel",
     "budget": "all runs of the paper (3 days; 4 durations for QAA)",
     "source": "published samples, rechecked",
-    "link": "https://arxiv.org/abs/2511.22967",
-    "where": "Table II and Figs. 4\u20136; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
+    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
@@ -11983,8 +12389,8 @@
     "hardware": "QuEra Aquila (Amazon Braket)",
     "budget": "1,000 shots per graph",
     "source": "published samples, rechecked",
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code",
     "platform": "neutral atoms (Rydberg)",
     "note": "QvsC applies the authors' own fixup (remove one end of each conflicting edge, then add free vertices by increasing degree) to the published shots. On the four graphs of Table I this reproduces the published QAA P_MIS exactly (35.2%, 0.8%, 0.7%, 0%).",
     "time_limit_s": "1,000 shots per graph"
@@ -12047,8 +12453,8 @@
     "hardware": "QuEra Aquila (Amazon Braket)",
     "budget": "1,000 shots per graph",
     "source": "published samples, rechecked",
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
     "platform": "neutral atoms (Rydberg)",
     "note": "Shots with an atom-loading error are discarded by the authors; QvsC keeps the remaining shots that are independent sets and reports the largest.",
     "time_limit_s": "1,000 shots per graph"
@@ -12096,9 +12502,9 @@
     "qredumis-L9-s4365": 20
    },
    "reported": {
-    "aquila137-hp1.478": null,
-    "aquila137-hp14.12": null,
-    "aquila137-hp1435": null
+    "aquila137-hp1.478": 0,
+    "aquila137-hp14.12": 0,
+    "aquila137-hp1435": 0
    },
    "source": "published samples, rechecked"
   },
@@ -12112,8 +12518,8 @@
     "hardware": "QuEra Aquila (Amazon Braket) + CPU",
     "budget": "20 classical shots",
     "source": "reported (paper)",
-    "link": "https://doi.org/10.1103/nh3b-1wv5",
-    "where": "Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json",
+    "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
+    "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
     "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0.",
     "time_limit_s": "20 classical shots"
