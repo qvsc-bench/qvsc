@@ -1,0 +1,58 @@
+name: MIS quantum literature probe
+# Service workflow (not part of the benchmark): downloads the public data of quantum MIS papers that the
+# session that prepares the track cannot reach directly (Zenodo, git.zib.de, jugit.fz-juelich.de), lists
+# them and commits the small, relevant files to the branch `mis-quantum-data` for inspection.
+on:
+  push:
+    branches: [mis-quantum-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ebadi et al. 2022 (Zenodo 6462687)
+        run: |
+          mkdir -p out/ebadi dl/ebadi
+          curl -sSL https://zenodo.org/api/records/6462687 -o out/ebadi/record.json
+          python3 - <<'PY'
+          import json, subprocess
+          d = json.load(open("out/ebadi/record.json"))
+          for f in d["files"]:
+              print(f["key"], f["size"], f.get("checksum"))
+              subprocess.run(["curl", "-sSL", "-o", "dl/ebadi/" + f["key"], f["links"]["self"]], check=True)
+          PY
+          cd dl/ebadi
+          sha256sum * > ../../out/ebadi/sha256.txt
+          for z in *.zip; do echo "== $z"; unzip -l "$z"; done > ../../out/ebadi/zip-listing.txt
+          for z in *.zip; do mkdir -p "../x/${z%.zip}"; unzip -q -o "$z" -d "../x/${z%.zip}" || true; done
+          cp *.xlsx *.cc ../../out/ebadi/ || true
+          cd ../x
+          # keep data and code files below 20 MB (no images)
+          find . -type f -size -20M ! -iname '*.png' ! -iname '*.pdf' ! -iname '*.svg' ! -iname '*.jpg' ! -iname '*.eps' ! -iname '*.fig' ! -path '*__MACOSX*' -print0 | \
+            xargs -0 -I{} cp --parents {} ../../out/ebadi/
+          du -sh ../../out/ebadi
+      - name: QOBLIB independent-set submissions
+        run: |
+          git clone -q --depth 1 https://git.zib.de/qopt/qoblib-quantum-optimization-benchmarking-library.git dl/qoblib || exit 0
+          mkdir -p out/qoblib
+          (cd dl/qoblib && git log -1 --format='%H %ci' && find . -path ./.git -prune -o -type d -print | sort) > out/qoblib/tree.txt
+          d=$(ls -d dl/qoblib/*ndependent* | head -1)
+          echo "$d" >> out/qoblib/tree.txt
+          [ -n "$d" ] && find "$d" -type f -size -2M ! -name '*.gph*' ! -name '*.gz' -print0 | xargs -0 -I{} cp --parents {} out/qoblib/ || true
+      - name: Juelich mis-udg instances
+        run: |
+          git clone -q --depth 1 https://jugit.fz-juelich.de/juniq/benchmark-suite/mis-udg.git dl/misudg || exit 0
+          mkdir -p out/misudg
+          (cd dl/misudg && git log -1 --format='%H %ci' && find . -path ./.git -prune -o -type f -print | sort) > out/misudg/tree.txt
+          cp dl/misudg/README* dl/misudg/LICENSE* out/misudg/ 2>/dev/null || true
+      - name: Commit to mis-quantum-data
+        run: |
+          git config user.name "qvsc-bot"
+          git config user.email "qvsc-bot@users.noreply.github.com"
+          git checkout --orphan mis-quantum-data
+          git rm -rq --cached .
+          git add -f out
+          git commit -qm "Probe of quantum MIS literature data"
+          git push -f origin mis-quantum-data
