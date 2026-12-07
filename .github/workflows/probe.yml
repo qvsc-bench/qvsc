@@ -6,13 +6,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Zenodo records
+      - name: DOI check
         run: |
-          for id in 24590733 24590732; do
-            echo "=== record $id"
-            curl -sS -L "https://zenodo.org/api/records/$id" | python3 -c 'import json,sys; d=json.load(sys.stdin); print({k:d.get(k) for k in ("id","doi","conceptdoi","conceptrecid","title","created")}); print("version:", d.get("metadata",{}).get("version")); print(d.get("links",{}).get("latest"))' || true
+          echo "=== zenodo record"
+          curl -sS "https://zenodo.org/api/records/24947707" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("doi"), d.get("status"), d.get("metadata",{}).get("version"), d.get("pids"))' || true
+          for doi in 10.5281/zenodo.24947707 10.5281/zenodo.24590732 10.5281/zenodo.24590733; do
+            echo "=== doi.org handle $doi"; curl -sS "https://doi.org/api/handles/$doi" | head -c 400; echo
+            echo "=== datacite $doi"; curl -sS -o /dev/null -w "%{http_code}\n" "https://api.datacite.org/dois/$doi"
           done
-          echo "=== latest versions of concept"
-          curl -sS "https://zenodo.org/api/records?q=conceptrecid:24590732&all_versions=true" | python3 -c 'import json,sys; d=json.load(sys.stdin); [print(h["id"],h["doi"],h["metadata"].get("version")) for h in d.get("hits",{}).get("hits",[])]' || true
-          echo "=== search by title"
-          curl -sS "https://zenodo.org/api/records?q=%22QvsC%22&all_versions=true&size=10" | python3 -c 'import json,sys; d=json.load(sys.stdin); [print(h["id"],h["doi"],h.get("conceptdoi"),h["metadata"].get("version"),h["metadata"]["title"]) for h in d.get("hits",{}).get("hits",[])]' || true
