@@ -1,0 +1,12 @@
+[submission]
+method = "KaMIS branch-and-reduce (exact)"
+authors = ["QvsC maintainers"]
+paradigm = "classical"   # classical | quantum | hybrid
+date = "2026-12-07"
+hardware = "AMD EPYC 9V45 96-Core Processor, 1 thread per instance, 3 instances in parallel on 4 logical CPUs"
+time_limit_s = 3600   # wall-clock budget per instance (0 = run to completion)
+code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis"
+solver = "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS"
+description = "Exact branch-and-reduce for maximum weight independent set (KaMIS v3.2, program weighted_branch_reduce), run with all weights equal to 1, twice per instance: with the reductions for sparse graphs (normal) and for dense graphs (dense), each with the time limit below. An instance is solved when either run finishes: the result is then optimal and results.csv gives its size as upper_bound (column config says which run). Otherwise the larger of the two sets found so far is reported, with no bound."
+reference = "https://arxiv.org/abs/1810.10834"
+exact = true   # results.csv upper_bound column holds proven bounds

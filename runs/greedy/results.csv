@@ -1,0 +1,10 @@
+instance,reported_size,time_to_best_s,total_time_s,seed,upper_bound
+pelofske26-n128-d0.5,53,0.0002,0.0002,,
+pelofske26-n141-d0.55,53,0.0003,0.0003,,
+pelofske26-n154-d0.6,56,0.0003,0.0003,,
+pelofske26-n166-d0.65,58,0.0003,0.0003,,
+pelofske26-n179-d0.7,58,0.0003,0.0003,,
+pelofske26-n192-d0.75,61,0.0003,0.0003,,
+pelofske26-n205-d0.8,61,0.0003,0.0003,,
+pelofske26-n218-d0.85,61,0.0004,0.0004,,
+pelofske26-n243-d0.95,64,0.0005,0.0005,,
