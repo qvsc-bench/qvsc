@@ -1,0 +1,79 @@
+name: MIS rydberg-udg reference runs (Pelofske graphs)
+# Runs the classical reference programs of the MIS track (KaMIS ReduMIS, OnlineMIS, branch-and-reduce;
+# greedy, ARW ILS, CP-SAT) on the rydberg-udg instances, with exactly the settings of the existing
+# submissions (problems/mis/kamis/README.md, problems/mis/README.md), on GitHub-hosted runners.
+# Triggered by a push to `mis-quantum-runs`. The last job appends the results to the existing submission
+# folders (problems/mis/scripts/append_runs.py), validates them and commits them to `mis-quantum-results`.
+on:
+  push:
+    branches: [mis-quantum-runs2]
+permissions:
+  contents: write
+env:
+  RUN_DATE: "2026-12-07"
+  ONLY: "pelofske26-n128-d0.5 pelofske26-n141-d0.55 pelofske26-n154-d0.6 pelofske26-n166-d0.65 pelofske26-n179-d0.7 pelofske26-n192-d0.75 pelofske26-n205-d0.8 pelofske26-n218-d0.85 pelofske26-n243-d0.95"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: redumis, kind: kamis, algo: redumis, args: "--time 600" }
+          - { name: online-mis, kind: kamis, algo: online_mis, args: "--time 600" }
+          - { name: br-normal, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style normal" }
+          - { name: br-dense, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style dense" }
+          - { name: greedy, kind: baseline, algo: greedy, args: "" }
+          - { name: arw-ils, kind: baseline, algo: arw_ils, args: "--time 10 --jobs 4" }
+          - { name: cpsat, kind: baseline, algo: cpsat, args: "--time 30 --workers 4" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download the instances that are not redistributed
+        run: python -m qvsc.mis.fetch
+      - name: Build KaMIS
+        if: matrix.kind == 'kamis'
+        run: problems/mis/kamis/build.sh
+      - name: Run KaMIS
+        if: matrix.kind == 'kamis'
+        run: python problems/mis/kamis/run_kamis.py ${{ matrix.algo }} ${{ matrix.args }} --only $ONLY --jobs 3 --date $RUN_DATE --out runs/${{ matrix.name }}
+      - name: Run baseline
+        if: matrix.kind == 'baseline'
+        run: |
+          g++ -O2 -std=c++17 -o problems/mis/baselines/arw_ils problems/mis/baselines/arw_ils.cpp
+          pip install ortools
+          python problems/mis/scripts/run_baselines.py ${{ matrix.algo }} ${{ matrix.args }} --only $ONLY --name run-${{ matrix.name }}
+          mkdir -p runs && mv problems/mis/submissions/run-${{ matrix.name }} runs/${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mis-pelofske-${{ matrix.name }}
+          path: runs/
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mis-pelofske-*
+          path: runs
+          merge-multiple: true
+      - name: Commit the raw runs to mis-quantum-results2
+        run: |
+          git config user.name "qvsc-bot"
+          git config user.email "qvsc-bot@users.noreply.github.com"
+          python problems/mis/kamis/run_kamis.py --merge runs/br-* --into runs/br
+          git checkout --orphan mis-quantum-results2
+          git rm -rq --cached .
+          git add -f runs
+          git commit -qm "MIS: reference runs on the Pelofske graphs (workflow run ${{ github.run_id }})"
+          git push -f origin mis-quantum-results2
