@@ -1,5 +1,5 @@
 # Written by problems/mis/scripts/import_rydberg.py; do not edit by hand.
-# Zenodo 6462687 v1; qredumis d7ffbd4956d98ca8ebd838a41f1a0c7f85b13642; Benchmarking-neutral-atom-QPUs 5a2d68444d0dd21e9394209e436a58cf718fb8fb
+# Zenodo 6462687 v1; qredumis d7ffbd4; Benchmarking-neutral-atom-QPUs 5a2d684
 [submission]
 method = "qReduMIS (reductions + QAA on QuEra Aquila)"
 paradigm = "hybrid"
@@ -7,7 +7,7 @@ authors = ["M. J. A. Schuetz et al. (AWS, JPMorgan Chase)"]
 hardware = "QuEra Aquila (Amazon Braket) + CPU"
 budget = "20 classical shots"
 source = "reported (paper)"
-link = "https://doi.org/10.1103/nh3b-1wv5"
-where = "Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json"
+link = "https://arxiv.org/pdf/2503.12551v3#page=5"
+where = "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json"
 platform = "neutral atoms (Rydberg)"
 note = "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0."

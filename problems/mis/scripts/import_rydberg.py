@@ -311,8 +311,8 @@ META = {
         method="Quantum annealing, raw shots (Harvard/QuEra Rydberg array)", paradigm="quantum",
         authors=["S. Ebadi et al. (Harvard, MIT, QuEra)"], hardware="289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021",
         budget="all shots of all sweeps of the graph", source="published samples, rechecked",
-        link=EBADI_DOI, where="Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
-        platform="neutral atoms (Rydberg)",
+        link="https://arxiv.org/pdf/2202.09372v1#page=4", where="Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
+        platform="neutral atoms (Rydberg)", reference=EBADI_DOI,
         note="Every measured configuration of the experiment of Fig. 3, as published, without the paper's "
              "post-processing: QvsC keeps the shots that are independent sets and reports the largest. A graph "
              "measured with several sweeps pools all of them."),
@@ -320,7 +320,7 @@ META = {
         method="Quantum annealing + the paper's classical post-processing (Harvard/QuEra)", paradigm="hybrid",
         authors=["S. Ebadi et al. (Harvard, MIT, QuEra)"], hardware="289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021",
         budget="all shots of all sweeps of the graph", source="published samples, rechecked",
-        link=EBADI_DOI, where="Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687",
+        link="https://arxiv.org/pdf/2202.09372v1#page=14", where="Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14–15 (arXiv v1)",
         platform="neutral atoms (Rydberg)",
         note="The same shots after the paper's post-processing (array rydberg_populations_added: vertices in "
              "conflict removed, then free vertices added greedily). QvsC rechecks every corrected set."),
@@ -328,7 +328,7 @@ META = {
         method="Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs", paradigm="hybrid",
         authors=["S. Ebadi et al. (Harvard, MIT, QuEra)"], hardware="289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021",
         budget="7 sweep durations", source="reported (paper)",
-        link=EBADI_DOI, where="Fig. 4; P_MIS from Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
+        link="https://arxiv.org/pdf/2202.09372v1#page=6", where="Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
         platform="neutral atoms (Rydberg)",
         note="No shots published for these graphs: at target when the published P_MIS (post-processed, best "
              "sweep duration) is above 0; otherwise the size reached is not known, so the row has no mean gap."),
@@ -336,7 +336,7 @@ META = {
         method="QAA on QuEra Aquila, raw shots", paradigm="quantum",
         authors=["M. J. A. Schuetz et al. (AWS, JPMorgan Chase)"], hardware="QuEra Aquila (Amazon Braket)",
         budget="1,000 shots per graph", source="published samples, rechecked",
-        link=SCHUETZ_DOI, where="Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
+        link="https://arxiv.org/pdf/2503.12551v3#page=5", where="Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
         platform="neutral atoms (Rydberg)",
         note="Shots with an atom-loading error are discarded by the authors; QvsC keeps the remaining shots that "
              "are independent sets and reports the largest."),
@@ -344,7 +344,7 @@ META = {
         method="QAA on QuEra Aquila + greedy fixup", paradigm="hybrid",
         authors=["M. J. A. Schuetz et al. (AWS, JPMorgan Chase)"], hardware="QuEra Aquila (Amazon Braket)",
         budget="1,000 shots per graph", source="published samples, rechecked",
-        link=SCHUETZ_DOI, where="Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code",
+        link="https://arxiv.org/pdf/2503.12551v3#page=5", where="Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code",
         platform="neutral atoms (Rydberg)",
         note="QvsC applies the authors' own fixup (remove one end of each conflicting edge, then add free vertices "
              "by increasing degree) to the published shots. On the four graphs of Table I this reproduces the "
@@ -353,7 +353,7 @@ META = {
         method="qReduMIS (reductions + QAA on QuEra Aquila)", paradigm="hybrid",
         authors=["M. J. A. Schuetz et al. (AWS, JPMorgan Chase)"], hardware="QuEra Aquila (Amazon Braket) + CPU",
         budget="20 classical shots", source="reported (paper)",
-        link=SCHUETZ_DOI, where="Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json",
+        link="https://arxiv.org/pdf/2503.12551v3#page=5", where="Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
         platform="neutral atoms (Rydberg)",
         note="Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target "
              "when the reported P_MIS is above 0."),
@@ -364,7 +364,7 @@ for dev, devname in (("aquila", "QuEra Aquila"), ("fresnel", "Pasqal Fresnel")):
             method=f"{pname} on {devname}, raw samples", paradigm="quantum",
             authors=["A. B. Rava, K. Michielsen, J. A. Montañez-Barrera (Jülich)"], hardware=devname,
             budget="all runs of the paper (3 days; 4 durations for QAA)", source="published samples, rechecked",
-            link=RAVA_URL, where="Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+            link="https://arxiv.org/pdf/2511.22967v2#page=5", where="Table II, p. 5, and Figs. 3–6, pp. 3–6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
             platform="neutral atoms (Rydberg)",
             note="Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that "
                  "are independent sets and reports the largest.")

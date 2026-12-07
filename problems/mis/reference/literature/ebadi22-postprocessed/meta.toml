@@ -1,5 +1,5 @@
 # Written by problems/mis/scripts/import_rydberg.py; do not edit by hand.
-# Zenodo 6462687 v1; qredumis d7ffbd4956d98ca8ebd838a41f1a0c7f85b13642; Benchmarking-neutral-atom-QPUs 5a2d68444d0dd21e9394209e436a58cf718fb8fb
+# Zenodo 6462687 v1; qredumis d7ffbd4; Benchmarking-neutral-atom-QPUs 5a2d684
 [submission]
 method = "Quantum annealing + the paper's classical post-processing (Harvard/QuEra)"
 paradigm = "hybrid"
@@ -7,7 +7,7 @@ authors = ["S. Ebadi et al. (Harvard, MIT, QuEra)"]
 hardware = "289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021"
 budget = "all shots of all sweeps of the graph"
 source = "published samples, rechecked"
-link = "https://doi.org/10.1126/science.abo6587"
-where = "Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687"
+link = "https://arxiv.org/pdf/2202.09372v1#page=14"
+where = "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14–15 (arXiv v1)"
 platform = "neutral atoms (Rydberg)"
 note = "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set."

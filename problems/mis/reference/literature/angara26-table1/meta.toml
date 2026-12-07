@@ -1,0 +1,13 @@
+# Values typed in by hand from the paper (see `where`); checked against the arXiv v2 PDF on 2026-12-07.
+[submission]
+method = "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)"
+paradigm = "hybrid"
+authors = ["P. P. Angara, L. F. Rivera, U. Stege, H. Müller (Univ. Victoria), I. Shehzad (IBM Quantum)"]
+hardware = "ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator"
+budget = "sampling 268–606 s per instance on the QPU"
+source = "reported (paper)"
+link = "https://arxiv.org/pdf/2604.25162v2#page=10"
+where = "Table I, p. 10"
+reference = "https://arxiv.org/abs/2604.25162"
+platform = "superconducting (IBM)"
+note = "Best sampled solution of QAOA (p = 1) on the max-profit-cover reformulation, mapped back to an independent set by classical post-processing; size of that set as in Table I (column Best). No solutions published, so not rechecked. aves-sparrow-social appears twice in Table I with the same values."

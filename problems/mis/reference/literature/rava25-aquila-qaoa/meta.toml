@@ -1,5 +1,5 @@
 # Written by problems/mis/scripts/import_rydberg.py; do not edit by hand.
-# Zenodo 6462687 v1; qredumis d7ffbd4956d98ca8ebd838a41f1a0c7f85b13642; Benchmarking-neutral-atom-QPUs 5a2d68444d0dd21e9394209e436a58cf718fb8fb
+# Zenodo 6462687 v1; qredumis d7ffbd4; Benchmarking-neutral-atom-QPUs 5a2d684
 [submission]
 method = "QAOA on QuEra Aquila, raw samples"
 paradigm = "quantum"
@@ -7,7 +7,7 @@ authors = ["A. B. Rava, K. Michielsen, J. A. Montañez-Barrera (Jülich)"]
 hardware = "QuEra Aquila"
 budget = "all runs of the paper (3 days; 4 durations for QAA)"
 source = "published samples, rechecked"
-link = "https://arxiv.org/abs/2511.22967"
-where = "Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/"
+link = "https://arxiv.org/pdf/2511.22967v2#page=5"
+where = "Table II, p. 5, and Figs. 3–6, pp. 3–6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/"
 platform = "neutral atoms (Rydberg)"
 note = "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
