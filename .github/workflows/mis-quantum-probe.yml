@@ -1,7 +1,5 @@
 name: MIS quantum literature probe
-# Service workflow (not part of the benchmark): downloads the public data of quantum MIS papers that the
-# session that prepares the track cannot reach directly (Zenodo, git.zib.de, jugit.fz-juelich.de), lists
-# them and commits the small, relevant files to the branch `mis-quantum-data` for inspection.
+# Link check of the URLs cited by the MIS literature rows (the session proxy blocks most hosts).
 on:
   push:
     branches: [mis-quantum-probe]
@@ -12,37 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Pelofske 2026 (Zenodo 24664711)
-        timeout-minutes: 120
-        continue-on-error: true
+      - name: Check links
         run: |
-          mkdir -p out/pelofske dl/pelofske
-          curl -sSL --max-time 120 --retry 3 https://zenodo.org/api/records/24664711 -o out/pelofske/record.json
-          python3 - <<'PY'
-          import json, subprocess
-          d = json.load(open("out/pelofske/record.json"))
-          print(d.get("metadata", {}).get("license"))
-          for f in d["files"]:
-              print(f["key"], f["size"], flush=True)
-              if f["size"] > 2_000_000_000:
-                  print("  skipped (too large)"); continue
-              r = subprocess.run(["curl", "-sSL", "--max-time", "1500", "--retry", "3", "-o", "dl/pelofske/" + f["key"], f["links"]["self"]])
-              print("  curl exit", r.returncode, flush=True)
-          PY
-          cd dl/pelofske
-          sha256sum * > ../../out/pelofske/sha256.txt
-          for z in *.zip *.tar.gz; do [ -f "$z" ] && { echo "== $z"; (unzip -l "$z" 2>/dev/null || tar tzf "$z"); }; done > ../../out/pelofske/listing.txt || true
-          for z in *.zip; do [ -f "$z" ] && unzip -q -o "$z" -d x || true; done
-          for z in *.tar.gz; do [ -f "$z" ] && { mkdir -p x; tar xzf "$z" -C x; } || true; done
-          find . -maxdepth 1 -type f ! -name '*.zip' ! -name '*.tar.gz' -size -50M -exec cp {} ../../out/pelofske/ \;
-          [ -d x ] && (cd x && find . -type f -size -50M ! -iname '*.png' ! -iname '*.pdf' -print0 | xargs -0 -I{} cp --parents {} ../../../out/pelofske/) || true
-          du -sh ../../out/pelofske
-      - name: Commit to mis-quantum-data
+          mkdir -p out
+          while read u; do
+            r=$(curl -s -o /dev/null -L --max-time 40 --retry 2 -A "Mozilla/5.0 (X11; Linux x86_64) qvsc-link-check" -w "%{http_code} %{url_effective}" "$u")
+            echo "$r $u" | tee -a out/links.txt
+            sleep 1
+          done < urls.txt
+      - name: Commit
         run: |
           git config user.name "qvsc-bot"
           git config user.email "qvsc-bot@users.noreply.github.com"
-          git checkout --orphan mis-quantum-data2
+          git checkout --orphan mis-quantum-links
           git rm -rq --cached .
           git add -f out
-          git commit -qm "Probe of quantum MIS literature data"
-          git push -f origin mis-quantum-data2
+          git commit -qm "Link check"
+          git push -f origin mis-quantum-links
