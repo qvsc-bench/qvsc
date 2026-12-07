@@ -1,0 +1,791 @@
+% Bibliography of the QvsC preprint. Every entry carries a DOI or an arXiv identifier; their metadata
+% were checked against Crossref and the arXiv API (paper/scripts/check_refs.py, run on GitHub Actions).
+
+% ---------------------------------------------------------------- QvsC and related benchmarks
+
+@misc{qvsc,
+  author       = {Marino, Raffaele},
+  title        = {{QvsC}: Quantum vs Classical Optimization Benchmark, version 0.2.0},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24947707},
+  note         = {Code and data: \url{https://github.com/qvsc-bench/qvsc}; all versions: \href{https://doi.org/10.5281/zenodo.24590732}{doi:10.5281/zenodo.24590732}}
+}
+
+@article{marino2026review,
+  author  = {Marino, Raffaele and Buffoni, Lorenzo and Zavalnij, Bogdan},
+  title   = {A short review on the maximum clique problem algorithms with classical, {AI}, and quantum methods},
+  journal = {Commun. Phys.},
+  volume  = {9},
+  pages   = {239},
+  year    = {2026},
+  doi     = {10.1038/s42005-026-02606-7}
+}
+
+@misc{skenderi2026,
+  author        = {Skenderi, Geri and Buffoni, Lorenzo and D'Amico, Francesco and Machado, David and Marino, Raffaele and Negri, Matteo and Ricci-Tersenghi, Federico and Lucibello, Carlo and Angelini, Maria Chiara},
+  title         = {Benchmarking Graph Neural Networks in Solving Hard Constraint Satisfaction Problems},
+  year          = {2026},
+  eprint        = {2602.18419},
+  archivePrefix = {arXiv}
+}
+
+@misc{qoblib,
+  author        = {Koch, Thorsten and others},
+  title         = {Quantum Optimization Benchmark Library -- The Intractable Decathlon},
+  year          = {2025},
+  eprint        = {2504.03832},
+  archivePrefix = {arXiv},
+  note          = {Nat. Comput. Sci. (2026), \href{https://doi.org/10.1038/s43588-026-00991-1}{doi:10.1038/s43588-026-00991-1}}
+}
+
+@article{dunning2018,
+  author  = {Dunning, Iain and Gupta, Swati and Silberholz, John},
+  title   = {What Works Best When? {A} Systematic Evaluation of Heuristics for {Max-Cut} and {QUBO}},
+  journal = {INFORMS J. Comput.},
+  volume  = {30},
+  pages   = {608},
+  year    = {2018},
+  doi     = {10.1287/ijoc.2017.0798}
+}
+
+@article{rendl2010,
+  author  = {Rendl, Franz and Rinaldi, Giovanni and Wiegele, Angelika},
+  title   = {Solving {Max-Cut} to optimality by intersecting semidefinite and polyhedral relaxations},
+  journal = {Math. Program.},
+  volume  = {121},
+  pages   = {307},
+  year    = {2010},
+  doi     = {10.1007/s10107-008-0235-8}
+}
+
+@article{helmberg2000,
+  author  = {Helmberg, Christoph and Rendl, Franz},
+  title   = {A Spectral Bundle Method for Semidefinite Programming},
+  journal = {SIAM J. Optim.},
+  volume  = {10},
+  pages   = {673},
+  year    = {2000},
+  doi     = {10.1137/S1052623497328987}
+}
+
+@article{sawaya2024,
+  author  = {Sawaya, Nicolas P. D. and others},
+  title   = {{HamLib}: A library of {Hamiltonians} for benchmarking quantum algorithms and hardware},
+  journal = {Quantum},
+  volume  = {8},
+  pages   = {1559},
+  year    = {2024},
+  doi     = {10.22331/q-2024-12-11-1559}
+}
+
+@article{lubinski2024,
+  author  = {Lubinski, Thomas and others},
+  title   = {Optimization Applications as Quantum Performance Benchmarks},
+  journal = {ACM Trans. Quantum Comput.},
+  volume  = {5},
+  year    = {2024},
+  doi     = {10.1145/3678184}
+}
+
+@article{abbas2024,
+  author  = {Abbas, Amira and others},
+  title   = {Challenges and opportunities in quantum optimization},
+  journal = {Nat. Rev. Phys.},
+  volume  = {6},
+  pages   = {718},
+  year    = {2024},
+  doi     = {10.1038/s42254-024-00770-9}
+}
+
+@article{ronnow2014,
+  author  = {R{\o}nnow, Troels F. and Wang, Zhihui and Job, Joshua and Boixo, Sergio and Isakov, Sergei V. and Wecker, David and Martinis, John M. and Lidar, Daniel A. and Troyer, Matthias},
+  title   = {Defining and detecting quantum speedup},
+  journal = {Science},
+  volume  = {345},
+  pages   = {420},
+  year    = {2014},
+  doi     = {10.1126/science.1252319}
+}
+
+@article{andrist2023,
+  author  = {Andrist, Ruben S. and Schuetz, Martin J. A. and Minssen, Pierre and Yalovetzky, Romina and Chakrabarti, Shouvanik and Herman, Dylan and Kumar, Niraj and Salton, Grant and Shaydulin, Ruslan and Sun, Yue and Pistoia, Marco and Katzgraber, Helmut G.},
+  title   = {Hardness of the maximum-independent-set problem on unit-disk graphs and prospects for quantum speedups},
+  journal = {Phys. Rev. Res.},
+  volume  = {5},
+  pages   = {043277},
+  year    = {2023},
+  doi     = {10.1103/PhysRevResearch.5.043277}
+}
+
+% ---------------------------------------------------------------- quantum optimization
+
+@article{lucas2014,
+  author  = {Lucas, Andrew},
+  title   = {Ising formulations of many {NP} problems},
+  journal = {Front. Phys.},
+  volume  = {2},
+  pages   = {5},
+  year    = {2014},
+  doi     = {10.3389/fphy.2014.00005}
+}
+
+@misc{farhi2014,
+  author        = {Farhi, Edward and Goldstone, Jeffrey and Gutmann, Sam},
+  title         = {A Quantum Approximate Optimization Algorithm},
+  year          = {2014},
+  eprint        = {1411.4028},
+  archivePrefix = {arXiv}
+}
+
+@article{kadowaki1998,
+  author  = {Kadowaki, Tadashi and Nishimori, Hidetoshi},
+  title   = {Quantum annealing in the transverse {Ising} model},
+  journal = {Phys. Rev. E},
+  volume  = {58},
+  pages   = {5355},
+  year    = {1998},
+  doi     = {10.1103/PhysRevE.58.5355}
+}
+
+@misc{pichler2018,
+  author        = {Pichler, Hannes and Wang, Sheng-Tao and Zhou, Leo and Choi, Soonwon and Lukin, Mikhail D.},
+  title         = {Quantum Optimization for Maximum Independent Set Using {Rydberg} Atom Arrays},
+  year          = {2018},
+  eprint        = {1808.10816},
+  archivePrefix = {arXiv}
+}
+
+@article{ebadi2022,
+  author  = {Ebadi, Sepehr and others},
+  title   = {Quantum optimization of maximum independent set using {Rydberg} atom arrays},
+  journal = {Science},
+  volume  = {376},
+  pages   = {1209},
+  year    = {2022},
+  doi     = {10.1126/science.abo6587}
+}
+
+@article{schuetz2026,
+  author  = {Schuetz, Martin J. A. and others},
+  title   = {{qReduMIS}: A Quantum-Informed Reduction Algorithm for the Maximum Independent Set Problem},
+  journal = {Phys. Rev. Res.},
+  volume  = {8},
+  pages   = {033296},
+  year    = {2026},
+  doi     = {10.1103/nh3b-1wv5},
+  eprint        = {2503.12551},
+  archivePrefix = {arXiv}
+}
+
+@article{finzgar2024,
+  author  = {Finžgar, Jernej Rudi and others},
+  title   = {Designing quantum annealing schedules using {Bayesian} optimization},
+  journal = {Phys. Rev. Res.},
+  volume  = {6},
+  pages   = {023063},
+  year    = {2024},
+  doi     = {10.1103/PhysRevResearch.6.023063}
+}
+
+@article{perseguers2025,
+  author  = {Perseguers, S{\'e}bastien},
+  title   = {Hardness-adapted protocols for quantum annealing on {Rydberg} atom arrays},
+  journal = {Phys. Rev. Appl.},
+  volume  = {23},
+  pages   = {064023},
+  year    = {2025},
+  doi     = {10.1103/PhysRevApplied.23.064023}
+}
+
+@misc{rava2025,
+  author        = {Rava, Andrea and Michielsen, Kristel and Monta{\~n}ez-Barrera, J. A.},
+  title         = {Benchmarking neutral-atom quantum processors on the maximum independent set problem},
+  year          = {2025},
+  eprint        = {2511.22967},
+  archivePrefix = {arXiv}
+}
+
+@misc{pelofske2026,
+  author        = {Pelofske, Elijah},
+  title         = {Benchmarking two analog quantum computer modalities with quantum annealing of maximum independent set problems},
+  year          = {2026},
+  eprint        = {2611.40254},
+  archivePrefix = {arXiv}
+}
+
+@misc{angara2026,
+  author        = {Angara, Prashanti Priya and others},
+  title         = {Maximum independent set on {IBM} quantum hardware},
+  year          = {2026},
+  eprint        = {2604.25162},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{pelofske2023,
+  author    = {Pelofske, Elijah and B{\"a}rtschi, Andreas and Golden, John and Eidenbenz, Stephan},
+  title     = {High-Round {QAOA} for {MAX} $k$-{SAT} on Trapped Ion {NISQ} Devices},
+  booktitle = {2023 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+  year      = {2023},
+  eprint        = {2306.03238},
+  archivePrefix = {arXiv}
+}
+
+@article{shaydulin2024,
+  author  = {Shaydulin, Ruslan and others},
+  title   = {Evidence of scaling advantage for the quantum approximate optimization algorithm on a classically intractable problem},
+  journal = {Sci. Adv.},
+  volume  = {10},
+  pages   = {eadm6761},
+  year    = {2024},
+  doi     = {10.1126/sciadv.adm6761}
+}
+
+@article{kim2022wires,
+  author  = {Kim, Minhyuk and Kim, Kangheun and Hwang, Jaeyong and Moon, Eun-Gook and Ahn, Jaewook},
+  title   = {Rydberg quantum wires for maximum independent set problems},
+  journal = {Nat. Phys.},
+  volume  = {18},
+  pages   = {755},
+  year    = {2022},
+  doi     = {10.1038/s41567-022-01629-5}
+}
+
+@article{byun2022,
+  author  = {Byun, Andrew and Kim, Minhyuk and Ahn, Jaewook},
+  title   = {Finding the Maximum Independent Sets of {Platonic} Graphs Using {Rydberg} Atoms},
+  journal = {PRX Quantum},
+  volume  = {3},
+  pages   = {030305},
+  year    = {2022},
+  doi     = {10.1103/PRXQuantum.3.030305}
+}
+
+@misc{wybo2026,
+  author        = {Wybo, Elisabeth and others},
+  title         = {Quantum-enhanced greedy solver for maximum independent set},
+  year          = {2026},
+  eprint        = {2601.21923},
+  archivePrefix = {arXiv}
+}
+
+@misc{cazals2025,
+  author        = {Cazals, Constantin and others},
+  title         = {Identifying hard native instances for the maximum independent set problem on neutral atoms quantum processors},
+  year          = {2025},
+  eprint        = {2502.04291},
+  archivePrefix = {arXiv}
+}
+
+@article{kim2024data,
+  author  = {Kim, Kangheun and others},
+  title   = {Rydberg atom array experimental dataset for maximum independent set problems},
+  journal = {Sci. Data},
+  volume  = {11},
+  pages   = {111},
+  year    = {2024},
+  doi     = {10.1038/s41597-024-02926-9}
+}
+
+% ---------------------------------------------------------------- classical solvers
+
+@article{lamm2017,
+  author  = {Lamm, Sebastian and Sanders, Peter and Schulz, Christian and Strash, Darren and Werneck, Renato F.},
+  title   = {Finding near-optimal independent sets at scale},
+  journal = {J. Heuristics},
+  volume  = {23},
+  pages   = {207},
+  year    = {2017},
+  doi     = {10.1007/s10732-017-9337-x}
+}
+
+@inproceedings{dahlum2016,
+  author    = {Dahlum, Jakob and Lamm, Sebastian and Sanders, Peter and Schulz, Christian and Strash, Darren and Werneck, Renato F.},
+  title     = {Accelerating Local Search for the Maximum Independent Set Problem},
+  booktitle = {Experimental Algorithms (SEA 2016)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {9685},
+  pages     = {118},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-38851-9_9}
+}
+
+@inproceedings{lamm2019,
+  author    = {Lamm, Sebastian and Schulz, Christian and Strash, Darren and Williger, Robert and Zhang, Huashuo},
+  title     = {Exactly Solving the Maximum Weight Independent Set Problem on Large Real-World Graphs},
+  booktitle = {Proceedings of the Twenty-First Workshop on Algorithm Engineering and Experiments (ALENEX)},
+  pages     = {144},
+  year      = {2019},
+  doi       = {10.1137/1.9781611975499.12}
+}
+
+@article{andrade2012,
+  author  = {Andrade, Diogo V. and Resende, Mauricio G. C. and Werneck, Renato F.},
+  title   = {Fast local search for the maximum independent set problem},
+  journal = {J. Heuristics},
+  volume  = {18},
+  pages   = {525},
+  year    = {2012},
+  doi     = {10.1007/s10732-012-9196-4}
+}
+
+@misc{cpsat,
+  author       = {Perron, Laurent and Didier, Fr{\'e}d{\'e}ric},
+  title        = {{CP-SAT}, {Google OR-Tools}},
+  year         = {2024},
+  howpublished = {\url{https://developers.google.com/optimization/cp/}}
+}
+
+@article{burer2002,
+  author  = {Burer, Samuel and Monteiro, Renato D. C. and Zhang, Yin},
+  title   = {Rank-Two Relaxation Heuristics for {MAX-CUT} and Other Binary Quadratic Programs},
+  journal = {SIAM J. Optim.},
+  volume  = {12},
+  pages   = {503},
+  year    = {2002},
+  doi     = {10.1137/S1052623400382467}
+}
+
+@article{goemans1995,
+  author  = {Goemans, Michel X. and Williamson, David P.},
+  title   = {Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming},
+  journal = {J. ACM},
+  volume  = {42},
+  pages   = {1115},
+  year    = {1995},
+  doi     = {10.1145/227683.227684}
+}
+
+@misc{wang2017mixing,
+  author        = {Wang, Po-Wei and Chang, Wei-Cheng and Kolter, J. Zico},
+  title         = {The Mixing method: low-rank coordinate descent for semidefinite programming with diagonal constraints},
+  year          = {2017},
+  eprint        = {1706.00476},
+  archivePrefix = {arXiv}
+}
+
+@article{kirkpatrick1983,
+  author  = {Kirkpatrick, S. and Gelatt, C. D. and Vecchi, M. P.},
+  title   = {Optimization by Simulated Annealing},
+  journal = {Science},
+  volume  = {220},
+  pages   = {671},
+  year    = {1983},
+  doi     = {10.1126/science.220.4598.671}
+}
+
+@article{seitz2005,
+  author  = {Seitz, Sakari and Alava, Mikko and Orponen, Pekka},
+  title   = {Focused local search for random 3-satisfiability},
+  journal = {J. Stat. Mech.},
+  pages   = {P06006},
+  year    = {2005},
+  doi     = {10.1088/1742-5468/2005/06/P06006}
+}
+
+@inproceedings{hoos2000,
+  author    = {Hoos, Holger H. and St{\"u}tzle, Thomas},
+  title     = {{SATLIB}: An Online Resource for Research on {SAT}},
+  booktitle = {SAT 2000},
+  editor    = {Gent, I. P. and van Maaren, H. and Walsh, T.},
+  publisher = {IOS Press},
+  pages     = {283},
+  year      = {2000}
+}
+
+@misc{wassermann2025,
+  author        = {Wassermann, Alfred},
+  title         = {Solving the market split problem with lattice enumeration},
+  year          = {2025},
+  eprint        = {2508.08702},
+  archivePrefix = {arXiv}
+}
+
+@misc{kempke2025,
+  author        = {Kempke, Nils-Christian and Koch, Thorsten},
+  title         = {Low-memory and fast {GPU} {Schroeppel}--{Shamir} for the market split problem},
+  year          = {2025},
+  eprint        = {2507.05045},
+  archivePrefix = {arXiv}
+}
+
+@misc{zhang2025labs,
+  author        = {Zhang, Zhiwei and Shen, Jiayu and Kumar, Niraj and Pistoia, Marco},
+  title         = {New low autocorrelation binary sequences},
+  year          = {2025},
+  eprint        = {2504.00987},
+  archivePrefix = {arXiv}
+}
+
+@article{boskovic2017,
+  author  = {Bo{\v{s}}kovi{\'c}, Borko and Brglez, Franc and Brest, Janez},
+  title   = {Low-Autocorrelation Binary Sequences: On improved merit factors and runtime predictions to achieve them},
+  journal = {Appl. Soft Comput.},
+  volume  = {56},
+  pages   = {262},
+  year    = {2017},
+  doi     = {10.1016/j.asoc.2017.02.024},
+  eprint        = {1406.5301},
+  archivePrefix = {arXiv}
+}
+
+@article{gallardo2009,
+  author  = {Gallardo, Jos{\'e} E. and Cotta, Carlos and Fern{\'a}ndez, Antonio J.},
+  title   = {Finding low autocorrelation binary sequences with memetic algorithms},
+  journal = {Appl. Soft Comput.},
+  volume  = {9},
+  pages   = {1252},
+  year    = {2009},
+  doi     = {10.1016/j.asoc.2009.03.005}
+}
+
+% ---------------------------------------------------------------- G-set reference values
+
+@article{ma2017,
+  author  = {Ma, Fuda and Hao, Jin-Kao},
+  title   = {A multiple search operator heuristic for the max-k-cut problem},
+  journal = {Ann. Oper. Res.},
+  volume  = {248},
+  pages   = {365},
+  year    = {2017},
+  doi     = {10.1007/s10479-016-2234-0}
+}
+
+@article{shylo2015,
+  author  = {Shylo, V. P. and Glover, F. and Sergienko, I. V.},
+  title   = {Teams of Global Equilibrium Search Algorithms for Solving the Weighted Maximum Cut Problem in Parallel},
+  journal = {Cybern. Syst. Anal.},
+  volume  = {51},
+  pages   = {16},
+  year    = {2015},
+  doi     = {10.1007/s10559-015-9692-0}
+}
+
+@article{goudet2024,
+  author  = {Goudet, Olivier and Go{\"e}ffon, Adrien and Hao, Jin-Kao},
+  title   = {A large population island framework for the unconstrained binary quadratic problem},
+  journal = {Comput. Oper. Res.},
+  volume  = {168},
+  pages   = {106684},
+  year    = {2024},
+  doi     = {10.1016/j.cor.2024.106684}
+}
+
+@misc{zick2023,
+  author        = {Zick, Kenneth M.},
+  title         = {Fast, high-quality Max-Cut solutions for large graphs},
+  year          = {2023},
+  eprint        = {2311.09275},
+  archivePrefix = {arXiv}
+}
+
+@misc{zick2025,
+  author        = {Zick, Kenneth M.},
+  title         = {Max-Cut on large sparse graphs},
+  year          = {2025},
+  eprint        = {2505.18508},
+  archivePrefix = {arXiv}
+}
+
+@misc{chen2023,
+  author        = {Chen, Cheng and others},
+  title         = {Max-Cut by population annealing},
+  year          = {2023},
+  eprint        = {2307.00783},
+  archivePrefix = {arXiv}
+}
+
+% ---------------------------------------------------------------- planted instances
+
+@article{hen2015,
+  author  = {Hen, Itay and Job, Joshua and Albash, Tameem and R{\o}nnow, Troels F. and Troyer, Matthias and Lidar, Daniel A.},
+  title   = {Probing for quantum speedup in spin-glass problems with planted solutions},
+  journal = {Phys. Rev. A},
+  volume  = {92},
+  pages   = {042325},
+  year    = {2015},
+  doi     = {10.1103/PhysRevA.92.042325}
+}
+
+@article{hamze2020,
+  author  = {Hamze, Firas and Raymond, Jack and Pattison, Christopher A. and Biswas, Katja and Katzgraber, Helmut G.},
+  title   = {Wishart planted ensemble: A tunably rugged pairwise {Ising} model with a first-order phase transition},
+  journal = {Phys. Rev. E},
+  volume  = {101},
+  pages   = {052102},
+  year    = {2020},
+  doi     = {10.1103/PhysRevE.101.052102}
+}
+
+% ---------------------------------------------------------------- market split and lattices
+
+@article{cornuejols1999,
+  author  = {Cornu{\'e}jols, G{\'e}rard and Dawande, Milind},
+  title   = {A Class of Hard Small 0--1 Programs},
+  journal = {INFORMS J. Comput.},
+  volume  = {11},
+  pages   = {205},
+  year    = {1999},
+  doi     = {10.1287/ijoc.11.2.205}
+}
+
+@article{aardal2000,
+  author  = {Aardal, Karen and Bixby, Robert E. and Hurkens, Cor A. J. and Lenstra, Arjen K. and Smeltink, Job W.},
+  title   = {Market Split and Basis Reduction: Towards a Solution of the {Cornu{\'e}jols-Dawande} Instances},
+  journal = {INFORMS J. Comput.},
+  volume  = {12},
+  pages   = {192},
+  year    = {2000},
+  doi     = {10.1287/ijoc.12.3.192.12635}
+}
+
+@article{lll1982,
+  author  = {Lenstra, A. K. and Lenstra, H. W. and Lov{\'a}sz, L.},
+  title   = {Factoring polynomials with rational coefficients},
+  journal = {Math. Ann.},
+  volume  = {261},
+  pages   = {515},
+  year    = {1982},
+  doi     = {10.1007/BF01457454}
+}
+
+@article{schnorr1994,
+  author  = {Schnorr, C. P. and Euchner, M.},
+  title   = {Lattice basis reduction: Improved practical algorithms and solving subset sum problems},
+  journal = {Math. Program.},
+  volume  = {66},
+  pages   = {181},
+  year    = {1994},
+  doi     = {10.1007/BF01581144}
+}
+
+@article{schroeppel1981,
+  author  = {Schroeppel, Richard and Shamir, Adi},
+  title   = {A {$T = O(2^{n/2})$}, {$S = O(2^{n/4})$} Algorithm for Certain {NP}-Complete Problems},
+  journal = {SIAM J. Comput.},
+  volume  = {10},
+  pages   = {456},
+  year    = {1981},
+  doi     = {10.1137/0210033}
+}
+
+@article{lagarias1985,
+  author  = {Lagarias, J. C. and Odlyzko, A. M.},
+  title   = {Solving low-density subset sum problems},
+  journal = {J. ACM},
+  volume  = {32},
+  pages   = {229},
+  year    = {1985},
+  doi     = {10.1145/2455.2461}
+}
+
+@techreport{fips203,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Module-Lattice-Based Key-Encapsulation Mechanism Standard},
+  institution = {NIST},
+  type        = {Federal Information Processing Standards Publication},
+  number      = {FIPS 203},
+  year        = {2024},
+  doi         = {10.6028/NIST.FIPS.203}
+}
+
+% ---------------------------------------------------------------- LABS
+
+@article{packebusch2016,
+  author  = {Packebusch, Tom and Mertens, Stephan},
+  title   = {Low autocorrelation binary sequences},
+  journal = {J. Phys. A},
+  volume  = {49},
+  pages   = {165001},
+  year    = {2016},
+  doi     = {10.1088/1751-8113/49/16/165001}
+}
+
+@article{bernasconi1987,
+  author  = {Bernasconi, J.},
+  title   = {Low autocorrelation binary sequences: statistical mechanics and configuration space analysis},
+  journal = {J. Phys. France},
+  volume  = {48},
+  pages   = {559},
+  year    = {1987},
+  doi     = {10.1051/jphys:01987004804055900}
+}
+
+% ---------------------------------------------------------------- complexity and phase transitions
+
+@incollection{karp1972,
+  author    = {Karp, Richard M.},
+  title     = {Reducibility among Combinatorial Problems},
+  booktitle = {Complexity of Computer Computations},
+  editor    = {Miller, R. E. and Thatcher, J. W.},
+  publisher = {Plenum},
+  pages     = {85},
+  year      = {1972},
+  doi       = {10.1007/978-1-4684-2001-2_9}
+}
+
+@inproceedings{cook1971,
+  author    = {Cook, Stephen A.},
+  title     = {The complexity of theorem-proving procedures},
+  booktitle = {Proceedings of the Third Annual ACM Symposium on Theory of Computing (STOC)},
+  pages     = {151},
+  year      = {1971},
+  doi       = {10.1145/800157.805047}
+}
+
+@book{garey1979,
+  author    = {Garey, Michael R. and Johnson, David S.},
+  title     = {Computers and Intractability: A Guide to the Theory of {NP}-Completeness},
+  publisher = {W. H. Freeman},
+  year      = {1979}
+}
+
+@article{hastad1999,
+  author  = {H{\aa}stad, Johan},
+  title   = {Clique is hard to approximate within $n^{1-\epsilon}$},
+  journal = {Acta Math.},
+  volume  = {182},
+  pages   = {105},
+  year    = {1999},
+  doi     = {10.1007/BF02392825}
+}
+
+@article{zuckerman2007,
+  author  = {Zuckerman, David},
+  title   = {Linear Degree Extractors and the Inapproximability of Max Clique and Chromatic Number},
+  journal = {Theory Comput.},
+  volume  = {3},
+  pages   = {103},
+  year    = {2007},
+  doi     = {10.4086/toc.2007.v003a006}
+}
+
+@article{clark1990,
+  author  = {Clark, Brent N. and Colbourn, Charles J. and Johnson, David S.},
+  title   = {Unit disk graphs},
+  journal = {Discrete Math.},
+  volume  = {86},
+  pages   = {165},
+  year    = {1990},
+  doi     = {10.1016/0012-365X(90)90358-O}
+}
+
+@article{hunt1998,
+  author  = {Hunt, Harry B. and Marathe, Madhav V. and Radhakrishnan, Venkatesh and Ravi, S. S. and Rosenkrantz, Daniel J. and Stearns, Richard E.},
+  title   = {{NC}-Approximation Schemes for {NP}- and {PSPACE}-Hard Problems for Geometric Graphs},
+  journal = {J. Algorithms},
+  volume  = {26},
+  pages   = {238},
+  year    = {1998},
+  doi     = {10.1006/jagm.1997.0903}
+}
+
+@article{deberg2020,
+  author  = {de Berg, Mark and Bodlaender, Hans L. and Kisfaludi-Bak, S{\'a}ndor and Marx, D{\'a}niel and van der Zanden, Tom C.},
+  title   = {A Framework for Exponential-Time-Hypothesis--Tight Algorithms and Lower Bounds in Geometric Intersection Graphs},
+  journal = {SIAM J. Comput.},
+  volume  = {49},
+  pages   = {1291},
+  year    = {2020},
+  doi     = {10.1137/20M1320870}
+}
+
+@article{barahona1982,
+  author  = {Barahona, F.},
+  title   = {On the computational complexity of {Ising} spin glass models},
+  journal = {J. Phys. A},
+  volume  = {15},
+  pages   = {3241},
+  year    = {1982},
+  doi     = {10.1088/0305-4470/15/10/028}
+}
+
+@article{hastad2001,
+  author  = {H{\aa}stad, Johan},
+  title   = {Some optimal inapproximability results},
+  journal = {J. ACM},
+  volume  = {48},
+  pages   = {798},
+  year    = {2001},
+  doi     = {10.1145/502090.502098}
+}
+
+@article{khot2007,
+  author  = {Khot, Subhash and Kindler, Guy and Mossel, Elchanan and O'Donnell, Ryan},
+  title   = {Optimal Inapproximability Results for {MAX-CUT} and Other 2-Variable {CSPs}?},
+  journal = {SIAM J. Comput.},
+  volume  = {37},
+  pages   = {319},
+  year    = {2007},
+  doi     = {10.1137/S0097539705447372}
+}
+
+@article{mezard2002,
+  author  = {M{\'e}zard, M. and Parisi, G. and Zecchina, R.},
+  title   = {Analytic and Algorithmic Solution of Random Satisfiability Problems},
+  journal = {Science},
+  volume  = {297},
+  pages   = {812},
+  year    = {2002},
+  doi     = {10.1126/science.1073287}
+}
+
+@article{krzakala2007,
+  author  = {Krzaka{\l}a, Florent and Montanari, Andrea and Ricci-Tersenghi, Federico and Semerjian, Guilhem and Zdeborov{\'a}, Lenka},
+  title   = {Gibbs states and the set of solutions of random constraint satisfaction problems},
+  journal = {Proc. Natl. Acad. Sci. USA},
+  volume  = {104},
+  pages   = {10318},
+  year    = {2007},
+  doi     = {10.1073/pnas.0703685104}
+}
+
+@article{mertens2006,
+  author  = {Mertens, Stephan and M{\'e}zard, Marc and Zecchina, Riccardo},
+  title   = {Threshold values of random {K-SAT} from the cavity method},
+  journal = {Random Struct. Algorithms},
+  volume  = {28},
+  pages   = {340},
+  year    = {2006},
+  doi     = {10.1002/rsa.20090}
+}
+
+@article{ding2022,
+  author  = {Ding, Jian and Sly, Allan and Sun, Nike},
+  title   = {Proof of the satisfiability conjecture for large $k$},
+  journal = {Ann. Math.},
+  volume  = {196},
+  pages   = {1},
+  year    = {2022},
+  doi     = {10.4007/annals.2022.196.1.1}
+}
+
+@article{xu2000,
+  author  = {Xu, Ke and Li, Wei},
+  title   = {Exact Phase Transitions in Random Constraint Satisfaction Problems},
+  journal = {J. Artif. Intell. Res.},
+  volume  = {12},
+  pages   = {93},
+  year    = {2000},
+  doi     = {10.1613/jair.696}
+}
+
+@article{xu2007,
+  author  = {Xu, Ke and Boussemart, Fr{\'e}d{\'e}ric and Hemery, Fred and Lecoutre, Christophe},
+  title   = {Random constraint satisfaction: Easy generation of hard (satisfiable) instances},
+  journal = {Artif. Intell.},
+  volume  = {171},
+  pages   = {514},
+  year    = {2007},
+  doi     = {10.1016/j.artint.2007.04.001}
+}
+
+@article{szabo2019,
+  author  = {Szab{\'o}, S{\'a}ndor and Zav{\'a}lnij, Bogd{\'a}n},
+  title   = {Benchmark Problems for Exhaustive Exact Maximum Clique Search Algorithms},
+  journal = {Informatica},
+  volume  = {43},
+  pages   = {177},
+  year    = {2019},
+  doi     = {10.31449/inf.v43i2.2678}
+}

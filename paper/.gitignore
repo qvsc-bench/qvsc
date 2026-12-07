@@ -1,0 +1,12 @@
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*Notes.bib
+generated/*.png
+generated/refs_metadata.json
+generated/refs_check.txt

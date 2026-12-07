@@ -1,0 +1,31 @@
+name: Preprint bibliography check
+# Downloads the Crossref and arXiv records of every entry of paper/refs.bib (python paper/scripts/check_refs.py
+# fetch) and commits them to the branch `preprint-refs-results`, where `check_refs.py compare` reads them.
+# Runs on GitHub because the hosts are not reachable from every development environment.
+on:
+  push:
+    branches: [preprint-refs]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch Crossref and arXiv records
+        run: |
+          mkdir -p paper/generated
+          python paper/scripts/check_refs.py fetch > paper/generated/refs_metadata.json
+          python paper/scripts/check_refs.py compare paper/generated/refs_metadata.json | tee paper/generated/refs_check.txt
+      - name: Commit to preprint-refs-results
+        run: |
+          git config user.name "qvsc-bot"
+          git config user.email "qvsc-bot@users.noreply.github.com"
+          git checkout -b preprint-refs-results
+          git add -f paper/generated/refs_metadata.json paper/generated/refs_check.txt
+          git commit -m "Preprint: Crossref and arXiv records of paper/refs.bib"
+          git push -f origin preprint-refs-results
