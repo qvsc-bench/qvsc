@@ -13,16 +13,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Pelofske 2026 (Zenodo 24664711)
+        timeout-minutes: 120
+        continue-on-error: true
         run: |
           mkdir -p out/pelofske dl/pelofske
-          curl -sSL https://zenodo.org/api/records/24664711 -o out/pelofske/record.json
+          curl -sSL --max-time 120 --retry 3 https://zenodo.org/api/records/24664711 -o out/pelofske/record.json
           python3 - <<'PY'
           import json, subprocess
           d = json.load(open("out/pelofske/record.json"))
           print(d.get("metadata", {}).get("license"))
           for f in d["files"]:
-              print(f["key"], f["size"])
-              subprocess.run(["curl", "-sSL", "-o", "dl/pelofske/" + f["key"], f["links"]["self"]], check=True)
+              print(f["key"], f["size"], flush=True)
+              if f["size"] > 2_000_000_000:
+                  print("  skipped (too large)"); continue
+              r = subprocess.run(["curl", "-sSL", "--max-time", "1500", "--retry", "3", "-o", "dl/pelofske/" + f["key"], f["links"]["self"]])
+              print("  curl exit", r.returncode, flush=True)
           PY
           cd dl/pelofske
           sha256sum * > ../../out/pelofske/sha256.txt
