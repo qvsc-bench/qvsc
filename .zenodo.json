@@ -1,7 +1,7 @@
 {
   "title": "QvsC: Quantum vs Classical Optimization Benchmark",
   "upload_type": "software",
-  "description": "<p>An open, verifiable benchmark where quantum, hybrid and classical solvers compete on the same combinatorial optimization instances. Every leaderboard entry is recomputed from a submitted solution file. Three problems are live: Maximum Independent Set (143 instances) and Max-Cut (401 instances, including planted instances on quantum hardware graphs), each with classical reference baselines, and K-SAT (89,217 instances indexed from RandCSPBench, SATLIB and a published trapped-ion QAOA experiment, with the published per-instance results as reference). Leaderboard: <a href=\"https://qvsc-bench.github.io/qvsc/\">qvsc-bench.github.io/qvsc</a>.</p>",
+  "description": "<p>An open, verifiable benchmark where quantum, hybrid and classical solvers compete on the same combinatorial optimization instances. Every leaderboard entry is recomputed from a submitted solution file or, for results taken from the literature, marked as reported, with a link to the page and table it comes from. Five problems are live, each with classical reference solvers: Maximum Independent Set (399 instances, including 256 unit-disk graphs of published neutral-atom experiments with their quantum and hybrid results), Max-Cut (401 instances, including planted instances on quantum hardware graphs), K-SAT (89,217 instances indexed from RandCSPBench, SATLIB and a published trapped-ion QAOA experiment, with the published per-instance results as reference), LABS (low-autocorrelation binary sequences, lengths 3 to 128, with the scaling of the time to solution) and Market Split (the 156 QOBLIB instances plus 72 hidden instances with a planted solution). Leaderboard: <a href=\"https://qvsc-bench.github.io/qvsc/\">qvsc-bench.github.io/qvsc</a>. Changes in this version: <a href=\"https://github.com/qvsc-bench/qvsc/blob/main/CHANGELOG.md\">CHANGELOG.md</a>.</p>",
   "creators": [
     {
       "name": "Marino, Raffaele"
@@ -19,7 +19,12 @@
     "QAOA",
     "quantum annealing",
     "K-SAT",
-    "satisfiability"
+    "satisfiability",
+    "LABS",
+    "low autocorrelation binary sequences",
+    "market split",
+    "neutral atoms",
+    "Rydberg atoms"
   ],
   "related_identifiers": [
     {
@@ -35,6 +40,31 @@
     {
       "identifier": "10.5281/zenodo.8201693",
       "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "arXiv:2504.03832",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2308.02342",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1126/science.abo6587",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.6462687",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/qvsc-bench/qvsc",
+      "relation": "isSupplementedBy",
       "resource_type": "dataset"
     },
     {

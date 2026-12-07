@@ -22,7 +22,7 @@ class HfExportTest(unittest.TestCase):
     def test_card_is_filled(self):
         card = (self.out / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("$", card.split("---", 2)[2].replace("$ ", ""))
-        self.assertIn("10.5281/zenodo.24590733", card)
+        self.assertIn("10.5281/zenodo.24590732", card)
         # the Hub rejects the whole upload if license_link is not an https URL
         meta = card.split("---", 2)[1]
         link = next(l for l in meta.splitlines() if l.startswith("license_link:")).split(":", 1)[1].strip()

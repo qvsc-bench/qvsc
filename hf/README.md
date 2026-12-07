@@ -73,7 +73,7 @@ automatically after every change to its `main` branch. Code, documentation, the 
 the submission process are on GitHub; the leaderboard is at
 [qvsc-bench.github.io/qvsc](https://qvsc-bench.github.io/qvsc/).
 
-DOI of the first release (v0.1.0), to cite QvsC: [10.5281/zenodo.24590733](https://doi.org/10.5281/zenodo.24590733).
+DOI to cite QvsC: [10.5281/zenodo.24590732](https://doi.org/10.5281/zenodo.24590732) (all versions, resolves to the latest release; the DOI of each release is on its Zenodo page).
 
 ## What is here
 
@@ -196,7 +196,7 @@ in `instances/SOURCES.md` and in `CITATION.cff`):
   title     = {{QvsC: Quantum vs Classical Optimization Benchmark}},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24590733},
+  doi       = {10.5281/zenodo.24590732},
   url       = {https://github.com/qvsc-bench/qvsc}
 }
 ```
