@@ -16,6 +16,8 @@ What is copied, problem by problem (see hf/README.md for the dataset card):
                   planted.csv and topologies/), submissions/ (results and solution files)
     labs          instances/ (index, reference sequences, SOURCES.md), reference/, submissions/.
                   An instance is a length N: there are no instance files.
+    marketsplit   instances/ (QOBLIB and hidden instances, index.csv, hidden.csv, SOURCES.md), reference/
+                  (QOBLIB submissions), submissions/
     ksat          instances/ (index.csv.gz and SOURCES.md only: QvsC does not redistribute the CNF
                   files, which stay with their publishers), reference/ (per-instance results of
                   RandCSPBench and Pelofske et al.), submissions/
@@ -27,7 +29,8 @@ Safety checks before anything is written or uploaded:
 * only files tracked under the folders above are copied; the maintainers' planted-instance secret
   lives outside the repository and is never read;
 * no exported file may have the SHA-256 of a planted solution listed in
-  problems/maxcut/instances/planted.csv (that would publish a hidden optimum), and no file name may
+  problems/maxcut/instances/planted.csv or problems/marketsplit/instances/hidden.csv (that would
+  publish a hidden solution), and no file name may
   mention a seed or a secret;
 * every instance listed in an index must be present (K-SAT excepted, which ships no instances).
 
@@ -61,11 +64,12 @@ LAYOUT = {
     "maxcut": ["instances", "submissions"],
     "labs": ["instances", "reference", "submissions"],
     "ksat": ["instances", "reference", "submissions"],
+    "marketsplit": ["instances", "reference", "submissions"],
 }
 KSAT_INSTANCE_FILES = {"index.csv.gz", "SOURCES.md"}
 SKIP_NAMES = {"__pycache__", ".DS_Store"}
 FORBIDDEN_NAME = re.compile(r"secret|seed|private", re.IGNORECASE)
-INSTANCE_EXT = {"mis": ".gph.gz", "maxcut": ".mc.gz"}
+INSTANCE_EXT = {"mis": ".gph.gz", "maxcut": ".mc.gz", "marketsplit": ".dat.gz"}
 
 
 def sha256(path: Path) -> str:
@@ -83,8 +87,13 @@ def read_csv(path: Path) -> list[dict]:
 
 
 def planted_hashes() -> set[str]:
-    path = PROBLEMS / "maxcut" / "instances" / "planted.csv"
-    return {r["solution_sha256"].lower() for r in read_csv(path)} if path.exists() else set()
+    out = set()
+    for path in (PROBLEMS / "maxcut" / "instances" / "planted.csv", PROBLEMS / "marketsplit" / "instances" / "hidden.csv"):
+        if path.exists():
+            # a hidden solution found by a published submission without the secret (column found_by of
+            # marketsplit/instances/hidden.csv) is a published result, no longer secret
+            out |= {r["solution_sha256"].lower() for r in read_csv(path) if not r.get("found_by")}
+    return out
 
 
 def copy_tree(src: Path, dst: Path, keep=None) -> list[Path]:

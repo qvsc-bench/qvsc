@@ -1,0 +1,9 @@
+[submission]
+method = "Simulated annealing on the QUBO model"
+authors = ["QvsC baselines"]
+paradigm = "classical"
+date = 2026-12-04
+hardware = "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)"
+time_limit_s = 3600
+code = "problems/marketsplit/baselines/sa_qubo.cpp"
+notes = "E(x) = sum_i (b_i - a_i.x)^2, single-bit flips, geometric schedule, 20,000 sweeps per restart, restarts until the time limit; 1 thread per instance. The same penalty model as the QUBO-based quantum methods."

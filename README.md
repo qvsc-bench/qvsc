@@ -29,6 +29,7 @@ it shows that too.
 | [Max-Cut](problems/maxcut/README.md) | **live** | 401 | the standard QAOA benchmark; a zero-field Ising ground state, native for annealers on their hardware graph |
 | [K-SAT](problems/ksat/README.md) | **live** | 89,217 | random 3- and 4-SAT around the satisfiability threshold from RandCSPBench (Skenderi et al. 2026), plus SATLIB uf20-91 and the MAX 3-SAT instances run with QAOA on trapped-ion hardware; one qubit per variable |
 | [LABS](problems/labs/README.md) (low-autocorrelation binary sequences) | **live** | 189 | one instance per length N = 3–128 (proven optima up to 66) plus a skew-symmetric track; the problem of the QAOA scaling study of Shaydulin et al. (2024). The leaderboard reports the scaling exponent of the time to solution |
+| [Market Split](problems/marketsplit/README.md) (multi-dimensional subset sum) | **live** | 228 | the 156 instances of QOBLIB (41 not yet solved by any published method) plus 72 hidden ones with a secret planted solution; tiny for branch-and-bound to state, yet hard for it. The classical reference is lattice reduction, and QOBLIB already has runs on IBM quantum processors |
 
 ## How results are presented
 
@@ -86,7 +87,22 @@ best-known energy at 2 of 62 lengths (mean gap 25.5%): those records come from m
 cores or GPUs. Full tables: [problems/labs/LEADERBOARD.md](problems/labs/LEADERBOARD.md); how to read them:
 [problems/labs/README.md](problems/labs/README.md#how-the-leaderboard-works).
 
-No quantum submission yet on MIS, Max-Cut and LABS, and none on K-SAT beyond the published QAOA runs.
+## Current leaderboard (Market Split)
+
+Market Split asks for a 0/1 vector x with A x = b; QvsC has the 156 instances of
+[QOBLIB](https://github.com/ZIB-AOPT/QOBLIB) and 72 hidden ones whose solution is kept secret. Lattice
+methods lead: rerun by QvsC with one hour per instance on a 4-vCPU runner, A. Wassermann's lattice
+solver reaches A x = b on 102 of the 156 QOBLIB instances, including 2 of the 41 that no published
+solver had solved, and on 19 of the 72 hidden ones (up to m = 13 rows). General-purpose methods stop
+much earlier: CP-SAT and simulated annealing on the QUBO model that quantum methods use solve nothing
+beyond m = 5 (n = 40 variables), although their best x misses b by only 0.1–0.3% on average. The published
+runs on IBM quantum processors are a QAOA experiment that solved 3 instances with m = 3, and a hybrid
+method that solved 16 instances with m = 7–10 after a classical lattice reduction, the same tool that
+solves 13 of those 16 on its own within the hour. Full tables:
+[problems/marketsplit/LEADERBOARD.md](problems/marketsplit/LEADERBOARD.md); how to read them:
+[problems/marketsplit/README.md](problems/marketsplit/README.md#how-the-leaderboard-works).
+
+No quantum submission yet on MIS, Max-Cut and LABS, and none on K-SAT and Market Split beyond the published runs on quantum hardware.
 **Be the first:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quick start
@@ -127,7 +143,7 @@ from huggingface_hub import snapshot_download
 path = snapshot_download("qvsc-bench/qvsc", repo_type="dataset", allow_patterns="maxcut/*")
 ```
 
-The copy holds the MIS and Max-Cut graphs, the LABS reference sequences, the indexes, all submissions
+The copy holds the MIS and Max-Cut graphs, the LABS reference sequences, the Market Split instances, the indexes, all submissions
 and the leaderboard data; for K-SAT only the index and the results, since the formulas stay with their
 publishers. This repository remains the reference: submissions are pull requests here. How the copy is
 built: [hf/SETUP.md](hf/SETUP.md).
@@ -142,14 +158,16 @@ so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Repository layout
 
 ```
-qvsc/                Python package: one subpackage per problem (qvsc.mis, qvsc.maxcut, qvsc.ksat, qvsc.labs: I/O, checker, leaderboard); qvsc/table.py: the main results table shared by all problems
+qvsc/                Python package: one subpackage per problem (qvsc.mis, qvsc.maxcut, qvsc.ksat, qvsc.labs, qvsc.marketsplit: I/O, checker, leaderboard); qvsc/table.py: the main results table shared by all problems
 problems/mis/        instances, baselines, submissions and leaderboard for Maximum Independent Set
 problems/maxcut/     the same for Max-Cut (plus instance generators in qvsc.maxcut.generators)
 problems/ksat/       K-SAT: instance index (files are downloaded from their sources), reference results, submissions
+problems/labs/       LABS: targets and reference sequences, baselines, submissions
+problems/marketsplit/ Market Split: QOBLIB and hidden instances, QOBLIB submissions (reference/), baselines, submissions
 hf/                  dataset card and setup of the Hugging Face copy (built by qvsc/hf_export.py)
 docs/                landing page and leaderboard (GitHub Pages); docs/data/*.json is generated
 notebooks/           notebooks that rebuild the analyses from the submission folders
-third_party/         external solvers copied at a fixed commit (KaMIS), so that every result can be rerun
+third_party/         external solvers copied at a fixed commit (KaMIS, solvediophant, MarketShareGpu), so that every result can be rerun
 tests/               unit tests
 ```
 

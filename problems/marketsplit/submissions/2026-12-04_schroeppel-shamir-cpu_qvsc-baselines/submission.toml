@@ -1,0 +1,9 @@
+[submission]
+method = "Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun"
+authors = ["QvsC baselines"]
+paradigm = "classical"
+date = 2026-12-04
+hardware = "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)"
+time_limit_s = 3600
+code = "third_party/MarketShareGpu; problems/marketsplit/scripts/run_baselines.py"
+notes = "The algorithm of arXiv:2507.05045 compiled without CUDA (the authors report the CPU-only variant to be about 10x slower than CPU+GPU); 2 OpenMP threads per instance, memory capped at 6 GB per process. From m = 10 the program aborts within about a minute (SIGABRT, status 'exit -6' in results.csv), as the C++ runtime does when an allocation beyond the cap fails (on ms_09_050_003 it aborted the same way after 3,265 s). An instance without a solution has no x, so its gap is unknown."

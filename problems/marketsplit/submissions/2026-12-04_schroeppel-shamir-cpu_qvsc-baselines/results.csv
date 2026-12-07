@@ -1,0 +1,229 @@
+instance,status,time_to_target_s,total_time_s,best_l1,cpu
+ms_03_050_002,solved,0.158,0.172,0,AMD EPYC 9V74 80-Core Processor
+ms_03_050_005,solved,0.266,0.273,0,AMD EPYC 7763 64-Core Processor
+ms_03_050_007,solved,0.234,0.276,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_03_050_009,solved,0.023,0.037,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_03_100_001,solved,0.921,0.929,0,AMD EPYC 7763 64-Core Processor
+ms_03_100_012,solved,0.004,0.007,0,AMD EPYC 9V45 96-Core Processor
+ms_03_100_019,solved,0.046,0.068,0,AMD EPYC 7763 64-Core Processor
+ms_03_100_022,solved,0.217,0.223,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_03_200_050,solved,0.403,0.431,0,AMD EPYC 7763 64-Core Processor
+ms_03_200_068,solved,1.348,1.379,0,AMD EPYC 7763 64-Core Processor
+ms_03_200_161,solved,0.152,0.171,0,Intel(R) Xeon(R) 6975P-C
+ms_03_200_177,solved,0.971,0.984,0,AMD EPYC 7763 64-Core Processor
+ms_04_050_001,solved,0.461,0.474,0,AMD EPYC 9V74 80-Core Processor
+ms_04_050_003,solved,1.028,1.078,0,AMD EPYC 9V74 80-Core Processor
+ms_04_050_004,solved,0.582,0.629,0,AMD EPYC 7763 64-Core Processor
+ms_04_050_005,solved,0.291,0.322,0,AMD EPYC 7763 64-Core Processor
+ms_04_100_003,solved,1.106,1.135,0,AMD EPYC 9V45 96-Core Processor
+ms_04_100_009,solved,1.366,1.387,0,AMD EPYC 9V74 80-Core Processor
+ms_04_100_013,solved,0.729,0.776,0,Intel(R) Xeon(R) 6975P-C
+ms_04_100_015,solved,0.289,0.325,0,AMD EPYC 9V74 80-Core Processor
+ms_04_200_030,solved,0.154,0.170,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_04_200_150,solved,1.096,1.138,0,AMD EPYC 9V74 80-Core Processor
+ms_04_200_174,solved,1.084,1.093,0,AMD EPYC 9V74 80-Core Processor
+ms_04_200_176,solved,2.866,2.900,0,AMD EPYC 7763 64-Core Processor
+ms_05_050_001,solved,0.218,0.221,0,AMD EPYC 9V74 80-Core Processor
+ms_05_050_002,solved,0.929,0.937,0,AMD EPYC 7763 64-Core Processor
+ms_05_050_003,solved,0.259,0.273,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_05_050_004,solved,0.084,0.122,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_05_100_003,solved,2.236,2.255,0,AMD EPYC 7763 64-Core Processor
+ms_05_100_006,solved,2.009,2.029,0,AMD EPYC 9V45 96-Core Processor
+ms_05_100_013,solved,0.564,0.576,0,AMD EPYC 7763 64-Core Processor
+ms_05_100_015,solved,2.007,2.050,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_05_200_070,solved,4.707,4.718,0,AMD EPYC 7763 64-Core Processor
+ms_05_200_095,solved,3.863,3.872,0,AMD EPYC 7763 64-Core Processor
+ms_05_200_180,solved,1.985,1.991,0,Intel(R) Xeon(R) 6975P-C
+ms_05_200_199,solved,5.695,5.717,0,AMD EPYC 7763 64-Core Processor
+ms_06_050_001,solved,2.016,2.051,0,AMD EPYC 9V74 80-Core Processor
+ms_06_050_002,solved,1.583,1.637,0,AMD EPYC 9V74 80-Core Processor
+ms_06_050_003,solved,0.919,0.929,0,AMD EPYC 7763 64-Core Processor
+ms_06_050_004,solved,1.073,1.125,0,AMD EPYC 7763 64-Core Processor
+ms_06_100_002,solved,3.731,3.753,0,AMD EPYC 9V45 96-Core Processor
+ms_06_100_003,solved,6.021,6.063,0,AMD EPYC 9V74 80-Core Processor
+ms_06_100_005,solved,2.136,2.141,0,Intel(R) Xeon(R) 6975P-C
+ms_06_100_010,solved,1.095,1.129,0,AMD EPYC 9V74 80-Core Processor
+ms_06_200_077,solved,3.627,3.658,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_06_200_104,solved,10.622,10.676,0,AMD EPYC 9V74 80-Core Processor
+ms_06_200_240,solved,10.931,10.962,0,AMD EPYC 9V74 80-Core Processor
+ms_06_200_289,solved,4.102,4.118,0,AMD EPYC 7763 64-Core Processor
+ms_07_050_001,solved,7.424,7.478,0,AMD EPYC 9V74 80-Core Processor
+ms_07_050_002,solved,8.481,8.523,0,AMD EPYC 7763 64-Core Processor
+ms_07_050_003,solved,8.258,8.287,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_07_050_004,solved,8.532,8.588,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_07_100_002,solved,168.420,168.464,0,AMD EPYC 7763 64-Core Processor
+ms_07_100_003,solved,27.189,27.236,0,AMD EPYC 9V45 96-Core Processor
+ms_07_100_005,solved,82.610,82.627,0,AMD EPYC 7763 64-Core Processor
+ms_07_100_006,solved,41.984,42.019,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_07_200_248,solved,99.532,99.578,0,AMD EPYC 7763 64-Core Processor
+ms_07_200_370,solved,135.659,135.691,0,AMD EPYC 7763 64-Core Processor
+ms_07_200_398,solved,87.125,87.141,0,Intel(R) Xeon(R) 6975P-C
+ms_07_200_500,solved,27.761,27.816,0,AMD EPYC 7763 64-Core Processor
+ms_08_050_000,solved,153.365,153.450,0,AMD EPYC 9V74 80-Core Processor
+ms_08_050_001,solved,65.363,65.449,0,AMD EPYC 9V74 80-Core Processor
+ms_08_050_002,solved,61.258,61.353,0,AMD EPYC 7763 64-Core Processor
+ms_08_050_003,solved,118.395,118.489,0,AMD EPYC 7763 64-Core Processor
+ms_08_100_000,solved,1208.908,1208.969,0,AMD EPYC 9V45 96-Core Processor
+ms_08_100_001,solved,2151.315,2151.392,0,AMD EPYC 9V74 80-Core Processor
+ms_08_100_002,solved,2217.393,2217.471,0,Intel(R) Xeon(R) 6975P-C
+ms_08_100_003,solved,1649.790,1649.874,0,AMD EPYC 9V74 80-Core Processor
+ms_08_200_000,solved,3477.836,3477.927,0,INTEL(R) XEON(R) PLATINUM 8573C
+ms_08_200_001,timeout,,3600.000,,AMD EPYC 9V74 80-Core Processor
+ms_08_200_002,solved,1141.799,1141.880,0,AMD EPYC 9V74 80-Core Processor
+ms_08_200_003,timeout,,3600.000,,AMD EPYC 7763 64-Core Processor
+ms_09_050_000,timeout,,3600.000,,AMD EPYC 9V74 80-Core Processor
+ms_09_050_001,solved,2223.334,2223.705,0,AMD EPYC 7763 64-Core Processor
+ms_09_050_002,timeout,,3600.000,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_09_050_003,exit -6 (memory limit 6 GB?),,3264.699,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_09_100_000,timeout,,3600.000,,AMD EPYC 7763 64-Core Processor
+ms_09_100_001,timeout,,3600.000,,AMD EPYC 9V45 96-Core Processor
+ms_09_100_002,timeout,,3600.000,,AMD EPYC 7763 64-Core Processor
+ms_09_100_003,timeout,,3600.000,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_09_200_000,timeout,,3600.000,,AMD EPYC 7763 64-Core Processor
+ms_09_200_001,timeout,,3600.000,,AMD EPYC 7763 64-Core Processor
+ms_09_200_002,timeout,,3600.000,,Intel(R) Xeon(R) 6975P-C
+ms_09_200_003,timeout,,3600.000,,AMD EPYC 7763 64-Core Processor
+ms_10_050_000,exit -6 (memory limit 6 GB?),,60.948,,AMD EPYC 9V74 80-Core Processor
+ms_10_050_001,exit -6 (memory limit 6 GB?),,62.038,,AMD EPYC 9V74 80-Core Processor
+ms_10_050_002,exit -6 (memory limit 6 GB?),,58.642,,AMD EPYC 7763 64-Core Processor
+ms_10_050_003,exit -6 (memory limit 6 GB?),,56.252,,AMD EPYC 7763 64-Core Processor
+ms_10_100_000,exit -6 (memory limit 6 GB?),,59.876,,AMD EPYC 9V45 96-Core Processor
+ms_10_100_001,exit -6 (memory limit 6 GB?),,59.478,,AMD EPYC 9V74 80-Core Processor
+ms_10_100_002,exit -6 (memory limit 6 GB?),,53.863,,Intel(R) Xeon(R) 6975P-C
+ms_10_100_003,exit -6 (memory limit 6 GB?),,64.233,,AMD EPYC 9V74 80-Core Processor
+ms_10_200_000,exit -6 (memory limit 6 GB?),,62.087,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_10_200_001,exit -6 (memory limit 6 GB?),,68.072,,AMD EPYC 9V74 80-Core Processor
+ms_10_200_002,exit -6 (memory limit 6 GB?),,63.761,,AMD EPYC 9V74 80-Core Processor
+ms_10_200_003,exit -6 (memory limit 6 GB?),,58.705,,AMD EPYC 7763 64-Core Processor
+ms_11_050_000,exit -6 (memory limit 6 GB?),,65.426,,AMD EPYC 9V74 80-Core Processor
+ms_11_050_001,exit -6 (memory limit 6 GB?),,50.825,,AMD EPYC 7763 64-Core Processor
+ms_11_050_002,exit -6 (memory limit 6 GB?),,60.745,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_11_050_003,exit -6 (memory limit 6 GB?),,57.246,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_11_100_000,exit -6 (memory limit 6 GB?),,50.886,,AMD EPYC 7763 64-Core Processor
+ms_11_100_001,exit -6 (memory limit 6 GB?),,48.174,,AMD EPYC 9V45 96-Core Processor
+ms_11_100_002,exit -6 (memory limit 6 GB?),,52.585,,AMD EPYC 7763 64-Core Processor
+ms_11_100_003,exit -6 (memory limit 6 GB?),,50.248,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_11_200_000,exit -6 (memory limit 6 GB?),,49.638,,AMD EPYC 7763 64-Core Processor
+ms_11_200_001,exit -6 (memory limit 6 GB?),,50.227,,AMD EPYC 7763 64-Core Processor
+ms_11_200_002,exit -6 (memory limit 6 GB?),,44.203,,Intel(R) Xeon(R) 6975P-C
+ms_11_200_003,exit -6 (memory limit 6 GB?),,47.134,,AMD EPYC 7763 64-Core Processor
+ms_12_050_000,exit -6 (memory limit 6 GB?),,29.616,,AMD EPYC 9V74 80-Core Processor
+ms_12_050_001,exit -6 (memory limit 6 GB?),,104.590,,AMD EPYC 9V74 80-Core Processor
+ms_12_050_002,exit -6 (memory limit 6 GB?),,67.467,,AMD EPYC 7763 64-Core Processor
+ms_12_050_003,exit -6 (memory limit 6 GB?),,32.735,,AMD EPYC 7763 64-Core Processor
+ms_12_100_000,exit -6 (memory limit 6 GB?),,36.140,,AMD EPYC 9V45 96-Core Processor
+ms_12_100_001,exit -6 (memory limit 6 GB?),,33.448,,AMD EPYC 9V74 80-Core Processor
+ms_12_100_002,exit -6 (memory limit 6 GB?),,33.140,,Intel(R) Xeon(R) 6975P-C
+ms_12_100_003,exit -6 (memory limit 6 GB?),,41.048,,AMD EPYC 9V74 80-Core Processor
+ms_12_200_000,exit -6 (memory limit 6 GB?),,41.514,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_12_200_001,exit -6 (memory limit 6 GB?),,42.833,,AMD EPYC 9V74 80-Core Processor
+ms_12_200_002,exit -6 (memory limit 6 GB?),,38.982,,AMD EPYC 9V74 80-Core Processor
+ms_12_200_003,exit -6 (memory limit 6 GB?),,32.704,,AMD EPYC 7763 64-Core Processor
+ms_13_050_000,exit -6 (memory limit 6 GB?),,0.118,,AMD EPYC 9V74 80-Core Processor
+ms_13_050_001,exit -6 (memory limit 6 GB?),,0.118,,AMD EPYC 7763 64-Core Processor
+ms_13_050_002,exit -6 (memory limit 6 GB?),,0.119,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_13_050_003,exit -6 (memory limit 6 GB?),,0.129,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_13_100_000,exit -6 (memory limit 6 GB?),,0.117,,AMD EPYC 7763 64-Core Processor
+ms_13_100_001,exit -6 (memory limit 6 GB?),,0.067,,AMD EPYC 9V45 96-Core Processor
+ms_13_100_002,exit -6 (memory limit 6 GB?),,0.117,,AMD EPYC 7763 64-Core Processor
+ms_13_100_003,exit -6 (memory limit 6 GB?),,0.066,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_13_200_000,exit -6 (memory limit 6 GB?),,0.121,,AMD EPYC 7763 64-Core Processor
+ms_13_200_001,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 7763 64-Core Processor
+ms_13_200_002,exit -6 (memory limit 6 GB?),,0.068,,Intel(R) Xeon(R) 6975P-C
+ms_13_200_003,exit -6 (memory limit 6 GB?),,0.123,,AMD EPYC 7763 64-Core Processor
+ms_14_050_000,exit -6 (memory limit 6 GB?),,0.233,,AMD EPYC 9V74 80-Core Processor
+ms_14_050_001,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 9V74 80-Core Processor
+ms_14_050_002,exit -6 (memory limit 6 GB?),,0.122,,AMD EPYC 7763 64-Core Processor
+ms_14_050_003,exit -6 (memory limit 6 GB?),,0.117,,AMD EPYC 7763 64-Core Processor
+ms_14_100_000,exit -6 (memory limit 6 GB?),,0.118,,AMD EPYC 9V45 96-Core Processor
+ms_14_100_001,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 9V74 80-Core Processor
+ms_14_100_002,exit -6 (memory limit 6 GB?),,0.067,,Intel(R) Xeon(R) 6975P-C
+ms_14_100_003,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 9V74 80-Core Processor
+ms_14_200_000,exit -6 (memory limit 6 GB?),,0.118,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_14_200_001,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 9V74 80-Core Processor
+ms_14_200_002,exit -6 (memory limit 6 GB?),,0.118,,AMD EPYC 9V74 80-Core Processor
+ms_14_200_003,exit -6 (memory limit 6 GB?),,0.117,,AMD EPYC 7763 64-Core Processor
+ms_15_050_000,exit -6 (memory limit 6 GB?),,0.127,,AMD EPYC 9V74 80-Core Processor
+ms_15_050_001,exit -6 (memory limit 6 GB?),,0.175,,AMD EPYC 7763 64-Core Processor
+ms_15_050_002,exit -6 (memory limit 6 GB?),,0.175,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_15_050_003,exit -6 (memory limit 6 GB?),,0.123,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_15_100_000,exit -6 (memory limit 6 GB?),,0.120,,AMD EPYC 7763 64-Core Processor
+ms_15_100_001,exit -6 (memory limit 6 GB?),,0.125,,AMD EPYC 9V45 96-Core Processor
+ms_15_100_002,exit -6 (memory limit 6 GB?),,0.120,,AMD EPYC 7763 64-Core Processor
+ms_15_100_003,exit -6 (memory limit 6 GB?),,0.120,,INTEL(R) XEON(R) PLATINUM 8573C
+ms_15_200_000,exit -6 (memory limit 6 GB?),,0.170,,AMD EPYC 7763 64-Core Processor
+ms_15_200_001,exit -6 (memory limit 6 GB?),,0.182,,AMD EPYC 7763 64-Core Processor
+ms_15_200_002,exit -6 (memory limit 6 GB?),,0.066,,Intel(R) Xeon(R) 6975P-C
+ms_15_200_003,exit -6 (memory limit 6 GB?),,0.124,,AMD EPYC 7763 64-Core Processor
+msh_10_050_000,exit -6 (memory limit 6 GB?),,61.277,,AMD EPYC 9V74 80-Core Processor
+msh_10_050_001,exit -6 (memory limit 6 GB?),,148.041,,AMD EPYC 9V74 80-Core Processor
+msh_10_050_002,exit -6 (memory limit 6 GB?),,98.025,,AMD EPYC 7763 64-Core Processor
+msh_10_050_003,exit -6 (memory limit 6 GB?),,86.114,,AMD EPYC 7763 64-Core Processor
+msh_10_100_000,exit -6 (memory limit 6 GB?),,59.124,,AMD EPYC 9V45 96-Core Processor
+msh_10_100_001,exit -6 (memory limit 6 GB?),,61.988,,AMD EPYC 9V74 80-Core Processor
+msh_10_100_002,exit -6 (memory limit 6 GB?),,55.636,,Intel(R) Xeon(R) 6975P-C
+msh_10_100_003,exit -6 (memory limit 6 GB?),,63.567,,AMD EPYC 9V74 80-Core Processor
+msh_10_200_000,exit -6 (memory limit 6 GB?),,62.869,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_10_200_001,exit -6 (memory limit 6 GB?),,65.825,,AMD EPYC 9V74 80-Core Processor
+msh_10_200_002,exit -6 (memory limit 6 GB?),,63.239,,AMD EPYC 9V74 80-Core Processor
+msh_10_200_003,exit -6 (memory limit 6 GB?),,59.689,,AMD EPYC 7763 64-Core Processor
+msh_11_050_000,exit -6 (memory limit 6 GB?),,54.803,,AMD EPYC 9V74 80-Core Processor
+msh_11_050_001,exit -6 (memory limit 6 GB?),,50.655,,AMD EPYC 7763 64-Core Processor
+msh_11_050_002,exit -6 (memory limit 6 GB?),,62.667,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_11_050_003,exit -6 (memory limit 6 GB?),,60.479,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_11_100_000,exit -6 (memory limit 6 GB?),,51.450,,AMD EPYC 7763 64-Core Processor
+msh_11_100_001,exit -6 (memory limit 6 GB?),,48.058,,AMD EPYC 9V45 96-Core Processor
+msh_11_100_002,exit -6 (memory limit 6 GB?),,51.743,,AMD EPYC 7763 64-Core Processor
+msh_11_100_003,exit -6 (memory limit 6 GB?),,49.343,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_11_200_000,exit -6 (memory limit 6 GB?),,49.869,,AMD EPYC 7763 64-Core Processor
+msh_11_200_001,exit -6 (memory limit 6 GB?),,50.688,,AMD EPYC 7763 64-Core Processor
+msh_11_200_002,exit -6 (memory limit 6 GB?),,44.288,,Intel(R) Xeon(R) 6975P-C
+msh_11_200_003,exit -6 (memory limit 6 GB?),,48.861,,AMD EPYC 7763 64-Core Processor
+msh_12_050_000,exit -6 (memory limit 6 GB?),,27.938,,AMD EPYC 9V74 80-Core Processor
+msh_12_050_001,exit -6 (memory limit 6 GB?),,69.634,,AMD EPYC 9V74 80-Core Processor
+msh_12_050_002,exit -6 (memory limit 6 GB?),,42.113,,AMD EPYC 7763 64-Core Processor
+msh_12_050_003,exit -6 (memory limit 6 GB?),,49.196,,AMD EPYC 7763 64-Core Processor
+msh_12_100_000,exit -6 (memory limit 6 GB?),,33.847,,AMD EPYC 9V45 96-Core Processor
+msh_12_100_001,exit -6 (memory limit 6 GB?),,31.236,,AMD EPYC 9V74 80-Core Processor
+msh_12_100_002,exit -6 (memory limit 6 GB?),,34.190,,Intel(R) Xeon(R) 6975P-C
+msh_12_100_003,exit -6 (memory limit 6 GB?),,49.687,,AMD EPYC 9V74 80-Core Processor
+msh_12_200_000,exit -6 (memory limit 6 GB?),,39.893,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_12_200_001,exit -6 (memory limit 6 GB?),,40.014,,AMD EPYC 9V74 80-Core Processor
+msh_12_200_002,exit -6 (memory limit 6 GB?),,42.522,,AMD EPYC 9V74 80-Core Processor
+msh_12_200_003,exit -6 (memory limit 6 GB?),,32.690,,AMD EPYC 7763 64-Core Processor
+msh_13_050_000,exit -6 (memory limit 6 GB?),,0.172,,AMD EPYC 9V74 80-Core Processor
+msh_13_050_001,exit -6 (memory limit 6 GB?),,0.120,,AMD EPYC 7763 64-Core Processor
+msh_13_050_002,exit -6 (memory limit 6 GB?),,0.120,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_13_050_003,exit -6 (memory limit 6 GB?),,0.067,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_13_100_000,exit -6 (memory limit 6 GB?),,0.120,,AMD EPYC 7763 64-Core Processor
+msh_13_100_001,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 9V45 96-Core Processor
+msh_13_100_002,exit -6 (memory limit 6 GB?),,0.178,,AMD EPYC 7763 64-Core Processor
+msh_13_100_003,exit -6 (memory limit 6 GB?),,0.066,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_13_200_000,exit -6 (memory limit 6 GB?),,0.120,,AMD EPYC 7763 64-Core Processor
+msh_13_200_001,exit -6 (memory limit 6 GB?),,0.168,,AMD EPYC 7763 64-Core Processor
+msh_13_200_002,exit -6 (memory limit 6 GB?),,0.067,,Intel(R) Xeon(R) 6975P-C
+msh_13_200_003,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 7763 64-Core Processor
+msh_14_050_000,exit -6 (memory limit 6 GB?),,0.118,,AMD EPYC 9V74 80-Core Processor
+msh_14_050_001,exit -6 (memory limit 6 GB?),,0.117,,AMD EPYC 9V74 80-Core Processor
+msh_14_050_002,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 7763 64-Core Processor
+msh_14_050_003,exit -6 (memory limit 6 GB?),,0.117,,AMD EPYC 7763 64-Core Processor
+msh_14_100_000,exit -6 (memory limit 6 GB?),,0.067,,AMD EPYC 9V45 96-Core Processor
+msh_14_100_001,exit -6 (memory limit 6 GB?),,0.122,,AMD EPYC 9V74 80-Core Processor
+msh_14_100_002,exit -6 (memory limit 6 GB?),,0.121,,Intel(R) Xeon(R) 6975P-C
+msh_14_100_003,exit -6 (memory limit 6 GB?),,0.121,,AMD EPYC 9V74 80-Core Processor
+msh_14_200_000,exit -6 (memory limit 6 GB?),,0.072,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_14_200_001,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 9V74 80-Core Processor
+msh_14_200_002,exit -6 (memory limit 6 GB?),,0.118,,AMD EPYC 9V74 80-Core Processor
+msh_14_200_003,exit -6 (memory limit 6 GB?),,0.119,,AMD EPYC 7763 64-Core Processor
+msh_15_050_000,exit -6 (memory limit 6 GB?),,0.170,,AMD EPYC 9V74 80-Core Processor
+msh_15_050_001,exit -6 (memory limit 6 GB?),,0.122,,AMD EPYC 7763 64-Core Processor
+msh_15_050_002,exit -6 (memory limit 6 GB?),,0.122,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_15_050_003,exit -6 (memory limit 6 GB?),,0.118,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_15_100_000,exit -6 (memory limit 6 GB?),,0.172,,AMD EPYC 7763 64-Core Processor
+msh_15_100_001,exit -6 (memory limit 6 GB?),,0.118,,AMD EPYC 9V45 96-Core Processor
+msh_15_100_002,exit -6 (memory limit 6 GB?),,0.185,,AMD EPYC 7763 64-Core Processor
+msh_15_100_003,exit -6 (memory limit 6 GB?),,0.118,,INTEL(R) XEON(R) PLATINUM 8573C
+msh_15_200_000,exit -6 (memory limit 6 GB?),,0.176,,AMD EPYC 7763 64-Core Processor
+msh_15_200_001,exit -6 (memory limit 6 GB?),,0.176,,AMD EPYC 7763 64-Core Processor
+msh_15_200_002,exit -6 (memory limit 6 GB?),,0.068,,Intel(R) Xeon(R) 6975P-C
+msh_15_200_003,exit -6 (memory limit 6 GB?),,0.173,,AMD EPYC 7763 64-Core Processor

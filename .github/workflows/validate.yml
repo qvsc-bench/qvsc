@@ -21,6 +21,8 @@ jobs:
         run: python -m qvsc.maxcut.leaderboard --check
       - name: Verify every sequence (LABS)
         run: python -m qvsc.labs.leaderboard --check
+      - name: Verify every solution (Market Split)
+        run: python -m qvsc.marketsplit.leaderboard --check
       - name: Cache K-SAT instances
         uses: actions/cache@v4
         with:
@@ -37,9 +39,10 @@ jobs:
           python -m qvsc.maxcut.leaderboard
           python -m qvsc.ksat.leaderboard --instances data/ksat
           python -m qvsc.labs.leaderboard
+          python -m qvsc.marketsplit.leaderboard
           git config user.name "qvsc-bot"
           git config user.email "qvsc-bot@users.noreply.github.com"
-          git add problems/mis/LEADERBOARD.md problems/maxcut/LEADERBOARD.md problems/ksat/LEADERBOARD.md problems/labs/LEADERBOARD.md docs/data problems/mis/instances/index.csv problems/maxcut/instances/index.csv problems/ksat/instances/index.csv.gz problems/labs/instances/index.csv
+          git add problems/mis/LEADERBOARD.md problems/maxcut/LEADERBOARD.md problems/ksat/LEADERBOARD.md problems/labs/LEADERBOARD.md problems/marketsplit/LEADERBOARD.md docs/data problems/mis/instances/index.csv problems/maxcut/instances/index.csv problems/ksat/instances/index.csv.gz problems/labs/instances/index.csv
           git diff --cached --quiet || git commit -m "Rebuild leaderboard" && git push
 
   ksat-instances:
