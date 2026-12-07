@@ -46,7 +46,13 @@ class HfExportTest(unittest.TestCase):
         self.assertFalse(list(self.out.rglob("*.cnf")))
 
     def test_every_graph_exported(self):
-        self.assertEqual(len(list((self.out / "mis" / "instances").rglob("*.gph.gz"))), self.stats["mis_instances"])
+        # every MIS graph except those QvsC must not redistribute (FETCH.csv: source without a licence)
+        from qvsc.hf_export import not_redistributed
+        skip = not_redistributed()
+        self.assertTrue(skip)
+        self.assertFalse([p for p in (self.out / "mis" / "instances").rglob("*.gph.gz") if p.name in skip])
+        self.assertEqual(len(list((self.out / "mis" / "instances").rglob("*.gph.gz"))),
+                         self.stats["mis_instances"] - len(skip))
         graphs = list((self.out / "maxcut" / "instances").rglob("*.mc.gz"))
         topologies = list((self.out / "maxcut" / "instances" / "topologies").glob("*.mc.gz"))
         self.assertEqual(len(graphs) - len(topologies), self.stats["maxcut_instances"])

@@ -1,0 +1,13 @@
+# Written by problems/mis/scripts/import_rydberg.py; do not edit by hand.
+# Zenodo 6462687 v1; qredumis d7ffbd4956d98ca8ebd838a41f1a0c7f85b13642; Benchmarking-neutral-atom-QPUs 5a2d68444d0dd21e9394209e436a58cf718fb8fb
+[submission]
+method = "QAA on QuEra Aquila + greedy fixup"
+paradigm = "hybrid"
+authors = ["M. J. A. Schuetz et al. (AWS, JPMorgan Chase)"]
+hardware = "QuEra Aquila (Amazon Braket)"
+budget = "1,000 shots per graph"
+source = "published samples, rechecked"
+link = "https://doi.org/10.1103/nh3b-1wv5"
+where = "Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code"
+platform = "neutral atoms (Rydberg)"
+note = "QvsC applies the authors' own fixup (remove one end of each conflicting edge, then add free vertices by increasing degree) to the published shots. On the four graphs of Table I this reproduces the published QAA P_MIS exactly (35.2%, 0.8%, 0.7%, 0%)."

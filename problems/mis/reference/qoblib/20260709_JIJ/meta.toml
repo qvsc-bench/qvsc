@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260709_JIJ
+[submission]
+method = "JIJ SQOA solver (with pre- and post-processing)"
+paradigm = "hybrid"
+authors = ["K. Sato, H. Matsuyama, Y. Nakano, K. Nishimura, Y. Yamashiro (JIJ)"]
+hardware = "ibm_boston (IBM Heron) + Apple M4"
+budget = "10 runs"
+reference = "https://ieeexplore.ieee.org/document/11250318"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. The authors state classical pre- and post-processing. Runtimes are averages over the runs."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ"

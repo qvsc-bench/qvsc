@@ -71,10 +71,12 @@ def main():
     ap.add_argument("--binary", type=Path, default=ROOT / "baselines" / "arw_ils")
     ap.add_argument("--only", nargs="*", help="instance names")
     ap.add_argument("--name", help="submission folder name")
+    ap.add_argument("--family", help="only the instances of this family (e.g. rydberg-udg)")
     a = ap.parse_args()
 
     idx = load_index()
-    names = [n for n in idx if (not a.only or n in a.only) and (not a.max_edges or idx[n]["m"] <= a.max_edges)]
+    names = [n for n in idx if (not a.only or n in a.only) and (not a.max_edges or idx[n]["m"] <= a.max_edges)
+             and (not a.family or idx[n]["family"] == a.family)]
     today = dt.date.today().isoformat()
     sub = ROOT / "submissions" / (a.name or f"{today}_{a.algo}_qvsc-baselines")
     (sub / "solutions").mkdir(parents=True, exist_ok=True)

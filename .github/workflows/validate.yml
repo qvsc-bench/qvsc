@@ -15,6 +15,8 @@ jobs:
           python-version: "3.12"
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Download the MIS instances that are not redistributed
+        run: python -m qvsc.mis.fetch
       - name: Verify every solution (MIS)
         run: python -m qvsc.mis.leaderboard --check
       - name: Verify every solution (Max-Cut)

@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260308_Arvak_Hinderink
+[submission]
+method = "Arvak PCE (qubit-compressed variational, statevector simulator)"
+paradigm = "hybrid"
+authors = ["D. Hinderink (hiq-lab)"]
+hardware = "Apple M3 Pro (statevector simulation)"
+budget = "1 run"
+reference = "https://arvak.io"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "simulator"
+note = "QOBLIB: Quantum Simulator for farm and karate; its es60fst01 run on ibm_torino returned an invalid set (the author's own note), so that instance has no valid solution here."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260308_Arvak_Hinderink"

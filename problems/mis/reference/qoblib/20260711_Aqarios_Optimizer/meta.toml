@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260711_Aqarios_Optimizer
+[submission]
+method = "Iterative warm-start QAOA with XY mixers (Aqarios)"
+paradigm = "hybrid"
+authors = ["D. Bucher (Aqarios)"]
+hardware = "ibm_fez (IBM Heron) + MacBook Pro M5"
+budget = "5 runs × 10 iterations × 500 shots"
+reference = "https://arxiv.org/abs/2604.02083"
+time_field = "Time to Solution"
+source = "published solutions, rechecked"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. Classical preprocessing (simplicial and pendant vertices, clique constraints) and greedy post-processing of the samples. Time to solution averaged over runs."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer"

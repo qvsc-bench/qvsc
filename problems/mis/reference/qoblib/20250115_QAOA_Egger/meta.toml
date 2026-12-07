@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20250115_QAOA_Egger
+[submission]
+method = "QAOA p = 1 + classical post-processing"
+paradigm = "hybrid"
+authors = ["D. Egger (IBM Quantum)"]
+hardware = "ibm_fez (IBM Heron) + laptop"
+budget = "5 runs"
+reference = "https://github.com/eggerdj/independent_set_benchmarking"
+time_field = "Total Runtime"
+source = "reported (QOBLIB)"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. Samples of the QPU are classically post-processed (QOBLIB workflow, step 3), hence hybrid. No solution files: values as reported."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250115_QAOA_Egger"

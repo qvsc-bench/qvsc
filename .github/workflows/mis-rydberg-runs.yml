@@ -1,0 +1,150 @@
+name: MIS rydberg-udg reference runs
+# Runs the classical reference programs of the MIS track (KaMIS ReduMIS, OnlineMIS, branch-and-reduce;
+# greedy, ARW ILS, CP-SAT) on the rydberg-udg instances, with exactly the settings of the existing
+# submissions (problems/mis/kamis/README.md, problems/mis/README.md), on GitHub-hosted runners.
+# Triggered by a push to `mis-quantum-runs`. The last job appends the results to the existing submission
+# folders (problems/mis/scripts/append_runs.py), validates them and commits them to `mis-quantum-results`.
+on:
+  push:
+    branches: [mis-quantum-runs]
+permissions:
+  contents: write
+env:
+  RUN_DATE: "2026-12-07"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: redumis-01, kind: kamis, algo: redumis, args: "--time 600 --shard 1/24" }
+          - { name: redumis-02, kind: kamis, algo: redumis, args: "--time 600 --shard 2/24" }
+          - { name: redumis-03, kind: kamis, algo: redumis, args: "--time 600 --shard 3/24" }
+          - { name: redumis-04, kind: kamis, algo: redumis, args: "--time 600 --shard 4/24" }
+          - { name: redumis-05, kind: kamis, algo: redumis, args: "--time 600 --shard 5/24" }
+          - { name: redumis-06, kind: kamis, algo: redumis, args: "--time 600 --shard 6/24" }
+          - { name: redumis-07, kind: kamis, algo: redumis, args: "--time 600 --shard 7/24" }
+          - { name: redumis-08, kind: kamis, algo: redumis, args: "--time 600 --shard 8/24" }
+          - { name: redumis-09, kind: kamis, algo: redumis, args: "--time 600 --shard 9/24" }
+          - { name: redumis-10, kind: kamis, algo: redumis, args: "--time 600 --shard 10/24" }
+          - { name: redumis-11, kind: kamis, algo: redumis, args: "--time 600 --shard 11/24" }
+          - { name: redumis-12, kind: kamis, algo: redumis, args: "--time 600 --shard 12/24" }
+          - { name: redumis-13, kind: kamis, algo: redumis, args: "--time 600 --shard 13/24" }
+          - { name: redumis-14, kind: kamis, algo: redumis, args: "--time 600 --shard 14/24" }
+          - { name: redumis-15, kind: kamis, algo: redumis, args: "--time 600 --shard 15/24" }
+          - { name: redumis-16, kind: kamis, algo: redumis, args: "--time 600 --shard 16/24" }
+          - { name: redumis-17, kind: kamis, algo: redumis, args: "--time 600 --shard 17/24" }
+          - { name: redumis-18, kind: kamis, algo: redumis, args: "--time 600 --shard 18/24" }
+          - { name: redumis-19, kind: kamis, algo: redumis, args: "--time 600 --shard 19/24" }
+          - { name: redumis-20, kind: kamis, algo: redumis, args: "--time 600 --shard 20/24" }
+          - { name: redumis-21, kind: kamis, algo: redumis, args: "--time 600 --shard 21/24" }
+          - { name: redumis-22, kind: kamis, algo: redumis, args: "--time 600 --shard 22/24" }
+          - { name: redumis-23, kind: kamis, algo: redumis, args: "--time 600 --shard 23/24" }
+          - { name: redumis-24, kind: kamis, algo: redumis, args: "--time 600 --shard 24/24" }
+          - { name: online-mis-01, kind: kamis, algo: online_mis, args: "--time 600 --shard 1/24" }
+          - { name: online-mis-02, kind: kamis, algo: online_mis, args: "--time 600 --shard 2/24" }
+          - { name: online-mis-03, kind: kamis, algo: online_mis, args: "--time 600 --shard 3/24" }
+          - { name: online-mis-04, kind: kamis, algo: online_mis, args: "--time 600 --shard 4/24" }
+          - { name: online-mis-05, kind: kamis, algo: online_mis, args: "--time 600 --shard 5/24" }
+          - { name: online-mis-06, kind: kamis, algo: online_mis, args: "--time 600 --shard 6/24" }
+          - { name: online-mis-07, kind: kamis, algo: online_mis, args: "--time 600 --shard 7/24" }
+          - { name: online-mis-08, kind: kamis, algo: online_mis, args: "--time 600 --shard 8/24" }
+          - { name: online-mis-09, kind: kamis, algo: online_mis, args: "--time 600 --shard 9/24" }
+          - { name: online-mis-10, kind: kamis, algo: online_mis, args: "--time 600 --shard 10/24" }
+          - { name: online-mis-11, kind: kamis, algo: online_mis, args: "--time 600 --shard 11/24" }
+          - { name: online-mis-12, kind: kamis, algo: online_mis, args: "--time 600 --shard 12/24" }
+          - { name: online-mis-13, kind: kamis, algo: online_mis, args: "--time 600 --shard 13/24" }
+          - { name: online-mis-14, kind: kamis, algo: online_mis, args: "--time 600 --shard 14/24" }
+          - { name: online-mis-15, kind: kamis, algo: online_mis, args: "--time 600 --shard 15/24" }
+          - { name: online-mis-16, kind: kamis, algo: online_mis, args: "--time 600 --shard 16/24" }
+          - { name: online-mis-17, kind: kamis, algo: online_mis, args: "--time 600 --shard 17/24" }
+          - { name: online-mis-18, kind: kamis, algo: online_mis, args: "--time 600 --shard 18/24" }
+          - { name: online-mis-19, kind: kamis, algo: online_mis, args: "--time 600 --shard 19/24" }
+          - { name: online-mis-20, kind: kamis, algo: online_mis, args: "--time 600 --shard 20/24" }
+          - { name: online-mis-21, kind: kamis, algo: online_mis, args: "--time 600 --shard 21/24" }
+          - { name: online-mis-22, kind: kamis, algo: online_mis, args: "--time 600 --shard 22/24" }
+          - { name: online-mis-23, kind: kamis, algo: online_mis, args: "--time 600 --shard 23/24" }
+          - { name: online-mis-24, kind: kamis, algo: online_mis, args: "--time 600 --shard 24/24" }
+          - { name: br-normal-01, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 1/6" }
+          - { name: br-normal-02, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 2/6" }
+          - { name: br-normal-03, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 3/6" }
+          - { name: br-normal-04, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 4/6" }
+          - { name: br-normal-05, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 5/6" }
+          - { name: br-normal-06, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style normal --shard 6/6" }
+          - { name: br-dense-01, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 1/6" }
+          - { name: br-dense-02, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 2/6" }
+          - { name: br-dense-03, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 3/6" }
+          - { name: br-dense-04, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 4/6" }
+          - { name: br-dense-05, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 5/6" }
+          - { name: br-dense-06, kind: kamis, algo: branch_reduce, args: "--time 3600 --reduction-style dense --shard 6/6" }
+          - { name: greedy, kind: baseline, algo: greedy, args: "" }
+          - { name: arw-ils, kind: baseline, algo: arw_ils, args: "--time 10 --jobs 4" }
+          - { name: cpsat, kind: baseline, algo: cpsat, args: "--time 30 --workers 4" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download the instances that are not redistributed
+        run: python -m qvsc.mis.fetch
+      - name: Build KaMIS
+        if: matrix.kind == 'kamis'
+        run: problems/mis/kamis/build.sh
+      - name: Run KaMIS
+        if: matrix.kind == 'kamis'
+        run: python problems/mis/kamis/run_kamis.py ${{ matrix.algo }} ${{ matrix.args }} --family rydberg-udg --jobs 2 --date $RUN_DATE --out runs/${{ matrix.name }}
+      - name: Run baseline
+        if: matrix.kind == 'baseline'
+        run: |
+          g++ -O2 -std=c++17 -o problems/mis/baselines/arw_ils problems/mis/baselines/arw_ils.cpp
+          pip install ortools
+          python problems/mis/scripts/run_baselines.py ${{ matrix.algo }} ${{ matrix.args }} --family rydberg-udg --name run-${{ matrix.name }}
+          mkdir -p runs && mv problems/mis/submissions/run-${{ matrix.name }} runs/${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mis-rydberg-${{ matrix.name }}
+          path: runs/
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mis-rydberg-*
+          path: runs
+          merge-multiple: true
+      - name: Append the runs to the submission folders
+        run: |
+          python -m qvsc.mis.fetch
+          S=problems/mis/submissions
+          N="rydberg-udg instances added from GitHub Actions run ${{ github.run_id }} ($RUN_DATE), same settings"
+          python problems/mis/kamis/run_kamis.py --merge runs/redumis-* --into merged/redumis
+          python problems/mis/kamis/run_kamis.py --merge runs/online-mis-* --into merged/online-mis
+          python problems/mis/kamis/run_kamis.py --merge runs/br-* --into merged/br
+          python problems/mis/scripts/append_runs.py --into $S/2026-12-03_kamis-redumis_qvsc-baselines --from merged/redumis --note "$N"
+          python problems/mis/scripts/append_runs.py --into $S/2026-12-03_kamis-online-mis_qvsc-baselines --from merged/online-mis --note "$N"
+          python problems/mis/scripts/append_runs.py --into $S/2026-12-03_kamis-branch-reduce_qvsc-baselines --from merged/br --note "$N"
+          python problems/mis/scripts/append_runs.py --into $S/2026-11-25_greedy_qvsc-baselines --from runs/greedy --note "$N"
+          python problems/mis/scripts/append_runs.py --into $S/2026-11-25_arw_ils_qvsc-baselines --from runs/arw-ils --note "$N"
+          python problems/mis/scripts/append_runs.py --into $S/2026-11-25_cpsat_qvsc-baselines --from runs/cpsat --note "$N"
+      - name: Validate and rebuild
+        run: |
+          python -m qvsc.mis.leaderboard --check
+          python -m qvsc.mis.leaderboard
+      - name: Commit to mis-quantum-results
+        run: |
+          git config user.name "qvsc-bot"
+          git config user.email "qvsc-bot@users.noreply.github.com"
+          git checkout -b mis-quantum-results
+          git add problems/mis/submissions problems/mis/instances/index.csv problems/mis/LEADERBOARD.md docs/data/mis.json
+          git commit -m "MIS: reference runs on the rydberg-udg instances (workflow run ${{ github.run_id }})"
+          git push -f origin mis-quantum-results

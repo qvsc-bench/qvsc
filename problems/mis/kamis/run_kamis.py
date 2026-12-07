@@ -224,6 +224,7 @@ def main(argv=None) -> int:
     ap.add_argument("--jobs", type=int, default=1, help="instances run in parallel (each program is single-threaded)")
     ap.add_argument("--shard", default="1/1", help="i/k: run the i-th of k interleaved slices of the instances")
     ap.add_argument("--only", nargs="*", help="instance names")
+    ap.add_argument("--family", help="only the instances of this family (e.g. rydberg-udg)")
     ap.add_argument("--bin", type=Path, default=HERE / "bin")
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--out", type=Path, help="output folder (default problems/mis/submissions/<date>_kamis-<algo>_qvsc-baselines)")
@@ -245,7 +246,7 @@ def main(argv=None) -> int:
     idx = load_index()
     i, k = map(int, a.shard.split("/"))
     names = sorted(idx, key=lambda n: (idx[n]["m"], n))          # small graphs first
-    names = [n for n in names if not a.only or n in a.only]
+    names = [n for n in names if (not a.only or n in a.only) and (not a.family or idx[n]["family"] == a.family)]
     names = names[i - 1::k]
     out = a.out or PROBLEM / "submissions" / f"{a.date}_kamis-{a.algo.replace('_', '-')}_qvsc-baselines"
     (out / "solutions").mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260630_Qunova_Lee
+[submission]
+method = "Qunova variational solver (log-encoded circuit + classical acceptance)"
+paradigm = "hybrid"
+authors = ["J. R. Lee (Qunova Computing)"]
+hardware = "ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K"
+budget = "5 runs"
+reference = "QOBLIB submission 2026-06-30"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. A classical initial solution is improved by re-assignments proposed by the circuit and accepted classically (QOBLIB workflow), hence hybrid."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee"

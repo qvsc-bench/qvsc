@@ -10,3 +10,5 @@ problems/maxcut/baselines/maxcut_heur
 problems/ksat/baselines/exhaustive
 problems/labs/baselines/labs_heur
 problems/mis/kamis/bin/
+# graphs of a repository without a licence: downloaded by python -m qvsc.mis.fetch, never committed
+problems/mis/instances/rydberg-udg/juelich25-*.gph.gz

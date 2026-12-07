@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260907_QAOA_Vivek
+[submission]
+method = "Reductions + QAOA marginals, greedy (IBM)"
+paradigm = "hybrid"
+authors = ["V. Dixit, V. Kumar, K. Ohno, A. Maldonado Romo (IBM Research), L. Bowden (Woodside Energy)"]
+hardware = "ibm_pittsburgh (IBM Heron r3) + 32-core VM"
+budget = "10 runs"
+reference = "https://arxiv.org/abs/2609.00881"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. Classical reductions fix vertices; QAOA marginals choose the next vertex, which is added greedily (QOBLIB workflow)."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek"

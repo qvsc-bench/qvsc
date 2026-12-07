@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260611_QAOA_ibm_boston_Montanez
+[submission]
+method = "Reductions + QAOA (largest valid sample)"
+paradigm = "hybrid"
+authors = ["A. Montañez-Barrera"]
+hardware = "ibm_boston (IBM Heron)"
+budget = "20,000 shots"
+reference = "https://github.com/alejomonbar/qoblib-solutions"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. Exact degree-0/1 reductions, degree-2 folding and a heuristic pruning shrink the graph before QAOA; samples are unfolded and only valid sets kept (no repair; 221 of 20,000 shots valid)."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260611_QAOA_ibm_boston_Montanez"
