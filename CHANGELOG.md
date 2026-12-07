@@ -1,0 +1,76 @@
+# Changelog
+
+Every release of QvsC is archived on Zenodo with its own DOI; the concept DOI
+[10.5281/zenodo.24590732](https://doi.org/10.5281/zenodo.24590732) covers all versions and resolves to the latest.
+Numbers below are those of the leaderboards at the time of the release; the leaderboards keep
+changing between releases as submissions are merged.
+
+## v0.2.0 (2026-12-07)
+
+Five problems are live, up from two. All main tables now share the same columns.
+
+### New problems
+
+* **K-SAT** ([problems/ksat](problems/ksat/README.md), #4): 89,217 instances indexed from
+  RandCSPBench (Skenderi et al., [arXiv:2602.18419](https://arxiv.org/abs/2602.18419)), SATLIB uf20-91 and
+  the MAX 3-SAT instances of the trapped-ion QAOA experiment of Pelofske et al.
+  ([arXiv:2306.03238](https://arxiv.org/abs/2306.03238)). The formulas are not redistributed:
+  `python -m qvsc.ksat.fetch` downloads them from their publishers and checks their hashes. The
+  per-instance results of the paper are the reference rows, plus an exhaustive-search baseline for the
+  small instances.
+* **LABS**, low-autocorrelation binary sequences ([problems/labs](problems/labs/README.md), #6, #12):
+  one instance per length N = 3–128 (proven optima up to N = 66) plus a skew-symmetric track. Reference
+  memetic tabu search and steepest descent; the leaderboard reports the scaling exponent of the time to
+  solution, to compare with the QAOA scaling study of Shaydulin et al.
+  ([arXiv:2308.02342](https://arxiv.org/abs/2308.02342)).
+* **Market Split** ([problems/marketsplit](problems/marketsplit/README.md), #13): the 156 instances of
+  QOBLIB ([arXiv:2504.03832](https://arxiv.org/abs/2504.03832)) plus 72 hidden instances with a secret
+  planted solution. Classical references rerun by QvsC (lattice reduction with solvediophant,
+  Schroeppel–Shamir, CP-SAT, simulated annealing on the QUBO model) and the QOBLIB submissions,
+  including the runs on IBM quantum processors, rechecked where solutions are published.
+
+### Maximum Independent Set
+
+* **KaMIS** as classical reference ([problems/mis/kamis](problems/mis/kamis/README.md), #10): ReduMIS,
+  OnlineMIS and the exact branch-and-reduce solver, vendored at a fixed commit in `third_party/` and run
+  on every instance. Proven optima now come from independent sources (construction, QOBLIB, CP-SAT,
+  KaMIS branch-and-reduce).
+* **New family and track `rydberg-udg`** (#14): 256 unit-disk graphs of published neutral-atom
+  experiments (Ebadi et al. 2022; Schuetz et al. 2026 / Finžgar et al. 2024; Rava et al. 2025;
+  Pelofske 2026), all with a proven optimum. The MIS index grows from 143 to 399 instances.
+* **Quantum and hybrid results from the literature** (#14): rows from the papers above and from the 20
+  MIS submissions to QOBLIB, each labelled *quantum* (raw hardware samples) or *hybrid* (any classical
+  correction or post-processing), with a link to the page and table or figure each value comes from.
+  Where the samples are published, QvsC rechecks them; otherwise the value is marked as reported.
+  Two extra tables compare each quantum or hybrid row with KaMIS and the ILS baseline on the same
+  instances, and summarise the published shots.
+
+### Max-Cut
+
+* **G-set reference values corrected** (#7): until 1 December 2026 they came from a table that listed,
+  for 68 of the 71 graphs, the cut reached by the Toshiba Simulated Bifurcation Machine in 10 s rather
+  than the best known value; 25 values were too low, by 1 to 73. Every value is now taken from the
+  original papers ([problems/maxcut/instances/SOURCES.md](problems/maxcut/instances/SOURCES.md)).
+
+### Common to all problems
+
+* **One main table for every problem** ([METRICS.md](METRICS.md), `qvsc/table.py`, #11): instances at
+  target, instances attempted, mean gap from the target, median time to target, budget and hardware.
+  What only makes sense for one problem is shown below it.
+* **Hugging Face copy** of the data at
+  [huggingface.co/datasets/qvsc-bench/qvsc](https://huggingface.co/datasets/qvsc-bench/qvsc), rebuilt
+  after every merge on `main` (#8, #9).
+* **Notebooks** (`notebooks/`) that rebuild the KaMIS, MIS-quantum and Market Split analyses from the
+  submission folders.
+* README: Zenodo DOI badge (#3), one "Current leaderboard" section per problem, this changelog.
+
+## v0.1.0 (2026-11-27)
+
+First release. DOI [10.5281/zenodo.24590733](https://doi.org/10.5281/zenodo.24590733).
+
+* **Maximum Independent Set**: 143 instances (QOBLIB, EVIL, coding-theory graphs, DIMACS complements),
+  checker, leaderboard, three classical baselines (minimum-degree greedy, ARW iterated local search,
+  OR-Tools CP-SAT).
+* **Max-Cut**: 401 instances (G-set, Biq Mac, MQLib, D-Wave and IBM hardware graphs, QAOA families, and
+  planted instances with a known optimum), checker, leaderboard, six classical baselines.
+* Citation metadata (`CITATION.cff`, `.zenodo.json`).

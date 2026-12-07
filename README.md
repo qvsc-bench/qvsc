@@ -2,9 +2,9 @@
 
 **An open, verifiable benchmark where quantum, hybrid and classical solvers compete on the same instances.**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24590733.svg)](https://doi.org/10.5281/zenodo.24590733)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24590732.svg)](https://doi.org/10.5281/zenodo.24590732)
 
-[Leaderboard](https://qvsc-bench.github.io/qvsc/) · [Dataset on Hugging Face](https://huggingface.co/datasets/qvsc-bench/qvsc) · [Submit results](CONTRIBUTING.md) · [MIS track](problems/mis/README.md) · [Max-Cut track](problems/maxcut/README.md) · [K-SAT track](problems/ksat/README.md)
+[Leaderboard](https://qvsc-bench.github.io/qvsc/) · [Dataset on Hugging Face](https://huggingface.co/datasets/qvsc-bench/qvsc) · [Submit results](CONTRIBUTING.md) · [MIS track](problems/mis/README.md) · [Max-Cut track](problems/maxcut/README.md) · [K-SAT track](problems/ksat/README.md) · [LABS track](problems/labs/README.md) · [Market Split track](problems/marketsplit/README.md) · [Changelog](CHANGELOG.md)
 
 Claims of quantum advantage in combinatorial optimisation are hard to check. Instances differ
 between papers, classical baselines are often weak, and reported numbers can rarely be reproduced.
@@ -25,7 +25,7 @@ it shows that too.
 
 | Problem | Status | Instances | Why it matters for quantum |
 |:--|:--|--:|:--|
-| [Maximum Independent Set](problems/mis/README.md) | **live** | 143 | native problem of Rydberg-atom processors on unit-disk graphs; one-line QUBO for annealers and QAOA |
+| [Maximum Independent Set](problems/mis/README.md) | **live** | 399 | native problem of Rydberg-atom processors on unit-disk graphs; one-line QUBO for annealers and QAOA. Includes the 256 graphs of published neutral-atom experiments, with their quantum and hybrid results |
 | [Max-Cut](problems/maxcut/README.md) | **live** | 401 | the standard QAOA benchmark; a zero-field Ising ground state, native for annealers on their hardware graph |
 | [K-SAT](problems/ksat/README.md) | **live** | 89,217 | random 3- and 4-SAT around the satisfiability threshold from RandCSPBench (Skenderi et al. 2026), plus SATLIB uf20-91 and the MAX 3-SAT instances run with QAOA on trapped-ion hardware; one qubit per variable |
 | [LABS](problems/labs/README.md) (low-autocorrelation binary sequences) | **live** | 189 | one instance per length N = 3–128 (proven optima up to 66) plus a skew-symmetric track; the problem of the QAOA scaling study of Shaydulin et al. (2024). The leaderboard reports the scaling exponent of the time to solution |
@@ -45,7 +45,11 @@ On all 78 MIS instances of the quantum-scale track (graphs with at most 128 vert
 current quantum-hardware experiments), a 250-line classical local search reaches the optimum, and the
 exact branch-and-reduce solver of [KaMIS](problems/mis/kamis/README.md) proves it on one CPU thread in at
 most 12 s per instance (median 0.005 s). The bar a quantum claim has to clear is therefore
-**speed and scale**, not solution quality on small graphs. Over all 143 instances, 133 have a proven
+**speed and scale**, not solution quality on small graphs. The same holds on the 256 unit-disk graphs of
+the published Rydberg-atom experiments (up to 289 vertices): KaMIS branch-and-reduce proves the optimum of
+every one of them, with a median time below 1 ms, while the raw hardware shots reach the optimum on
+90 of 115 graphs (Ebadi et al. 2022) and on 19 of 43 (QuEra Aquila, Schuetz et al. 2026); the hybrid rows,
+which add classical post-processing or reductions, reach 112 of 115 and 43 of 43 (qReduMIS, as reported in the paper). Over all 399 instances, 389 have a proven
 optimum, most of them confirmed by two or three independent sources; 10 are still open. Full tables:
 [web](https://qvsc-bench.github.io/qvsc/) or [problems/mis/LEADERBOARD.md](problems/mis/LEADERBOARD.md).
 
@@ -102,7 +106,7 @@ solves 13 of those 16 on its own within the hour. Full tables:
 [problems/marketsplit/LEADERBOARD.md](problems/marketsplit/LEADERBOARD.md); how to read them:
 [problems/marketsplit/README.md](problems/marketsplit/README.md#how-the-leaderboard-works).
 
-No quantum submission yet on MIS, Max-Cut and LABS, and none on K-SAT and Market Split beyond the published runs on quantum hardware.
+No quantum submission yet on Max-Cut and LABS, and none on MIS, K-SAT and Market Split beyond the published runs on quantum hardware.
 **Be the first:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quick start
@@ -174,18 +178,22 @@ tests/               unit tests
 ## Citing
 
 If you use QvsC, please cite the benchmark itself (GitHub's "Cite this repository" button gives APA and BibTeX
-from [`CITATION.cff`](CITATION.cff); every release also gets a Zenodo DOI), the review that defines the MIS
+from [`CITATION.cff`](CITATION.cff); every release also gets a Zenodo DOI; [10.5281/zenodo.24590732](https://doi.org/10.5281/zenodo.24590732)
+covers all versions and points to the latest, the DOI of each release is on its Zenodo page; and [CHANGELOG.md](CHANGELOG.md)
+lists what each release contains), the review that defines the MIS
 quantum track, and the instance sources listed in [`problems/mis/instances/SOURCES.md`](problems/mis/instances/SOURCES.md),
-[`problems/maxcut/instances/SOURCES.md`](problems/maxcut/instances/SOURCES.md) and
-[`problems/ksat/instances/SOURCES.md`](problems/ksat/instances/SOURCES.md). For the K-SAT track, cite the RandCSPBench paper:
+[`problems/maxcut/instances/SOURCES.md`](problems/maxcut/instances/SOURCES.md),
+[`problems/ksat/instances/SOURCES.md`](problems/ksat/instances/SOURCES.md),
+[`problems/labs/instances/SOURCES.md`](problems/labs/instances/SOURCES.md) and
+[`problems/marketsplit/instances/SOURCES.md`](problems/marketsplit/instances/SOURCES.md). For the K-SAT track, cite the RandCSPBench paper:
 
 ```bibtex
 @software{qvsc,
   title   = {{QvsC}: Quantum vs Classical Optimization Benchmark},
   author  = {Marino, Raffaele},
   year    = {2026},
-  version = {0.1.0},
-  doi     = {10.5281/zenodo.24590733},
+  version = {0.2.0},
+  doi     = {10.5281/zenodo.24590732},
   url     = {https://github.com/qvsc-bench/qvsc}
 }
 

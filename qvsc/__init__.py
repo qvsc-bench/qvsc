@@ -8,4 +8,4 @@ compared on the same instances. One subpackage per problem class:
     qvsc.ksat     K-SAT (instances and reference results from RandCSPBench; LABS to follow)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
