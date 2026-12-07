@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260730_Parity_Twine_Optimizer
+[submission]
+method = "Parity Twine Optimizer (QAOA p = 1 + post-processing)"
+paradigm = "hybrid"
+authors = ["ParityQC Team"]
+hardware = "ibm_fez (IBM Heron, 100,000 shots) + Apple M3"
+budget = "5 runs"
+reference = "https://parityqc.com/products/parity-twine-optimizer"
+time_field = "Time to Solution"
+source = "published solutions, rechecked"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. Samples are classically post-processed (QOBLIB workflow, step 3)."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260730_Parity_Twine_Optimizer"

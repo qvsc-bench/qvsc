@@ -1,0 +1,13 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260709_SA_QBridge
+[submission]
+method = "GPU-parallel simulated annealing + repair (Q-Bridge)"
+paradigm = "classical"
+authors = ["Q-Bridge Team"]
+hardware = "Apple M5 Max (CPU backend)"
+budget = "QOBLIB submission"
+reference = "QOBLIB submission 2026-07-09"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "CPU"
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge"

@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260831_VQE_Dasgupta
+[submission]
+method = "CVaR-VQE + greedy repair and local search (MPS simulator)"
+paradigm = "hybrid"
+authors = ["K. Dasgupta, S. Mukherjee, D. Verma, S. S. K. Sajja, A. Singh, D. Phan, J. Kalagnanam (IBM Research)"]
+hardware = "Qiskit Aer MPS simulator on Apple M1 Pro"
+budget = "6 runs × 10 trials × 100,000 shots"
+reference = "https://arxiv.org/abs/2606.28866"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "simulator"
+note = "QOBLIB: Quantum Simulator. Samples are repaired greedily and improved by local search."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta"

@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260902_QAOA_TheStructure
+[submission]
+method = "QAOA p ≤ 3, best sample (statevector simulator)"
+paradigm = "quantum"
+authors = ["The Structure"]
+hardware = "Qiskit Aer on 4 vCPU (classical CPU)"
+budget = "10 restarts × 3 depths × 4,096 shots"
+reference = "https://arxiv.org/abs/1411.4028"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "simulator"
+note = "QOBLIB: Quantum Simulator. Plain QAOA, best sample kept: quantum algorithm, simulated classically."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260902_QAOA_TheStructure"

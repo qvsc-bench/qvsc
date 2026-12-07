@@ -129,7 +129,9 @@ How to read the QOBLIB rows:
   runs and exclude hyperparameter tuning and the search for the lattice basis (authors' README). It
   attempted 16 instances, m = 7–10 with D = 200; the QvsC lattice baseline is run on the same instances.
 * **ParityQC** runs QAOA with one layer on `ibm_boston` (100,000 shots) followed by classical
-  post-processing, on the QUBO model. It reached A x = b on 3 of its 10 instances (all with m = 3), in 15
+  post-processing, on the QUBO model. QOBLIB lists it as "Quantum Hardware"; QvsC lists it as *hybrid*,
+  because the reported solutions are the classically post-processed samples (the post-processing is not
+  described, so its contribution cannot be separated) and most of the time to solution is CPU time. It reached A x = b on 3 of its 10 instances (all with m = 3), in 15
   of its 50 runs; the other residuals are rechecked from the published x.
 
 ## Quick start

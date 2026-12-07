@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260611_QAOA_AerMPS_Montanez
+[submission]
+method = "Reductions + QAOA p = 15 (MPS simulator)"
+paradigm = "hybrid"
+authors = ["A. Montañez-Barrera"]
+hardware = "Qiskit Aer MPS simulator (classical CPU)"
+budget = "2,000 shots"
+reference = "https://github.com/alejomonbar/qoblib-solutions"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "simulator"
+note = "QOBLIB: Quantum Simulator (a classical computer simulates the circuit)."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260611_QAOA_AerMPS_Montanez"

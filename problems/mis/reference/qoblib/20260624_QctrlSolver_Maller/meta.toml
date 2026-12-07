@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260624_QctrlSolver_Maller
+[submission]
+method = "Q-CTRL Fire Opal QAOA solver"
+paradigm = "hybrid"
+authors = ["K. Maller (Q-CTRL)"]
+hardware = "ibm_boston (IBM Heron)"
+budget = "1 run, 16 iterations × 8,192 shots"
+reference = "https://docs.q-ctrl.com/fire-opal/execute/run-algorithms/solve-optimization-problems/fire-opal-qaoa-solver"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. Listed as hybrid because the Fire Opal solver post-processes the samples classically (Q-CTRL documentation). Runtimes reported in minutes, converted to seconds."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller"

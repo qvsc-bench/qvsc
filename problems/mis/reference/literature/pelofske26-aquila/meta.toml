@@ -1,0 +1,14 @@
+# Written by problems/mis/scripts/import_rydberg.py; do not edit by hand.
+# Zenodo 6462687 v1; qredumis d7ffbd4; Benchmarking-neutral-atom-QPUs 5a2d684; Zenodo 24664711
+[submission]
+method = "Linear-ramp quantum annealing on QuEra Aquila, raw samples"
+paradigm = "quantum"
+authors = ["E. Pelofske (Los Alamos National Laboratory)"]
+hardware = "QuEra Aquila (Amazon Braket)"
+budget = "40,000 shots per graph (4 annealing times × 10 × 1,000)"
+source = "published samples, rechecked"
+link = "https://arxiv.org/pdf/2611.40254v1#page=5"
+where = "Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results"
+reference = "https://arxiv.org/abs/2611.40254"
+platform = "neutral atoms (Rydberg)"
+note = "Every published shot. Shots with an atom missing at loading or with two excited neighbours are not independent sets of the graph and are discarded; QvsC reports the largest of the rest. The paper uses no classical post-processing. Recomputed valid counts and largest sets equal Table I."

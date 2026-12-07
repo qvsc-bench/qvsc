@@ -1,0 +1,13 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260813_Quicopt_Bode
+[submission]
+method = "Quicopt v0.1 (mean-field AOA, quantum-inspired)"
+paradigm = "classical"
+authors = ["T. Bode"]
+hardware = "AMD EPYC-Rome, 1 core"
+budget = "QOBLIB submission"
+reference = "https://doi.org/10.1103/PRXQuantum.4.030335"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "CPU"
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode"

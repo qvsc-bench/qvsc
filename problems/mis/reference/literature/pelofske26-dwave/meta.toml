@@ -1,0 +1,14 @@
+# Written by problems/mis/scripts/import_rydberg.py; do not edit by hand.
+# Zenodo 6462687 v1; qredumis d7ffbd4; Benchmarking-neutral-atom-QPUs 5a2d684; Zenodo 24664711
+[submission]
+method = "Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample"
+paradigm = "quantum"
+authors = ["E. Pelofske (Los Alamos National Laboratory)"]
+hardware = "D-Wave Advantage2_system1 (Zephyr)"
+budget = "90,000 samples per graph"
+source = "reported (paper)"
+link = "https://arxiv.org/pdf/2611.40254v1#page=5"
+where = "Table I, p. 5 (arXiv v1)"
+reference = "https://arxiv.org/abs/2611.40254"
+platform = "quantum annealer (D-Wave)"
+note = "Largest valid independent set sampled, as in Table I; samples with broken chains are discarded, with no other post-processing (p. 1 and p. 5). The samples are published (Zenodo 10.5281/zenodo.24664711, DWave_results, 10.9 GB) but QvsC has not rechecked them yet, so the row is reported."

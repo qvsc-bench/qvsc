@@ -6,6 +6,13 @@
 A submission is a folder problems/mis/submissions/<YYYY-MM-DD>_<method>_<team>/ containing
 submission.toml, solutions/<instance>.sol and optionally results.csv (timings).
 Sizes are always recomputed from the solution files: reported numbers are never trusted.
+
+Published results (problems/mis/reference/<collection>/<id>/: meta.toml + results.csv[.gz]) are shown
+next to the submissions. A row of results.csv with a `solution` (1-based vertices, space-separated) is
+checked like a submitted solution ("published solutions, rechecked"); a row without one keeps the
+reported size (source "reported (...)"), which is never used as a record and must not exceed a proven
+upper bound. meta.toml gives `link` (where the numbers come from) and, for papers, `where` (page and
+table or figure of the paper).
 """
 
 from __future__ import annotations
@@ -14,6 +21,8 @@ import argparse
 import csv
 import json
 import sys
+import gzip
+import statistics
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -30,7 +39,9 @@ TRACKS = [
     ("quantum-scale", "Quantum-scale (n ≤ 128)"),
     ("review-qbench", "Quantum benchmark set of Marino, Buffoni & Zavalnij (2026)"),
     ("review-evil", "EVIL set"),
+    ("rydberg-udg", "Rydberg-native unit-disk graphs (quantum hardware literature)"),
 ]
+REFERENCE_DIR = PROBLEM_DIR / "reference"
 
 
 @dataclass
@@ -40,6 +51,19 @@ class Submission:
     sizes: dict[str, int] = field(default_factory=dict)
     times: dict[str, dict] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
+    source: str = "verified"
+    reported: dict[str, int | None] = field(default_factory=dict)  # reported size, no solution (None: unknown)
+    extra: dict[str, dict] = field(default_factory=dict)            # per-instance numbers of published results
+
+    @property
+    def is_reference(self) -> bool:
+        return self.id.startswith("ref:")
+
+    def attempted(self) -> set[str]:
+        return set(self.sizes) | set(self.reported)
+
+    def size(self, name: str) -> int | None:
+        return self.sizes[name] if name in self.sizes else self.reported.get(name)
 
 
 def load_submission(folder: Path, idx: dict, graphs: dict) -> Submission:
@@ -86,6 +110,61 @@ def load_submission(folder: Path, idx: dict, graphs: dict) -> Submission:
         for r in csv.DictReader(open(res, encoding="utf-8")):
             s.times[r["instance"]] = r
     return s
+
+
+def _num(v):
+    try:
+        return float(str(v).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def load_reference(folder: Path, idx: dict, graphs: dict) -> Submission:
+    """A published result: meta.toml + results.csv(.gz); see the module docstring."""
+    s = Submission(f"ref:{folder.parent.name}/{folder.name}", {})
+    try:
+        s.meta = tomllib.loads((folder / "meta.toml").read_text(encoding="utf-8"))["submission"]
+    except (OSError, KeyError, tomllib.TOMLDecodeError) as e:
+        s.errors.append(f"meta.toml: {e}")
+        return s
+    s.meta.setdefault("time_limit_s", s.meta.get("budget", ""))
+    s.source = s.meta.get("source", "reported (paper)")
+    if s.meta.get("paradigm") not in PARADIGMS:
+        s.errors.append(f"meta.toml: paradigm must be one of {sorted(PARADIGMS)}")
+    p = folder / "results.csv.gz"
+    fh = gzip.open(p, "rt", encoding="utf-8") if p.exists() else open(folder / "results.csv", encoding="utf-8")
+    with fh:
+        for r in csv.DictReader(fh):
+            name = r["instance"]
+            if name not in idx:
+                s.errors.append(f"unknown instance '{name}'")
+                continue
+            s.extra[name] = r
+            sol = (r.get("solution") or "").split()
+            if sol:
+                if name not in graphs:
+                    graphs[name] = read_dimacs(instance_path(idx[name]))
+                v = verify(graphs[name], [int(x) for x in sol])
+                if not v.valid:
+                    s.errors.append(f"{name}: " + "; ".join(v.errors[:3]))
+                    continue
+                s.sizes[name] = v.size
+            elif _num(r.get("shots")):
+                s.reported[name] = 0   # published shots, none of them an independent set
+            else:
+                size = _num(r.get("size") or r.get("reported_value"))
+                s.reported[name] = None if size is None else int(abs(size))
+                ub = idx[name]["upper_bound"]
+                if s.reported[name] is not None and ub is not None and s.reported[name] > ub:
+                    s.errors.append(f"{name}: reported size {s.reported[name]} exceeds the proven upper bound {ub}")
+            t = _num(r.get("time_to_target_s"))
+            if t is not None:
+                s.times[name] = {"reported_size": s.size(name), "time_to_best_s": t}
+    return s
+
+
+def load_references(idx: dict, graphs: dict) -> list[Submission]:
+    return [load_reference(d, idx, graphs) for d in sorted(REFERENCE_DIR.glob("*/*/")) if (d / "meta.toml").exists()]
 
 
 def update_records(subs: list[Submission], idx: dict) -> list[str]:
@@ -145,7 +224,7 @@ def time_to_target(s: Submission, name: str) -> float | None:
     then refers to the solution that reached the target)."""
     t = s.times.get(name) or {}
     try:
-        if int(t.get("reported_size") or -1) != s.sizes[name] or t.get("time_to_best_s") in (None, ""):
+        if int(t.get("reported_size") or -1) != s.size(name) or t.get("time_to_best_s") in (None, ""):
             return None
         return float(t["time_to_best_s"])
     except ValueError:
@@ -157,24 +236,106 @@ def summarize(subs, idx, track):
     names = [n for n, r in idx.items() if track in r["tracks"]]
     rows = []
     for s in subs:
-        att = [n for n in names if n in s.sizes]
+        att = [n for n in names if n in s.attempted()]
         if not att:
             continue
-        hit = [n for n in att if s.sizes[n] >= idx[n]["best_known"]]
-        gaps = [(idx[n]["best_known"] - s.sizes[n]) / idx[n]["best_known"] for n in att]
+        hit = [n for n in att if (s.size(n) or 0) >= idx[n]["best_known"]]
+        known = all(s.size(n) is not None for n in att)  # a reported failure without a size: gap unknown
+        gaps = [(idx[n]["best_known"] - s.size(n)) / idx[n]["best_known"] for n in att] if known else []
         times = [t for t in (time_to_target(s, n) for n in hit) if t is not None]
         rows.append(table.row(id=s.id, meta=s.meta, attempted=att, total=len(names), with_target=len(names),
-                              hit=hit, gaps=gaps, times=times))
+                              hit=hit, gaps=gaps, times=times, source=s.source, verified=s.source == "verified",
+                              link=s.meta.get("link", ""), where=s.meta.get("where", ""),
+                              platform=s.meta.get("platform", ""), note=s.meta.get("note", "")))
     return table.rank(rows)
 
 
-def specific(idx, track) -> list[dict]:
-    """MIS-specific table of a track: how many targets are proven optima."""
+def specific(idx, track, subs=()) -> list[dict]:
+    """MIS-specific tables of a track: how many targets are proven optima; for each quantum or hybrid
+    row, the classical rows on exactly the same instances; for published samples, how often the
+    device returned the target."""
     names = [n for n, r in idx.items() if track in r["tracks"]]
     opt = sum(idx[n]["status"] == "optimal" for n in names)
-    return [{"title": "Targets of this track", "head": ["Target", "Instances"],
-             "rows": [["proven optimum (best known = proven upper bound)", opt],
-                      ["best known, optimality open", len(names) - opt]]}]
+    out = [{"title": "Targets of this track", "head": ["Target", "Instances"],
+            "rows": [["proven optimum (best known = proven upper bound)", opt],
+                     ["best known, optimality open", len(names) - opt]]}]
+    out += head_to_head(subs, idx, names)
+    out += sample_statistics(subs, idx, names)
+    return [t for t in out if t["rows"]]
+
+
+# classical rows compared with every quantum or hybrid row on its own instances
+HEAD_TO_HEAD = ["2026-12-03_kamis-redumis_qvsc-baselines", "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+                "2026-11-25_arw_ils_qvsc-baselines"]
+
+
+def head_to_head(subs, idx, names) -> list[dict]:
+    ref = {s.id: s for s in subs if s.id in HEAD_TO_HEAD}
+    qs = [s for s in subs if s.meta.get("paradigm") in ("quantum", "hybrid")]
+    rows = []
+    for q in sorted(qs, key=lambda s: s.meta.get("method", s.id)):
+        att = [n for n in names if n in q.attempted()]
+        if not att:
+            continue
+        cells = [q.meta.get("method", q.id), q.meta.get("paradigm"), q.meta.get("platform", ""), len(att),
+                 sum((q.size(n) or 0) >= idx[n]["best_known"] for n in att)]
+        for cid in HEAD_TO_HEAD:
+            c = ref.get(cid)
+            if c is None:
+                cells.append("–")
+                continue
+            hit = [n for n in att if (c.size(n) or 0) >= idx[n]["best_known"]]
+            ts = [t for t in (time_to_target(c, n) for n in hit) if t is not None]
+            med = table.fmt_time(statistics.median(ts)) if ts else "–"
+            cells.append(f"{len(hit)} (median {med} s)")
+        rows.append(cells)
+    return [{"title": "Quantum and hybrid rows against the classical reference, on the same instances",
+             "note": "For each quantum or hybrid row: the instances it attempted on this track, how many it solved "
+                     "to the target, and how many of the same instances KaMIS ReduMIS (600 s budget), KaMIS "
+                     "branch-and-reduce (exact, 3600 s) and the ILS baseline (10 s) solved to the target, with their "
+                     "median time to target. The quantum rows' times are in the main table and the notes.",
+             "head": ["Method", "Paradigm", "Platform", "Instances", "At target",
+                      "KaMIS ReduMIS", "KaMIS B&R (exact)", "ILS baseline"],
+             "align": [":--", ":--", ":--", "--:", "--:", "--:", "--:", "--:"],
+             "rows": rows}]
+
+
+def sample_statistics(subs, idx, names) -> list[dict]:
+    """Published shot statistics (results.csv columns shots, valid_shots, shots_at_target)."""
+    def at_target(n, r):  # shots whose independent set reaches the current target
+        counts = [c.split(":") for c in (r.get("size_counts") or "").split(";") if c]
+        return sum(int(k) for s, k in counts if int(s) >= idx[n]["best_known"])
+
+    rows = []
+    for s in subs:
+        ex = [(n, s.extra[n]) for n in names if n in s.extra and _num(s.extra[n].get("shots"))]
+        if not ex:
+            continue
+        shots = sum(_num(r["shots"]) for _, r in ex)
+        valid = sum(_num(r.get("valid_shots")) or 0 for _, r in ex)
+        p = [at_target(n, r) / _num(r["shots"]) for n, r in ex]
+        rows.append([s.meta.get("method", s.id), len(ex), f"{shots:,.0f}", f"{100 * valid / shots:.1f}%",
+                     f"{100 * statistics.median(p):.2f}%", f"{sum(x > 0 for x in p)}/{len(ex)}"])
+    return [{"title": "Shots of the published samples",
+             "note": "Over the instances of this track for which the authors published every shot: shots, share of "
+                     "shots that are independent sets (no blockade violation, no loading error), median over the "
+                     "instances of the share of shots that are maximum independent sets (P_MIS), and instances where "
+                     "at least one shot is a maximum independent set.",
+             "head": ["Method", "Instances", "Shots", "Valid shots", "Median P_MIS", "Instances with P_MIS > 0"],
+             "rows": rows}]
+
+
+def source_cell(r: dict) -> str:
+    """Source column in Markdown: published results link to where the numbers are (page and table)."""
+    txt = r["source"] + (f", {r['where']}" if r.get("where") else "")
+    return f"[{txt}]({r['link']})" if r.get("link") else txt
+
+
+def link(r) -> str:
+    if r["id"].startswith("ref:"):
+        coll, sub = r["id"][4:].split("/", 1)
+        return f"[{coll}/{sub}](reference/{coll}/{sub})"
+    return f"[{r['id']}](submissions/{r['id']})"
 
 
 def write_markdown(subs, idx, path: Path):
@@ -190,15 +351,20 @@ def write_markdown(subs, idx, path: Path):
         rows = summarize(subs, idx, track)
         if not rows:
             continue
-        L += [f"## {title}", ""] + table.markdown(rows, lambda r: f"[{r['id']}](submissions/{r['id']})") + [""]
-        for spec in specific(idx, track):
+        L += [f"## {title}", ""] + table.markdown([dict(r, source=source_cell(r)) for r in rows], link) + [""]
+        for spec in specific(idx, track, subs):
             L += table.specific_markdown(spec) + [""]
+        notes = [f"* **{r['method']}**: {r['note']}" for r in rows if r.get("note")]
+        if notes:
+            L += ["Notes on the published rows:", ""] + notes + [""]
     L += ["## Specific to MIS: proven optima", "",
           f"{cs['optimal']} of {cs['instances']} instances have a proven optimum (best known = proven upper bound); "
           f"{cs['open']} are open. Sources of the proofs (an instance proved by several sources counts once for each):", "",
           "| Source | Instances |", "|:--|--:|"]
     L += [f"| {k} | {v} |" for k, v in sorted(cs["by_source"].items(), key=lambda kv: -kv[1])]
     L.append("")
+    pubs = [x for x in subs if x.is_reference]
+    subs = [x for x in subs if not x.is_reference]
     L += ["## Per-instance results", "",
           "| Instance | Family | n | m | Best known | Status | Upper bound from | " + " | ".join(s.meta.get("method", s.id) for s in subs) + " |",
           "|:--|:--|--:|--:|--:|:--|:--|" + "--:|" * len(subs)]
@@ -210,6 +376,20 @@ def write_markdown(subs, idx, path: Path):
             cells.append("" if v is None else (f"**{v}**" if v >= r["best_known"] else str(v)))
         bound = ", ".join(r["bound_source"]) if r["upper_bound"] is not None else ""
         L.append(f"| {name} | {r['family']} | {r['n']} | {r['m']} | {r['best_known']} | {r['status']} | {bound} | " + " | ".join(cells) + " |")
+    L += ["", "## Per-instance results of published methods", "",
+          "Size of the set found; **bold** = at target; R = reported in the publication, no solution published "
+          "(not rechecked); ? = attempted, size not reported.", "",
+          "| Instance | n | Best known | Method | Paradigm | Size | Source |", "|:--|--:|--:|:--|:--|--:|:--|"]
+    for name in sorted(idx, key=lambda n: (idx[n]["family"], idx[n]["n"], n.lower())):
+        r = idx[name]
+        for x in sorted((x for x in pubs if name in x.attempted()), key=lambda x: x.meta.get("method", "")):
+            v = x.size(name)
+            cell = "?" if v is None else (f"**{v}**" if v >= r["best_known"] else str(v))
+            if name not in x.sizes:
+                cell += " R"
+            src = source_cell(dict(source=x.source, where=x.meta.get("where", ""), link=x.meta.get("link", "")))
+            L.append(f"| {name} | {r['n']} | {r['best_known']} | {x.meta.get('method', x.id)} | "
+                     f"{x.meta.get('paradigm')} | {cell} | {src} |")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
@@ -221,9 +401,10 @@ def write_site(subs, idx, folder: Path):
             "track_titles": dict(TRACKS),
             "certification": certification_summary(idx),
             "tracks": {t: summarize(subs, idx, t) for t, _ in TRACKS},
-            "specific": {t: specific(idx, t) for t, _ in TRACKS},
+            "specific": {t: specific(idx, t, subs) for t, _ in TRACKS},
             "instances": idx,
-            "submissions": {s.id: {"meta": s.meta, "sizes": s.sizes} for s in subs}}
+            "submissions": {s.id: {"meta": s.meta, "sizes": s.sizes, "reported": s.reported, "source": s.source}
+                            for s in subs}}
     (folder / "mis.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
 
 
@@ -234,6 +415,7 @@ def main(argv=None) -> int:
     idx = load_index()
     graphs: dict = {}
     subs = [load_submission(f, idx, graphs) for f in sorted((PROBLEM_DIR / "submissions").iterdir()) if f.is_dir()]
+    subs += load_references(idx, graphs)
     bad = [s for s in subs if s.errors]
     for s in subs:
         status = "INVALID" if s.errors else "ok"

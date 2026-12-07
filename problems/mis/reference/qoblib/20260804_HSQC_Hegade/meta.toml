@@ -1,0 +1,14 @@
+# Imported from QOBLIB by problems/mis/scripts/import_qoblib_submissions.py; do not edit by hand.
+# QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 07-independentset/submissions/20260804_HSQC_Hegade
+[submission]
+method = "HSQC (Kipu Quantum)"
+paradigm = "hybrid"
+authors = ["N. N. Hegade (Kipu Quantum)"]
+hardware = "ibm_aachen (IBM Heron r3) + Apple M5 Max"
+budget = "5 runs"
+reference = "https://arxiv.org/abs/2505.08663"
+time_field = "Total Runtime"
+source = "published solutions, rechecked"
+platform = "superconducting (IBM)"
+note = "QOBLIB: Quantum Hardware. Hybrid sequential quantum computing: quantum sampling alternated with classical optimisation (method papers arXiv:2405.13898, 2505.08663)."
+link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade"

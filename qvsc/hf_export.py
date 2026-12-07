@@ -60,7 +60,7 @@ DEFAULT_REPO = "qvsc-bench/qvsc"
 
 # (problem, folders copied from problems/<problem>/, files kept from instances/ when not all)
 LAYOUT = {
-    "mis": ["instances", "submissions"],
+    "mis": ["instances", "reference", "submissions"],
     "maxcut": ["instances", "submissions"],
     "labs": ["instances", "reference", "submissions"],
     "ksat": ["instances", "reference", "submissions"],
@@ -96,12 +96,21 @@ def planted_hashes() -> set[str]:
     return out
 
 
+def not_redistributed() -> set[str]:
+    """File names of the indexed instances QvsC must not copy (problems/mis/instances/*/FETCH.csv)."""
+    out = set()
+    for f in (PROBLEMS / "mis" / "instances").glob("*/FETCH.csv"):
+        out |= {r["name"] + ".gph.gz" for r in read_csv(f)}
+    return out
+
+
 def copy_tree(src: Path, dst: Path, keep=None) -> list[Path]:
     """Copy src to dst; `keep`, if given, filters the top-level entries of src by name."""
     out = []
+    skip = not_redistributed()
     for path in sorted(src.rglob("*")):
         rel = path.relative_to(src)
-        if any(part in SKIP_NAMES for part in rel.parts) or path.suffix == ".pyc":
+        if any(part in SKIP_NAMES for part in rel.parts) or path.suffix == ".pyc" or path.name in skip:
             continue
         if keep is not None and rel.parts[0] not in keep:
             continue
@@ -144,7 +153,8 @@ def check_instances(problem: str, out: Path) -> int:
         return len(read_csv(out / "ksat" / "instances" / "index.csv.gz"))
     rows = read_csv(out / problem / "instances" / "index.csv")
     if problem in INSTANCE_EXT:
-        missing = [r["name"] for r in rows
+        # instances whose source has no licence are indexed but not redistributed (python -m qvsc.mis.fetch)
+        missing = [r["name"] for r in rows if not r.get("license", "").startswith("no licence")
                    if not (out / problem / "instances" / r["family"] / f"{r['name']}{INSTANCE_EXT[problem]}").exists()]
         if missing:
             raise SystemExit(f"{problem}: {len(missing)} indexed instances have no file, e.g. {missing[:3]}")

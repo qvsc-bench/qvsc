@@ -1,0 +1,14 @@
+# Written by problems/mis/scripts/import_rydberg.py; do not edit by hand.
+# Zenodo 6462687 v1; qredumis d7ffbd4; Benchmarking-neutral-atom-QPUs 5a2d684; Zenodo 24664711
+[submission]
+method = "Quantum annealing, raw shots (Harvard/QuEra Rydberg array)"
+paradigm = "quantum"
+authors = ["S. Ebadi et al. (Harvard, MIT, QuEra)"]
+hardware = "289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021"
+budget = "all shots of all sweeps of the graph"
+source = "published samples, rechecked"
+link = "https://arxiv.org/pdf/2202.09372v1#page=4"
+where = "Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera"
+platform = "neutral atoms (Rydberg)"
+reference = "https://doi.org/10.1126/science.abo6587"
+note = "Every measured configuration of the experiment of Fig. 3, as published, without the paper's post-processing: QvsC keeps the shots that are independent sets and reports the largest. A graph measured with several sweeps pools all of them."

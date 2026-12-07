@@ -15,6 +15,7 @@ Vertex Cover, so decades of classical benchmarks carry over directly.
 | `evil` | 85 | EVIL graphs (Szabó & Zaválnij), built to be very hard for exact clique search, complemented into MIS instances. Optimum known by construction. |
 | `codes` | 4 | Single-error-correcting code graphs (OEIS A265032). |
 | `dimacs-comp` | 4 | Complements of DIMACS clique graphs. |
+| `rydberg-udg` | 256 | Unit-disk graphs of the published neutral-atom experiments: Ebadi et al. 2022 (187), Schuetz et al. 2026 / Finžgar et al. 2024 (43), Rava et al. 2025 (17, downloaded on demand), Pelofske 2026 (9). See [quantum and hybrid results from the literature](#quantum-and-hybrid-results-from-the-literature). |
 
 Tracks on the leaderboard:
 
@@ -24,6 +25,7 @@ Tracks on the leaderboard:
   [*A short review on the maximum clique problem algorithms with classical, AI, and quantum methods*](https://doi.org/10.1038/s42005-026-02606-7),
   Communications Physics 9, 239 (2026), rewritten as MIS;
 * **review-evil** — the full EVIL test set.
+* **rydberg-udg** — the graphs of the Rydberg-atom experiments, with the quantum and hybrid results published on them ([table on the site](https://qvsc-bench.github.io/qvsc/#mis/rydberg-udg), [per-instance table](LEADERBOARD.md)).
 
 Graphs are in DIMACS format (`p edge n m`, then `e u v`, 1-based), gzip-compressed.
 Sources, licences and column meanings: [`instances/SOURCES.md`](instances/SOURCES.md).
@@ -62,6 +64,61 @@ every other submission's gap on that instance grows. Running times are reported 
 
 The Max-Cut track goes one step further and keeps literature values in a separate column, so that
 `best_known` there is always backed by a solution file in the repository.
+
+## Quantum and hybrid results from the literature
+
+Besides the submissions in `submissions/`, the tables contain rows taken from published quantum
+experiments, kept in `reference/`. Each row links to the paper, opened at the page of the table or
+figure the values come from (column **Source**), and says how QvsC obtained the numbers:
+
+* **published samples, rechecked**: the authors published the measured bitstrings (or solution files).
+  QvsC rebuilt the graph, checked every shot, and kept the largest independent set. These values count
+  as verified and can set the best-known value of an instance.
+* **reported (paper)** / **reported (QOBLIB)**: only the numbers in the paper or in the QOBLIB summary
+  are available. They are shown as published and never change a best-known value.
+
+**Quantum or hybrid.** A row is `quantum` only if its result comes from the raw measured samples, with
+nothing more than discarding shots that are not independent sets (or that failed atom loading) and
+keeping the best one. Any classical step that changes a sample or the problem is `hybrid`: the
+"remove conflicts, then add free vertices" fixup of Ebadi et al., the reductions of qReduMIS, greedy
+bit-flip repairs, classical mappings back from a reformulated problem. When a paper publishes the raw
+shots and also a post-processed result, both rows are shown, so the effect of the classical step is visible.
+Simulator results are `quantum (simulated)` or `hybrid` and are never mixed with hardware rows.
+
+| Row(s) | Paper | Hardware | What is in the table |
+|:--|:--|:--|:--|
+| `ebadi22-raw`, `ebadi22-postprocessed`, `ebadi22-fig4` | S. Ebadi et al., *Quantum optimization of maximum independent set using Rydberg atom arrays*, [Science 376, 1209 (2022)](https://doi.org/10.1126/science.abo6587) | 289-atom Rb array (Harvard/QuEra) | raw shots and post-processed shots of the 115 graphs of Fig. 3 ([data, CC BY 4.0](https://doi.org/10.5281/zenodo.6462687)); P_MIS of the 72 hard graphs of Fig. 4 (post-processed, reported) |
+| `schuetz26-qaa-raw`, `schuetz26-qaa-fixup`, `schuetz26-qredumis` | M. J. A. Schuetz et al., *qReduMIS*, [Phys. Rev. Research 8, 033296 (2026)](https://doi.org/10.1103/nh3b-1wv5), [arXiv:2503.12551](https://arxiv.org/abs/2503.12551) | QuEra Aquila | raw QAA shots on 43 graphs ([code and data, Apache-2.0](https://github.com/jpmorganchase/qredumis)); the same shots after the authors' fixup (applied by QvsC; it reproduces their Table I); qReduMIS as reported |
+| `rava25-*` | A. Rava, K. Michielsen, J. A. Montañez-Barrera, [arXiv:2511.22967](https://arxiv.org/abs/2511.22967) | QuEra Aquila, Pasqal Fresnel | raw QAA and QAOA shots on 17 graphs ([data](https://github.com/alejomonbar/Benchmarking-neutral-atom-QPUs)) |
+| `pelofske26-aquila`, `pelofske26-dwave` | E. Pelofske, *Benchmarking two analog quantum computer modalities with quantum annealing of maximum independent set problems*, [arXiv:2611.40254](https://arxiv.org/abs/2611.40254) | QuEra Aquila; D-Wave Advantage2_system1 (minor-embedded) | raw Aquila shots on 9 unit-disk graphs of 128–243 vertices ([data, CC BY 4.0](https://doi.org/10.5281/zenodo.24664711)), rechecked: valid counts and largest sets equal Table I; D-Wave best samples as reported in Table I (samples published, 10.9 GB, not rechecked yet). No post-processing in either |
+| `perseguers25-*` | S. Perseguers, [Phys. Rev. Applied 23, 064023 (2025)](https://doi.org/10.1103/PhysRevApplied.23.064023) | QuEra Aquila | reported: which of the four 137-vertex graphs reach the MIS (Fig. 10), after greedy fixup |
+| `angara26-*` | P. P. Angara et al., [arXiv:2604.25162](https://arxiv.org/abs/2604.25162) | IBM Heron (ibm_quebec) | reported best sizes of QAOA p = 1 on 11 and 10 QOBLIB graphs (Tables I and II), hybrid |
+| `reference/qoblib/*` | the 20 MIS submissions to [QOBLIB](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions) | various (IBM, IQM, simulators, CPUs, GPUs) | solution files rechecked by QvsC where published; classified one by one in each `meta.toml` |
+
+Below the main table of the `rydberg-udg` and `quantum-scale` tracks there are two extra tables:
+**head-to-head** (on the instances attempted by each quantum or hybrid row: how many it solves, and how
+many KaMIS ReduMIS, KaMIS branch-and-reduce and ARW iterated local search solve, with their median time)
+and **sample statistics** (shots, share of valid shots, median P_MIS, where samples were published).
+Times of quantum rows are not comparable and are shown as "–": the budget column gives the shots.
+
+Graphs of `rava25-*` (the `juelich25-*` instances) are published without a licence, so QvsC does
+not redistribute them: `python -m qvsc.mis.fetch` downloads them from the authors' repository at a
+pinned commit and checks their hashes.
+
+Published experiments **not** in the table, and why:
+
+* Wybo et al. (IQM), [arXiv:2601.21923](https://arxiv.org/abs/2601.21923), quantum-enhanced greedy on IQM Garnet; and
+  Cazals et al. (Pasqal), [arXiv:2502.04291](https://arxiv.org/abs/2502.04291), on Orion Alpha: the graphs are not published,
+  so their results cannot be placed on common instances.
+* Kim et al., *Rydberg quantum wires for maximum independent set problems*, [Nature Physics 18, 755 (2022)](https://doi.org/10.1038/s41567-022-01629-5), and Byun et al., *Finding the maximum independent sets of Platonic graphs using Rydberg atoms*,
+  [PRX Quantum 3, 030305 (2022)](https://doi.org/10.1103/PRXQuantum.3.030305): graphs below 30 vertices, solved instantly by any exact method.
+* Kim et al. (KAIST), [Scientific Data 11, 111 (2024)](https://doi.org/10.1038/s41597-024-02926-9), a public dataset
+  ([figshare](https://doi.org/10.25452/figshare.plus.c.6938829.v1)) of about 580,000 runs on King's-lattice graphs of up to 141 atoms:
+  random atom loading makes almost every run a different graph, measured once, so there is no fixed instance on which to
+  compare a solver with many shots. It could become a separate track ("one shot per graph"); not done yet.
+
+Scripts: `scripts/import_rydberg.py` (graphs and literature rows from the published data),
+`scripts/import_qoblib_submissions.py` (QOBLIB submissions). Analysis: [`notebooks/mis-quantum.ipynb`](../../notebooks/mis-quantum.ipynb).
 
 ## Quick start
 
