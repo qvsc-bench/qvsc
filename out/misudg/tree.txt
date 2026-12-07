@@ -1,0 +1,234 @@
+0517e42c2a9245a63d19d03c672ea6c45bf5b1f5 2026-11-02 09:35:07 +0100
+./.gitignore
+./.gitlab-ci.yml
+./README.md
+./images/DUGG.pdf
+./images/DUGG.png
+./images/MIS_sol_Graph-1.png
+./images/MIS_sol_Graph.pdf
+./images/approx_ratio_comparison.jpg
+./problems/.gitkeep
+./problems/000.ising
+./problems/001.ising
+./problems/002.ising
+./problems/003.ising
+./problems/004.ising
+./problems/005.ising
+./problems/006.ising
+./problems/007.ising
+./problems/008.ising
+./problems/009.ising
+./problems/010.ising
+./problems/011.ising
+./problems/012.ising
+./problems/013.ising
+./problems/014.ising
+./problems/015.ising
+./problems/016.ising
+./problems/017.ising
+./problems/018.ising
+./problems/019.ising
+./problems/020.ising
+./problems/021.ising
+./problems/022.ising
+./problems/023.ising
+./problems/024.ising
+./problems/025.ising
+./problems/026.ising
+./problems/027.ising
+./problems/028.ising
+./problems/029.ising
+./problems/030.ising
+./problems/031.ising
+./problems/032.ising
+./problems/033.ising
+./problems/034.ising
+./problems/035.ising
+./problems/036.ising
+./problems/037.ising
+./problems/038.ising
+./problems/039.ising
+./problems/040.ising
+./problems/041.ising
+./problems/042.ising
+./problems/043.ising
+./problems/044.ising
+./problems/045.ising
+./problems/046.ising
+./problems/047.ising
+./problems/048.ising
+./problems/049.ising
+./problems/050.ising
+./problems/051.ising
+./problems/052.ising
+./problems/053.ising
+./problems/054.ising
+./problems/055.ising
+./problems/056.ising
+./problems/057.ising
+./problems/058.ising
+./problems/059.ising
+./problems/060.ising
+./problems/061.ising
+./problems/062.ising
+./problems/063.ising
+./problems/064.ising
+./problems/065.ising
+./problems/066.ising
+./problems/067.ising
+./problems/068.ising
+./problems/069.ising
+./problems/070.ising
+./problems/071.ising
+./requirements.txt
+./results/.gitkeep
+./results/README.md
+./results/data/.gitkeep
+./results/data/2025-05-21 quera_aquila DUGG_QAOA_11q.csv
+./results/data/2025-05-21 quera_aquila DUGG_QAOA_13q.csv
+./results/data/2025-05-21 quera_aquila DUGG_QAOA_17q.csv
+./results/data/2025-05-21 quera_aquila DUGG_QAOA_21q.csv
+./results/data/2025-05-21 quera_aquila DUGG_QAOA_25q.csv
+./results/data/2025-05-22 quera_aquila DUGG_QAOA_30q.csv
+./results/data/2025-05-22 quera_aquila DUGG_QAOA_34q.csv
+./results/data/2025-05-23 quera_aquila DUGG_QAOA_100q.csv
+./results/data/2025-05-23 quera_aquila DUGG_QAOA_102q.csv
+./results/data/2025-05-23 quera_aquila DUGG_QAOA_41q.csv
+./results/data/2025-05-23 quera_aquila DUGG_QAOA_56q.csv
+./results/data/2025-05-23 quera_aquila DUGG_QAOA_70q.csv
+./results/data/2025-05-23 quera_aquila DUGG_QAOA_84q.csv
+./results/data/2025-05-23 quera_aquila DUGG_QAOA_85q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_100q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_102q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_11q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_13q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_17q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_21q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_25q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_30q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_34q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_41q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_56q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_70q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_84q.csv
+./results/data/2025-05-26 quera_aquila DUGG_QAOA_85q.csv
+./results/data/2025-06-05 pasqal_fresnel DUGG_QAOA_11q.csv
+./results/data/2025-06-05 pasqal_fresnel DUGG_QAOA_13q.csv
+./results/data/2025-06-05 pasqal_fresnel DUGG_QAOA_21q.csv
+./results/data/2025-06-05 pasqal_fresnel DUGG_QAOA_25q.csv
+./results/data/2025-06-10 pasqal_fresnel DUGG_QAOA_34q.csv
+./results/data/2025-06-10 pasqal_fresnel DUGG_QAOA_41q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_100q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_102q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_11q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_13q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_17q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_21q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_25q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_30q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_34q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_41q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_56q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_70q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_84q.csv
+./results/data/2025-06-23 quera_aquila DUGG_QAA_85q.csv
+./results/data/2025-06-30 quera_aquila DUGG_QAA_34q.csv
+./results/data/2025-07-04 pasqal_fresnel DUGG_QAA_11q.csv
+./results/data/2025-07-04 pasqal_fresnel DUGG_QAA_13q.csv
+./results/data/2025-07-04 pasqal_fresnel DUGG_QAA_17q.csv
+./results/data/2025-07-04 pasqal_fresnel DUGG_QAA_21q.csv
+./results/data/2025-07-04 pasqal_fresnel DUGG_QAA_25q.csv
+./results/data/2025-07-04 pasqal_fresnel DUGG_QAA_30q.csv
+./results/data/2025-07-04 pasqal_fresnel DUGG_QAA_34q.csv
+./results/data/2025-07-04 pasqal_fresnel DUGG_QAA_41q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAA_11q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAA_13q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAA_17q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAA_21q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAA_25q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAA_30q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAA_34q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAA_41q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAOA_17q.csv
+./results/data/2025-07-07 pasqal_fresnel DUGG_QAOA_30q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_100q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_102q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_11q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_13q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_17q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_21q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_25q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_30q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_34q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_41q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_56q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_70q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_84q.csv
+./results/data/2025-07-07 quera_aquila DUGG_QAA_85q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_100q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_102q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_11q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_13q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_17q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_21q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_25q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_30q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_34q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_41q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_56q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_70q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_84q.csv
+./results/data/2025-07-08 quera_aquila DUGG_QAA_85q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAA_11q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAA_13q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAA_17q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAA_21q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAA_25q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAA_30q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAA_34q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAA_41q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAOA_11q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAOA_13q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAOA_17q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAOA_21q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAOA_25q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAOA_30q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAOA_34q.csv
+./results/data/2025-07-14 pasqal_fresnel DUGG_QAOA_41q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAA_44q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAA_54q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAA_56q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAA_68q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAA_70q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAA_84q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAA_85q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAOA_44q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAOA_54q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAOA_56q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAOA_68q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAOA_70q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAOA_84q.csv
+./results/data/2025-11-17 pasqal_fresnel DUGG_QAOA_85q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_11q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_13q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_17q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_21q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_25q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_30q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_34q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_41q.csv
+./results/data/2026-03-23 pasqal_jade DUGG_QAOA_44q.csv
+./results/plots/.gitkeep
+./results/plots/2025-07-08_quera_aquila_plot.png
+./results/plots/2025-11-17_pasqal_fresnel_plot.png
+./results/plots/2026-03-23_all-QPUs_QAOA-probability.png
+./results/plots/2026-03-23_all-QPUs_QAOA-r.png
+./results/plots/2026-03-23_all-QPUs_QAOA-valid.png
+./results/plots/2026-03-23_pasqal_jade_plot.png
+./source/.gitkeep
+./source/archive_results.py
+./source/benchmark.ipynb
+./source/generate-problems.ipynb
+./source/plot_results.py
+./source/run_dates.csv
+./source/verify-problems.ipynb
