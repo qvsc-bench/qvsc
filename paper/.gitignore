@@ -10,3 +10,5 @@
 generated/*.png
 generated/refs_metadata.json
 generated/refs_check.txt
+main.pdf
+qvsc-arxiv.tar.gz

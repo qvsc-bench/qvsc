@@ -95,7 +95,7 @@ def fig_mis():
     b.set_ylim(5e-4, 3e-2)
     b.set_title("(b) KaMIS branch-and-reduce: solve and prove", loc="left")
     fig.tight_layout(w_pad=1.5)
-    fig.savefig(OUT / "fig_mis_rydberg.pdf")
+    fig.savefig(OUT / "fig_mis_rydberg.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -151,7 +151,7 @@ def fig_labs():
     ax.set_xlim(2, 70)
     ax.set_ylim(3, 3e12)
     ax.legend(loc="upper left", handletextpad=0.3, borderaxespad=0.1, fontsize=6)
-    fig.savefig(OUT / "fig_labs_scaling.pdf")
+    fig.savefig(OUT / "fig_labs_scaling.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -202,7 +202,7 @@ def fig_marketsplit():
     fig.tight_layout(w_pad=1.2)
     h, lab = a.get_legend_handles_labels()
     fig.legend(h, lab, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3, handletextpad=0.3, fontsize=6.5)
-    fig.savefig(OUT / "fig_marketsplit.pdf")
+    fig.savefig(OUT / "fig_marketsplit.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
