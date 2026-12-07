@@ -91,6 +91,7 @@ class Registry:
         self.by_key: dict[tuple, str] = {}
         self.coords: dict[str, list[tuple[int, int]]] = {}
         self.meta: dict[str, dict] = {}
+        self.graphs: dict[str, Graph] = {}
 
     def add(self, name, coords, origin, license_, comment, redistribute=True):
         coords = [(int(x), int(y)) for x, y in coords]
@@ -102,6 +103,12 @@ class Registry:
         self.meta[name] = dict(origin=origin, license=license_, comment=comment, redistribute=redistribute)
         return name
 
+    def add_graph(self, name, g, origin, license_, comment):
+        """A graph published as an edge list only (no atom positions)."""
+        self.graphs[name] = g
+        self.meta[name] = dict(origin=origin, license=license_, comment=comment, redistribute=True)
+        return name
+
     def mapping(self, name, coords):
         """Index of each given site in the registered graph `name` (same graph, maybe another order or offset)."""
         ref = self.coords[name]
@@ -111,6 +118,8 @@ class Registry:
         return [pos[(int(x) - cx, int(y) - cy)] for x, y in coords]
 
     def graph(self, name) -> Graph:
+        if name in self.graphs:
+            return self.graphs[name]
         c = self.coords[name]
         return Graph(len(c), king_edges(c))
 
@@ -304,6 +313,44 @@ def load_juelich(base: Path, reg: Registry, rows: dict):
                 t.add([perm[i] for i, ch in enumerate(bits) if ch == "1"], int(c), adj)
 
 
+# Pelofske, arXiv:2611.40254v1, Table I (p. 5): density -> (MIS, D-Wave Advantage2_system1 largest valid
+# independent set, D-Wave valid proportion, D-Wave valid count); 90,000 samples per instance
+PELOFSKE_TABLE1 = {
+    0.95: (64, 64, 0.1678, 10185), 0.85: (63, 63, 0.7719, 61225), 0.8: (62, 62, 0.9968, 83137),
+    0.75: (62, 62, 0.9873, 85632), 0.7: (60, 60, 0.9977, 88036), 0.65: (60, 60, 0.9422, 82910),
+    0.6: (56, 56, 0.9989, 87299), 0.55: (54, 54, 0.9997, 89200), 0.5: (53, 53, 0.9982, 89492)}
+
+
+def load_pelofske(base: Path, reg: Registry, rows: dict):
+    """graph_instances/256_1_<dropout>.graph (header "n,m,...", then 1-based edges "u,v") and
+    Aquila_JSON_results/MIS_unit_disk_sampling_<T>_prob1_<dropout>_rep<k>[_rerun_2].json (Braket results:
+    pre_sequence = atom loaded, post_sequence = 0 when the atom was excited to the Rydberg state)."""
+    for f in sorted((base / "graph_instances").glob("256_1_*.graph")):
+        drop = f.stem.split("_")[-1]
+        dens = round(1 - float(drop), 2)
+        lines = f.read_text().split()
+        n = int(lines[0].split(",")[0])
+        edges = sorted({tuple(sorted(int(x) - 1 for x in l.split(","))) for l in lines[1:]})
+        assert len(edges) == int(lines[0].split(",")[1]), f
+        name = reg.add_graph(f"pelofske26-n{n}-d{dens:g}", Graph(n, edges),
+                             "https://doi.org/10.5281/zenodo.24664711", "CC BY 4.0",
+                             f"Pelofske, arXiv:2611.40254 (2026), unit-disk graph of density {dens:g} "
+                             f"(Zenodo 24664711, graph_instances/{f.name})")
+        adj = adjacency(reg.graph(name))
+        t = rows["pelofske26-aquila"].setdefault(name, Tally())
+        for jf in sorted((base / "Aquila_JSON_results").glob(f"MIS_unit_disk_sampling_*_prob1_{drop}_rep*.json")):
+            for shot in json.loads(jf.read_text())["shot_outputs"]:
+                pre, post = shot["pre_sequence"], shot["post_sequence"]
+                assert len(pre) == n, jf
+                if not all(pre):          # an atom failed to load: the shot is not a sample of this graph
+                    t.shots += 1
+                    continue
+                t.add([i for i in range(n) if post[i] == 0], 1, adj)
+        mis, dw, prop, cnt = PELOFSKE_TABLE1[dens]
+        rows["pelofske26-dwave"][name] = dict(instance=name, solution="", size=dw, mis_reported=mis,
+                                              valid_share_reported=prop, valid_count_reported=cnt)
+
+
 # ---------------------------------------------------------------- output
 
 META = {
@@ -358,6 +405,24 @@ META = {
         note="Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target "
              "when the reported P_MIS is above 0."),
 }
+META["pelofske26-aquila"] = dict(
+    method="Linear-ramp quantum annealing on QuEra Aquila, raw samples", paradigm="quantum",
+    authors=["E. Pelofske (Los Alamos National Laboratory)"], hardware="QuEra Aquila (Amazon Braket)",
+    budget="40,000 shots per graph (4 annealing times × 10 × 1,000)", source="published samples, rechecked",
+    link="https://arxiv.org/pdf/2611.40254v1#page=5", where="Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results",
+    reference="https://arxiv.org/abs/2611.40254", platform="neutral atoms (Rydberg)",
+    note="Every published shot. Shots with an atom missing at loading or with two excited neighbours are not "
+         "independent sets of the graph and are discarded; QvsC reports the largest of the rest. The paper uses "
+         "no classical post-processing. Recomputed valid counts and largest sets equal Table I.")
+META["pelofske26-dwave"] = dict(
+    method="Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample", paradigm="quantum",
+    authors=["E. Pelofske (Los Alamos National Laboratory)"], hardware="D-Wave Advantage2_system1 (Zephyr)",
+    budget="90,000 samples per graph", source="reported (paper)",
+    link="https://arxiv.org/pdf/2611.40254v1#page=5", where="Table I, p. 5 (arXiv v1)",
+    reference="https://arxiv.org/abs/2611.40254", platform="quantum annealer (D-Wave)",
+    note="Largest valid independent set sampled, as in Table I; samples with broken chains are discarded, with no "
+         "other post-processing (p. 1 and p. 5). The samples are published (Zenodo 10.5281/zenodo.24664711, "
+         "DWave_results, 10.9 GB) but QvsC has not rechecked them yet, so the row is reported.")
 for dev, devname in (("aquila", "QuEra Aquila"), ("fresnel", "Pasqal Fresnel")):
     for proto, pname in (("qaa", "QAA"), ("qaoa", "QAOA")):
         META[f"rava25-{dev}-{proto}"] = dict(
@@ -381,6 +446,7 @@ def main(argv=None) -> int:
     ap.add_argument("--ebadi", type=Path, required=True)
     ap.add_argument("--qredumis", type=Path, required=True)
     ap.add_argument("--juelich", type=Path, required=True)
+    ap.add_argument("--pelofske", type=Path, help="extracted Zenodo record 24664711 (optional)")
     ap.add_argument("--commits", default="", help="provenance line written to every meta.toml")
     a = ap.parse_args(argv)
     reg = Registry()
@@ -388,6 +454,8 @@ def main(argv=None) -> int:
     load_ebadi(a.ebadi, reg, rows)
     load_qredumis(a.qredumis, reg, rows)
     load_juelich(a.juelich, reg, rows)
+    if a.pelofske:
+        load_pelofske(a.pelofske, reg, rows)
 
     # instances
     INST_DIR.mkdir(parents=True, exist_ok=True)
@@ -403,13 +471,17 @@ def main(argv=None) -> int:
             elif t.get("mis_reported"):
                 claimed[name] = max(claimed[name], int(t["mis_reported"]))
     fetch_list = []
-    for name in reg.coords:
+    for name in reg.meta:
         g = reg.graph(name)
         m = reg.meta[name]
         path = INST_DIR / f"{name}.gph.gz"
-        write_dimacs(g, path, [m["comment"], f"source: {m['origin']}", f"licence: {m['license']}",
-                               "graph: square-lattice sites, edges between nearest and diagonal neighbours",
-                               "sites (vertex x y): " + " ".join(f"{i + 1}:{x},{y}" for i, (x, y) in enumerate(reg.coords[name]))])
+        head = [m["comment"], f"source: {m['origin']}", f"licence: {m['license']}"]
+        if name in reg.coords:
+            head += ["graph: square-lattice sites, edges between nearest and diagonal neighbours",
+                     "sites (vertex x y): " + " ".join(f"{i + 1}:{x},{y}" for i, (x, y) in enumerate(reg.coords[name]))]
+        else:
+            head += ["graph: unit-disk graph as published (edge list; atom positions not published)"]
+        write_dimacs(g, path, head)
         if not m["redistribute"]:
             fetch_list.append(dict(name=name, sha256=graph_hash(g)))
         # target: the larger of the best set in the shots and the independence number stated by the paper;
@@ -424,7 +496,7 @@ def main(argv=None) -> int:
         w = csv.DictWriter(fh, fieldnames=["name", "sha256"], lineterminator="\n")
         w.writeheader()
         w.writerows(fetch_list)
-    print(f"{len(reg.coords)} rydberg-udg instances ({len(fetch_list)} not redistributed)")
+    print(f"{len(reg.meta)} rydberg-udg instances ({len(fetch_list)} not redistributed)")
 
     # reference rows
     for rid, meta in META.items():

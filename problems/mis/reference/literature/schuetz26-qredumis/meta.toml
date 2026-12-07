@@ -1,5 +1,5 @@
 # Written by problems/mis/scripts/import_rydberg.py; do not edit by hand.
-# Zenodo 6462687 v1; qredumis d7ffbd4; Benchmarking-neutral-atom-QPUs 5a2d684
+# Zenodo 6462687 v1; qredumis d7ffbd4; Benchmarking-neutral-atom-QPUs 5a2d684; Zenodo 24664711
 [submission]
 method = "qReduMIS (reductions + QAA on QuEra Aquila)"
 paradigm = "hybrid"
