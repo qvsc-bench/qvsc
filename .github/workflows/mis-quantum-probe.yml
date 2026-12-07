@@ -47,6 +47,14 @@ jobs:
           mkdir -p out/misudg
           (cd dl/misudg && git log -1 --format='%H %ci' && find . -path ./.git -prune -o -type f -print | sort) > out/misudg/tree.txt
           cp dl/misudg/README* dl/misudg/LICENSE* out/misudg/ 2>/dev/null || true
+      - name: Papers (PDF, for page and table references)
+        run: |
+          mkdir -p out/papers
+          for id in 2202.09372 2604.25162 2511.22967 2503.12551 2410.08995 2601.21923 2502.04291 2611.40254 2305.13365 2308.13607 2307.09442; do
+            curl -sSL -A "Mozilla/5.0" -o out/papers/$id.pdf https://arxiv.org/pdf/$id || true
+            sleep 3
+          done
+          ls -la out/papers
       - name: Commit to mis-quantum-data
         run: |
           git config user.name "qvsc-bot"
