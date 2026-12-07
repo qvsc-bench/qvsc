@@ -457,7 +457,7 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -479,7 +479,7 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -523,7 +523,7 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -633,7 +633,7 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -721,9 +721,9 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
-    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6\u20137), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
    },
    {
     "id": "ref:qoblib/20260624_QctrlSolver_Maller",
@@ -875,9 +875,9 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
-    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6\u20137), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
    },
    {
     "id": "ref:qoblib/20260308_Arvak_Hinderink",
@@ -2357,7 +2357,7 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -2379,7 +2379,7 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -2423,7 +2423,7 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -2445,7 +2445,7 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
    },
@@ -2467,9 +2467,9 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
-    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6\u20137), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
    },
    {
     "id": "ref:literature/perseguers25-linear",
@@ -2489,9 +2489,9 @@
     "tts": null,
     "tts_n": 0,
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
-    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6\u20137), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
    },
    {
     "id": "ref:literature/pelofske26-aquila",
@@ -15000,10 +15000,10 @@
     "budget": "720 shots per graph (about 380 with a correctly filled lattice)",
     "source": "reported (paper)",
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
-    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "reference": "https://doi.org/10.1103/PhysRevApplied.23.064023",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked.",
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6\u20137), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked.",
     "time_limit_s": "720 shots per graph (about 380 with a correctly filled lattice)"
    },
    "sizes": {},
@@ -15026,10 +15026,10 @@
     "budget": "720 shots per graph (about 380 with a correctly filled lattice)",
     "source": "reported (paper)",
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
-    "where": "Sec. III B, p. 7, and Fig. 10, p. 8 (arXiv v3)",
+    "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "reference": "https://doi.org/10.1103/PhysRevApplied.23.064023",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; p. 7), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked.",
+    "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6\u20137), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked.",
     "time_limit_s": "720 shots per graph (about 380 with a correctly filled lattice)"
    },
    "sizes": {},
@@ -15052,7 +15052,7 @@
     "budget": "all runs of the paper (3 days; 4 durations for QAA)",
     "source": "published samples, rechecked",
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
@@ -15087,7 +15087,7 @@
     "budget": "all runs of the paper (3 days; 4 durations for QAA)",
     "source": "published samples, rechecked",
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
@@ -15122,7 +15122,7 @@
     "budget": "all runs of the paper (3 days; 4 durations for QAA)",
     "source": "published samples, rechecked",
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
@@ -15158,7 +15158,7 @@
     "budget": "all runs of the paper (3 days; 4 durations for QAA)",
     "source": "published samples, rechecked",
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
-    "where": "Table II, p. 5, and Figs. 3\u20136, pp. 3\u20136 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+    "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"

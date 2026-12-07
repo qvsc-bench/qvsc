@@ -433,7 +433,7 @@ for dev, devname in (("aquila", "QuEra Aquila"), ("fresnel", "Pasqal Fresnel")):
             method=f"{pname} on {devname}, raw samples", paradigm="quantum",
             authors=["A. B. Rava, K. Michielsen, J. A. Montañez-Barrera (Jülich)"], hardware=devname,
             budget="all runs of the paper (3 days; 4 durations for QAA)", source="published samples, rechecked",
-            link="https://arxiv.org/pdf/2511.22967v2#page=5", where="Table II, p. 5, and Figs. 3–6, pp. 3–6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
+            link="https://arxiv.org/pdf/2511.22967v2#page=5", where="Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
             platform="neutral atoms (Rydberg)",
             note="Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that "
                  "are independent sets and reports the largest.")

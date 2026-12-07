@@ -2,10 +2,11 @@
 # QOBLIB commit 55384509a610f040bea517a6c16079ce5c4edf0d, folder 01-marketsplit/submissions/20260728_Parity_Twine_Optimizer
 [submission]
 method = "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)"
-paradigm = "quantum"
+paradigm = "hybrid"
 authors = ["ParityQC Team"]
 hardware = "ibm_boston (IBM QPU, 100,000 shots) + Apple M3"
 budget = "5 runs; QPU time ≈ 30 s per instance"
 reference = "QOBLIB submission 2026-07-28"
 time_field = "Time to Solution"
 source = "published solutions, rechecked"
+note = "QOBLIB lists it as 'Quantum Hardware'; QvsC lists it as hybrid because, by the submission's own workflow, the QPU samples are classically post-processed before the reported solution is chosen (step 3 of the QOBLIB README); the post-processing is not described, so its effect cannot be separated, and most of the time to solution is CPU time (e.g. 115 s CPU vs 29 s QPU on ms_03_050_002)."

@@ -27,7 +27,7 @@
 | 8 | OR-Tools CP-SAT (slack minimisation) | classical | verified | 28/156 | 156/156 | 0.13% | 4.79 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
 | 9 | Lattice pre-conditioning + variational quantum sampling (IBM) | hybrid | published solutions, rechecked | 16/156 | 16/156 | 0% | 214 | 5 runs per instance | ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max | [QOBLIB 20260826_QHybrid_Verma](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260826_QHybrid_Verma) |
 | 10 | GPU-parallel simulated annealing (penalty QUBO, proprietary) | classical | published solutions, rechecked | 4/156 | 4/156 | 0% | 1.15 | 60 s per run, 5 runs | Apple M5 Max (CPU backend) | [QOBLIB 20260709_SA_QBridge](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260709_SA_QBridge) |
-| 11 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | quantum | published solutions, rechecked | 3/156 | 10/156 | 0.07% | 137 | 5 runs; QPU time ≈ 30 s per instance | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | [QOBLIB 20260728_Parity_Twine_Optimizer](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260728_Parity_Twine_Optimizer) |
+| 11 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | hybrid | published solutions, rechecked | 3/156 | 10/156 | 0.07% | 137 | 5 runs; QPU time ≈ 30 s per instance | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | [QOBLIB 20260728_Parity_Twine_Optimizer](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260728_Parity_Twine_Optimizer) |
 
 **Specific to Market Split**
 
@@ -53,6 +53,7 @@ Notes:
 * **Schroeppel–Shamir, CPU+GPU**: Run times as listed in the QOBLIB results.csv of the submission; no solutions were published.
 * **Gurobi 11 (binary linear program)**: Times to solution are reported in whole seconds.
 * **Lattice pre-conditioning + variational quantum sampling (IBM)**: Listed by QOBLIB as 'Quantum Hardware'; QvsC lists it as hybrid because a classical lattice reduction (fpylll) prepares the problem before the quantum sampling. Reported times are averages over the successful runs and exclude hyperparameter and basis-search time (authors' README).
+* **Parity Twine Optimizer (QAOA p = 1 + classical post-processing)**: QOBLIB lists it as 'Quantum Hardware'; QvsC lists it as hybrid because, by the submission's own workflow, the QPU samples are classically post-processed before the reported solution is chosen (step 3 of the QOBLIB README); the post-processing is not described, so its effect cannot be separated, and most of the time to solution is CPU time (e.g. 115 s CPU vs 29 s QPU on ms_03_050_002).
 
 ## QOBLIB, solved blind (115 instances, m = 3–12)
 
@@ -68,7 +69,7 @@ Notes:
 | 8 | OR-Tools CP-SAT (slack minimisation) | classical | verified | 28/115 | 115/115 | 0.09% | 4.79 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
 | 9 | Lattice pre-conditioning + variational quantum sampling (IBM) | hybrid | published solutions, rechecked | 16/115 | 16/115 | 0% | 214 | 5 runs per instance | ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max | [QOBLIB 20260826_QHybrid_Verma](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260826_QHybrid_Verma) |
 | 10 | GPU-parallel simulated annealing (penalty QUBO, proprietary) | classical | published solutions, rechecked | 4/115 | 4/115 | 0% | 1.15 | 60 s per run, 5 runs | Apple M5 Max (CPU backend) | [QOBLIB 20260709_SA_QBridge](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260709_SA_QBridge) |
-| 11 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | quantum | published solutions, rechecked | 3/115 | 10/115 | 0.07% | 137 | 5 runs; QPU time ≈ 30 s per instance | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | [QOBLIB 20260728_Parity_Twine_Optimizer](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260728_Parity_Twine_Optimizer) |
+| 11 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | hybrid | published solutions, rechecked | 3/115 | 10/115 | 0.07% | 137 | 5 runs; QPU time ≈ 30 s per instance | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | [QOBLIB 20260728_Parity_Twine_Optimizer](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260728_Parity_Twine_Optimizer) |
 
 **Specific to Market Split**
 
@@ -94,6 +95,7 @@ Notes:
 * **Schroeppel–Shamir, CPU+GPU**: Run times as listed in the QOBLIB results.csv of the submission; no solutions were published.
 * **Gurobi 11 (binary linear program)**: Times to solution are reported in whole seconds.
 * **Lattice pre-conditioning + variational quantum sampling (IBM)**: Listed by QOBLIB as 'Quantum Hardware'; QvsC lists it as hybrid because a classical lattice reduction (fpylll) prepares the problem before the quantum sampling. Reported times are averages over the successful runs and exclude hyperparameter and basis-search time (authors' README).
+* **Parity Twine Optimizer (QAOA p = 1 + classical post-processing)**: QOBLIB lists it as 'Quantum Hardware'; QvsC lists it as hybrid because, by the submission's own workflow, the QPU samples are classically post-processed before the reported solution is chosen (step 3 of the QOBLIB README); the post-processing is not described, so its effect cannot be separated, and most of the time to solution is CPU time (e.g. 115 s CPU vs 29 s QPU on ms_03_050_002).
 
 ## QOBLIB, not yet solved blind (41 instances, m = 12–15)
 
