@@ -21,6 +21,10 @@ Sources (each pinned; see problems/mis/instances/SOURCES.md and problems/mis/REA
   graphs (problems/mis/scripts/fetch_rydberg.py downloads them and checks their hashes); it publishes
   only its own analysis of the samples (the best independent set of each run).
 
+* Pelofske, arXiv:2611.40254 (2026): Zenodo record 24664711 (CC BY 4.0), optional --pelofske folder where
+  graph_instances.tar.gz and Aquila_JSON_results.tar.gz were extracted. Nine unit-disk graphs (edge lists,
+  no atom positions) and every Aquila shot; the D-Wave samples (10.9 GB) are not read: Table I values.
+
 Graphs: atoms on a square lattice (unit spacing), edge between two atoms when they are nearest or
 diagonal neighbours (the "King's" or union-jack graph, blockade radius between sqrt(2) and 2 lattice
 spacings). This is the graph of all three papers; QvsC checks it against their own data (Ebadi: every
