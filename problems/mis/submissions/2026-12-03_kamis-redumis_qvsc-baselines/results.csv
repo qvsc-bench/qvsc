@@ -142,3 +142,250 @@ socfb-haverford76,282,165.671,165.687,1,,time limit,default,AMD EPYC 9V74 80-Cor
 socfb-trinity100,499,266.173,266.193,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
 sorrell4,24,608.372,608.411,1,,time limit,default,Intel(R) Xeon(R) 6973P-C
 sorrell7,195,58.813,58.825,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+aquila137-hp1.478,45,0.047,0.049,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+aquila137-hp125,46,0.040,0.046,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+aquila137-hp14.12,47,0.045,0.047,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+aquila137-hp1435,45,0.049,0.052,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L10-g61,25,0.042,0.045,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L10-g828,25,0.040,0.043,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L10-g983,25,0.046,0.048,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L10-seq083,25,0.047,0.050,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L10-seq084,25,0.041,0.043,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L10-seq085,25,0.051,0.056,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L10-seq086,25,0.044,0.047,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L10-seq087,25,0.037,0.040,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L10-seq088,25,0.037,0.040,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L10-seq089,23,0.045,0.047,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L10-seq090,25,0.040,0.043,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L10-seq091,25,0.047,0.050,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L10-seq092,25,0.051,0.054,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L11-g438,31,0.051,0.055,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L11-g571,32,0.029,0.033,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L11-g808,31,0.054,0.057,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L12-seq093,36,0.041,0.044,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L12-seq094,35,0.038,0.041,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L12-seq095,36,0.033,0.037,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L12-seq096,34,0.047,0.049,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L12-seq097,35,0.038,0.041,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L12-seq098,35,0.048,0.050,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L12-seq099,35,0.057,0.060,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L12-seq100,36,0.046,0.048,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L12-seq101,36,0.037,0.040,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L12-seq102,36,0.065,0.066,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L13-seq020,44,0.042,0.044,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L13-seq021,41,0.041,0.042,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L13-seq022,43,0.047,0.049,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L13-seq023,42,0.045,0.049,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L13-seq024,44,0.032,0.035,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L13-seq025,42,0.047,0.051,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L13-seq026,43,0.033,0.037,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L13-seq027,44,0.044,0.049,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L13-seq028,44,0.041,0.043,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L13-seq029,44,0.027,0.032,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L13-seq030,46,0.041,0.046,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L13-seq031,46,0.053,0.057,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L13-seq032,45,0.059,0.064,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L13-seq035,39,0.049,0.052,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L13-seq036,41,0.047,0.050,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L14-seq038,48,0.049,0.052,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L14-seq039,48,0.048,0.051,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L14-seq040,48,0.033,0.036,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L14-seq041,46,0.048,0.050,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L14-seq042,47,0.037,0.040,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L14-seq043,48,0.061,0.063,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L14-seq044,49,0.061,0.064,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L14-seq045,47,0.045,0.050,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L14-seq046,49,0.038,0.041,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L14-seq047,47,0.047,0.049,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L15-seq001,60,0.056,0.059,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L15-seq002,58,0.034,0.037,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L15-seq003,58,0.045,0.049,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq004,54,0.039,0.041,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L15-seq005,54,0.039,0.043,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L15-seq006,54,0.039,0.041,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L15-seq007,59,0.042,0.044,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq008,54,0.049,0.053,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L15-seq009,53,0.051,0.054,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq010,53,0.040,0.042,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L15-seq011,58,0.052,0.054,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L15-seq014,55,0.042,0.047,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L15-seq015,56,0.043,0.045,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L15-seq077,56,0.049,0.052,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L15-seq103,56,0.046,0.049,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L15-seq104,58,0.046,0.049,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq105,56,0.042,0.045,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L15-seq106,54,0.058,0.062,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq107,59,0.035,0.038,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L15-seq108,55,0.041,0.043,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L15-seq109,55,0.053,0.055,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L15-seq110,58,0.034,0.038,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L15-seq111,57,0.051,0.054,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L15-seq112,57,0.044,0.047,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L15-seq113,56,0.057,0.062,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L15-seq114,58,0.038,0.042,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L15-seq115,55,0.048,0.052,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq116,56,0.040,0.042,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L15-seq117,58,0.049,0.051,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L15-seq118,56,0.052,0.055,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq119,55,0.051,0.053,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L15-seq120,58,0.040,0.042,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L15-seq121,56,0.032,0.036,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L15-seq122,58,0.048,0.055,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq123,55,0.047,0.050,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq124,55,0.052,0.056,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq125,55,0.049,0.052,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L15-seq126,56,0.049,0.054,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq127,55,0.051,0.053,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L15-seq128,59,0.040,0.045,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L17-seq023,70,0.044,0.046,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L17-seq024,72,0.042,0.043,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L17-seq025,72,0.045,0.048,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L17-seq026,70,0.047,0.050,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L17-seq027,77,0.053,0.056,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L17-seq028,68,0.043,0.044,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L17-seq110,70,0.048,0.051,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L17-seq111,75,0.045,0.048,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L17-seq112,72,0.034,0.037,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L17-seq113,70,0.059,0.063,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L17-seq114,72,0.041,0.046,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L17-seq115,73,0.039,0.040,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L17-seq116,70,0.044,0.046,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L17-seq117,72,0.047,0.052,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L17-seq118,73,0.040,0.043,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L17-seq119,74,0.038,0.041,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L17-seq120,74,0.032,0.035,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L17-seq121,72,0.034,0.036,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L17-seq122,69,0.049,0.051,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L17-seq123,70,0.038,0.041,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L19-seq077,88,0.049,0.052,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L19-seq078,88,0.042,0.044,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L19-seq079,90,0.045,0.049,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L19-seq080,87,0.036,0.038,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L19-seq081,93,0.040,0.041,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L19-seq082,90,0.038,0.040,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L19-seq083,91,0.036,0.039,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L19-seq084,86,0.068,0.073,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L19-seq085,94,0.044,0.047,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L19-seq086,87,0.049,0.051,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L5-g396,8,0.039,0.041,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L5-g407,7,0.052,0.055,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L5-g410,7,0.033,0.034,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L6-g557,9,0.079,0.082,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L6-g667,9,0.034,0.037,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L6-g78,9,0.035,0.037,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L7-g1,14,0.039,0.041,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L7-g156,13,0.048,0.052,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L7-g162,14,0.047,0.051,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L7-g173,13,0.058,0.060,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L7-g189,13,0.046,0.048,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L7-g323,13,0.062,0.069,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L7-g336,14,0.033,0.036,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L7-g345,14,0.044,0.048,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L7-g346,14,0.073,0.077,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L7-g35,14,0.058,0.063,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L7-g354,14,0.040,0.042,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L7-g40,13,0.058,0.060,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L7-g576,13,0.063,0.068,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L7-g623,14,0.041,0.043,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L7-g661,13,0.043,0.046,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L7-g667,15,0.048,0.051,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L7-g813,13,0.055,0.059,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L7-g870,14,0.053,0.056,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L7-g901,14,0.048,0.051,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L7-g965,14,0.057,0.061,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L8-g100,16,0.056,0.060,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L8-g168,16,0.062,0.065,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L8-g188,16,0.043,0.045,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L8-g216,16,0.064,0.068,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L8-g316,16,0.055,0.058,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L8-g32,16,0.040,0.042,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L8-g342,16,0.033,0.039,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L8-g555,16,0.034,0.037,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L8-g573,16,0.060,0.063,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L8-g7,16,0.043,0.046,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L8-g72,16,0.055,0.059,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L8-g743,16,0.044,0.046,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L8-g747,16,0.054,0.057,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L8-g852,16,0.035,0.037,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L8-g91,16,0.034,0.038,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L8-g936,16,0.049,0.051,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L8-g950,16,0.058,0.062,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L8-g957,16,0.044,0.046,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L8-g970,16,0.036,0.038,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L8-g991,16,0.044,0.046,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L9-g144,20,0.065,0.069,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L9-g210,22,0.035,0.039,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L9-g234,22,0.036,0.041,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L9-g263,21,0.046,0.048,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L9-g408,21,0.039,0.042,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L9-g43,22,0.041,0.044,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L9-g442,21,0.024,0.026,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L9-g560,22,0.045,0.048,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L9-g566,21,0.046,0.048,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L9-g57,21,0.045,0.047,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+ebadi22-L9-g64,20,0.053,0.057,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L9-g651,21,0.048,0.051,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L9-g805,20,0.050,0.053,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L9-g849,22,0.028,0.033,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+ebadi22-L9-g854,21,0.047,0.050,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L9-g866,20,0.049,0.052,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+ebadi22-L9-g873,21,0.030,0.033,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+ebadi22-L9-g91,21,0.040,0.043,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+ebadi22-L9-g953,21,0.053,0.055,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+ebadi22-L9-g99,20,0.045,0.046,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+juelich25-dugg-100,34,0.041,0.043,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+juelich25-dugg-102,31,0.041,0.043,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+juelich25-dugg-11,4,0.030,0.035,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+juelich25-dugg-13,4,0.030,0.036,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+juelich25-dugg-17,6,0.035,0.038,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+juelich25-dugg-21,7,0.037,0.039,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+juelich25-dugg-25,9,0.047,0.050,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+juelich25-dugg-30,9,0.046,0.049,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+juelich25-dugg-34,14,0.048,0.050,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+juelich25-dugg-41,15,0.050,0.053,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+juelich25-dugg-44,16,0.035,0.039,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+juelich25-dugg-54,16,0.043,0.045,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+juelich25-dugg-56,21,0.046,0.049,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+juelich25-dugg-68,22,0.052,0.054,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+juelich25-dugg-70,24,0.040,0.042,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+juelich25-dugg-84,29,0.035,0.039,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+juelich25-dugg-85,25,0.043,0.046,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L10-s1518,25,0.049,0.052,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L10-s1961,25,0.046,0.050,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L11-s4915,32,0.038,0.040,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+qredumis-L12-s1370,35,0.038,0.040,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L12-s2763,35,0.047,0.049,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L12-s2922,35,0.061,0.063,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+qredumis-L12-s4838,35,0.032,0.035,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L12-s829,36,0.063,0.066,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+qredumis-L12-s928,36,0.052,0.055,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L13-s1374,41,0.053,0.056,1,,time limit,default,INTEL(R) XEON(R) PLATINUM 8573C
+qredumis-L13-s1569,42,0.044,0.047,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L13-s1751,43,0.043,0.047,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L13-s2894,43,0.050,0.052,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+qredumis-L13-s4503,44,0.038,0.043,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L14-s1590,49,0.050,0.052,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L14-s2012,49,0.057,0.059,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L14-s2358,48,0.045,0.047,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L14-s2480,47,0.034,0.037,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+qredumis-L14-s2867,49,0.043,0.045,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L14-s3728,47,0.042,0.044,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+qredumis-L15-s1098,57,0.030,0.033,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+qredumis-L15-s3591,54,0.038,0.042,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L16-s1334,64,0.041,0.048,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+qredumis-L16-s2635,64,0.040,0.042,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L16-s2871,64,0.050,0.055,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+qredumis-L16-s4392,62,0.039,0.042,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L16-s4816,64,0.025,0.027,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+qredumis-L16-s798,61,0.042,0.043,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+qredumis-L17-s424,71,0.043,0.046,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L17-s46,71,0.039,0.042,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L3-s3849,3,0.025,0.029,1,,time limit,default,AMD EPYC 9V74 80-Core Processor
+qredumis-L5-s2142,7,0.035,0.038,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+qredumis-L5-s4703,8,0.039,0.042,1,,time limit,default,AMD EPYC 7763 64-Core Processor
+qredumis-L7-s3799,14,0.047,0.050,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+qredumis-L8-s3066,16,0.043,0.046,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+qredumis-L8-s4578,16,0.044,0.046,1,,time limit,default,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+qredumis-L8-s4996,16,0.035,0.038,1,,time limit,default,AMD EPYC 9V45 96-Core Processor
+qredumis-L9-s205,22,0.029,0.032,1,,time limit,default,Intel(R) Xeon(R) 6975P-C
+qredumis-L9-s4365,20,0.031,0.035,1,,time limit,default,AMD EPYC 9V45 96-Core Processor

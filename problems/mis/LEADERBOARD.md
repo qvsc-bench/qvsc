@@ -17,14 +17,14 @@
 
 | # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | KaMIS ReduMIS | classical | verified | 133/390 | 143/390 | 0.26% | 10.3 | 600 s | 6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 2 | ARW iterated local search | classical | verified | 132/390 | 143/390 | 0.32% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 3 | KaMIS OnlineMIS | classical | verified | 128/390 | 143/390 | 0.62% | < 0.001 | 600 s | 4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 4 | KaMIS branch-and-reduce (exact) | classical | verified | 125/390 | 143/390 | 0.85% | 0.0105 | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 5 | OR-Tools CP-SAT (edge formulation) | classical | verified | 122/390 | 138/390 | 0.84% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 6 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) | 115/390 | 115/390 | 0% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-postprocessed](reference/literature/ebadi22-postprocessed) |
-| 7 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) | 92/390 | 115/390 | 0.34% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-raw](reference/literature/ebadi22-raw) |
-| 8 | Minimum-degree greedy | classical | verified | 87/390 | 143/390 | 3.84% | 0.0005 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 1 | KaMIS ReduMIS | classical | verified | 380/390 | 390/390 | 0.10% | 0.048 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 2 | ARW iterated local search | classical | verified | 379/390 | 390/390 | 0.12% | 0.0001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 3 | KaMIS OnlineMIS | classical | verified | 373/390 | 390/390 | 0.26% | 0.013 | 600 s | 6 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 4 | KaMIS branch-and-reduce (exact) | classical | verified | 372/390 | 390/390 | 0.31% | < 0.001 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 5 | OR-Tools CP-SAT (edge formulation) | classical | verified | 369/390 | 385/390 | 0.30% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified | 215/390 | 390/390 | 2.58% | 0.0004 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 7 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) | 112/390 | 115/390 | 0.04% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-postprocessed](reference/literature/ebadi22-postprocessed) |
+| 8 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) | 90/390 | 115/390 | 0.37% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-raw](reference/literature/ebadi22-raw) |
 | 9 | Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | [reported (paper), Fig. 4; P_MIS from Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement](https://doi.org/10.1126/science.abo6587) | 71/390 | 72/390 | – | – | 7 sweep durations | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-fig4](reference/literature/ebadi22-fig4) |
 | 10 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 48/390 | 50/390 | 0.05% | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
 | 11 | NuMVC local search (vertex cover) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli) | 45/390 | 50/390 | 0.51% | – | QOBLIB submission | Apple M5 Pro, 1 thread per run | [qoblib/20261102_NuMVC_Canli](reference/qoblib/20261102_NuMVC_Canli) |
@@ -33,16 +33,16 @@
 | 14 | QAA on QuEra Aquila + greedy fixup | hybrid | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) | 35/390 | 43/390 | 0.49% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-fixup](reference/literature/schuetz26-qaa-fixup) |
 | 15 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 35/390 | 50/390 | 2.98% | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
 | 16 | Quicopt v0.1 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode) | 33/390 | 50/390 | 2.12% | – | QOBLIB submission | AMD EPYC-Rome, 1 core | [qoblib/20260813_Quicopt_Bode](reference/qoblib/20260813_Quicopt_Bode) |
-| 17 | QAA on QuEra Aquila, raw shots | quantum | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) | 19/390 | 43/390 | – | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-raw](reference/literature/schuetz26-qaa-raw) |
+| 17 | QAA on QuEra Aquila, raw shots | quantum | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) | 19/390 | 43/390 | 9.25% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-raw](reference/literature/schuetz26-qaa-raw) |
 | 18 | JIJ SQOA solver (with pre- and post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ) | 17/390 | 26/390 | 5.96% | – | 10 runs | ibm_boston (IBM Heron) + Apple M4 | [qoblib/20260709_JIJ](reference/qoblib/20260709_JIJ) |
-| 19 | QAA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 14/390 | 14/390 | 0% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaa](reference/literature/rava25-aquila-qaa) |
-| 20 | Reductions + QAOA marginals, greedy (IBM) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek) | 14/390 | 15/390 | 0.42% | – | 10 runs | ibm_pittsburgh (IBM Heron r3) + 32-core VM | [qoblib/20260907_QAOA_Vivek](reference/qoblib/20260907_QAOA_Vivek) |
-| 21 | QAA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 12/390 | 15/390 | 1.23% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaa](reference/literature/rava25-fresnel-qaa) |
-| 22 | QAOA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 8/390 | 15/390 | 3.83% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaoa](reference/literature/rava25-fresnel-qaoa) |
+| 19 | Reductions + QAOA marginals, greedy (IBM) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek) | 14/390 | 15/390 | 0.42% | – | 10 runs | ibm_pittsburgh (IBM Heron r3) + 32-core VM | [qoblib/20260907_QAOA_Vivek](reference/qoblib/20260907_QAOA_Vivek) |
+| 20 | QAA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 12/390 | 14/390 | 0.88% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaa](reference/literature/rava25-aquila-qaa) |
+| 21 | QAA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 11/390 | 15/390 | 1.54% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaa](reference/literature/rava25-fresnel-qaa) |
+| 22 | QAOA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 8/390 | 15/390 | 4.12% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaoa](reference/literature/rava25-fresnel-qaoa) |
 | 23 | CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta) | 7/390 | 8/390 | 0.93% | – | 6 runs × 10 trials × 100,000 shots | Qiskit Aer MPS simulator on Apple M1 Pro | [qoblib/20260831_VQE_Dasgupta](reference/qoblib/20260831_VQE_Dasgupta) |
 | 24 | HSQC (Kipu Quantum) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade) | 6/390 | 6/390 | 0% | – | 5 runs | ibm_aachen (IBM Heron r3) + Apple M5 Max | [qoblib/20260804_HSQC_Hegade](reference/qoblib/20260804_HSQC_Hegade) |
 | 25 | Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260730_Parity_Twine_Optimizer) | 6/390 | 6/390 | 0% | – | 5 runs | ibm_fez (IBM Heron, 100,000 shots) + Apple M3 | [qoblib/20260730_Parity_Twine_Optimizer](reference/qoblib/20260730_Parity_Twine_Optimizer) |
-| 26 | QAOA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 6/390 | 14/390 | 5.19% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaoa](reference/literature/rava25-aquila-qaoa) |
+| 26 | QAOA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 6/390 | 14/390 | 5.97% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaoa](reference/literature/rava25-aquila-qaoa) |
 | 27 | Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer) | 5/390 | 5/390 | 0% | – | 5 runs × 10 iterations × 500 shots | ibm_fez (IBM Heron) + MacBook Pro M5 | [qoblib/20260711_Aqarios_Optimizer](reference/qoblib/20260711_Aqarios_Optimizer) |
 | 28 | GPU-parallel simulated annealing + repair (Q-Bridge) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge) | 4/390 | 4/390 | 0% | – | QOBLIB submission | Apple M5 Max (CPU backend) | [qoblib/20260709_SA_QBridge](reference/qoblib/20260709_SA_QBridge) |
 | 29 | Q-CTRL Fire Opal QAOA solver | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller) | 2/390 | 2/390 | 0% | – | 1 run, 16 iterations × 8,192 shots | ibm_boston (IBM Heron) | [qoblib/20260624_QctrlSolver_Maller](reference/qoblib/20260624_QctrlSolver_Maller) |
@@ -58,8 +58,8 @@
 
 | Target | Instances |
 |:--|--:|
-| proven optimum (best known = proven upper bound) | 133 |
-| best known, optimality open | 257 |
+| proven optimum (best known = proven upper bound) | 380 |
+| best known, optimality open | 10 |
 
 **Quantum and hybrid rows against the classical reference, on the same instances**
 
@@ -74,22 +74,22 @@ For each quantum or hybrid row: the instances it attempted on this track, how ma
 | JIJ SQOA solver (with pre- and post-processing) | hybrid | superconducting (IBM) | 26 | 17 | 26 (median 12 s) | 26 (median 0.004 s) | 26 (median < 0.001 s) |
 | Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | superconducting (IBM) | 6 | 6 | 6 (median 0.092 s) | 6 (median < 0.001 s) | 6 (median < 0.001 s) |
 | Q-CTRL Fire Opal QAOA solver | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 12 s) | 2 (median 3.28 s) | 2 (median 5e-05 s) |
-| QAA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 12 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAA on QuEra Aquila + greedy fixup | hybrid | neutral atoms (Rydberg) | 43 | 35 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 14 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAA on QuEra Aquila, raw shots | quantum | neutral atoms (Rydberg) | 43 | 19 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAOA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 8 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAOA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 6 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
+| QAA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 11 | 15 (median 0.043 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| QAA on QuEra Aquila + greedy fixup | hybrid | neutral atoms (Rydberg) | 43 | 35 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
+| QAA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 12 | 14 (median 0.041 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
+| QAA on QuEra Aquila, raw shots | quantum | neutral atoms (Rydberg) | 43 | 19 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
+| QAOA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 8 | 15 (median 0.043 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| QAOA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 6 | 14 (median 0.041 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
 | QAOA p = 1 + classical post-processing | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 0.092 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
 | QAOA p ≤ 3, best sample (statevector simulator) | quantum | simulator | 2 | 2 | 2 (median 0.074 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
-| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | neutral atoms (Rydberg) | 115 | 115 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | neutral atoms (Rydberg) | 72 | 71 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | neutral atoms (Rydberg) | 115 | 92 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
+| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | neutral atoms (Rydberg) | 115 | 112 | 115 (median 0.045 s) | 115 (median < 0.001 s) | 115 (median 0.0002 s) |
+| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | neutral atoms (Rydberg) | 72 | 71 | 72 (median 0.046 s) | 72 (median < 0.001 s) | 72 (median < 0.001 s) |
+| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | neutral atoms (Rydberg) | 115 | 90 | 115 (median 0.045 s) | 115 (median < 0.001 s) | 115 (median 0.0002 s) |
 | Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | superconducting (IBM) | 5 | 2 | 5 (median 0.042 s) | 5 (median < 0.001 s) | 5 (median 0.0004 s) |
 | Reductions + QAOA (largest valid sample) | hybrid | superconducting (IBM) | 1 | 0 | 1 (median 0.042 s) | 1 (median < 0.001 s) | 1 (median 0.0008 s) |
 | Reductions + QAOA marginals, greedy (IBM) | hybrid | superconducting (IBM) | 15 | 14 | 15 (median 0.062 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
 | Reductions + QAOA p = 15 (MPS simulator) | hybrid | simulator | 1 | 1 | 1 (median 0.042 s) | 1 (median < 0.001 s) | 1 (median 0.0008 s) |
-| qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | neutral atoms (Rydberg) | 43 | 43 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
+| qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | neutral atoms (Rydberg) | 43 | 43 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
 
 **Shots of the published samples**
 
@@ -97,11 +97,11 @@ Over the instances of this track for which the authors published every shot: sho
 
 | Method | Instances | Shots | Valid shots | Median P_MIS | Instances with P_MIS > 0 |
 |:--|--:|--:|--:|--:|--:|
-| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | 115 | 264,000 | 100.0% | 5.50% | 115/115 |
-| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | 115 | 264,000 | 8.4% | 0.40% | 92/115 |
-| QAA on QuEra Aquila, raw samples | 14 | 38,406 | 49.0% | 0.42% | 14/14 |
+| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | 115 | 264,000 | 100.0% | 5.43% | 112/115 |
+| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | 115 | 264,000 | 8.4% | 0.40% | 90/115 |
+| QAA on QuEra Aquila, raw samples | 14 | 38,406 | 49.0% | 0.34% | 12/14 |
 | QAOA on QuEra Aquila, raw samples | 14 | 6,478 | 43.4% | 0.00% | 6/14 |
-| QAA on Pasqal Fresnel, raw samples | 15 | 68,000 | 32.0% | 0.77% | 12/15 |
+| QAA on Pasqal Fresnel, raw samples | 15 | 68,000 | 32.0% | 0.77% | 11/15 |
 | QAOA on Pasqal Fresnel, raw samples | 15 | 22,500 | 21.4% | 0.20% | 8/15 |
 | QAA on QuEra Aquila + greedy fixup | 43 | 18,759 | 100.0% | 4.95% | 35/43 |
 | QAA on QuEra Aquila, raw shots | 43 | 18,759 | 36.3% | 0.00% | 19/43 |
@@ -115,8 +115,8 @@ Notes on the published rows:
 * **QAA on QuEra Aquila + greedy fixup**: QvsC applies the authors' own fixup (remove one end of each conflicting edge, then add free vertices by increasing degree) to the published shots. On the four graphs of Table I this reproduces the published QAA P_MIS exactly (35.2%, 0.8%, 0.7%, 0%).
 * **QAA on QuEra Aquila, raw shots**: Shots with an atom-loading error are discarded by the authors; QvsC keeps the remaining shots that are independent sets and reports the largest.
 * **JIJ SQOA solver (with pre- and post-processing)**: QOBLIB: Quantum Hardware. The authors state classical pre- and post-processing. Runtimes are averages over the runs.
-* **QAA on QuEra Aquila, raw samples**: Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.
 * **Reductions + QAOA marginals, greedy (IBM)**: QOBLIB: Quantum Hardware. Classical reductions fix vertices; QAOA marginals choose the next vertex, which is added greedily (QOBLIB workflow).
+* **QAA on QuEra Aquila, raw samples**: Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.
 * **QAA on Pasqal Fresnel, raw samples**: Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.
 * **QAOA on Pasqal Fresnel, raw samples**: Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.
 * **CVaR-VQE + greedy repair and local search (MPS simulator)**: QOBLIB: Quantum Simulator. Samples are repaired greedily and improved by local search.
@@ -136,12 +136,12 @@ Notes on the published rows:
 
 | # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | ARW iterated local search | classical | verified | 78/78 | 78/78 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 2 | KaMIS branch-and-reduce (exact) | classical | verified | 78/78 | 78/78 | 0% | 0.005 | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 3 | KaMIS ReduMIS | classical | verified | 78/78 | 78/78 | 0% | 0.0785 | 600 s | 6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified | 78/78 | 78/78 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 5 | KaMIS OnlineMIS | classical | verified | 76/78 | 78/78 | 0.12% | < 0.001 | 600 s | 4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 6 | Minimum-degree greedy | classical | verified | 59/78 | 78/78 | 2.17% | 0.0002 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 1 | ARW iterated local search | classical | verified | 78/78 | 78/78 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 2 | KaMIS branch-and-reduce (exact) | classical | verified | 78/78 | 78/78 | 0% | 0.005 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 3 | KaMIS ReduMIS | classical | verified | 78/78 | 78/78 | 0% | 0.0785 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified | 78/78 | 78/78 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 5 | KaMIS OnlineMIS | classical | verified | 76/78 | 78/78 | 0.12% | < 0.001 | 600 s | 6 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified | 59/78 | 78/78 | 2.17% | 0.0002 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
 | 7 | ABS2 (GPU QUBO solver) | classical | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker) | 21/78 | 21/78 | 0% | – | QOBLIB baseline | 4× NVIDIA A40 | [qoblib/20250715_Abs2_Schicker](reference/qoblib/20250715_Abs2_Schicker) |
 | 8 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 21/78 | 21/78 | 0% | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
 | 9 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 21/78 | 21/78 | 0% | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
@@ -204,12 +204,12 @@ Notes on the published rows:
 
 | # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | ARW iterated local search | classical | verified | 61/61 | 61/61 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 2 | KaMIS branch-and-reduce (exact) | classical | verified | 61/61 | 61/61 | 0% | 0.006 | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 3 | KaMIS ReduMIS | classical | verified | 61/61 | 61/61 | 0% | 0.069 | 600 s | 6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified | 61/61 | 61/61 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 5 | KaMIS OnlineMIS | classical | verified | 60/61 | 61/61 | 0.05% | < 0.001 | 600 s | 4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 6 | Minimum-degree greedy | classical | verified | 47/61 | 61/61 | 1.90% | 0.0002 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 1 | ARW iterated local search | classical | verified | 61/61 | 61/61 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 2 | KaMIS branch-and-reduce (exact) | classical | verified | 61/61 | 61/61 | 0% | 0.006 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 3 | KaMIS ReduMIS | classical | verified | 61/61 | 61/61 | 0% | 0.069 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified | 61/61 | 61/61 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 5 | KaMIS OnlineMIS | classical | verified | 60/61 | 61/61 | 0.05% | < 0.001 | 600 s | 6 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified | 47/61 | 61/61 | 1.90% | 0.0002 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
 | 7 | ABS2 (GPU QUBO solver) | classical | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker) | 4/61 | 4/61 | 0% | – | QOBLIB baseline | 4× NVIDIA A40 | [qoblib/20250715_Abs2_Schicker](reference/qoblib/20250715_Abs2_Schicker) |
 | 8 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 4/61 | 4/61 | 0% | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
 | 9 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 4/61 | 4/61 | 0% | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
@@ -256,12 +256,12 @@ Notes on the published rows:
 
 | # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | ARW iterated local search | classical | verified | 40/40 | 40/40 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 2 | KaMIS OnlineMIS | classical | verified | 40/40 | 40/40 | 0% | 0.0055 | 600 s | 4 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 3 | KaMIS ReduMIS | classical | verified | 40/40 | 40/40 | 0% | 14.6 | 600 s | 6 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 4 | KaMIS branch-and-reduce (exact) | classical | verified | 38/40 | 40/40 | 0.13% | 12 | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 5 | OR-Tools CP-SAT (edge formulation) | classical | verified | 38/40 | 40/40 | 0.22% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 6 | Minimum-degree greedy | classical | verified | 25/40 | 40/40 | 1.27% | 0.0013 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 1 | ARW iterated local search | classical | verified | 40/40 | 40/40 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 2 | KaMIS OnlineMIS | classical | verified | 40/40 | 40/40 | 0% | 0.0055 | 600 s | 6 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 3 | KaMIS ReduMIS | classical | verified | 40/40 | 40/40 | 0% | 14.6 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 4 | KaMIS branch-and-reduce (exact) | classical | verified | 38/40 | 40/40 | 0.13% | 12 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 5 | OR-Tools CP-SAT (edge formulation) | classical | verified | 38/40 | 40/40 | 0.22% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified | 25/40 | 40/40 | 1.27% | 0.0013 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
 
 **Targets of this track**
 
@@ -274,23 +274,29 @@ Notes on the published rows:
 
 | # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) | 115/247 | 115/247 | 0% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-postprocessed](reference/literature/ebadi22-postprocessed) |
-| 2 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) | 92/247 | 115/247 | 0.34% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-raw](reference/literature/ebadi22-raw) |
-| 3 | Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | [reported (paper), Fig. 4; P_MIS from Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement](https://doi.org/10.1126/science.abo6587) | 71/247 | 72/247 | – | – | 7 sweep durations | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-fig4](reference/literature/ebadi22-fig4) |
-| 4 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) | 43/247 | 43/247 | 0% | – | 20 classical shots | QuEra Aquila (Amazon Braket) + CPU | [literature/schuetz26-qredumis](reference/literature/schuetz26-qredumis) |
-| 5 | QAA on QuEra Aquila + greedy fixup | hybrid | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) | 35/247 | 43/247 | 0.49% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-fixup](reference/literature/schuetz26-qaa-fixup) |
-| 6 | QAA on QuEra Aquila, raw shots | quantum | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) | 19/247 | 43/247 | – | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-raw](reference/literature/schuetz26-qaa-raw) |
-| 7 | QAA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 14/247 | 14/247 | 0% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaa](reference/literature/rava25-aquila-qaa) |
-| 8 | QAA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 12/247 | 15/247 | 1.23% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaa](reference/literature/rava25-fresnel-qaa) |
-| 9 | QAOA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 8/247 | 15/247 | 3.83% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaoa](reference/literature/rava25-fresnel-qaoa) |
-| 10 | QAOA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 6/247 | 14/247 | 5.19% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaoa](reference/literature/rava25-aquila-qaoa) |
+| 1 | KaMIS branch-and-reduce (exact) | classical | verified | 247/247 | 247/247 | 0% | < 0.001 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 2 | ARW iterated local search | classical | verified | 247/247 | 247/247 | 0% | 0.0001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 3 | KaMIS ReduMIS | classical | verified | 247/247 | 247/247 | 0% | 0.044 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified | 247/247 | 247/247 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 5 | KaMIS OnlineMIS | classical | verified | 245/247 | 247/247 | 0.05% | 0.014 | 600 s | 6 CPU models, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified | 128/247 | 247/247 | 1.85% | 0.00025 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 7 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) | 112/247 | 115/247 | 0.04% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-postprocessed](reference/literature/ebadi22-postprocessed) |
+| 8 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) | 90/247 | 115/247 | 0.37% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-raw](reference/literature/ebadi22-raw) |
+| 9 | Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | [reported (paper), Fig. 4; P_MIS from Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement](https://doi.org/10.1126/science.abo6587) | 71/247 | 72/247 | – | – | 7 sweep durations | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-fig4](reference/literature/ebadi22-fig4) |
+| 10 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) | 43/247 | 43/247 | 0% | – | 20 classical shots | QuEra Aquila (Amazon Braket) + CPU | [literature/schuetz26-qredumis](reference/literature/schuetz26-qredumis) |
+| 11 | QAA on QuEra Aquila + greedy fixup | hybrid | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) | 35/247 | 43/247 | 0.49% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-fixup](reference/literature/schuetz26-qaa-fixup) |
+| 12 | QAA on QuEra Aquila, raw shots | quantum | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) | 19/247 | 43/247 | 9.25% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-raw](reference/literature/schuetz26-qaa-raw) |
+| 13 | QAA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 12/247 | 14/247 | 0.88% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaa](reference/literature/rava25-aquila-qaa) |
+| 14 | QAA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 11/247 | 15/247 | 1.54% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaa](reference/literature/rava25-fresnel-qaa) |
+| 15 | QAOA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 8/247 | 15/247 | 4.12% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaoa](reference/literature/rava25-fresnel-qaoa) |
+| 16 | QAOA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) | 6/247 | 14/247 | 5.97% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaoa](reference/literature/rava25-aquila-qaoa) |
 
 **Targets of this track**
 
 | Target | Instances |
 |:--|--:|
-| proven optimum (best known = proven upper bound) | 0 |
-| best known, optimality open | 247 |
+| proven optimum (best known = proven upper bound) | 247 |
+| best known, optimality open | 0 |
 
 **Quantum and hybrid rows against the classical reference, on the same instances**
 
@@ -298,16 +304,16 @@ For each quantum or hybrid row: the instances it attempted on this track, how ma
 
 | Method | Paradigm | Platform | Instances | At target | KaMIS ReduMIS | KaMIS B&R (exact) | ILS baseline |
 |:--|:--|:--|--:|--:|--:|--:|--:|
-| QAA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 12 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAA on QuEra Aquila + greedy fixup | hybrid | neutral atoms (Rydberg) | 43 | 35 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 14 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAA on QuEra Aquila, raw shots | quantum | neutral atoms (Rydberg) | 43 | 19 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAOA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 8 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| QAOA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 6 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | neutral atoms (Rydberg) | 115 | 115 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | neutral atoms (Rydberg) | 72 | 71 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | neutral atoms (Rydberg) | 115 | 92 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
-| qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | neutral atoms (Rydberg) | 43 | 43 | 0 (median – s) | 0 (median – s) | 0 (median – s) |
+| QAA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 11 | 15 (median 0.043 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| QAA on QuEra Aquila + greedy fixup | hybrid | neutral atoms (Rydberg) | 43 | 35 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
+| QAA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 12 | 14 (median 0.041 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
+| QAA on QuEra Aquila, raw shots | quantum | neutral atoms (Rydberg) | 43 | 19 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
+| QAOA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 8 | 15 (median 0.043 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| QAOA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 6 | 14 (median 0.041 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
+| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | neutral atoms (Rydberg) | 115 | 112 | 115 (median 0.045 s) | 115 (median < 0.001 s) | 115 (median 0.0002 s) |
+| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | neutral atoms (Rydberg) | 72 | 71 | 72 (median 0.046 s) | 72 (median < 0.001 s) | 72 (median < 0.001 s) |
+| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | neutral atoms (Rydberg) | 115 | 90 | 115 (median 0.045 s) | 115 (median < 0.001 s) | 115 (median 0.0002 s) |
+| qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | neutral atoms (Rydberg) | 43 | 43 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
 
 **Shots of the published samples**
 
@@ -315,11 +321,11 @@ Over the instances of this track for which the authors published every shot: sho
 
 | Method | Instances | Shots | Valid shots | Median P_MIS | Instances with P_MIS > 0 |
 |:--|--:|--:|--:|--:|--:|
-| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | 115 | 264,000 | 100.0% | 5.50% | 115/115 |
-| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | 115 | 264,000 | 8.4% | 0.40% | 92/115 |
-| QAA on QuEra Aquila, raw samples | 14 | 38,406 | 49.0% | 0.42% | 14/14 |
+| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | 115 | 264,000 | 100.0% | 5.43% | 112/115 |
+| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | 115 | 264,000 | 8.4% | 0.40% | 90/115 |
+| QAA on QuEra Aquila, raw samples | 14 | 38,406 | 49.0% | 0.34% | 12/14 |
 | QAOA on QuEra Aquila, raw samples | 14 | 6,478 | 43.4% | 0.00% | 6/14 |
-| QAA on Pasqal Fresnel, raw samples | 15 | 68,000 | 32.0% | 0.77% | 12/15 |
+| QAA on Pasqal Fresnel, raw samples | 15 | 68,000 | 32.0% | 0.77% | 11/15 |
 | QAOA on Pasqal Fresnel, raw samples | 15 | 22,500 | 21.4% | 0.20% | 8/15 |
 | QAA on QuEra Aquila + greedy fixup | 43 | 18,759 | 100.0% | 4.95% | 35/43 |
 | QAA on QuEra Aquila, raw shots | 43 | 18,759 | 36.3% | 0.00% | 19/43 |
@@ -339,12 +345,12 @@ Notes on the published rows:
 
 ## Specific to MIS: proven optima
 
-133 of 390 instances have a proven optimum (best known = proven upper bound); 257 are open. Sources of the proofs (an instance proved by several sources counts once for each):
+380 of 390 instances have a proven optimum (best known = proven upper bound); 10 are open. Sources of the proofs (an instance proved by several sources counts once for each):
 
 | Source | Instances |
 |:--|--:|
-| cpsat | 111 |
-| kamis-branch-reduce | 98 |
+| cpsat | 358 |
+| kamis-branch-reduce | 345 |
 | construction | 85 |
 | qoblib | 40 |
 
@@ -495,253 +501,253 @@ Notes on the published rows:
 | keller6 | qoblib | 3361 | 1026582 | 59 | best-known |  | **59** |  | 48 | 54 | **59** | **59** |
 | C4000-5 | qoblib | 4000 | 3997732 | 18 | best-known |  | 17 |  | 14 | 17 | 17 | 17 |
 | frb100-40 | qoblib | 4000 | 572774 | 97 | best-known |  | 93 |  | 81 | 90 | 93 | 95 |
-| qredumis-L3-s3849 | rydberg-udg | 7 | 12 | 3 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-11 | rydberg-udg | 11 | 17 | 4 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-13 | rydberg-udg | 13 | 27 | 4 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-17 | rydberg-udg | 17 | 31 | 6 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L5-g396 | rydberg-udg | 20 | 41 | 8 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L5-g407 | rydberg-udg | 20 | 48 | 7 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L5-g410 | rydberg-udg | 20 | 46 | 7 | best-known |  |  |  |  |  |  |  |
-| qredumis-L5-s2142 | rydberg-udg | 20 | 41 | 7 | best-known |  |  |  |  |  |  |  |
-| qredumis-L5-s4703 | rydberg-udg | 20 | 46 | 8 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-21 | rydberg-udg | 21 | 50 | 7 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-25 | rydberg-udg | 25 | 47 | 9 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L6-g557 | rydberg-udg | 29 | 84 | 9 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L6-g667 | rydberg-udg | 29 | 80 | 9 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L6-g78 | rydberg-udg | 29 | 80 | 9 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-30 | rydberg-udg | 30 | 69 | 9 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-34 | rydberg-udg | 34 | 74 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g1 | rydberg-udg | 39 | 93 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g156 | rydberg-udg | 39 | 106 | 13 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g162 | rydberg-udg | 39 | 99 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g173 | rydberg-udg | 39 | 104 | 13 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g189 | rydberg-udg | 39 | 105 | 13 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g323 | rydberg-udg | 39 | 104 | 13 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g336 | rydberg-udg | 39 | 94 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g345 | rydberg-udg | 39 | 93 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g346 | rydberg-udg | 39 | 97 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g35 | rydberg-udg | 39 | 97 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g354 | rydberg-udg | 39 | 94 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g40 | rydberg-udg | 39 | 97 | 13 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g576 | rydberg-udg | 39 | 101 | 13 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g623 | rydberg-udg | 39 | 94 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g661 | rydberg-udg | 39 | 97 | 13 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g667 | rydberg-udg | 39 | 96 | 15 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g813 | rydberg-udg | 39 | 98 | 13 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g870 | rydberg-udg | 39 | 101 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g901 | rydberg-udg | 39 | 99 | 14 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L7-g965 | rydberg-udg | 39 | 99 | 14 | best-known |  |  |  |  |  |  |  |
-| qredumis-L7-s3799 | rydberg-udg | 39 | 95 | 14 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-41 | rydberg-udg | 41 | 110 | 15 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-44 | rydberg-udg | 44 | 86 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g100 | rydberg-udg | 51 | 133 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g168 | rydberg-udg | 51 | 136 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g188 | rydberg-udg | 51 | 141 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g216 | rydberg-udg | 51 | 137 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g316 | rydberg-udg | 51 | 132 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g32 | rydberg-udg | 51 | 140 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g342 | rydberg-udg | 51 | 137 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g555 | rydberg-udg | 51 | 143 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g573 | rydberg-udg | 51 | 131 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g7 | rydberg-udg | 51 | 140 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g72 | rydberg-udg | 51 | 141 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g743 | rydberg-udg | 51 | 142 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g747 | rydberg-udg | 51 | 137 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g852 | rydberg-udg | 51 | 136 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g91 | rydberg-udg | 51 | 145 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g936 | rydberg-udg | 51 | 137 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g950 | rydberg-udg | 51 | 135 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g957 | rydberg-udg | 51 | 146 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g970 | rydberg-udg | 51 | 144 | 16 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L8-g991 | rydberg-udg | 51 | 139 | 16 | best-known |  |  |  |  |  |  |  |
-| qredumis-L8-s3066 | rydberg-udg | 51 | 135 | 16 | best-known |  |  |  |  |  |  |  |
-| qredumis-L8-s4578 | rydberg-udg | 51 | 138 | 16 | best-known |  |  |  |  |  |  |  |
-| qredumis-L8-s4996 | rydberg-udg | 51 | 137 | 16 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-54 | rydberg-udg | 54 | 141 | 16 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-56 | rydberg-udg | 56 | 135 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g144 | rydberg-udg | 65 | 180 | 20 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g210 | rydberg-udg | 65 | 168 | 22 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g234 | rydberg-udg | 65 | 175 | 22 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g263 | rydberg-udg | 65 | 169 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g408 | rydberg-udg | 65 | 179 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g43 | rydberg-udg | 65 | 166 | 22 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g442 | rydberg-udg | 65 | 174 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g560 | rydberg-udg | 65 | 177 | 22 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g566 | rydberg-udg | 65 | 180 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g57 | rydberg-udg | 65 | 175 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g64 | rydberg-udg | 65 | 180 | 20 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g651 | rydberg-udg | 65 | 181 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g805 | rydberg-udg | 65 | 176 | 20 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g849 | rydberg-udg | 65 | 166 | 22 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g854 | rydberg-udg | 65 | 175 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g866 | rydberg-udg | 65 | 176 | 20 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g873 | rydberg-udg | 65 | 168 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g91 | rydberg-udg | 65 | 173 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g953 | rydberg-udg | 65 | 175 | 21 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L9-g99 | rydberg-udg | 65 | 186 | 20 | best-known |  |  |  |  |  |  |  |
-| qredumis-L9-s205 | rydberg-udg | 65 | 169 | 22 | best-known |  |  |  |  |  |  |  |
-| qredumis-L9-s4365 | rydberg-udg | 65 | 183 | 20 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-68 | rydberg-udg | 68 | 194 | 21 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-70 | rydberg-udg | 70 | 163 | 24 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-g61 | rydberg-udg | 80 | 215 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-g828 | rydberg-udg | 80 | 215 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-g983 | rydberg-udg | 80 | 225 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq083 | rydberg-udg | 80 | 218 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq084 | rydberg-udg | 80 | 222 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq085 | rydberg-udg | 80 | 225 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq086 | rydberg-udg | 80 | 227 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq087 | rydberg-udg | 80 | 207 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq088 | rydberg-udg | 80 | 221 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq089 | rydberg-udg | 80 | 219 | 23 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq090 | rydberg-udg | 80 | 219 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq091 | rydberg-udg | 80 | 226 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L10-seq092 | rydberg-udg | 80 | 223 | 25 | best-known |  |  |  |  |  |  |  |
-| qredumis-L10-s1518 | rydberg-udg | 80 | 219 | 25 | best-known |  |  |  |  |  |  |  |
-| qredumis-L10-s1961 | rydberg-udg | 80 | 229 | 25 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-84 | rydberg-udg | 84 | 196 | 29 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-85 | rydberg-udg | 85 | 242 | 25 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L11-g438 | rydberg-udg | 97 | 266 | 31 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L11-g571 | rydberg-udg | 97 | 277 | 32 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L11-g808 | rydberg-udg | 97 | 261 | 31 | best-known |  |  |  |  |  |  |  |
-| qredumis-L11-s4915 | rydberg-udg | 97 | 278 | 32 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-100 | rydberg-udg | 100 | 235 | 32 | best-known |  |  |  |  |  |  |  |
-| juelich25-dugg-102 | rydberg-udg | 102 | 300 | 29 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq093 | rydberg-udg | 115 | 321 | 36 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq094 | rydberg-udg | 115 | 328 | 35 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq095 | rydberg-udg | 115 | 315 | 36 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq096 | rydberg-udg | 115 | 320 | 34 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq097 | rydberg-udg | 115 | 323 | 35 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq098 | rydberg-udg | 115 | 314 | 35 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq099 | rydberg-udg | 115 | 336 | 35 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq100 | rydberg-udg | 115 | 325 | 36 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq101 | rydberg-udg | 115 | 324 | 36 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L12-seq102 | rydberg-udg | 115 | 332 | 36 | best-known |  |  |  |  |  |  |  |
-| qredumis-L12-s1370 | rydberg-udg | 115 | 326 | 35 | best-known |  |  |  |  |  |  |  |
-| qredumis-L12-s2763 | rydberg-udg | 115 | 325 | 35 | best-known |  |  |  |  |  |  |  |
-| qredumis-L12-s2922 | rydberg-udg | 115 | 331 | 35 | best-known |  |  |  |  |  |  |  |
-| qredumis-L12-s4838 | rydberg-udg | 115 | 318 | 35 | best-known |  |  |  |  |  |  |  |
-| qredumis-L12-s829 | rydberg-udg | 115 | 329 | 36 | best-known |  |  |  |  |  |  |  |
-| qredumis-L12-s928 | rydberg-udg | 115 | 327 | 36 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq020 | rydberg-udg | 135 | 383 | 44 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq021 | rydberg-udg | 135 | 372 | 41 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq022 | rydberg-udg | 135 | 382 | 43 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq023 | rydberg-udg | 135 | 381 | 42 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq024 | rydberg-udg | 135 | 384 | 44 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq025 | rydberg-udg | 135 | 384 | 42 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq026 | rydberg-udg | 135 | 371 | 43 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq027 | rydberg-udg | 135 | 371 | 44 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq028 | rydberg-udg | 135 | 379 | 44 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq029 | rydberg-udg | 135 | 390 | 44 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq030 | rydberg-udg | 135 | 379 | 46 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq031 | rydberg-udg | 135 | 367 | 46 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq032 | rydberg-udg | 135 | 392 | 45 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq035 | rydberg-udg | 135 | 397 | 39 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L13-seq036 | rydberg-udg | 135 | 375 | 41 | best-known |  |  |  |  |  |  |  |
-| qredumis-L13-s1374 | rydberg-udg | 135 | 387 | 41 | best-known |  |  |  |  |  |  |  |
-| qredumis-L13-s1569 | rydberg-udg | 135 | 383 | 42 | best-known |  |  |  |  |  |  |  |
-| qredumis-L13-s1751 | rydberg-udg | 135 | 378 | 43 | best-known |  |  |  |  |  |  |  |
-| qredumis-L13-s2894 | rydberg-udg | 135 | 402 | 43 | best-known |  |  |  |  |  |  |  |
-| qredumis-L13-s4503 | rydberg-udg | 135 | 377 | 44 | best-known |  |  |  |  |  |  |  |
-| aquila137-hp1.478 | rydberg-udg | 137 | 328 | 45 | best-known |  |  |  |  |  |  |  |
-| aquila137-hp125 | rydberg-udg | 137 | 342 | 46 | best-known |  |  |  |  |  |  |  |
-| aquila137-hp14.12 | rydberg-udg | 137 | 338 | 47 | best-known |  |  |  |  |  |  |  |
-| aquila137-hp1435 | rydberg-udg | 137 | 349 | 45 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq038 | rydberg-udg | 157 | 460 | 48 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq039 | rydberg-udg | 157 | 449 | 48 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq040 | rydberg-udg | 157 | 442 | 48 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq041 | rydberg-udg | 157 | 460 | 46 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq042 | rydberg-udg | 157 | 448 | 47 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq043 | rydberg-udg | 157 | 442 | 48 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq044 | rydberg-udg | 157 | 446 | 49 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq045 | rydberg-udg | 157 | 452 | 47 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq046 | rydberg-udg | 157 | 447 | 49 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L14-seq047 | rydberg-udg | 157 | 448 | 47 | best-known |  |  |  |  |  |  |  |
-| qredumis-L14-s1590 | rydberg-udg | 157 | 439 | 49 | best-known |  |  |  |  |  |  |  |
-| qredumis-L14-s2012 | rydberg-udg | 157 | 454 | 49 | best-known |  |  |  |  |  |  |  |
-| qredumis-L14-s2358 | rydberg-udg | 157 | 457 | 48 | best-known |  |  |  |  |  |  |  |
-| qredumis-L14-s2480 | rydberg-udg | 157 | 457 | 47 | best-known |  |  |  |  |  |  |  |
-| qredumis-L14-s2867 | rydberg-udg | 157 | 439 | 49 | best-known |  |  |  |  |  |  |  |
-| qredumis-L14-s3728 | rydberg-udg | 157 | 464 | 47 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq001 | rydberg-udg | 180 | 507 | 60 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq002 | rydberg-udg | 180 | 517 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq003 | rydberg-udg | 180 | 499 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq004 | rydberg-udg | 180 | 509 | 54 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq005 | rydberg-udg | 180 | 515 | 54 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq006 | rydberg-udg | 180 | 511 | 54 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq007 | rydberg-udg | 180 | 530 | 59 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq008 | rydberg-udg | 180 | 510 | 54 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq009 | rydberg-udg | 180 | 527 | 53 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq010 | rydberg-udg | 180 | 525 | 53 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq011 | rydberg-udg | 180 | 521 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq014 | rydberg-udg | 180 | 523 | 55 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq015 | rydberg-udg | 180 | 522 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq077 | rydberg-udg | 180 | 527 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq103 | rydberg-udg | 180 | 525 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq104 | rydberg-udg | 180 | 511 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq105 | rydberg-udg | 180 | 519 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq106 | rydberg-udg | 180 | 524 | 54 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq107 | rydberg-udg | 180 | 502 | 59 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq108 | rydberg-udg | 180 | 534 | 54 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq109 | rydberg-udg | 180 | 525 | 55 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq110 | rydberg-udg | 180 | 515 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq111 | rydberg-udg | 180 | 516 | 57 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq112 | rydberg-udg | 180 | 518 | 57 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq113 | rydberg-udg | 180 | 513 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq114 | rydberg-udg | 180 | 530 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq115 | rydberg-udg | 180 | 534 | 55 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq116 | rydberg-udg | 180 | 532 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq117 | rydberg-udg | 180 | 524 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq118 | rydberg-udg | 180 | 513 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq119 | rydberg-udg | 180 | 526 | 55 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq120 | rydberg-udg | 180 | 515 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq121 | rydberg-udg | 180 | 529 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq122 | rydberg-udg | 180 | 522 | 58 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq123 | rydberg-udg | 180 | 515 | 55 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq124 | rydberg-udg | 180 | 526 | 55 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq125 | rydberg-udg | 180 | 510 | 55 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq126 | rydberg-udg | 180 | 503 | 56 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq127 | rydberg-udg | 180 | 512 | 55 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L15-seq128 | rydberg-udg | 180 | 512 | 59 | best-known |  |  |  |  |  |  |  |
-| qredumis-L15-s1098 | rydberg-udg | 180 | 520 | 57 | best-known |  |  |  |  |  |  |  |
-| qredumis-L15-s3591 | rydberg-udg | 180 | 535 | 54 | best-known |  |  |  |  |  |  |  |
-| qredumis-L16-s1334 | rydberg-udg | 205 | 585 | 64 | best-known |  |  |  |  |  |  |  |
-| qredumis-L16-s2635 | rydberg-udg | 205 | 581 | 64 | best-known |  |  |  |  |  |  |  |
-| qredumis-L16-s2871 | rydberg-udg | 205 | 593 | 64 | best-known |  |  |  |  |  |  |  |
-| qredumis-L16-s4392 | rydberg-udg | 205 | 582 | 62 | best-known |  |  |  |  |  |  |  |
-| qredumis-L16-s4816 | rydberg-udg | 205 | 592 | 64 | best-known |  |  |  |  |  |  |  |
-| qredumis-L16-s798 | rydberg-udg | 205 | 604 | 61 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq023 | rydberg-udg | 231 | 672 | 70 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq024 | rydberg-udg | 231 | 669 | 72 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq025 | rydberg-udg | 231 | 670 | 72 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq026 | rydberg-udg | 231 | 684 | 70 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq027 | rydberg-udg | 231 | 663 | 77 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq028 | rydberg-udg | 231 | 674 | 68 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq110 | rydberg-udg | 231 | 666 | 70 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq111 | rydberg-udg | 231 | 669 | 75 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq112 | rydberg-udg | 231 | 678 | 72 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq113 | rydberg-udg | 231 | 662 | 70 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq114 | rydberg-udg | 231 | 662 | 72 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq115 | rydberg-udg | 231 | 689 | 73 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq116 | rydberg-udg | 231 | 673 | 70 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq117 | rydberg-udg | 231 | 662 | 72 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq118 | rydberg-udg | 231 | 671 | 73 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq119 | rydberg-udg | 231 | 687 | 74 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq120 | rydberg-udg | 231 | 673 | 74 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq121 | rydberg-udg | 231 | 663 | 71 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq122 | rydberg-udg | 231 | 668 | 69 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L17-seq123 | rydberg-udg | 231 | 673 | 70 | best-known |  |  |  |  |  |  |  |
-| qredumis-L17-s424 | rydberg-udg | 231 | 676 | 71 | best-known |  |  |  |  |  |  |  |
-| qredumis-L17-s46 | rydberg-udg | 231 | 684 | 71 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq077 | rydberg-udg | 289 | 857 | 88 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq078 | rydberg-udg | 289 | 873 | 88 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq079 | rydberg-udg | 289 | 844 | 90 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq080 | rydberg-udg | 289 | 857 | 87 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq081 | rydberg-udg | 289 | 847 | 93 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq082 | rydberg-udg | 289 | 853 | 90 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq083 | rydberg-udg | 289 | 853 | 90 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq084 | rydberg-udg | 289 | 849 | 86 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq085 | rydberg-udg | 289 | 859 | 94 | best-known |  |  |  |  |  |  |  |
-| ebadi22-L19-seq086 | rydberg-udg | 289 | 861 | 87 | best-known |  |  |  |  |  |  |  |
+| qredumis-L3-s3849 | rydberg-udg | 7 | 12 | 3 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **3** | **3** | **3** | **3** | **3** | **3** |
+| juelich25-dugg-11 | rydberg-udg | 11 | 17 | 4 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **4** | **4** | **4** | **4** | **4** | **4** |
+| juelich25-dugg-13 | rydberg-udg | 13 | 27 | 4 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **4** | **4** | **4** | **4** | **4** | **4** |
+| juelich25-dugg-17 | rydberg-udg | 17 | 31 | 6 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **6** | **6** | **6** | **6** | **6** | **6** |
+| ebadi22-L5-g396 | rydberg-udg | 20 | 41 | 8 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **8** | **8** | **8** | **8** | **8** | **8** |
+| ebadi22-L5-g407 | rydberg-udg | 20 | 48 | 7 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **7** | **7** | **7** | **7** | **7** | **7** |
+| ebadi22-L5-g410 | rydberg-udg | 20 | 46 | 7 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **7** | **7** | **7** | **7** | **7** | **7** |
+| qredumis-L5-s2142 | rydberg-udg | 20 | 41 | 7 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **7** | **7** | **7** | **7** | **7** | **7** |
+| qredumis-L5-s4703 | rydberg-udg | 20 | 46 | 8 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **8** | **8** | **8** | **8** | **8** | **8** |
+| juelich25-dugg-21 | rydberg-udg | 21 | 50 | 7 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **7** | **7** | **7** | **7** | **7** | **7** |
+| juelich25-dugg-25 | rydberg-udg | 25 | 47 | 9 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **9** | **9** | **9** | **9** | **9** | **9** |
+| ebadi22-L6-g557 | rydberg-udg | 29 | 84 | 9 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **9** | **9** | **9** | **9** | **9** | **9** |
+| ebadi22-L6-g667 | rydberg-udg | 29 | 80 | 9 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **9** | **9** | **9** | **9** | **9** | **9** |
+| ebadi22-L6-g78 | rydberg-udg | 29 | 80 | 9 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **9** | **9** | 8 | **9** | **9** | **9** |
+| juelich25-dugg-30 | rydberg-udg | 30 | 69 | 9 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **9** | **9** | **9** | **9** | **9** | **9** |
+| juelich25-dugg-34 | rydberg-udg | 34 | 74 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| ebadi22-L7-g1 | rydberg-udg | 39 | 93 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| ebadi22-L7-g156 | rydberg-udg | 39 | 106 | 13 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **13** | **13** | **13** | **13** | **13** | **13** |
+| ebadi22-L7-g162 | rydberg-udg | 39 | 99 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| ebadi22-L7-g173 | rydberg-udg | 39 | 104 | 13 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **13** | **13** | 12 | **13** | **13** | **13** |
+| ebadi22-L7-g189 | rydberg-udg | 39 | 105 | 13 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **13** | **13** | 12 | **13** | 12 | **13** |
+| ebadi22-L7-g323 | rydberg-udg | 39 | 104 | 13 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **13** | **13** | **13** | **13** | **13** | **13** |
+| ebadi22-L7-g336 | rydberg-udg | 39 | 94 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| ebadi22-L7-g345 | rydberg-udg | 39 | 93 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| ebadi22-L7-g346 | rydberg-udg | 39 | 97 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | 13 | **14** | **14** | **14** |
+| ebadi22-L7-g35 | rydberg-udg | 39 | 97 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | 13 | **14** | **14** | **14** |
+| ebadi22-L7-g354 | rydberg-udg | 39 | 94 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| ebadi22-L7-g40 | rydberg-udg | 39 | 97 | 13 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **13** | **13** | **13** | **13** | **13** | **13** |
+| ebadi22-L7-g576 | rydberg-udg | 39 | 101 | 13 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **13** | **13** | 12 | **13** | **13** | **13** |
+| ebadi22-L7-g623 | rydberg-udg | 39 | 94 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | 13 | **14** | **14** | **14** |
+| ebadi22-L7-g661 | rydberg-udg | 39 | 97 | 13 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **13** | **13** | **13** | **13** | **13** | **13** |
+| ebadi22-L7-g667 | rydberg-udg | 39 | 96 | 15 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **15** | **15** | **15** | **15** | **15** | **15** |
+| ebadi22-L7-g813 | rydberg-udg | 39 | 98 | 13 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **13** | **13** | **13** | **13** | **13** | **13** |
+| ebadi22-L7-g870 | rydberg-udg | 39 | 101 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | 13 | **14** | **14** | **14** |
+| ebadi22-L7-g901 | rydberg-udg | 39 | 99 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| ebadi22-L7-g965 | rydberg-udg | 39 | 99 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| qredumis-L7-s3799 | rydberg-udg | 39 | 95 | 14 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **14** | **14** | **14** | **14** | **14** | **14** |
+| juelich25-dugg-41 | rydberg-udg | 41 | 110 | 15 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **15** | **15** | **15** | **15** | **15** | **15** |
+| juelich25-dugg-44 | rydberg-udg | 44 | 86 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| ebadi22-L8-g100 | rydberg-udg | 51 | 133 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g168 | rydberg-udg | 51 | 136 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g188 | rydberg-udg | 51 | 141 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g216 | rydberg-udg | 51 | 137 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g316 | rydberg-udg | 51 | 132 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| ebadi22-L8-g32 | rydberg-udg | 51 | 140 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| ebadi22-L8-g342 | rydberg-udg | 51 | 137 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g555 | rydberg-udg | 51 | 143 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g573 | rydberg-udg | 51 | 131 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g7 | rydberg-udg | 51 | 140 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g72 | rydberg-udg | 51 | 141 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g743 | rydberg-udg | 51 | 142 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g747 | rydberg-udg | 51 | 137 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| ebadi22-L8-g852 | rydberg-udg | 51 | 136 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| ebadi22-L8-g91 | rydberg-udg | 51 | 145 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| ebadi22-L8-g936 | rydberg-udg | 51 | 137 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g950 | rydberg-udg | 51 | 135 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g957 | rydberg-udg | 51 | 146 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| ebadi22-L8-g970 | rydberg-udg | 51 | 144 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | 15 | **16** | **16** | **16** |
+| ebadi22-L8-g991 | rydberg-udg | 51 | 139 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| qredumis-L8-s3066 | rydberg-udg | 51 | 135 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| qredumis-L8-s4578 | rydberg-udg | 51 | 138 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| qredumis-L8-s4996 | rydberg-udg | 51 | 137 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| juelich25-dugg-54 | rydberg-udg | 54 | 141 | 16 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **16** | **16** | **16** | **16** | **16** | **16** |
+| juelich25-dugg-56 | rydberg-udg | 56 | 135 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | 20 | **21** | **21** | **21** |
+| ebadi22-L9-g144 | rydberg-udg | 65 | 180 | 20 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **20** | **20** | **20** | **20** | **20** | **20** |
+| ebadi22-L9-g210 | rydberg-udg | 65 | 168 | 22 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **22** | **22** | 21 | **22** | 21 | **22** |
+| ebadi22-L9-g234 | rydberg-udg | 65 | 175 | 22 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **22** | **22** | **22** | **22** | **22** | **22** |
+| ebadi22-L9-g263 | rydberg-udg | 65 | 169 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | 20 | **21** | **21** | **21** |
+| ebadi22-L9-g408 | rydberg-udg | 65 | 179 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | 20 | **21** | **21** | **21** |
+| ebadi22-L9-g43 | rydberg-udg | 65 | 166 | 22 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **22** | **22** | 21 | **22** | **22** | **22** |
+| ebadi22-L9-g442 | rydberg-udg | 65 | 174 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | **21** | **21** | **21** | **21** |
+| ebadi22-L9-g560 | rydberg-udg | 65 | 177 | 22 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **22** | **22** | **22** | **22** | **22** | **22** |
+| ebadi22-L9-g566 | rydberg-udg | 65 | 180 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | 20 | **21** | **21** | **21** |
+| ebadi22-L9-g57 | rydberg-udg | 65 | 175 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | **21** | **21** | **21** | **21** |
+| ebadi22-L9-g64 | rydberg-udg | 65 | 180 | 20 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **20** | **20** | 19 | **20** | **20** | **20** |
+| ebadi22-L9-g651 | rydberg-udg | 65 | 181 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | 20 | **21** | **21** | **21** |
+| ebadi22-L9-g805 | rydberg-udg | 65 | 176 | 20 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **20** | **20** | 19 | **20** | **20** | **20** |
+| ebadi22-L9-g849 | rydberg-udg | 65 | 166 | 22 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **22** | **22** | **22** | **22** | **22** | **22** |
+| ebadi22-L9-g854 | rydberg-udg | 65 | 175 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | 20 | **21** | **21** | **21** |
+| ebadi22-L9-g866 | rydberg-udg | 65 | 176 | 20 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **20** | **20** | 19 | **20** | **20** | **20** |
+| ebadi22-L9-g873 | rydberg-udg | 65 | 168 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | 19 | **21** | **21** | **21** |
+| ebadi22-L9-g91 | rydberg-udg | 65 | 173 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | **21** | **21** | **21** | **21** |
+| ebadi22-L9-g953 | rydberg-udg | 65 | 175 | 21 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **21** | **21** | **21** | **21** | **21** | **21** |
+| ebadi22-L9-g99 | rydberg-udg | 65 | 186 | 20 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **20** | **20** | **20** | **20** | **20** | **20** |
+| qredumis-L9-s205 | rydberg-udg | 65 | 169 | 22 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **22** | **22** | **22** | **22** | **22** | **22** |
+| qredumis-L9-s4365 | rydberg-udg | 65 | 183 | 20 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **20** | **20** | **20** | **20** | **20** | **20** |
+| juelich25-dugg-68 | rydberg-udg | 68 | 194 | 22 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **22** | **22** | **22** | **22** | **22** | **22** |
+| juelich25-dugg-70 | rydberg-udg | 70 | 163 | 24 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **24** | **24** | **24** | **24** | **24** | **24** |
+| ebadi22-L10-g61 | rydberg-udg | 80 | 215 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | **25** | **25** | **25** | **25** |
+| ebadi22-L10-g828 | rydberg-udg | 80 | 215 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | 24 | **25** | **25** | **25** |
+| ebadi22-L10-g983 | rydberg-udg | 80 | 225 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | **25** | **25** | **25** | **25** |
+| ebadi22-L10-seq083 | rydberg-udg | 80 | 218 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | **25** | **25** | **25** | **25** |
+| ebadi22-L10-seq084 | rydberg-udg | 80 | 222 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | 24 | **25** | **25** | **25** |
+| ebadi22-L10-seq085 | rydberg-udg | 80 | 225 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | **25** | **25** | **25** | **25** |
+| ebadi22-L10-seq086 | rydberg-udg | 80 | 227 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | 24 | **25** | **25** | **25** |
+| ebadi22-L10-seq087 | rydberg-udg | 80 | 207 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | **25** | **25** | **25** | **25** |
+| ebadi22-L10-seq088 | rydberg-udg | 80 | 221 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | **25** | **25** | **25** | **25** |
+| ebadi22-L10-seq089 | rydberg-udg | 80 | 219 | 23 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **23** | **23** | **23** | **23** | **23** | **23** |
+| ebadi22-L10-seq090 | rydberg-udg | 80 | 219 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | **25** | **25** | **25** | **25** |
+| ebadi22-L10-seq091 | rydberg-udg | 80 | 226 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | 24 | **25** | **25** | **25** |
+| ebadi22-L10-seq092 | rydberg-udg | 80 | 223 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | 24 | **25** | **25** | **25** |
+| qredumis-L10-s1518 | rydberg-udg | 80 | 219 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | 24 | **25** | **25** | **25** |
+| qredumis-L10-s1961 | rydberg-udg | 80 | 229 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | **25** | **25** | **25** | **25** |
+| juelich25-dugg-84 | rydberg-udg | 84 | 196 | 29 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **29** | **29** | 28 | **29** | **29** | **29** |
+| juelich25-dugg-85 | rydberg-udg | 85 | 242 | 25 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **25** | **25** | 24 | **25** | **25** | **25** |
+| ebadi22-L11-g438 | rydberg-udg | 97 | 266 | 31 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **31** | **31** | 29 | **31** | **31** | **31** |
+| ebadi22-L11-g571 | rydberg-udg | 97 | 277 | 32 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **32** | **32** | 31 | **32** | **32** | **32** |
+| ebadi22-L11-g808 | rydberg-udg | 97 | 261 | 31 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **31** | **31** | 30 | **31** | **31** | **31** |
+| qredumis-L11-s4915 | rydberg-udg | 97 | 278 | 32 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **32** | **32** | 30 | **32** | **32** | **32** |
+| juelich25-dugg-100 | rydberg-udg | 100 | 235 | 34 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **34** | **34** | **34** | **34** | **34** | **34** |
+| juelich25-dugg-102 | rydberg-udg | 102 | 300 | 31 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **31** | **31** | **31** | **31** | **31** | **31** |
+| ebadi22-L12-seq093 | rydberg-udg | 115 | 321 | 36 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **36** | **36** | 35 | **36** | **36** | **36** |
+| ebadi22-L12-seq094 | rydberg-udg | 115 | 328 | 35 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **35** | **35** | **35** | **35** | **35** | **35** |
+| ebadi22-L12-seq095 | rydberg-udg | 115 | 315 | 36 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **36** | **36** | **36** | **36** | **36** | **36** |
+| ebadi22-L12-seq096 | rydberg-udg | 115 | 320 | 34 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **34** | **34** | **34** | **34** | **34** | **34** |
+| ebadi22-L12-seq097 | rydberg-udg | 115 | 323 | 35 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **35** | **35** | **35** | **35** | **35** | **35** |
+| ebadi22-L12-seq098 | rydberg-udg | 115 | 314 | 35 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **35** | **35** | 34 | **35** | **35** | **35** |
+| ebadi22-L12-seq099 | rydberg-udg | 115 | 336 | 35 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **35** | **35** | 33 | **35** | **35** | **35** |
+| ebadi22-L12-seq100 | rydberg-udg | 115 | 325 | 36 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **36** | **36** | 35 | **36** | **36** | **36** |
+| ebadi22-L12-seq101 | rydberg-udg | 115 | 324 | 36 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **36** | **36** | 35 | **36** | **36** | **36** |
+| ebadi22-L12-seq102 | rydberg-udg | 115 | 332 | 36 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **36** | **36** | **36** | **36** | **36** | **36** |
+| qredumis-L12-s1370 | rydberg-udg | 115 | 326 | 35 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **35** | **35** | 34 | **35** | **35** | **35** |
+| qredumis-L12-s2763 | rydberg-udg | 115 | 325 | 35 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **35** | **35** | **35** | **35** | **35** | **35** |
+| qredumis-L12-s2922 | rydberg-udg | 115 | 331 | 35 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **35** | **35** | **35** | **35** | **35** | **35** |
+| qredumis-L12-s4838 | rydberg-udg | 115 | 318 | 35 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **35** | **35** | **35** | **35** | **35** | **35** |
+| qredumis-L12-s829 | rydberg-udg | 115 | 329 | 36 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **36** | **36** | **36** | **36** | **36** | **36** |
+| qredumis-L12-s928 | rydberg-udg | 115 | 327 | 36 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **36** | **36** | **36** | **36** | **36** | **36** |
+| ebadi22-L13-seq020 | rydberg-udg | 135 | 383 | 44 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **44** | **44** | **44** | **44** | **44** | **44** |
+| ebadi22-L13-seq021 | rydberg-udg | 135 | 372 | 41 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **41** | **41** | 39 | **41** | **41** | **41** |
+| ebadi22-L13-seq022 | rydberg-udg | 135 | 382 | 43 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **43** | **43** | **43** | **43** | **43** | **43** |
+| ebadi22-L13-seq023 | rydberg-udg | 135 | 381 | 42 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **42** | **42** | **42** | **42** | **42** | **42** |
+| ebadi22-L13-seq024 | rydberg-udg | 135 | 384 | 44 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **44** | **44** | **44** | **44** | **44** | **44** |
+| ebadi22-L13-seq025 | rydberg-udg | 135 | 384 | 42 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **42** | **42** | **42** | **42** | **42** | **42** |
+| ebadi22-L13-seq026 | rydberg-udg | 135 | 371 | 43 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **43** | **43** | **43** | **43** | **43** | **43** |
+| ebadi22-L13-seq027 | rydberg-udg | 135 | 371 | 44 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **44** | **44** | 42 | **44** | **44** | **44** |
+| ebadi22-L13-seq028 | rydberg-udg | 135 | 379 | 44 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **44** | **44** | 43 | **44** | **44** | **44** |
+| ebadi22-L13-seq029 | rydberg-udg | 135 | 390 | 44 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **44** | **44** | 43 | **44** | **44** | **44** |
+| ebadi22-L13-seq030 | rydberg-udg | 135 | 379 | 46 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **46** | **46** | **46** | **46** | **46** | **46** |
+| ebadi22-L13-seq031 | rydberg-udg | 135 | 367 | 46 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **46** | **46** | 45 | **46** | **46** | **46** |
+| ebadi22-L13-seq032 | rydberg-udg | 135 | 392 | 45 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **45** | **45** | **45** | **45** | **45** | **45** |
+| ebadi22-L13-seq035 | rydberg-udg | 135 | 397 | 39 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **39** | **39** | **39** | **39** | **39** | **39** |
+| ebadi22-L13-seq036 | rydberg-udg | 135 | 375 | 41 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **41** | **41** | 40 | **41** | **41** | **41** |
+| qredumis-L13-s1374 | rydberg-udg | 135 | 387 | 41 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **41** | **41** | **41** | **41** | **41** | **41** |
+| qredumis-L13-s1569 | rydberg-udg | 135 | 383 | 42 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **42** | **42** | **42** | **42** | **42** | **42** |
+| qredumis-L13-s1751 | rydberg-udg | 135 | 378 | 43 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **43** | **43** | 42 | **43** | **43** | **43** |
+| qredumis-L13-s2894 | rydberg-udg | 135 | 402 | 43 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **43** | **43** | 39 | **43** | **43** | **43** |
+| qredumis-L13-s4503 | rydberg-udg | 135 | 377 | 44 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **44** | **44** | **44** | **44** | **44** | **44** |
+| aquila137-hp1.478 | rydberg-udg | 137 | 328 | 45 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **45** | **45** | **45** | **45** | **45** | **45** |
+| aquila137-hp125 | rydberg-udg | 137 | 342 | 46 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **46** | **46** | 45 | **46** | **46** | **46** |
+| aquila137-hp14.12 | rydberg-udg | 137 | 338 | 47 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **47** | **47** | 45 | **47** | **47** | **47** |
+| aquila137-hp1435 | rydberg-udg | 137 | 349 | 45 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **45** | **45** | 44 | **45** | **45** | **45** |
+| ebadi22-L14-seq038 | rydberg-udg | 157 | 460 | 48 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **48** | **48** | 47 | **48** | **48** | **48** |
+| ebadi22-L14-seq039 | rydberg-udg | 157 | 449 | 48 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **48** | **48** | 47 | **48** | **48** | **48** |
+| ebadi22-L14-seq040 | rydberg-udg | 157 | 442 | 48 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **48** | **48** | **48** | **48** | **48** | **48** |
+| ebadi22-L14-seq041 | rydberg-udg | 157 | 460 | 46 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **46** | **46** | 45 | **46** | **46** | **46** |
+| ebadi22-L14-seq042 | rydberg-udg | 157 | 448 | 47 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **47** | **47** | 46 | **47** | **47** | **47** |
+| ebadi22-L14-seq043 | rydberg-udg | 157 | 442 | 48 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **48** | **48** | 47 | **48** | **48** | **48** |
+| ebadi22-L14-seq044 | rydberg-udg | 157 | 446 | 49 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **49** | **49** | **49** | **49** | **49** | **49** |
+| ebadi22-L14-seq045 | rydberg-udg | 157 | 452 | 47 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **47** | **47** | **47** | **47** | **47** | **47** |
+| ebadi22-L14-seq046 | rydberg-udg | 157 | 447 | 49 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **49** | **49** | 48 | **49** | **49** | **49** |
+| ebadi22-L14-seq047 | rydberg-udg | 157 | 448 | 47 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **47** | **47** | 46 | **47** | **47** | **47** |
+| qredumis-L14-s1590 | rydberg-udg | 157 | 439 | 49 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **49** | **49** | **49** | **49** | **49** | **49** |
+| qredumis-L14-s2012 | rydberg-udg | 157 | 454 | 49 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **49** | **49** | 48 | **49** | **49** | **49** |
+| qredumis-L14-s2358 | rydberg-udg | 157 | 457 | 48 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **48** | **48** | 47 | **48** | **48** | **48** |
+| qredumis-L14-s2480 | rydberg-udg | 157 | 457 | 47 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **47** | **47** | 46 | **47** | **47** | **47** |
+| qredumis-L14-s2867 | rydberg-udg | 157 | 439 | 49 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **49** | **49** | **49** | **49** | **49** | **49** |
+| qredumis-L14-s3728 | rydberg-udg | 157 | 464 | 47 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **47** | **47** | **47** | **47** | **47** | **47** |
+| ebadi22-L15-seq001 | rydberg-udg | 180 | 507 | 60 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **60** | **60** | **60** | **60** | **60** | **60** |
+| ebadi22-L15-seq002 | rydberg-udg | 180 | 517 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | 57 | **58** | **58** | **58** |
+| ebadi22-L15-seq003 | rydberg-udg | 180 | 499 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | 56 | **58** | **58** | **58** |
+| ebadi22-L15-seq004 | rydberg-udg | 180 | 509 | 54 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **54** | **54** | **54** | **54** | **54** | **54** |
+| ebadi22-L15-seq005 | rydberg-udg | 180 | 515 | 54 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **54** | **54** | **54** | **54** | **54** | **54** |
+| ebadi22-L15-seq006 | rydberg-udg | 180 | 511 | 54 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **54** | **54** | **54** | **54** | **54** | **54** |
+| ebadi22-L15-seq007 | rydberg-udg | 180 | 530 | 59 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **59** | **59** | **59** | **59** | **59** | **59** |
+| ebadi22-L15-seq008 | rydberg-udg | 180 | 510 | 54 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **54** | **54** | **54** | **54** | **54** | **54** |
+| ebadi22-L15-seq009 | rydberg-udg | 180 | 527 | 53 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **53** | **53** | 52 | **53** | **53** | **53** |
+| ebadi22-L15-seq010 | rydberg-udg | 180 | 525 | 53 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **53** | **53** | **53** | **53** | **53** | **53** |
+| ebadi22-L15-seq011 | rydberg-udg | 180 | 521 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | 57 | **58** | **58** | **58** |
+| ebadi22-L15-seq014 | rydberg-udg | 180 | 523 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | 53 | **55** | **55** | **55** |
+| ebadi22-L15-seq015 | rydberg-udg | 180 | 522 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | **56** | **56** | **56** | **56** |
+| ebadi22-L15-seq077 | rydberg-udg | 180 | 527 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | **56** | **56** | **56** | **56** |
+| ebadi22-L15-seq103 | rydberg-udg | 180 | 525 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | 55 | **56** | **56** | **56** |
+| ebadi22-L15-seq104 | rydberg-udg | 180 | 511 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | **58** | **58** | **58** | **58** |
+| ebadi22-L15-seq105 | rydberg-udg | 180 | 519 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | **56** | **56** | **56** | **56** |
+| ebadi22-L15-seq106 | rydberg-udg | 180 | 524 | 54 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **54** | **54** | **54** | **54** | **54** | **54** |
+| ebadi22-L15-seq107 | rydberg-udg | 180 | 502 | 59 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **59** | **59** | 58 | **59** | **59** | **59** |
+| ebadi22-L15-seq108 | rydberg-udg | 180 | 534 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | 54 | **55** | **55** | **55** |
+| ebadi22-L15-seq109 | rydberg-udg | 180 | 525 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | **55** | **55** | **55** | **55** |
+| ebadi22-L15-seq110 | rydberg-udg | 180 | 515 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | 56 | **58** | **58** | **58** |
+| ebadi22-L15-seq111 | rydberg-udg | 180 | 516 | 57 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **57** | **57** | 56 | **57** | **57** | **57** |
+| ebadi22-L15-seq112 | rydberg-udg | 180 | 518 | 57 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **57** | **57** | 55 | **57** | **57** | **57** |
+| ebadi22-L15-seq113 | rydberg-udg | 180 | 513 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | **56** | **56** | **56** | **56** |
+| ebadi22-L15-seq114 | rydberg-udg | 180 | 530 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | **58** | **58** | **58** | **58** |
+| ebadi22-L15-seq115 | rydberg-udg | 180 | 534 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | **55** | **55** | **55** | **55** |
+| ebadi22-L15-seq116 | rydberg-udg | 180 | 532 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | **56** | **56** | **56** | **56** |
+| ebadi22-L15-seq117 | rydberg-udg | 180 | 524 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | 56 | **58** | **58** | **58** |
+| ebadi22-L15-seq118 | rydberg-udg | 180 | 513 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | **56** | **56** | **56** | **56** |
+| ebadi22-L15-seq119 | rydberg-udg | 180 | 526 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | **55** | **55** | **55** | **55** |
+| ebadi22-L15-seq120 | rydberg-udg | 180 | 515 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | 56 | **58** | **58** | **58** |
+| ebadi22-L15-seq121 | rydberg-udg | 180 | 529 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | 55 | **56** | **56** | **56** |
+| ebadi22-L15-seq122 | rydberg-udg | 180 | 522 | 58 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **58** | **58** | 56 | **58** | **58** | **58** |
+| ebadi22-L15-seq123 | rydberg-udg | 180 | 515 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | **55** | **55** | **55** | **55** |
+| ebadi22-L15-seq124 | rydberg-udg | 180 | 526 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | 54 | **55** | **55** | **55** |
+| ebadi22-L15-seq125 | rydberg-udg | 180 | 510 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | 54 | **55** | **55** | **55** |
+| ebadi22-L15-seq126 | rydberg-udg | 180 | 503 | 56 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **56** | **56** | **56** | **56** | **56** | **56** |
+| ebadi22-L15-seq127 | rydberg-udg | 180 | 512 | 55 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **55** | **55** | 54 | **55** | **55** | **55** |
+| ebadi22-L15-seq128 | rydberg-udg | 180 | 512 | 59 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **59** | **59** | 55 | **59** | **59** | **59** |
+| qredumis-L15-s1098 | rydberg-udg | 180 | 520 | 57 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **57** | **57** | **57** | **57** | **57** | **57** |
+| qredumis-L15-s3591 | rydberg-udg | 180 | 535 | 54 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **54** | **54** | 53 | **54** | **54** | **54** |
+| qredumis-L16-s1334 | rydberg-udg | 205 | 585 | 64 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **64** | **64** | **64** | **64** | **64** | **64** |
+| qredumis-L16-s2635 | rydberg-udg | 205 | 581 | 64 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **64** | **64** | 62 | **64** | **64** | **64** |
+| qredumis-L16-s2871 | rydberg-udg | 205 | 593 | 64 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **64** | **64** | 61 | **64** | **64** | **64** |
+| qredumis-L16-s4392 | rydberg-udg | 205 | 582 | 62 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **62** | **62** | 61 | **62** | **62** | **62** |
+| qredumis-L16-s4816 | rydberg-udg | 205 | 592 | 64 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **64** | **64** | 61 | **64** | **64** | **64** |
+| qredumis-L16-s798 | rydberg-udg | 205 | 604 | 61 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **61** | **61** | 59 | **61** | **61** | **61** |
+| ebadi22-L17-seq023 | rydberg-udg | 231 | 672 | 70 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **70** | **70** | **70** | **70** | **70** | **70** |
+| ebadi22-L17-seq024 | rydberg-udg | 231 | 669 | 72 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **72** | **72** | 71 | **72** | **72** | **72** |
+| ebadi22-L17-seq025 | rydberg-udg | 231 | 670 | 72 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **72** | **72** | **72** | **72** | **72** | **72** |
+| ebadi22-L17-seq026 | rydberg-udg | 231 | 684 | 70 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **70** | **70** | **70** | **70** | **70** | **70** |
+| ebadi22-L17-seq027 | rydberg-udg | 231 | 663 | 77 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **77** | **77** | 75 | **77** | **77** | **77** |
+| ebadi22-L17-seq028 | rydberg-udg | 231 | 674 | 68 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **68** | **68** | **68** | **68** | **68** | **68** |
+| ebadi22-L17-seq110 | rydberg-udg | 231 | 666 | 70 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **70** | **70** | 69 | **70** | **70** | **70** |
+| ebadi22-L17-seq111 | rydberg-udg | 231 | 669 | 75 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **75** | **75** | **75** | **75** | **75** | **75** |
+| ebadi22-L17-seq112 | rydberg-udg | 231 | 678 | 72 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **72** | **72** | **72** | **72** | **72** | **72** |
+| ebadi22-L17-seq113 | rydberg-udg | 231 | 662 | 70 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **70** | **70** | **70** | **70** | **70** | **70** |
+| ebadi22-L17-seq114 | rydberg-udg | 231 | 662 | 72 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **72** | **72** | 70 | **72** | **72** | **72** |
+| ebadi22-L17-seq115 | rydberg-udg | 231 | 689 | 73 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **73** | **73** | **73** | **73** | **73** | **73** |
+| ebadi22-L17-seq116 | rydberg-udg | 231 | 673 | 70 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **70** | **70** | 68 | **70** | **70** | **70** |
+| ebadi22-L17-seq117 | rydberg-udg | 231 | 662 | 72 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **72** | **72** | 68 | **72** | **72** | **72** |
+| ebadi22-L17-seq118 | rydberg-udg | 231 | 671 | 73 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **73** | **73** | 71 | **73** | **73** | **73** |
+| ebadi22-L17-seq119 | rydberg-udg | 231 | 687 | 74 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **74** | **74** | 73 | **74** | **74** | **74** |
+| ebadi22-L17-seq120 | rydberg-udg | 231 | 673 | 74 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **74** | **74** | **74** | **74** | **74** | **74** |
+| ebadi22-L17-seq121 | rydberg-udg | 231 | 663 | 72 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **72** | **72** | 70 | **72** | **72** | **72** |
+| ebadi22-L17-seq122 | rydberg-udg | 231 | 668 | 69 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **69** | **69** | **69** | **69** | **69** | **69** |
+| ebadi22-L17-seq123 | rydberg-udg | 231 | 673 | 70 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **70** | **70** | 68 | **70** | **70** | **70** |
+| qredumis-L17-s424 | rydberg-udg | 231 | 676 | 71 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **71** | **71** | 70 | **71** | **71** | **71** |
+| qredumis-L17-s46 | rydberg-udg | 231 | 684 | 71 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **71** | **71** | 70 | **71** | **71** | **71** |
+| ebadi22-L19-seq077 | rydberg-udg | 289 | 857 | 88 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **88** | **88** | 86 | **88** | **88** | **88** |
+| ebadi22-L19-seq078 | rydberg-udg | 289 | 873 | 88 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **88** | **88** | 86 | **88** | **88** | **88** |
+| ebadi22-L19-seq079 | rydberg-udg | 289 | 844 | 90 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **90** | **90** | 88 | **90** | **90** | **90** |
+| ebadi22-L19-seq080 | rydberg-udg | 289 | 857 | 87 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **87** | **87** | 86 | **87** | **87** | **87** |
+| ebadi22-L19-seq081 | rydberg-udg | 289 | 847 | 93 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **93** | **93** | 91 | **93** | **93** | **93** |
+| ebadi22-L19-seq082 | rydberg-udg | 289 | 853 | 90 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **90** | **90** | 89 | **90** | **90** | **90** |
+| ebadi22-L19-seq083 | rydberg-udg | 289 | 853 | 91 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **91** | **91** | 89 | **91** | **91** | **91** |
+| ebadi22-L19-seq084 | rydberg-udg | 289 | 849 | 86 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **86** | **86** | 84 | **86** | **86** | **86** |
+| ebadi22-L19-seq085 | rydberg-udg | 289 | 859 | 94 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **94** | **94** | 90 | **94** | **94** | **94** |
+| ebadi22-L19-seq086 | rydberg-udg | 289 | 861 | 87 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **87** | **87** | 86 | **87** | **87** | **87** |
 
 ## Per-instance results of published methods
 
@@ -1224,8 +1230,8 @@ Size of the set found; **bold** = at target; R = reported in the publication, no
 | qredumis-L9-s4365 | 65 | 20 | QAA on QuEra Aquila + greedy fixup | hybrid | **20** | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) |
 | qredumis-L9-s4365 | 65 | 20 | QAA on QuEra Aquila, raw shots | quantum | **20** | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
 | qredumis-L9-s4365 | 65 | 20 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | **20** R | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) |
-| juelich25-dugg-68 | 68 | 21 | QAA on Pasqal Fresnel, raw samples | quantum | **21** | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
-| juelich25-dugg-68 | 68 | 21 | QAOA on Pasqal Fresnel, raw samples | quantum | 20 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
+| juelich25-dugg-68 | 68 | 22 | QAA on Pasqal Fresnel, raw samples | quantum | 21 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
+| juelich25-dugg-68 | 68 | 22 | QAOA on Pasqal Fresnel, raw samples | quantum | 20 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
 | juelich25-dugg-70 | 70 | 24 | QAA on Pasqal Fresnel, raw samples | quantum | 23 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
 | juelich25-dugg-70 | 70 | 24 | QAA on QuEra Aquila, raw samples | quantum | **24** | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
 | juelich25-dugg-70 | 70 | 24 | QAOA on Pasqal Fresnel, raw samples | quantum | 22 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
@@ -1273,10 +1279,10 @@ Size of the set found; **bold** = at target; R = reported in the publication, no
 | qredumis-L11-s4915 | 97 | 32 | QAA on QuEra Aquila + greedy fixup | hybrid | **32** | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) |
 | qredumis-L11-s4915 | 97 | 32 | QAA on QuEra Aquila, raw shots | quantum | **32** | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
 | qredumis-L11-s4915 | 97 | 32 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | **32** R | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) |
-| juelich25-dugg-100 | 100 | 32 | QAA on QuEra Aquila, raw samples | quantum | **32** | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
-| juelich25-dugg-100 | 100 | 32 | QAOA on QuEra Aquila, raw samples | quantum | 28 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
-| juelich25-dugg-102 | 102 | 29 | QAA on QuEra Aquila, raw samples | quantum | **29** | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
-| juelich25-dugg-102 | 102 | 29 | QAOA on QuEra Aquila, raw samples | quantum | 26 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
+| juelich25-dugg-100 | 100 | 34 | QAA on QuEra Aquila, raw samples | quantum | 32 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
+| juelich25-dugg-100 | 100 | 34 | QAOA on QuEra Aquila, raw samples | quantum | 28 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
+| juelich25-dugg-102 | 102 | 31 | QAA on QuEra Aquila, raw samples | quantum | 29 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
+| juelich25-dugg-102 | 102 | 31 | QAOA on QuEra Aquila, raw samples | quantum | 26 | [published samples, rechecked, Table II and Figs. 4–6; samples from github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/abs/2511.22967) |
 | ebadi22-L12-seq093 | 115 | 36 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **36** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L12-seq093 | 115 | 36 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **36** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L12-seq094 | 115 | 35 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **35** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
@@ -1361,16 +1367,16 @@ Size of the set found; **bold** = at target; R = reported in the publication, no
 | qredumis-L13-s4503 | 135 | 44 | QAA on QuEra Aquila, raw shots | quantum | **44** | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
 | qredumis-L13-s4503 | 135 | 44 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | **44** R | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp1.478 | 137 | 45 | QAA on QuEra Aquila + greedy fixup | hybrid | **45** | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) |
-| aquila137-hp1.478 | 137 | 45 | QAA on QuEra Aquila, raw shots | quantum | ? R | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
+| aquila137-hp1.478 | 137 | 45 | QAA on QuEra Aquila, raw shots | quantum | 0 R | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp1.478 | 137 | 45 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | **45** R | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp125 | 137 | 46 | QAA on QuEra Aquila + greedy fixup | hybrid | **46** | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp125 | 137 | 46 | QAA on QuEra Aquila, raw shots | quantum | 42 | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp125 | 137 | 46 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | **46** R | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp14.12 | 137 | 47 | QAA on QuEra Aquila + greedy fixup | hybrid | **47** | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) |
-| aquila137-hp14.12 | 137 | 47 | QAA on QuEra Aquila, raw shots | quantum | ? R | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
+| aquila137-hp14.12 | 137 | 47 | QAA on QuEra Aquila, raw shots | quantum | 0 R | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp14.12 | 137 | 47 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | **47** R | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp1435 | 137 | 45 | QAA on QuEra Aquila + greedy fixup | hybrid | 44 | [published samples, rechecked, Table I (QAA column); fixup rule remove_with_check_and_add of the authors' code](https://doi.org/10.1103/nh3b-1wv5) |
-| aquila137-hp1435 | 137 | 45 | QAA on QuEra Aquila, raw shots | quantum | ? R | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
+| aquila137-hp1435 | 137 | 45 | QAA on QuEra Aquila, raw shots | quantum | 0 R | [published samples, rechecked, Table I and Fig. 3; shots from github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://doi.org/10.1103/nh3b-1wv5) |
 | aquila137-hp1435 | 137 | 45 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | **45** R | [reported (paper), Table I and Fig. 3; values from main_results_extensive/extensive_benchmark_hardware.json](https://doi.org/10.1103/nh3b-1wv5) |
 | ebadi22-L14-seq038 | 157 | 48 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **48** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L14-seq038 | 157 | 48 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **48** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
@@ -1448,8 +1454,8 @@ Size of the set found; **bold** = at target; R = reported in the publication, no
 | ebadi22-L15-seq106 | 180 | 54 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **54** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L15-seq107 | 180 | 59 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **59** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L15-seq107 | 180 | 59 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **59** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
-| ebadi22-L15-seq108 | 180 | 54 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **54** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
-| ebadi22-L15-seq108 | 180 | 54 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **54** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
+| ebadi22-L15-seq108 | 180 | 55 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | 54 | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
+| ebadi22-L15-seq108 | 180 | 55 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | 54 | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L15-seq109 | 180 | 55 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **55** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L15-seq109 | 180 | 55 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **55** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L15-seq110 | 180 | 58 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **58** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
@@ -1548,8 +1554,8 @@ Size of the set found; **bold** = at target; R = reported in the publication, no
 | ebadi22-L17-seq119 | 231 | 74 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **74** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L17-seq120 | 231 | 74 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **74** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L17-seq120 | 231 | 74 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **74** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
-| ebadi22-L17-seq121 | 231 | 71 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **71** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
-| ebadi22-L17-seq121 | 231 | 71 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | 70 | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
+| ebadi22-L17-seq121 | 231 | 72 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | 71 | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
+| ebadi22-L17-seq121 | 231 | 72 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | 70 | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L17-seq122 | 231 | 69 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **69** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L17-seq122 | 231 | 69 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | 68 | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L17-seq123 | 231 | 70 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **70** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
@@ -1572,8 +1578,8 @@ Size of the set found; **bold** = at target; R = reported in the publication, no
 | ebadi22-L19-seq081 | 289 | 93 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | 92 | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L19-seq082 | 289 | 90 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **90** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L19-seq082 | 289 | 90 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | 89 | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
-| ebadi22-L19-seq083 | 289 | 90 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **90** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
-| ebadi22-L19-seq083 | 289 | 90 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **90** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
+| ebadi22-L19-seq083 | 289 | 91 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | 90 | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
+| ebadi22-L19-seq083 | 289 | 91 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | 90 | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L19-seq084 | 289 | 86 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **86** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L19-seq084 | 289 | 86 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | **86** | [published samples, rechecked, Fig. 3; shots from Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://doi.org/10.1126/science.abo6587) |
 | ebadi22-L19-seq085 | 289 | 94 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | **94** | [published samples, rechecked, Fig. 3 and supplementary text (post-processing); Zenodo 10.5281/zenodo.6462687](https://doi.org/10.1126/science.abo6587) |
