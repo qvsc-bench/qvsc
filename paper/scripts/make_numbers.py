@@ -116,6 +116,14 @@ def mis():
         r = row(d, "all", rid)
         macro(f"MIS{name}Hits", r["hits"])
         macro(f"MIS{name}Gap", pct(r["gap"]))
+    r = row(d, "quantum-scale", "2026-11-25_arw_ils_qvsc-baselines")
+    macro("MISqsILSHits", r["hits"])
+    macro("MISqsILSTotal", r["total"])
+    r = row(d, "rydberg-udg", "2026-11-25_arw_ils_qvsc-baselines")
+    macro("MISryILSHits", r["hits"])
+    open_names = sorted((n for n, r in I.items() if r["status"] != "optimal"), key=lambda n: I[n]["n"])
+    macro("MISopenNames", ", ".join(f"\\texttt{{{tex_escape(n)}}}" for n in open_names))
+    macro("MISopenMinN", min(I[n]["n"] for n in open_names))
     # quantum-scale: B&R proves every optimum; max time
     br = ROOT / "problems/mis/submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines/results.csv"
     br_rows = {}
@@ -258,11 +266,17 @@ def maxcut():
     planted_missed = [n for n, r in I.items() if r["family"] == "planted"
                       and all(s["cuts"].get(n, -1) < r["target"] for s in subs.values())]
     macro("MCplantedMissed", len(planted_missed))
-    planted_complete = [n for n in planted_missed if I[n]["m"] == I[n]["n"] * (I[n]["n"] - 1) // 2]
-    macro("MCplantedMissedComplete", len(planted_complete))
-    if planted_complete:
-        macro("MCplantedCompleteMinN", min(I[n]["n"] for n in planted_complete))
-        macro("MCplantedCompleteMaxN", max(I[n]["n"] for n in planted_complete))
+    wishart = [n for n in I if n.startswith("planted-wishart-")]
+    wishart_missed = [n for n in planted_missed if n in wishart]
+    macro("MCwishart", len(wishart))
+    macro("MCwishartMissed", len(wishart_missed))
+    macro("MCwishartMissedMinN", min(I[n]["n"] for n in wishart_missed))
+    macro("MCwishartMissedMaxN", max(I[n]["n"] for n in wishart_missed))
+    macro("MCwishartMissedGate", sum(I[n]["n"] <= 156 for n in wishart_missed))
+    loops_missed = [n for n in planted_missed if n.startswith("planted-loops-")]
+    macro("MCloops", sum(n.startswith("planted-loops-") for n in I))
+    macro("MCloopsMissed", len(loops_missed))
+    macro("MCloopsMissedMinN", num(min(I[n]["n"] for n in loops_missed)))
     gset_below = [n for n, r in I.items() if r["family"] == "gset"
                   and all(s["cuts"].get(n, -1) < r["target"] for s in subs.values())]
     macro("MCgsetBelow", len(gset_below))
@@ -305,6 +319,18 @@ def ksat():
         macro(f"KS{key}Att", r["attempted"])
         if key == "Exh":
             macro("KSExhTts", f"{r['tts'] * 1e6:.0f}")
+    import gzip
+    ref = ROOT / "problems/ksat/reference/pelofske2023"
+    inst = {r["name"]: r for r in csv.DictReader(open(ref / "instances.csv", encoding="utf-8"))}
+    with gzip.open(ref / "devices.csv.gz", "rt", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    for dev, key in [("IonQ Forte", "Forte"), ("Quantinuum H1-1", "Hone"), ("IonQ Harmony", "Harmony"),
+                     ("IonQ Aria 1", "Aria")]:
+        mine = [r for r in rows if r["device"] == dev]
+        above = sum(int(r["optimal_shots"]) / int(r["shots"]) > int(inst[r["name"]]["optimal_assignments"])
+                    / 2 ** int(inst[r["name"]]["n"]) for r in mine)
+        macro(f"KS{key}AboveRandom", above)
+        macro(f"KS{key}Shots", num(sum(int(r["shots"]) for r in mine)))
     return d
 
 
@@ -346,6 +372,7 @@ def labs():
 
 def marketsplit():
     from qvsc.marketsplit import leaderboard as L
+    from qvsc.marketsplit.instance import read_solution
     from qvsc.marketsplit.registry import INDEX, PROBLEM_DIR, load_index
 
     d = load("marketsplit")
@@ -388,8 +415,22 @@ def marketsplit():
     sd_open = sorted(hits(sd, op))
     macro("MSsdOpenNames", ", ".join(f"\\texttt{{{tex_escape(n)}}}" for n in sd_open))
 
+    import gzip
+    differ = 0
+    for n in sd_open:
+        text = gzip.open(ROOT / f"problems/marketsplit/instances/qoblib/{n}.dat.gz", "rt").read()
+        planted = "".join(next(ln for ln in text.splitlines() if ln.startswith("# Solution:")).split(":")[1].split())
+        x = "".join(str(v) for v in read_solution(ROOT / f"problems/marketsplit/submissions/2026-12-04_solvediophant_qvsc-baselines/solutions/{n}.sol", idx[n]["n"]))
+        differ += x != planted
+    macro("MSsdOpenDifferent", differ)
     vm = E["qoblib:20260826_QHybrid_Verma"]
     pt = E["qoblib:20260728_Parity_Twine_Optimizer"]
+    macro("MSqhUnion", len(vm.attempted() | pt.attempted()))
+    macro("MSqhUnionSdPub", len(hits(sd_pub, sorted(vm.attempted() | pt.attempted()))))
+    unsolved_open = [n for n in op if not any(n in e.attempted() and e.at_target(n) for e in entries)]
+    macro("MSopenUnsolved", len(unsolved_open))
+    unsolved_hidden = [n for n in hid if not any(n in e.attempted() and e.at_target(n) for e in entries)]
+    macro("MShiddenUnsolved", len(unsolved_hidden))
     rows = []
     for e, name in [(vm, "Verma"), (pt, "Parity")]:
         att = sorted(e.attempted())
