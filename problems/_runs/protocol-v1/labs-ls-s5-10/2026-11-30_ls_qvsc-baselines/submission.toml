@@ -1,0 +1,10 @@
+[submission]
+method = "Steepest descent with restarts"
+authors = ["QvsC maintainers"]
+paradigm = "classical"   # classical | quantum | hybrid
+date = "2026-11-30"
+hardware = "AMD EPYC 9V74 80-Core Processor, 1 thread per run"
+time_limit_s = 60   # wall-clock budget per run
+cost_units = ["seconds", "evaluations"]   # columns time_to_target_s and evals_to_target
+code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines"
+description = "Steepest-descent local search (best single flip) from a random sequence until a local minimum, then a new random restart. A deliberately simple floor."

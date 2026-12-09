@@ -1,0 +1,44 @@
+# QvsC reference run: KaMIS redumis (commit 2e4b386) time_limit=600 seed=6 default
+# size = 41
+# status = time limit
+1
+2
+4
+5
+8
+9
+22
+24
+26
+28
+30
+31
+32
+44
+46
+48
+50
+51
+52
+64
+68
+70
+73
+77
+83
+85
+88
+90
+92
+104
+106
+107
+108
+111
+113
+126
+128
+130
+132
+133
+135

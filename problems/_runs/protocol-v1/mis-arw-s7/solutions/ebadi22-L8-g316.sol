@@ -1,0 +1,18 @@
+# QvsC baseline arw_ils seed=7 time_limit=10
+# size = 16
+1
+3
+6
+7
+18
+20
+21
+23
+32
+34
+35
+36
+45
+47
+48
+49

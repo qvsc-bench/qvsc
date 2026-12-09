@@ -1,0 +1,11 @@
+[submission]
+method = "KaMIS ReduMIS"
+authors = ["QvsC maintainers"]
+paradigm = "classical"   # classical | quantum | hybrid
+date = "2026-12-09"
+hardware = "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 1 thread per instance, 2 instances in parallel on 4 logical CPUs"
+time_limit_s = 600   # wall-clock budget per instance (0 = run to completion)
+code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis"
+solver = "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS"
+description = "Evolutionary algorithm that alternates exact reductions with a memetic search on the reduced graph (KaMIS v3.2, program redumis, default configuration). Heuristic: no optimality proof."
+reference = "https://doi.org/10.1007/s10732-017-9337-x"
