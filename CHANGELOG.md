@@ -10,10 +10,9 @@ changing between releases as submissions are merged.
 ### Reproducibility (Phase B)
 
 * Container image ([`Dockerfile`](Dockerfile), published as `ghcr.io/qvsc-bench/qvsc`): Ubuntu 24.04 by digest,
-  apt packages from the Ubuntu snapshot archive of 2026-12-08, Python packages by version and hash
-  ([`docker/requirements.lock`](docker/requirements.lock)).
+  compilers and libraries of Ubuntu 24.04 listed inside the image, Python packages by version and hash ([`docker/requirements.lock`](docker/requirements.lock)).
 * [`scripts/build_all.sh`](scripts/build_all.sh) compiles every baseline and third-party solver with the flags of
-  the published runs and logs them in `build/compilers.txt`.
+  the published runs, on the machine that runs them, and logs them in `build/compilers.txt`.
 * `python -m qvsc.env` writes `environment.json` (CPU, memory, OS, toolchain, packages, commit, image, Actions
   run); submissions may carry them in `environment/`, checked by CI. Existing runs are unchanged.
 

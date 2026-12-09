@@ -6,7 +6,7 @@ commit and container image that produced it. results.csv keeps its `cpu` column 
 what the tables show); environment.json holds the rest.
 
     python -m qvsc.env                      # print the JSON
-    python -m qvsc.env --out environment.json --job maxcut-mqlib-03
+    python -m qvsc.env --out environment.json --job mis-arw-03
 
 Only the standard library is used, and every probe is optional: a field that cannot be read on a
 machine is null, never a guess. Fields:
@@ -14,17 +14,20 @@ machine is null, never a guess. Fields:
     schema              version of this layout (1)
     recorded_at         UTC time of the snapshot (ISO 8601)
     job                 the label given with --job (for example the workflow job name), or null
-    cpu                 model, vendor, logical_cpus, physical_cores, sockets, threads_per_core,
+    cpu                 model, vendor, logical_cpus, physical_cores (cores per socket x sockets, as the
+                        machine reports them: on a virtual machine, its virtual topology), sockets, threads_per_core,
                         mhz_max, cache (L1d/L1i/L2/L3 as lscpu prints them), flags_avx (AVX-family
                         flags), hypervisor
-    memory_gb           total RAM
+    memory_gb           total RAM, in GiB
     os                  kernel, distribution (PRETTY_NAME of /etc/os-release), libc
     toolchain           gcc, cmake, python; compilers: the lines of build/compilers.txt
                         (scripts/build_all.sh: which flags built which binary)
     python_packages     name -> version of the installed distributions that QvsC's runs use
     repository          commit, dirty (uncommitted changes in tracked files)
     container           inside the QvsC image: its description (/opt/qvsc/image.txt) and the image
-                        reference passed in QVSC_IMAGE (tag@digest); otherwise null
+                        reference passed in the variable QVSC_IMAGE (null if the caller did not set it;
+                        a run that should name the image by digest sets it to name@sha256:...);
+                        outside the image: null
     github_actions      run_id, run_attempt, workflow, job, runner_name, runner_os, runner_arch,
                         when the variables are set; otherwise null
 """
@@ -45,7 +48,7 @@ from pathlib import Path
 
 SCHEMA = 1
 ROOT = Path(__file__).resolve().parent.parent
-PACKAGES = ["ortools", "python-sat", "numpy", "pandas", "matplotlib", "nbconvert", "ipykernel"]
+PACKAGES = ["ortools", "numpy", "pandas", "matplotlib", "nbconvert", "ipykernel"]
 IMAGE_TXT = Path("/opt/qvsc/image.txt")
 
 
@@ -200,8 +203,11 @@ def snapshot(job: str | None = None) -> dict:
 REQUIRED = ["schema", "recorded_at", "cpu", "memory_gb", "os", "toolchain", "repository"]
 
 
-def check(data: dict) -> list[str]:
-    """Errors of an environment.json read back from a submission (the validators call this)."""
+def check(data) -> list[str]:
+    """Errors of an environment.json read back from a submission (the validators call this). Checks that
+    the required fields are present and that cpu.model is not empty; it does not check the other values."""
+    if not isinstance(data, dict):
+        return ["environment.json: not a JSON object"]
     err = [f"environment.json: missing field '{k}'" for k in REQUIRED if k not in data]
     if "schema" in data and data["schema"] != SCHEMA:
         err.append(f"environment.json: unknown schema {data['schema']!r} (expected {SCHEMA})")

@@ -13,7 +13,7 @@ From Phase B (December 2026) on, QvsC's runs execute inside one container image:
 
 ```bash
 docker pull ghcr.io/qvsc-bench/qvsc:main        # or build it: docker build -t qvsc .
-docker run --rm -it -v "$PWD:/work" ghcr.io/qvsc-bench/qvsc:main bash
+docker run --rm -it -v "$PWD:/work" -e QVSC_IMAGE=ghcr.io/qvsc-bench/qvsc:main ghcr.io/qvsc-bench/qvsc:main bash
 # inside the container, from the repository root:
 scripts/build_all.sh                            # compile every baseline and third_party solver
 python -m unittest discover -s tests
@@ -25,23 +25,31 @@ What the image fixes:
 | Layer | How it is fixed |
 |:--|:--|
 | Base system | `ubuntu:24.04` by digest (see the `FROM` line of the [`Dockerfile`](Dockerfile)) |
-| Compilers and libraries (gcc, cmake, GMP, Python 3.12) | apt packages from the Ubuntu snapshot archive of one date (`UBUNTU_SNAPSHOT`); the image lists them in `/opt/qvsc/apt-packages.txt` |
-| Python packages (OR-Tools, PySAT, numpy, pandas, matplotlib, nbconvert) | version and SHA-256 of every package in [`docker/requirements.lock`](docker/requirements.lock), installed with `pip --require-hashes` |
+| Compilers and libraries (gcc, cmake, GMP, Python 3.12) | the Ubuntu 24.04 versions of the day the image was built, listed in `/opt/qvsc/apt-packages.txt`. They are fixed by the published image: pulling it by digest gives exactly these versions, while rebuilding the Dockerfile later may pick up newer Ubuntu updates |
+| Python packages (OR-Tools, numpy, pandas, matplotlib, nbconvert, ipykernel) | version and SHA-256 of every package in [`docker/requirements.lock`](docker/requirements.lock), installed with `pip --require-hashes` |
 
-What it does not fix: the processor. Solvers are compiled on the machine that runs them, and some use
-`-march=native` (KaMIS, the LABS heuristics, the Market Split baselines), as all earlier runs did. Each run
-records its machine in `environment/<job>.json` ([METRICS.md](METRICS.md#machine-and-software-of-each-run)),
-so a time can always be traced to the CPU that produced it.
+What it does not fix: the processor. The image contains no compiled solver: `scripts/build_all.sh` compiles
+them on the machine that runs them, with the flags of the earlier runs. Some of those flags depend on the CPU:
+KaMIS, the LABS heuristics, `sa_qubo` and `markshare_main` use `-march=native`, solvediophant `-march=skylake`;
+the MIS ARW, Max-Cut and K-SAT baselines use none. Each run from Phase B on records its machine in
+`environment/<job>.json` ([METRICS.md](METRICS.md#machine-and-software-of-each-run)).
 
-The [`container image`](.github/workflows/docker.yml) workflow builds the image on every change to it,
-compiles every solver inside it and runs the unit tests; on `main` and on version tags it publishes the image
-with the commit SHA as tag. A release names the digest of its image.
+Git inside the container: the image marks every directory as safe for git, so that `python -m qvsc.env`
+can record the commit of a repository mounted from the host.
+
+The [`container image`](.github/workflows/docker.yml) workflow builds the image when the Dockerfile, the lock,
+`scripts/build_all.sh` or `qvsc/env.py` change, compiles every solver inside it and runs the unit tests; on
+`main` and on version tags it also publishes the image, tagged with the commit SHA, and prints its digest in
+the run summary. The first publication creates the package as private: a maintainer makes it public once in
+the package settings on GitHub, after which `docker pull` works for anyone.
 
 ## Runs made before the container
 
-Runs made before Phase B (QvsC v0.1 and v0.2) used the GitHub-hosted runner image of their day and the
-compilers listed in each track's README. They are not rerun; the column `cpu` of each `results.csv` gives the
-processor of every run.
+Runs made before Phase B (QvsC v0.1 and v0.2) ran either on GitHub-hosted runners or on the maintainers'
+development machine (for example the Max-Cut CP-SAT, exhaustive and greedy runs, and seed 1 of SA, tabu and
+Burer-Monteiro), with the compile commands listed in each track's README. They are not rerun. Their processor
+is in `submission.toml` (`hardware` and `[submission.environment] cpu`) and, where present, in the column
+`cpu` of `results.csv`; not every `results.csv` has that column.
 
 ## Updating the pinned versions
 
@@ -49,7 +57,9 @@ processor of every run.
 # Python packages: edit docker/requirements.in, then
 uv pip compile docker/requirements.in --generate-hashes --python-version 3.12 \
     --python-platform x86_64-manylinux_2_28 -o docker/requirements.lock
-# apt packages: change the default of UBUNTU_SNAPSHOT in the Dockerfile (format YYYYMMDDTHHMMSSZ)
+# apt packages: rebuilding the image takes the Ubuntu 24.04 updates of that day
 ```
 
-A change of either is a new image: runs made with it name the new digest.
+Every rebuild is a new image with a new digest: runs made with it name that digest. Ubuntu's snapshot archive
+(snapshot.ubuntu.com) would pin the apt packages by date too, but it failed the CI build on 2026-12-09 (repeated
+502/503 errors), so it is not used.

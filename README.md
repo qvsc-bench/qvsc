@@ -158,7 +158,7 @@ Open a pull request that adds one folder under `problems/<problem>/submissions/`
 CI verifies every solution; on merge the leaderboard and best-known values update automatically.
 Quantum and hybrid submissions report device, shots, device time and any classical post-processing,
 so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
-To rerun QvsC's own baselines in the same software environment, see [REPRODUCE.md](REPRODUCE.md).
+To rerun QvsC's own baselines in the pinned container used from Phase B on, see [REPRODUCE.md](REPRODUCE.md).
 
 ## Repository layout
 

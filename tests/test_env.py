@@ -57,6 +57,29 @@ class TestEnv(unittest.TestCase):
         self.assertTrue(any("cpu.model" in e for e in err))
         self.assertTrue(any("'memory_gb'" in e for e in err))
 
+    def test_check_rejects_non_objects(self):
+        self.assertEqual(env.check([1, 2]), ["environment.json: not a JSON object"])
+        self.assertEqual(env.check("text"), ["environment.json: not a JSON object"])
+
+    def test_check_environment_reports_every_error(self):
+        from qvsc import protocol
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            (folder / "environment").mkdir()
+            (folder / "environment" / "a.json").write_text("[1]")
+            (folder / "environment" / "b.json").write_text("{not json")
+            (folder / "results.csv").write_text("instance,env\nx,a.json\ny,missing.json\n")
+            err = protocol.check_environment(folder)
+        self.assertTrue(any("a.json" in e and "not a JSON object" in e for e in err))
+        self.assertTrue(any("b.json" in e and "not valid JSON" in e for e in err))
+        self.assertTrue(any("missing.json" in e for e in err))
+
+    def test_submission_without_environment_is_unaffected(self):
+        from qvsc import protocol
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "results.csv").write_text("instance,seed\nx,1\n")
+            self.assertEqual(protocol.check_environment(Path(d)), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,9 +2,12 @@ name: container image
 # Builds the QvsC container image (Dockerfile) and checks it: inside the image it compiles every
 # baseline and third-party solver (scripts/build_all.sh), runs the unit tests and writes an
 # environment.json (python -m qvsc.env). No benchmark instance is run here.
-# Pull requests: build and check only. Pushes to main and version tags: also publish the image to
-# ghcr.io/qvsc-bench/qvsc (tags: the commit SHA, `main` or the version tag), so that a run can name
-# the exact image by digest.
+# Pull requests, and manual runs from any branch other than main: build and check only. Pushes to
+# main (when one of the paths below changes), every version tag (GitHub does not apply path filters
+# to tags) and manual runs on main: also publish the image to ghcr.io/qvsc-bench/qvsc (tags: the
+# commit SHA, and `main` or the version tag), so that a run can name the exact image by digest.
+# The first publication creates the package as private: a maintainer makes it public once, in the
+# package settings, so that anyone can `docker pull` it.
 on:
   pull_request:
     paths: [Dockerfile, docker/**, scripts/build_all.sh, qvsc/env.py, .github/workflows/docker.yml]
@@ -39,7 +42,7 @@ jobs:
               cat build/environment.json
               cat /opt/qvsc/image.txt'
       - name: Publish to GitHub Container Registry (main and tags only)
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           tag="${GITHUB_REF_NAME//\//-}"
@@ -47,4 +50,5 @@ jobs:
             docker tag qvsc:ci "$IMAGE:$t"
             docker push "$IMAGE:$t"
           done
-          echo "digest: $(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE:$tag")" | tee -a "$GITHUB_STEP_SUMMARY"
+          digest="$(docker buildx imagetools inspect "$IMAGE:$tag" --format '{{.Manifest.Digest}}')"
+          echo "image: $IMAGE@$digest (tags $GITHUB_SHA, $tag)" | tee -a "$GITHUB_STEP_SUMMARY"
