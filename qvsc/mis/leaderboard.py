@@ -80,7 +80,7 @@ def load_submission(folder: Path, idx: dict, graphs: dict) -> Submission:
     except tomllib.TOMLDecodeError as e:
         s.errors.append(f"submission.toml: {e}")
         return s
-    err, warn = protocol.check_meta(s.meta)
+    err, warn = protocol.check_meta(s.meta, folder)
     s.errors += err
     s.warnings += warn
     s.source = protocol.source(s.meta)

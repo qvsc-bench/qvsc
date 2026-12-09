@@ -108,6 +108,10 @@ time alone is never used as a time to target.
 `upper_bound` is for exact solvers: a proven bound on the optimum. It is used only if
 `submission.toml` contains `exact = true` and a maintainer has reviewed the method.
 
+Optional: record the machine of each job with `python -m qvsc.env --out environment/<job>.json` (run it on
+the machine that ran the solver) and add a column `env` with that bare file name to `results.csv`. QvsC's own runs
+do so from Phase B (December 2026) on; [METRICS.md](METRICS.md#machine-and-software-of-each-run) lists what the file holds.
+
 ## 5. Validate and open the PR
 
 ```bash

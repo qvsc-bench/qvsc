@@ -5,6 +5,17 @@ Every release of QvsC is archived on Zenodo with its own DOI; the concept DOI
 Numbers below are those of the leaderboards at the time of the release; the leaderboards keep
 changing between releases as submissions are merged.
 
+## Unreleased
+
+### Reproducibility (Phase B)
+
+* Container image ([`Dockerfile`](Dockerfile), published as `ghcr.io/qvsc-bench/qvsc`): Ubuntu 24.04 by digest,
+  compilers and libraries of Ubuntu 24.04 listed inside the image, Python packages by version and hash ([`docker/requirements.lock`](docker/requirements.lock)).
+* [`scripts/build_all.sh`](scripts/build_all.sh) compiles every baseline and third-party solver with the flags of
+  the published runs, on the machine that runs them, and logs them in `build/compilers.txt`.
+* `python -m qvsc.env` writes `environment.json` (CPU, memory, OS, toolchain, packages, commit, image, Actions
+  run); submissions may carry them in `environment/`, checked by CI. Existing runs are unchanged.
+
 ## v0.2.0 (2026-12-07)
 
 Five problems are live, up from two. All main tables now share the same columns.

@@ -209,6 +209,39 @@ Rules:
   the paper; italics). Times measured by QvsC still come from different machines (column `cpu` of
   `results.csv` where there are several): they are not comparable between rows with different hardware.
 
+## Machine and software of each run
+
+Times depend on the machine, the compiler and the libraries. From Phase B on (December 2026), QvsC's own
+runs record them:
+
+* **The container.** The runs execute inside the image built from the [`Dockerfile`](Dockerfile): Ubuntu
+  24.04 fixed by digest; compilers, cmake, GMP and Python in the Ubuntu versions of the day the image was
+  built (the image lists every installed version in `/opt/qvsc/apt-packages.txt`, and the published image,
+  named by digest, keeps them); every Python package fixed by version and hash ([`docker/requirements.lock`](docker/requirements.lock)). The image is published
+  as `ghcr.io/qvsc-bench/qvsc`; a run names it by digest by setting `QVSC_IMAGE=name@sha256:...` before
+  `python -m qvsc.env`.
+* **The build.** The image contains no compiled solver. They are compiled inside the container on the
+  machine that runs them ([`scripts/build_all.sh`](scripts/build_all.sh)), with the flags of the earlier
+  runs. KaMIS, the LABS heuristics and two Market Split baselines use `-march=native` (solvediophant
+  `-march=skylake`), so those binaries are tuned to their CPU. `build/compilers.txt` lists the compiler and
+  flags of each binary.
+* **`environment/<job>.json`** in the submission folder, one per job, written by `python -m qvsc.env`:
+  CPU model, cores, threads per core, maximum frequency, caches, AVX flags, hypervisor, RAM, kernel,
+  distribution, gcc, cmake, Python, the versions of the Python packages, the repository commit, the
+  container image (if `QVSC_IMAGE` is set) and the GitHub Actions run. An optional column `env` of
+  `results.csv` names, per run, the file of its job (a bare file name). CI checks that each file is a JSON
+  object with the fields `schema`, `recorded_at`, `cpu`, `memory_gb`, `os`, `toolchain` and `repository`,
+  and a non-empty CPU model; it does not check the other values.
+
+What stays out of control: the CPU of a GitHub-hosted runner is assigned by GitHub (so far AMD EPYC 7763,
+9V45, 9V74 and Intel Xeon 8370C, 8573C, 6975P-C), and other virtual machines may share the host. Times
+measured on different CPUs are therefore not comparable to the last digit. Runs made before Phase B are
+not rerun; their processor is in `submission.toml` (`hardware`, `[submission.environment] cpu`) and, where
+present, in the column `cpu` of `results.csv`.
+
+External submissions may add the same files (`python -m qvsc.env --out environment/<job>.json` on the
+machine that ran them); they are optional.
+
 ## Sources: four levels
 
 | Level | Source | Meaning |
@@ -229,7 +262,10 @@ Rows of levels 3 and 4 never move a best-known value or a target.
   * `[submission]`: `method`, `authors`, `paradigm`, `date`, `hardware`, `time_limit_s`,
     `runs_per_instance`, `deterministic`, `code` (URL, with commit or version); optional `sampler_run_s`
     (samplers only, see TTS99);
-  * `[submission.environment]`: `cpu` or `gpu` (at least one), `threads`; optional `ram_gb`, `os`, `compiler`;
+  * `[submission.environment]`: `cpu` or `gpu` (at least one), `threads`; optional `ram_gb`, `os`, `compiler`,
+    `container` (image reference with digest);
+  * optional `environment/*.json` (one per job, `python -m qvsc.env`) and a column `env` in `results.csv`
+    with bare file names (see "Machine and software of each run");
   * `[submission.quantum]`, for quantum and hybrid methods: `device`, `shots_per_run`, `schedule`,
     `error_mitigation`, `parameter_training` (`per-instance`, `transferred` or `none`),
     `classical_preprocessing`, `classical_postprocessing`; optional `calibration_date`, `qubits_used`, `embedding`.

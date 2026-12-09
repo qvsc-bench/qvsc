@@ -132,7 +132,7 @@ def load_submission(folder: Path, idx: dict) -> Entry:
     except tomllib.TOMLDecodeError as err:
         e.errors.append(f"submission.toml: {err}")
         return e
-    err, warn = protocol.check_meta(e.meta)
+    err, warn = protocol.check_meta(e.meta, folder)
     e.errors += err
     e.warnings += warn
     e.source = protocol.source(e.meta)
