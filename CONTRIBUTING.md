@@ -22,8 +22,8 @@ problems/mis/submissions/<YYYY-MM-DD>_<method>_<team>/
 └── solutions/
     ├── karate.sol         # one run per instance: one file per instance, named <instance>.sol
     ├── C125-9/            # several runs per instance: one file per run
-    │   ├── seed-1.sol
-    │   └── seed-2.sol
+    │   ├── run-1.sol
+    │   └── run-2.sol
     └── ...
 ```
 
@@ -86,7 +86,7 @@ Check it locally:
 python -m qvsc.mis.verify problems/mis/instances/qoblib/karate.gph.gz problems/mis/submissions/<yours>/solutions/karate.sol
 ```
 
-With several runs per instance, one file per run: `solutions/<instance>/seed-<k>.sol` (files may be gzipped,
+With several runs per instance, one file per run: `solutions/<instance>/run-<k>.sol` (files may be gzipped,
 `.sol.gz`). The leaderboard counts the best run and shows the others in the robustness table.
 
 ## 4. `results.csv`
@@ -129,7 +129,7 @@ Same folder layout, under `problems/maxcut/submissions/<YYYY-MM-DD>_<method>_<te
 
 * **`results.csv`**: `instance,reported_cut,time_to_best_s,total_time_s,seed,upper_bound`, one row per run,
   plus `qpu_time_s`, `pre_time_s`, `post_time_s` for quantum and hybrid runs.
-* **`trajectories/<instance>.traj`**, or `trajectories/<instance>/seed-<k>.traj` with several runs (optional,
+* **`trajectories/<instance>.traj`**, or `trajectories/<instance>/run-<k>.traj` with several runs (optional,
   recommended): one line `time_s cut` each time your best
   cut improves. The leaderboard uses it to compute the time at which you first reached the target,
   against the *current* target, so it stays correct when someone later raises a best-known value.
@@ -204,7 +204,7 @@ sequences only). There is nothing to download.
 
 * **`solutions/<instance>.sol`**: the best sequence you found, as `+`/`-` characters, as `0`/`1`
   (1 = +1), or as whitespace-separated `+1`/`-1`; better, one file per run in
-  `solutions/<instance>/seed-<k>.sol`, so that every run is checked. The checker recomputes the energy E = Σ_k C_k²
+  `solutions/<instance>/run-<k>.sol`, so that every run is checked. The checker recomputes the energy E = Σ_k C_k²
   (for `labs-skew-N` it also checks that the sequence is skew-symmetric).
 
   ```bash

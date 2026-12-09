@@ -4,7 +4,7 @@
     python -m qvsc.mis.leaderboard              # validate, update records, write LEADERBOARD.md + docs/data/mis.json
 
 A submission is a folder problems/mis/submissions/<YYYY-MM-DD>_<method>_<team>/ containing
-submission.toml, solutions/<instance>.sol (one run) or solutions/<instance>/seed-<k>.sol (one file per
+submission.toml, solutions/<instance>.sol (one run) or solutions/<instance>/run-<k>.sol (one file per
 run, R > 1), and results.csv (one row per run: seed, reported size, times). Sizes are always recomputed from
 the solution files: reported numbers are never trusted. The protocol (fields of submission.toml, runs,
 Source labels) is in qvsc/protocol.py and METRICS.md.
@@ -120,8 +120,14 @@ def load_submission(folder: Path, idx: dict, graphs: dict) -> Submission:
                 t = _num(r["time_to_best_s"])  # the time refers to the solution that was verified
             s.runs.setdefault(name, []).append(dict(seed=seed if seed is not None else _num((r or {}).get("seed")),
                                                     size=v.size, time=t, row=r or {}))
+    # a run listed in results.csv without a solution file (killed, crashed) is a failed run: it counts in R
+    for (name, seed), r in rows.items():
+        if name in idx and seed is not None and name in s.runs and all(x["seed"] != seed for x in s.runs[name]):
+            s.runs[name].append(dict(seed=seed, size=None, time=None, row=r))
+    for name in list(s.runs):
         if s.runs.get(name):
-            best = max(s.runs[name], key=lambda x: (x["size"], -(x["time"] if x["time"] is not None else 1e18)))
+            best = max((x for x in s.runs[name] if x["size"] is not None),
+                       key=lambda x: (x["size"], -(x["time"] if x["time"] is not None else 1e18)))
             s.sizes[name] = best["size"]
             s.times[name] = dict(best["row"])
             R = s.meta.get("runs_per_instance")
@@ -273,7 +279,7 @@ def time_to_target(s: Submission, name: str, target: int) -> float | None:
     target (each time is used only when the run's reported size is its verified one). Published rows:
     time_to_target_s of results.csv, when the size is at target."""
     if s.runs.get(name):
-        ts = [r["time"] for r in s.runs[name] if r["time"] is not None and r["size"] >= target]
+        ts = [r["time"] for r in s.runs[name] if r["time"] is not None and (r["size"] or 0) >= target]
         return statistics.median(ts) if ts else None
     t = s.times.get(name) or {}
     try:
@@ -297,7 +303,7 @@ def summarize(subs, idx, track):
         known = all(s.size(n) is not None for n in att)  # a reported failure without a size: gap unknown
         gaps = [(idx[n]["best_known"] - s.size(n)) / idx[n]["best_known"] for n in att] if known else []
         times = [t for t in (time_to_target(s, n, idx[n]["best_known"]) for n in hit) if t is not None]
-        runs = {n: [(r["size"] >= idx[n]["best_known"], r["time"]) for r in s.runs[n]] for n in att if s.runs.get(n)}
+        runs = {n: [((r["size"] or 0) >= idx[n]["best_known"], r["time"]) for r in s.runs[n]] for n in att if s.runs.get(n)}
         label = (protocol.runs_label(s.meta, (len(v) for v in runs.values()))
                  if not s.is_reference else reference_runs_label(s))
         rows.append(table.row(id=s.id, meta=s.meta, attempted=att, total=len(names), with_target=len(names),

@@ -3,7 +3,7 @@ method = "ARW iterated local search"
 authors = ["QvsC maintainers"]
 paradigm = "classical"   # classical | quantum | hybrid
 date = "2026-11-25"
-hardware = "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread"
+hardware = "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv"
 time_limit_s = 10   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 10   # independent runs (seeds) per instance
 deterministic = false
@@ -15,5 +15,6 @@ reference = "https://doi.org/10.1007/s10732-012-9196-4"
 # Pelofske 2026 instances added from GitHub Actions run 47801894359 (2026-12-07), same settings
 
 [submission.environment]
-cpu = "Intel(R) Xeon(R) Processor @ 2.10GHz; added instances on GitHub-hosted runners"
+cpu = "Intel(R) Xeon(R) Processor @ 2.10GHz; added instances on GitHub-hosted runners; seeds 2–10: GitHub-hosted runners (column cpu of results.csv)"
 threads = 1   # per run
+# seeds 2-10 added by the protocol-runs workflow, GitHub Actions run 48273037539 (2026-12-09), same settings; CPU of each run in column cpu of results.csv

@@ -22,44 +22,112 @@
  "tracks": {
   "all": [
    {
-    "id": "2026-12-03_kamis-redumis_qvsc-baselines",
-    "method": "KaMIS ReduMIS",
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
-    "time_limit": 600,
-    "budget": "600 s",
-    "source": "verified",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
+    "time_limit": 10,
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 389,
+    "hits": 394,
     "with_target": 399,
     "attempted": 399,
     "total": 399,
-    "gap": 0.09468933724047959,
-    "tts": 0.048,
-    "tts_n": 389,
+    "gap": 0.027254278124084985,
+    "gap_ci": [
+     0.005012531328320803,
+     0.05654902766281597
+    ],
+    "tts": 0.0001,
+    "tts_n": 394,
+    "tts_ci": [
+     5e-05,
+     0.0001
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 399,
+     "mean_p": 0.9731829573934837,
+     "median_run_hits": 388,
+     "best_hits": 394,
+     "with_target": 399,
+     "wilson_best": [
+      0.9710046212297455,
+      0.9946358098228719
+     ],
+     "wilson_median": [
+      0.9513145007708896,
+      0.9845375365217499
+     ],
+     "all_runs_hits": 386,
+     "time_iqr": [
+      0.0,
+      0.0004
+     ]
+    },
+    "timing": {
+     "total": 0.0002
+    },
     "link": "",
     "where": "",
     "platform": "",
     "note": ""
    },
    {
-    "id": "2026-11-25_arw_ils_qvsc-baselines",
-    "method": "ARW iterated local search",
+    "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+    "method": "KaMIS ReduMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread",
-    "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
+    "time_limit": 600,
+    "budget": "600 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 388,
+    "hits": 392,
     "with_target": 399,
     "attempted": 399,
     "total": 399,
-    "gap": 0.11389381676468206,
-    "tts": 0.0001,
-    "tts_n": 388,
+    "gap": 0.060443592302910756,
+    "gap_ci": [
+     0.01475386579656689,
+     0.12121723287995638
+    ],
+    "tts": 0.0395,
+    "tts_n": 392,
+    "tts_ci": [
+     0.039,
+     0.04
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 399,
+     "mean_p": 0.975438596491228,
+     "median_run_hits": 389,
+     "best_hits": 392,
+     "with_target": 399,
+     "wilson_best": [
+      0.9642346301054721,
+      0.9914763363604862
+     ],
+     "wilson_median": [
+      0.9544861743109555,
+      0.9863305952750138
+     ],
+     "all_runs_hits": 388,
+     "time_iqr": [
+      0.036,
+      0.06175
+     ]
+    },
+    "timing": {
+     "total": 0.037
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -70,18 +138,52 @@
     "method": "KaMIS OnlineMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
     "budget": "600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 381,
     "with_target": 399,
     "attempted": 399,
     "total": 399,
     "gap": 0.2677914717539745,
+    "gap_ci": [
+     0.1463820603893826,
+     0.40796999259307315
+    ],
     "tts": 0.014,
     "tts_n": 381,
+    "tts_ci": [
+     0.013,
+     0.014
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 399,
+     "mean_p": 0.9548872180451128,
+     "median_run_hits": 381,
+     "best_hits": 381,
+     "with_target": 399,
+     "wilson_best": [
+      0.9298226524220896,
+      0.9712762588172426
+     ],
+     "wilson_median": [
+      0.9298226524220896,
+      0.9712762588172426
+     ],
+     "all_runs_hits": 381,
+     "time_iqr": [
+      0.0,
+      0.017
+     ]
+    },
+    "timing": {
+     "total": 600.003
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -92,18 +194,52 @@
     "method": "KaMIS branch-and-reduce (exact)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 381,
     "with_target": 399,
     "attempted": 399,
     "total": 399,
     "gap": 0.30353708778968075,
+    "gap_ci": [
+     0.1624173019226474,
+     0.4674479241197068
+    ],
     "tts": 0.0,
     "tts_n": 354,
+    "tts_ci": [
+     0.0,
+     0.0
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 399,
+     "mean_p": 0.9548872180451128,
+     "median_run_hits": 381,
+     "best_hits": 381,
+     "with_target": 399,
+     "wilson_best": [
+      0.9298226524220896,
+      0.9712762588172426
+     ],
+     "wilson_median": [
+      0.9298226524220896,
+      0.9712762588172426
+     ],
+     "all_runs_hits": 381,
+     "time_iqr": [
+      0.0,
+      0.0
+     ]
+    },
+    "timing": {
+     "total": 0.002
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -117,15 +253,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads",
     "time_limit": 30,
     "budget": "30 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 378,
     "with_target": 399,
     "attempted": 394,
     "total": 399,
     "gap": 0.2929257110326935,
+    "gap_ci": [
+     0.13777812298796704,
+     0.4698898692808697
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 394,
+     "mean_p": 0.9593908629441624,
+     "median_run_hits": 378,
+     "best_hits": 378,
+     "with_target": 399,
+     "wilson_best": [
+      0.9208835833117031,
+      0.96532113104764
+     ],
+     "wilson_median": [
+      0.9208835833117031,
+      0.96532113104764
+     ],
+     "all_runs_hits": 378,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.01
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -139,15 +303,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 218,
     "with_target": 399,
     "attempted": 399,
     "total": 399,
     "gap": 2.5596374178005714,
+    "gap_ci": [
+     2.1282226872798256,
+     3.007922562427086
+    ],
     "tts": 0.0004,
     "tts_n": 218,
+    "tts_ci": [
+     0.0002,
+     0.00045
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 399,
+     "mean_p": 0.5463659147869674,
+     "median_run_hits": 218,
+     "best_hits": 218,
+     "with_target": 399,
+     "wilson_best": [
+      0.497306162875589,
+      0.5945413845510095
+     ],
+     "wilson_median": [
+      0.497306162875589,
+      0.5945413845510095
+     ],
+     "all_runs_hits": 218,
+     "time_iqr": [
+      0.0001,
+      0.000525
+     ]
+    },
+    "timing": {
+     "total": 0.0005
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -168,8 +366,16 @@
     "attempted": 115,
     "total": 399,
     "gap": 0.03744323309540701,
+    "gap_ci": [
+     0.0,
+     0.08575241183936835
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 2,000\u20134,000 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2202.09372v1#page=14",
     "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
@@ -190,8 +396,16 @@
     "attempted": 115,
     "total": 399,
     "gap": 0.3727765596338342,
+    "gap_ci": [
+     0.2417690338615915,
+     0.5130823822647741
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 2,000\u20134,000 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2202.09372v1#page=4",
     "where": "Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
     "platform": "neutral atoms (Rydberg)",
@@ -212,8 +426,13 @@
     "attempted": 72,
     "total": 399,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2202.09372v1#page=6",
     "where": "Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
     "platform": "neutral atoms (Rydberg)",
@@ -234,8 +453,19 @@
     "attempted": 50,
     "total": 399,
     "gap": 0.054516861785776694,
+    "gap_ci": [
+     0.0,
+     0.14293202865629914
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.0009
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade",
     "where": "",
     "platform": "CPU",
@@ -256,8 +486,19 @@
     "attempted": 50,
     "total": 399,
     "gap": 0.5109081517941239,
+    "gap_ci": [
+     0.08,
+     1.0674201683225473
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u20137 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 30.0
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli",
     "where": "",
     "platform": "CPU",
@@ -278,8 +519,16 @@
     "attempted": 43,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
@@ -300,8 +549,19 @@
     "attempted": 50,
     "total": 399,
     "gap": 0.5356048761356045,
+    "gap_ci": [
+     0.1975718202133296,
+     0.9326459546605332
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.1551
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker",
     "where": "",
     "platform": "GPU",
@@ -322,8 +582,16 @@
     "attempted": 43,
     "total": 399,
     "gap": 0.4938698236669535,
+    "gap_ci": [
+     0.17389766513436256,
+     0.891114893708419
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 49\u2013946 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code",
     "platform": "neutral atoms (Rydberg)",
@@ -344,8 +612,19 @@
     "attempted": 50,
     "total": 399,
     "gap": 2.977810267340723,
+    "gap_ci": [
+     1.2623644045699964,
+     5.151151932977788
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.6
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker",
     "where": "",
     "platform": "CPU",
@@ -366,8 +645,19 @@
     "attempted": 50,
     "total": 399,
     "gap": 2.116584268915463,
+    "gap_ci": [
+     1.1788256942029607,
+     3.175285865077441
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 1.0345
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode",
     "where": "",
     "platform": "CPU",
@@ -388,8 +678,16 @@
     "attempted": 43,
     "total": 399,
     "gap": 9.254415978004378,
+    "gap_ci": [
+     2.4820161544141177,
+     17.53474771475847
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 49\u2013946 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
     "platform": "neutral atoms (Rydberg)",
@@ -410,8 +708,20 @@
     "attempted": 26,
     "total": 399,
     "gap": 5.9560380544543445,
+    "gap_ci": [
+     1.7968142968142968,
+     11.426318779259956
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 16.05,
+     "total": 44.370000000000005
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -432,8 +742,20 @@
     "attempted": 15,
     "total": 399,
     "gap": 0.4166666666666667,
+    "gap_ci": [
+     0.0,
+     1.25
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u201340 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 64.0,
+     "total": 12436.0328
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -454,8 +776,16 @@
     "attempted": 14,
     "total": 399,
     "gap": 0.8809975603144483,
+    "gap_ci": [
+     0.0,
+     2.1821631878557874
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 1,001\u20133,692 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
@@ -476,8 +806,16 @@
     "attempted": 15,
     "total": 399,
     "gap": 1.5371299198885406,
+    "gap_ci": [
+     0.27777777777777773,
+     3.183106931382793
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 2,500\u20136,000 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
@@ -498,8 +836,16 @@
     "attempted": 9,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2611.40254v1#page=5",
     "where": "Table I, p. 5 (arXiv v1)",
     "platform": "quantum annealer (D-Wave)",
@@ -520,8 +866,16 @@
     "attempted": 15,
     "total": 399,
     "gap": 4.119251629596457,
+    "gap_ci": [
+     1.7676767676767675,
+     6.63532865601831
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 1,500 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
@@ -542,8 +896,20 @@
     "attempted": 8,
     "total": 399,
     "gap": 0.9259259259259258,
+    "gap_ci": [
+     0.0,
+     2.7777777777777777
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 3\u201310 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 2179.71,
+     "qpu": 8.0
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta",
     "where": "",
     "platform": "simulator",
@@ -564,8 +930,20 @@
     "attempted": 6,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u201310 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 2.42545,
+     "total": 2.50885
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -586,8 +964,20 @@
     "attempted": 6,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 30.0,
+     "total": 766.6265
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260730_Parity_Twine_Optimizer",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -608,8 +998,16 @@
     "attempted": 10,
     "total": 399,
     "gap": 3.0192307692307696,
+    "gap_ci": [
+     0.7272727272727273,
+     5.5227272727272725
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
     "where": "Table II, p. 10 (rows with P = MAX IS)",
     "platform": "superconducting (IBM)",
@@ -630,8 +1028,16 @@
     "attempted": 14,
     "total": 399,
     "gap": 5.972922761985773,
+    "gap_ci": [
+     2.904761904761904,
+     9.25133924537557
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 273\u2013708 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
@@ -652,8 +1058,20 @@
     "attempted": 5,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 241.6,
+     "total": 52.87
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -674,8 +1092,19 @@
     "attempted": 4,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 10.7
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge",
     "where": "",
     "platform": "CPU",
@@ -696,8 +1125,16 @@
     "attempted": 11,
     "total": 399,
     "gap": 8.856209150326798,
+    "gap_ci": [
+     3.8383838383838382,
+     14.218657159833631
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
     "where": "Table I, p. 10",
     "platform": "superconducting (IBM)",
@@ -718,8 +1155,13 @@
     "attempted": 4,
     "total": 399,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
     "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "platform": "neutral atoms (Rydberg)",
@@ -740,8 +1182,20 @@
     "attempted": 2,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 288.0,
+     "total": 1212.0
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -762,8 +1216,20 @@
     "attempted": 2,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 60.0,
+     "total": 169.5
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250115_QAOA_Egger",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -784,8 +1250,19 @@
     "attempted": 2,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 20.59
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260902_QAOA_TheStructure",
     "where": "",
     "platform": "simulator",
@@ -806,8 +1283,20 @@
     "attempted": 5,
     "total": 399,
     "gap": 2.8477078477078477,
+    "gap_ci": [
+     0.45454545454545453,
+     5.24087024087024
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 455.43,
+     "total": 575.84
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -828,8 +1317,16 @@
     "attempted": 6,
     "total": 399,
     "gap": 6.467914801248134,
+    "gap_ci": [
+     1.221001221001221,
+     12.023470356803688
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250627_Quicopt_Bode",
     "where": "",
     "platform": "CPU",
@@ -850,8 +1347,16 @@
     "attempted": 1,
     "total": 399,
     "gap": 0.0,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "total": 61.3
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260611_QAOA_AerMPS_Montanez",
     "where": "",
     "platform": "simulator",
@@ -872,8 +1377,13 @@
     "attempted": 4,
     "total": 399,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
     "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "platform": "neutral atoms (Rydberg)",
@@ -894,8 +1404,17 @@
     "attempted": 3,
     "total": 399,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 669.0,
+     "total": 0.6
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260308_Arvak_Hinderink",
     "where": "",
     "platform": "simulator",
@@ -916,8 +1435,16 @@
     "attempted": 9,
     "total": 399,
     "gap": 7.869927015650455,
+    "gap_ci": [
+     5.922310544296917,
+     9.964904420549582
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 40,000 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2611.40254v1#page=5",
     "where": "Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results",
     "platform": "neutral atoms (Rydberg)",
@@ -938,8 +1465,16 @@
     "attempted": 1,
     "total": 399,
     "gap": 9.090909090909092,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 10.0
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260611_QAOA_ibm_boston_Montanez",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -952,18 +1487,52 @@
     "method": "ARW iterated local search",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 78,
     "with_target": 78,
     "attempted": 78,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0,
     "tts_n": 78,
+    "tts_ci": [
+     0.0,
+     0.0
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 78,
+     "mean_p": 1.0,
+     "median_run_hits": 78,
+     "best_hits": 78,
+     "with_target": 78,
+     "wilson_best": [
+      0.9530621895820832,
+      1.0
+     ],
+     "wilson_median": [
+      0.9530621895820832,
+      1.0
+     ],
+     "all_runs_hits": 78,
+     "time_iqr": [
+      0.0,
+      0.0
+     ]
+    },
+    "timing": {
+     "total": 0.0001
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -974,18 +1543,52 @@
     "method": "KaMIS branch-and-reduce (exact)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 78,
     "with_target": 78,
     "attempted": 78,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.005,
     "tts_n": 78,
+    "tts_ci": [
+     0.0005,
+     0.015
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 78,
+     "mean_p": 1.0,
+     "median_run_hits": 78,
+     "best_hits": 78,
+     "with_target": 78,
+     "wilson_best": [
+      0.9530621895820832,
+      1.0
+     ],
+     "wilson_median": [
+      0.9530621895820832,
+      1.0
+     ],
+     "all_runs_hits": 78,
+     "time_iqr": [
+      0.0,
+      0.05925
+     ]
+    },
+    "timing": {
+     "total": 0.007
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -996,18 +1599,52 @@
     "method": "KaMIS ReduMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 600,
-    "budget": "600 s",
-    "source": "verified",
+    "budget": "600 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 78,
     "with_target": 78,
     "attempted": 78,
     "total": 78,
     "gap": 0.0,
-    "tts": 0.0785,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": 0.066,
     "tts_n": 78,
+    "tts_ci": [
+     0.041749999999999995,
+     2.3115
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 78,
+     "mean_p": 1.0,
+     "median_run_hits": 78,
+     "best_hits": 78,
+     "with_target": 78,
+     "wilson_best": [
+      0.9530621895820832,
+      1.0
+     ],
+     "wilson_median": [
+      0.9530621895820832,
+      1.0
+     ],
+     "all_runs_hits": 78,
+     "time_iqr": [
+      0.038,
+      11.337499999999999
+     ]
+    },
+    "timing": {
+     "total": 0.06
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1021,15 +1658,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads",
     "time_limit": 30,
     "budget": "30 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 78,
     "with_target": 78,
     "attempted": 78,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 78,
+     "mean_p": 1.0,
+     "median_run_hits": 78,
+     "best_hits": 78,
+     "with_target": 78,
+     "wilson_best": [
+      0.9530621895820832,
+      1.0
+     ],
+     "wilson_median": [
+      0.9530621895820832,
+      1.0
+     ],
+     "all_runs_hits": 78,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.012
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1040,18 +1705,52 @@
     "method": "KaMIS OnlineMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
     "budget": "600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 76,
     "with_target": 78,
     "attempted": 78,
     "total": 78,
     "gap": 0.1201923076923077,
+    "gap_ci": [
+     0.0,
+     0.3205128205128205
+    ],
     "tts": 0.0,
     "tts_n": 76,
+    "tts_ci": [
+     0.0,
+     0.0
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 78,
+     "mean_p": 0.9743589743589743,
+     "median_run_hits": 76,
+     "best_hits": 76,
+     "with_target": 78,
+     "wilson_best": [
+      0.9112472989101676,
+      0.9929399065907831
+     ],
+     "wilson_median": [
+      0.9112472989101676,
+      0.9929399065907831
+     ],
+     "all_runs_hits": 76,
+     "time_iqr": [
+      0.0,
+      0.01225
+     ]
+    },
+    "timing": {
+     "total": 600.002
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1065,15 +1764,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 59,
     "with_target": 78,
     "attempted": 78,
     "total": 78,
     "gap": 2.168748853567518,
+    "gap_ci": [
+     1.1402295961119489,
+     3.431734817183734
+    ],
     "tts": 0.0002,
     "tts_n": 59,
+    "tts_ci": [
+     0.0002,
+     0.0004
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 78,
+     "mean_p": 0.7564102564102564,
+     "median_run_hits": 59,
+     "best_hits": 59,
+     "with_target": 78,
+     "wilson_best": [
+      0.6506022254123909,
+      0.8381476153989338
+     ],
+     "wilson_median": [
+      0.6506022254123909,
+      0.8381476153989338
+     ],
+     "all_runs_hits": 59,
+     "time_iqr": [
+      0.0001,
+      0.0005
+     ]
+    },
+    "timing": {
+     "total": 0.00025
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1094,8 +1827,19 @@
     "attempted": 21,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.1049
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker",
     "where": "",
     "platform": "GPU",
@@ -1116,8 +1860,19 @@
     "attempted": 21,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.0004
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade",
     "where": "",
     "platform": "CPU",
@@ -1138,8 +1893,19 @@
     "attempted": 21,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.03
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker",
     "where": "",
     "platform": "CPU",
@@ -1160,8 +1926,19 @@
     "attempted": 21,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u20137 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 30.0
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli",
     "where": "",
     "platform": "CPU",
@@ -1182,8 +1959,19 @@
     "attempted": 21,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 1.022
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode",
     "where": "",
     "platform": "CPU",
@@ -1204,8 +1992,20 @@
     "attempted": 19,
     "total": 78,
     "gap": 4.559806378691827,
+    "gap_ci": [
+     0.3095975232198142,
+     11.267138434321096
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 15.0,
+     "total": 32.74
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1226,8 +2026,20 @@
     "attempted": 13,
     "total": 78,
     "gap": 0.4807692307692308,
+    "gap_ci": [
+     0.0,
+     1.4423076923076923
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u201340 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 64.0,
+     "total": 9045.13
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1248,8 +2060,20 @@
     "attempted": 6,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 30.0,
+     "total": 766.6265
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260730_Parity_Twine_Optimizer",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1270,8 +2094,16 @@
     "attempted": 8,
     "total": 78,
     "gap": 1.5340909090909092,
+    "gap_ci": [
+     0.0,
+     3.6363636363636362
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
     "where": "Table II, p. 10 (rows with P = MAX IS)",
     "platform": "superconducting (IBM)",
@@ -1292,8 +2124,20 @@
     "attempted": 4,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u201310 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 2.4703999999999997,
+     "total": 2.6679500000000003
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1314,8 +2158,16 @@
     "attempted": 11,
     "total": 78,
     "gap": 8.856209150326798,
+    "gap_ci": [
+     3.8383838383838382,
+     14.218657159833631
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
     "where": "Table I, p. 10",
     "platform": "superconducting (IBM)",
@@ -1336,8 +2188,19 @@
     "attempted": 3,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.2
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge",
     "where": "",
     "platform": "CPU",
@@ -1358,8 +2221,20 @@
     "attempted": 3,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 281.4,
+     "total": 42.27
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1380,8 +2255,20 @@
     "attempted": 2,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 3\u201310 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 8.0,
+     "total": 1331.52
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta",
     "where": "",
     "platform": "simulator",
@@ -1402,8 +2289,20 @@
     "attempted": 2,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 288.0,
+     "total": 1212.0
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1424,8 +2323,20 @@
     "attempted": 2,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 60.0,
+     "total": 169.5
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250115_QAOA_Egger",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1446,8 +2357,19 @@
     "attempted": 2,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 20.59
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260902_QAOA_TheStructure",
     "where": "",
     "platform": "simulator",
@@ -1468,8 +2390,16 @@
     "attempted": 2,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250627_Quicopt_Bode",
     "where": "",
     "platform": "CPU",
@@ -1490,8 +2420,20 @@
     "attempted": 2,
     "total": 78,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 578.38,
+     "total": 727.115
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1512,8 +2454,17 @@
     "attempted": 3,
     "total": 78,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 669.0,
+     "total": 0.6
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260308_Arvak_Hinderink",
     "where": "",
     "platform": "simulator",
@@ -1526,18 +2477,52 @@
     "method": "ARW iterated local search",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 61,
     "with_target": 61,
     "attempted": 61,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0,
     "tts_n": 61,
+    "tts_ci": [
+     0.0,
+     0.0
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 61,
+     "mean_p": 1.0,
+     "median_run_hits": 61,
+     "best_hits": 61,
+     "with_target": 61,
+     "wilson_best": [
+      0.9407561312226413,
+      1.0
+     ],
+     "wilson_median": [
+      0.9407561312226413,
+      1.0
+     ],
+     "all_runs_hits": 61,
+     "time_iqr": [
+      0.0,
+      0.0
+     ]
+    },
+    "timing": {
+     "total": 0.0001
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1548,18 +2533,52 @@
     "method": "KaMIS branch-and-reduce (exact)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 61,
     "with_target": 61,
     "attempted": 61,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.006,
     "tts_n": 61,
+    "tts_ci": [
+     0.001,
+     0.019
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 61,
+     "mean_p": 1.0,
+     "median_run_hits": 61,
+     "best_hits": 61,
+     "with_target": 61,
+     "wilson_best": [
+      0.9407561312226413,
+      1.0
+     ],
+     "wilson_median": [
+      0.9407561312226413,
+      1.0
+     ],
+     "all_runs_hits": 61,
+     "time_iqr": [
+      0.0,
+      0.062
+     ]
+    },
+    "timing": {
+     "total": 0.007
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1570,18 +2589,52 @@
     "method": "KaMIS ReduMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 600,
-    "budget": "600 s",
-    "source": "verified",
+    "budget": "600 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 61,
     "with_target": 61,
     "attempted": 61,
     "total": 61,
     "gap": 0.0,
-    "tts": 0.069,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": 0.0435,
     "tts_n": 61,
+    "tts_ci": [
+     0.0395,
+     4.74
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 61,
+     "mean_p": 1.0,
+     "median_run_hits": 61,
+     "best_hits": 61,
+     "with_target": 61,
+     "wilson_best": [
+      0.9407561312226413,
+      1.0
+     ],
+     "wilson_median": [
+      0.9407561312226413,
+      1.0
+     ],
+     "all_runs_hits": 61,
+     "time_iqr": [
+      0.037,
+      10.8065
+     ]
+    },
+    "timing": {
+     "total": 0.041
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1595,15 +2648,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads",
     "time_limit": 30,
     "budget": "30 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 61,
     "with_target": 61,
     "attempted": 61,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 61,
+     "mean_p": 1.0,
+     "median_run_hits": 61,
+     "best_hits": 61,
+     "with_target": 61,
+     "wilson_best": [
+      0.9407561312226413,
+      1.0
+     ],
+     "wilson_median": [
+      0.9407561312226413,
+      1.0
+     ],
+     "all_runs_hits": 61,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.012
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1614,18 +2695,52 @@
     "method": "KaMIS OnlineMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
     "budget": "600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 60,
     "with_target": 61,
     "attempted": 61,
     "total": 61,
     "gap": 0.05122950819672131,
+    "gap_ci": [
+     0.0,
+     0.15368852459016394
+    ],
     "tts": 0.0,
     "tts_n": 60,
+    "tts_ci": [
+     0.0,
+     0.0
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 61,
+     "mean_p": 0.9836065573770492,
+     "median_run_hits": 60,
+     "best_hits": 60,
+     "with_target": 61,
+     "wilson_best": [
+      0.9128113986711063,
+      0.9971002692327599
+     ],
+     "wilson_median": [
+      0.9128113986711063,
+      0.9971002692327599
+     ],
+     "all_runs_hits": 60,
+     "time_iqr": [
+      0.0,
+      0.01375
+     ]
+    },
+    "timing": {
+     "total": 600.002
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1639,15 +2754,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 47,
     "with_target": 61,
     "attempted": 61,
     "total": 61,
     "gap": 1.8980337317555724,
+    "gap_ci": [
+     0.9354178830001945,
+     3.0020504031350823
+    ],
     "tts": 0.0002,
     "tts_n": 47,
+    "tts_ci": [
+     0.0002,
+     0.0004
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 61,
+     "mean_p": 0.7704918032786885,
+     "median_run_hits": 47,
+     "best_hits": 47,
+     "with_target": 61,
+     "wilson_best": [
+      0.6508659477391606,
+      0.858067697020629
+     ],
+     "wilson_median": [
+      0.6508659477391606,
+      0.858067697020629
+     ],
+     "all_runs_hits": 47,
+     "time_iqr": [
+      0.0001,
+      0.0005
+     ]
+    },
+    "timing": {
+     "total": 0.0003
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1668,8 +2817,19 @@
     "attempted": 4,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.08704999999999999
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker",
     "where": "",
     "platform": "GPU",
@@ -1690,8 +2850,19 @@
     "attempted": 4,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.00045
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade",
     "where": "",
     "platform": "CPU",
@@ -1712,8 +2883,19 @@
     "attempted": 4,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.14
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker",
     "where": "",
     "platform": "CPU",
@@ -1734,8 +2916,19 @@
     "attempted": 4,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u20137 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 30.0
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli",
     "where": "",
     "platform": "CPU",
@@ -1756,8 +2949,19 @@
     "attempted": 4,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 1.0225
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode",
     "where": "",
     "platform": "CPU",
@@ -1778,8 +2982,20 @@
     "attempted": 4,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u201340 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 105.0,
+     "total": 50543.44645
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1800,8 +3016,20 @@
     "attempted": 2,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 3\u201310 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 8.0,
+     "total": 1331.52
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta",
     "where": "",
     "platform": "simulator",
@@ -1822,8 +3050,20 @@
     "attempted": 2,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5\u201310 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 2.4703999999999997,
+     "total": 2.6679500000000003
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1844,8 +3084,20 @@
     "attempted": 2,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 262.0,
+     "total": 47.57
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1866,8 +3118,20 @@
     "attempted": 4,
     "total": 61,
     "gap": 4.248366013071895,
+    "gap_ci": [
+     0.0,
+     8.49673202614379
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 24.6,
+     "total": 54.83500000000001
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1888,8 +3152,16 @@
     "attempted": 1,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "timing": {
+     "total": 21.2
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge",
     "where": "",
     "platform": "CPU",
@@ -1910,8 +3182,17 @@
     "attempted": 1,
     "total": 61,
     "gap": 0.0,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "timing": {
+     "qpu": 336.0,
+     "total": 1899.0
+    },
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller",
     "where": "",
     "platform": "superconducting (IBM)",
@@ -1932,8 +3213,16 @@
     "attempted": 3,
     "total": 61,
     "gap": 14.400871459694988,
+    "gap_ci": [
+     5.555555555555555,
+     20.000000000000004
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2604.25162v2#page=10",
     "where": "Table I, p. 10",
     "platform": "superconducting (IBM)",
@@ -1946,18 +3235,52 @@
     "method": "ARW iterated local search",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 40,
     "with_target": 40,
     "attempted": 40,
     "total": 40,
     "gap": 0.0,
-    "tts": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": 2.5e-05,
     "tts_n": 40,
+    "tts_ci": [
+     0.0,
+     0.0001
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 40,
+     "mean_p": 1.0,
+     "median_run_hits": 40,
+     "best_hits": 40,
+     "with_target": 40,
+     "wilson_best": [
+      0.9123783975415363,
+      1.0
+     ],
+     "wilson_median": [
+      0.9123783975415363,
+      1.0
+     ],
+     "all_runs_hits": 40,
+     "time_iqr": [
+      0.0,
+      0.0003
+     ]
+    },
+    "timing": {
+     "total": 0.0001
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1968,18 +3291,52 @@
     "method": "KaMIS OnlineMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
     "budget": "600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 40,
     "with_target": 40,
     "attempted": 40,
     "total": 40,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0055,
     "tts_n": 40,
+    "tts_ci": [
+     0.0,
+     0.0175
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 40,
+     "mean_p": 1.0,
+     "median_run_hits": 40,
+     "best_hits": 40,
+     "with_target": 40,
+     "wilson_best": [
+      0.9123783975415363,
+      1.0
+     ],
+     "wilson_median": [
+      0.9123783975415363,
+      1.0
+     ],
+     "all_runs_hits": 40,
+     "time_iqr": [
+      0.0,
+      0.03
+     ]
+    },
+    "timing": {
+     "total": 600.003
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -1990,18 +3347,52 @@
     "method": "KaMIS ReduMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 600,
-    "budget": "600 s",
-    "source": "verified",
+    "budget": "600 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 40,
     "with_target": 40,
     "attempted": 40,
     "total": 40,
     "gap": 0.0,
-    "tts": 14.563500000000001,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": 15.742,
     "tts_n": 40,
+    "tts_ci": [
+     12.43775,
+     19.94775
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 40,
+     "mean_p": 1.0,
+     "median_run_hits": 40,
+     "best_hits": 40,
+     "with_target": 40,
+     "wilson_best": [
+      0.9123783975415363,
+      1.0
+     ],
+     "wilson_median": [
+      0.9123783975415363,
+      1.0
+     ],
+     "all_runs_hits": 40,
+     "time_iqr": [
+      10.6365,
+      28.04025
+     ]
+    },
+    "timing": {
+     "total": 13.185
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2012,18 +3403,52 @@
     "method": "KaMIS branch-and-reduce (exact)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 38,
     "with_target": 40,
     "attempted": 40,
     "total": 40,
     "gap": 0.12916666666666665,
+    "gap_ci": [
+     0.0,
+     0.3625
+    ],
     "tts": 12.014,
     "tts_n": 13,
+    "tts_ci": [
+     0.385,
+     28.424
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 40,
+     "mean_p": 0.95,
+     "median_run_hits": 38,
+     "best_hits": 38,
+     "with_target": 40,
+     "wilson_best": [
+      0.8349612250489412,
+      0.9861793327384413
+     ],
+     "wilson_median": [
+      0.8349612250489412,
+      0.9861793327384413
+     ],
+     "all_runs_hits": 38,
+     "time_iqr": [
+      0.275,
+      145.475
+     ]
+    },
+    "timing": {
+     "total": 3600.002
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2037,15 +3462,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads",
     "time_limit": 30,
     "budget": "30 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 38,
     "with_target": 40,
     "attempted": 40,
     "total": 40,
     "gap": 0.22083333333333335,
+    "gap_ci": [
+     0.0,
+     0.5875
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 40,
+     "mean_p": 0.95,
+     "median_run_hits": 38,
+     "best_hits": 38,
+     "with_target": 40,
+     "wilson_best": [
+      0.8349612250489412,
+      0.9861793327384413
+     ],
+     "wilson_median": [
+      0.8349612250489412,
+      0.9861793327384413
+     ],
+     "all_runs_hits": 38,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 5.6754999999999995
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2059,15 +3512,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 25,
     "with_target": 40,
     "attempted": 40,
     "total": 40,
     "gap": 1.2727182539682542,
+    "gap_ci": [
+     0.6470238095238096,
+     2.015079365079365
+    ],
     "tts": 0.0013,
     "tts_n": 25,
+    "tts_ci": [
+     0.0008,
+     0.004
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 40,
+     "mean_p": 0.625,
+     "median_run_hits": 25,
+     "best_hits": 25,
+     "with_target": 40,
+     "wilson_best": [
+      0.4703243901750228,
+      0.7577702092103612
+     ],
+     "wilson_median": [
+      0.4703243901750228,
+      0.7577702092103612
+     ],
+     "all_runs_hits": 25,
+     "time_iqr": [
+      0.0007,
+      0.0044
+     ]
+    },
+    "timing": {
+     "total": 0.00145
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2080,18 +3567,52 @@
     "method": "KaMIS branch-and-reduce (exact)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 256,
     "with_target": 256,
     "attempted": 256,
     "total": 256,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0,
     "tts_n": 256,
+    "tts_ci": [
+     0.0,
+     0.0
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 256,
+     "mean_p": 1.0,
+     "median_run_hits": 256,
+     "best_hits": 256,
+     "with_target": 256,
+     "wilson_best": [
+      0.9852161433443504,
+      1.0
+     ],
+     "wilson_median": [
+      0.9852161433443504,
+      1.0
+     ],
+     "all_runs_hits": 256,
+     "time_iqr": [
+      0.0,
+      0.0
+     ]
+    },
+    "timing": {
+     "total": 0.002
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2102,18 +3623,52 @@
     "method": "ARW iterated local search",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 256,
     "with_target": 256,
     "attempted": 256,
     "total": 256,
     "gap": 0.0,
-    "tts": 0.0001,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": 0.00015000000000000001,
     "tts_n": 256,
+    "tts_ci": [
+     0.0001,
+     0.0002
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 256,
+     "mean_p": 1.0,
+     "median_run_hits": 256,
+     "best_hits": 256,
+     "with_target": 256,
+     "wilson_best": [
+      0.9852161433443504,
+      1.0
+     ],
+     "wilson_median": [
+      0.9852161433443504,
+      1.0
+     ],
+     "all_runs_hits": 256,
+     "time_iqr": [
+      0.0,
+      0.0005
+     ]
+    },
+    "timing": {
+     "total": 0.001
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2124,18 +3679,52 @@
     "method": "KaMIS ReduMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 600,
-    "budget": "600 s",
-    "source": "verified",
+    "budget": "600 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 256,
     "with_target": 256,
     "attempted": 256,
     "total": 256,
     "gap": 0.0,
-    "tts": 0.0445,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": 0.0385,
     "tts_n": 256,
+    "tts_ci": [
+     0.038,
+     0.0385
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 256,
+     "mean_p": 1.0,
+     "median_run_hits": 256,
+     "best_hits": 256,
+     "with_target": 256,
+     "wilson_best": [
+      0.9852161433443504,
+      1.0
+     ],
+     "wilson_median": [
+      0.9852161433443504,
+      1.0
+     ],
+     "all_runs_hits": 256,
+     "time_iqr": [
+      0.036,
+      0.043
+     ]
+    },
+    "timing": {
+     "total": 0.036
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2149,15 +3738,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads",
     "time_limit": 30,
     "budget": "30 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 256,
     "with_target": 256,
     "attempted": 256,
     "total": 256,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 256,
+     "mean_p": 1.0,
+     "median_run_hits": 256,
+     "best_hits": 256,
+     "with_target": 256,
+     "wilson_best": [
+      0.9852161433443504,
+      1.0
+     ],
+     "wilson_median": [
+      0.9852161433443504,
+      1.0
+     ],
+     "all_runs_hits": 256,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.009
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2168,18 +3785,52 @@
     "method": "KaMIS OnlineMIS",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit": 600,
     "budget": "600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 253,
     "with_target": 256,
     "attempted": 256,
     "total": 256,
     "gap": 0.06991460779786252,
+    "gap_ci": [
+     0.0,
+     0.1619400646523288
+    ],
     "tts": 0.014,
     "tts_n": 253,
+    "tts_ci": [
+     0.014,
+     0.015
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 256,
+     "mean_p": 0.98828125,
+     "median_run_hits": 253,
+     "best_hits": 253,
+     "with_target": 256,
+     "wilson_best": [
+      0.9661184270766885,
+      0.9960067129080286
+     ],
+     "wilson_median": [
+      0.9661184270766885,
+      0.9960067129080286
+     ],
+     "all_runs_hits": 253,
+     "time_iqr": [
+      0.012,
+      0.017
+     ]
+    },
+    "timing": {
+     "total": 600.003
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2193,15 +3844,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 131,
     "with_target": 256,
     "attempted": 256,
     "total": 256,
     "gap": 1.8418106044934552,
+    "gap_ci": [
+     1.5609747196721189,
+     2.1325235101751923
+    ],
     "tts": 0.0003,
     "tts_n": 131,
+    "tts_ci": [
+     0.0002,
+     0.0004
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 256,
+     "mean_p": 0.51171875,
+     "median_run_hits": 131,
+     "best_hits": 131,
+     "with_target": 256,
+     "wilson_best": [
+      0.450767512858692,
+      0.5723234905009412
+     ],
+     "wilson_median": [
+      0.450767512858692,
+      0.5723234905009412
+     ],
+     "all_runs_hits": 131,
+     "time_iqr": [
+      0.0001,
+      0.0005
+     ]
+    },
+    "timing": {
+     "total": 0.0004
+    },
     "link": "",
     "where": "",
     "platform": "",
@@ -2222,8 +3907,16 @@
     "attempted": 115,
     "total": 256,
     "gap": 0.03744323309540701,
+    "gap_ci": [
+     0.0,
+     0.08575241183936835
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 2,000\u20134,000 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2202.09372v1#page=14",
     "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
@@ -2244,8 +3937,16 @@
     "attempted": 115,
     "total": 256,
     "gap": 0.3727765596338342,
+    "gap_ci": [
+     0.2417690338615915,
+     0.5130823822647741
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 2,000\u20134,000 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2202.09372v1#page=4",
     "where": "Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera",
     "platform": "neutral atoms (Rydberg)",
@@ -2266,8 +3967,13 @@
     "attempted": 72,
     "total": 256,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2202.09372v1#page=6",
     "where": "Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
     "platform": "neutral atoms (Rydberg)",
@@ -2288,8 +3994,16 @@
     "attempted": 43,
     "total": 256,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
@@ -2310,8 +4024,16 @@
     "attempted": 43,
     "total": 256,
     "gap": 0.4938698236669535,
+    "gap_ci": [
+     0.17389766513436256,
+     0.891114893708419
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 49\u2013946 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code",
     "platform": "neutral atoms (Rydberg)",
@@ -2332,8 +4054,16 @@
     "attempted": 43,
     "total": 256,
     "gap": 9.254415978004378,
+    "gap_ci": [
+     2.4820161544141177,
+     17.53474771475847
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 49\u2013946 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
     "platform": "neutral atoms (Rydberg)",
@@ -2354,8 +4084,16 @@
     "attempted": 14,
     "total": 256,
     "gap": 0.8809975603144483,
+    "gap_ci": [
+     0.0,
+     2.1821631878557874
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 1,001\u20133,692 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
@@ -2376,8 +4114,16 @@
     "attempted": 15,
     "total": 256,
     "gap": 1.5371299198885406,
+    "gap_ci": [
+     0.27777777777777773,
+     3.183106931382793
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 2,500\u20136,000 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
@@ -2398,8 +4144,16 @@
     "attempted": 9,
     "total": 256,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2611.40254v1#page=5",
     "where": "Table I, p. 5 (arXiv v1)",
     "platform": "quantum annealer (D-Wave)",
@@ -2420,8 +4174,16 @@
     "attempted": 15,
     "total": 256,
     "gap": 4.119251629596457,
+    "gap_ci": [
+     1.7676767676767675,
+     6.63532865601831
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 1,500 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
@@ -2442,8 +4204,16 @@
     "attempted": 14,
     "total": 256,
     "gap": 5.972922761985773,
+    "gap_ci": [
+     2.904761904761904,
+     9.25133924537557
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 273\u2013708 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2511.22967v2#page=5",
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
@@ -2464,8 +4234,13 @@
     "attempted": 4,
     "total": 256,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
     "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "platform": "neutral atoms (Rydberg)",
@@ -2486,8 +4261,13 @@
     "attempted": 4,
     "total": 256,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2410.08995v3#page=8",
     "where": "Sec. III B, pp. 6\u20137, and Fig. 10, p. 8 (arXiv v3)",
     "platform": "neutral atoms (Rydberg)",
@@ -2508,8 +4288,16 @@
     "attempted": 9,
     "total": 256,
     "gap": 7.869927015650455,
+    "gap_ci": [
+     5.922310544296917,
+     9.964904420549582
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 40,000 shots",
+    "n_runs": 1,
     "link": "https://arxiv.org/pdf/2611.40254v1#page=5",
     "where": "Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results",
     "platform": "neutral atoms (Rydberg)",
@@ -2537,6 +4325,138 @@
     ]
    },
    {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "ARW iterated local search",
+      "10",
+      "394/399 [97%, 99%]",
+      "388/399 [95%, 98%]",
+      "386/399",
+      "97%",
+      "< 0.001 \u2013 0.0004"
+     ],
+     [
+      "KaMIS ReduMIS",
+      "10",
+      "392/399 [96%, 99%]",
+      "389/399 [95%, 99%]",
+      "388/399",
+      "98%",
+      "0.036 \u2013 0.0617"
+     ]
+    ]
+   },
+   {
+    "title": "Time breakdown",
+    "note": "Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.",
+    "head": [
+     "Method",
+     "QPU",
+     "Pre-processing",
+     "Post-processing",
+     "Total"
+    ],
+    "rows": [
+     [
+      "JIJ SQOA solver (with pre- and post-processing)",
+      "16.1",
+      "\u2013",
+      "\u2013",
+      "44.4"
+     ],
+     [
+      "Reductions + QAOA marginals, greedy (IBM)",
+      "64",
+      "\u2013",
+      "\u2013",
+      "1.24e+04"
+     ],
+     [
+      "CVaR-VQE + greedy repair and local search (MPS simulator)",
+      "8",
+      "\u2013",
+      "\u2013",
+      "2.18e+03"
+     ],
+     [
+      "HSQC (Kipu Quantum)",
+      "2.43",
+      "\u2013",
+      "\u2013",
+      "2.51"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + post-processing)",
+      "30",
+      "\u2013",
+      "\u2013",
+      "767"
+     ],
+     [
+      "Iterative warm-start QAOA with XY mixers (Aqarios)",
+      "242",
+      "\u2013",
+      "\u2013",
+      "52.9"
+     ],
+     [
+      "Q-CTRL Fire Opal QAOA solver",
+      "288",
+      "\u2013",
+      "\u2013",
+      "1.21e+03"
+     ],
+     [
+      "QAOA p = 1 + classical post-processing",
+      "60",
+      "\u2013",
+      "\u2013",
+      "170"
+     ],
+     [
+      "Qunova variational solver (log-encoded circuit + classical acceptance)",
+      "455",
+      "\u2013",
+      "\u2013",
+      "576"
+     ],
+     [
+      "Arvak PCE (qubit-compressed variational, statevector simulator)",
+      "669",
+      "\u2013",
+      "\u2013",
+      "0.6"
+     ],
+     [
+      "Reductions + QAOA (largest valid sample)",
+      "10",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ]
+    ]
+   },
+   {
     "title": "Quantum and hybrid rows against the classical reference, on the same instances",
     "note": "For each quantum or hybrid row: the instances it attempted on this track, how many it solved to the target, and how many of the same instances KaMIS ReduMIS (600 s budget), KaMIS branch-and-reduce (exact, 3600 s) and the ILS baseline (10 s) solved to the target, with their median time to target. The quantum rows' times are in the main table and the notes.",
     "head": [
@@ -2566,9 +4486,9 @@
       "neutral atoms (Rydberg)",
       4,
       3,
-      "4 (median 0.046 s)",
+      "4 (median 0.034 s)",
       "4 (median < 0.001 s)",
-      "4 (median 0.0009 s)"
+      "4 (median 0.0006 s)"
      ],
      [
       "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
@@ -2576,9 +4496,9 @@
       "neutral atoms (Rydberg)",
       4,
       1,
-      "4 (median 0.046 s)",
+      "4 (median 0.034 s)",
       "4 (median < 0.001 s)",
-      "4 (median 0.0009 s)"
+      "4 (median 0.0006 s)"
      ],
      [
       "Arvak PCE (qubit-compressed variational, statevector simulator)",
@@ -2586,7 +4506,7 @@
       "simulator",
       3,
       1,
-      "3 (median 0.048 s)",
+      "3 (median 0.044 s)",
       "3 (median < 0.001 s)",
       "3 (median < 0.001 s)"
      ],
@@ -2596,9 +4516,9 @@
       "simulator",
       8,
       7,
-      "7 (median 185 s)",
+      "8 (median 202 s)",
       "7 (median 19.3 s)",
-      "7 (median 0.0002 s)"
+      "8 (median 0.000125 s)"
      ],
      [
       "HSQC (Kipu Quantum)",
@@ -2606,7 +4526,7 @@
       "superconducting (IBM)",
       6,
       6,
-      "6 (median 20.5 s)",
+      "6 (median 21.8 s)",
       "6 (median 0.855 s)",
       "6 (median 0.0001 s)"
      ],
@@ -2616,7 +4536,7 @@
       "superconducting (IBM)",
       5,
       5,
-      "5 (median 0.418 s)",
+      "5 (median 0.494 s)",
       "5 (median 0.001 s)",
       "5 (median 0.0001 s)"
      ],
@@ -2626,7 +4546,7 @@
       "superconducting (IBM)",
       26,
       17,
-      "26 (median 12 s)",
+      "26 (median 10.5 s)",
       "26 (median 0.004 s)",
       "26 (median < 0.001 s)"
      ],
@@ -2636,7 +4556,7 @@
       "quantum annealer (D-Wave)",
       9,
       9,
-      "9 (median 0.081 s)",
+      "9 (median 0.036 s)",
       "9 (median < 0.001 s)",
       "9 (median 0.0003 s)"
      ],
@@ -2646,7 +4566,7 @@
       "neutral atoms (Rydberg)",
       9,
       0,
-      "9 (median 0.081 s)",
+      "9 (median 0.036 s)",
       "9 (median < 0.001 s)",
       "9 (median 0.0003 s)"
      ],
@@ -2656,7 +4576,7 @@
       "superconducting (IBM)",
       6,
       6,
-      "6 (median 0.092 s)",
+      "6 (median 0.0585 s)",
       "6 (median < 0.001 s)",
       "6 (median < 0.001 s)"
      ],
@@ -2666,9 +4586,9 @@
       "superconducting (IBM)",
       2,
       2,
-      "2 (median 12 s)",
+      "2 (median 12.8 s)",
       "2 (median 3.28 s)",
-      "2 (median 5e-05 s)"
+      "2 (median < 0.001 s)"
      ],
      [
       "QAA on Pasqal Fresnel, raw samples",
@@ -2676,7 +4596,7 @@
       "neutral atoms (Rydberg)",
       15,
       11,
-      "15 (median 0.043 s)",
+      "15 (median 0.0385 s)",
       "15 (median < 0.001 s)",
       "15 (median < 0.001 s)"
      ],
@@ -2686,9 +4606,9 @@
       "neutral atoms (Rydberg)",
       43,
       35,
-      "43 (median 0.043 s)",
+      "43 (median 0.0375 s)",
       "43 (median < 0.001 s)",
-      "43 (median 0.0001 s)"
+      "43 (median 0.0002 s)"
      ],
      [
       "QAA on QuEra Aquila, raw samples",
@@ -2696,7 +4616,7 @@
       "neutral atoms (Rydberg)",
       14,
       12,
-      "14 (median 0.041 s)",
+      "14 (median 0.0385 s)",
       "14 (median < 0.001 s)",
       "14 (median < 0.001 s)"
      ],
@@ -2706,9 +4626,9 @@
       "neutral atoms (Rydberg)",
       43,
       19,
-      "43 (median 0.043 s)",
+      "43 (median 0.0375 s)",
       "43 (median < 0.001 s)",
-      "43 (median 0.0001 s)"
+      "43 (median 0.0002 s)"
      ],
      [
       "QAOA on Pasqal Fresnel, raw samples",
@@ -2716,7 +4636,7 @@
       "neutral atoms (Rydberg)",
       15,
       8,
-      "15 (median 0.043 s)",
+      "15 (median 0.0385 s)",
       "15 (median < 0.001 s)",
       "15 (median < 0.001 s)"
      ],
@@ -2726,7 +4646,7 @@
       "neutral atoms (Rydberg)",
       14,
       6,
-      "14 (median 0.041 s)",
+      "14 (median 0.0385 s)",
       "14 (median < 0.001 s)",
       "14 (median < 0.001 s)"
      ],
@@ -2736,7 +4656,7 @@
       "superconducting (IBM)",
       2,
       2,
-      "2 (median 0.092 s)",
+      "2 (median 0.0585 s)",
       "2 (median < 0.001 s)",
       "2 (median < 0.001 s)"
      ],
@@ -2746,7 +4666,7 @@
       "superconducting (IBM)",
       11,
       4,
-      "11 (median 0.094 s)",
+      "11 (median 0.067 s)",
       "11 (median < 0.001 s)",
       "11 (median < 0.001 s)"
      ],
@@ -2756,7 +4676,7 @@
       "simulator",
       2,
       2,
-      "2 (median 0.074 s)",
+      "2 (median 0.0483 s)",
       "2 (median < 0.001 s)",
       "2 (median < 0.001 s)"
      ],
@@ -2766,9 +4686,9 @@
       "neutral atoms (Rydberg)",
       115,
       112,
-      "115 (median 0.045 s)",
+      "115 (median 0.038 s)",
       "115 (median < 0.001 s)",
-      "115 (median 0.0002 s)"
+      "115 (median 0.0003 s)"
      ],
      [
       "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
@@ -2776,7 +4696,7 @@
       "neutral atoms (Rydberg)",
       72,
       71,
-      "72 (median 0.046 s)",
+      "72 (median 0.041 s)",
       "72 (median < 0.001 s)",
       "72 (median < 0.001 s)"
      ],
@@ -2786,9 +4706,9 @@
       "neutral atoms (Rydberg)",
       115,
       90,
-      "115 (median 0.045 s)",
+      "115 (median 0.038 s)",
       "115 (median < 0.001 s)",
-      "115 (median 0.0002 s)"
+      "115 (median 0.0003 s)"
      ],
      [
       "Qunova variational solver (log-encoded circuit + classical acceptance)",
@@ -2796,9 +4716,9 @@
       "superconducting (IBM)",
       5,
       2,
-      "5 (median 0.042 s)",
+      "5 (median 0.0305 s)",
       "5 (median < 0.001 s)",
-      "5 (median 0.0004 s)"
+      "5 (median < 0.001 s)"
      ],
      [
       "Reductions + QAOA (largest valid sample)",
@@ -2806,9 +4726,9 @@
       "superconducting (IBM)",
       1,
       0,
-      "1 (median 0.042 s)",
+      "1 (median 0.029 s)",
       "1 (median < 0.001 s)",
-      "1 (median 0.0008 s)"
+      "1 (median 0.0006 s)"
      ],
      [
       "Reductions + QAOA marginals, greedy (IBM)",
@@ -2816,7 +4736,7 @@
       "superconducting (IBM)",
       15,
       14,
-      "15 (median 0.062 s)",
+      "15 (median 0.0545 s)",
       "15 (median < 0.001 s)",
       "15 (median < 0.001 s)"
      ],
@@ -2826,7 +4746,7 @@
       "superconducting (IBM)",
       10,
       6,
-      "10 (median 0.052 s)",
+      "10 (median 0.0442 s)",
       "10 (median < 0.001 s)",
       "10 (median < 0.001 s)"
      ],
@@ -2836,9 +4756,9 @@
       "simulator",
       1,
       1,
-      "1 (median 0.042 s)",
+      "1 (median 0.029 s)",
       "1 (median < 0.001 s)",
-      "1 (median 0.0008 s)"
+      "1 (median 0.0006 s)"
      ],
      [
       "qReduMIS (reductions + QAA on QuEra Aquila)",
@@ -2846,9 +4766,9 @@
       "neutral atoms (Rydberg)",
       43,
       43,
-      "43 (median 0.043 s)",
+      "43 (median 0.0375 s)",
       "43 (median < 0.001 s)",
-      "43 (median 0.0001 s)"
+      "43 (median 0.0002 s)"
      ]
     ]
    },
@@ -2935,6 +4855,322 @@
       "36.3%",
       "0.00%",
       "19/43"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated in the paper for published rows: \"not stated\" when the paper does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.",
+    "head": [
+     "Method",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+      "ibm_quebec (IBM Heron r2, 156 qubits)",
+      "\u2013",
+      "QAOA p = 1",
+      "\u2013",
+      "\u2013",
+      "reformulation of MIS as max-profit cover; QAOA parameters trained on the QTensor simulator",
+      "best sampled max-profit cover mapped back to an independent set"
+     ],
+     [
+      "Reductions + QAOA p = 1 + classical post-processing pipeline (IBM)",
+      "ibm_quebec (IBM Heron r2, 156 qubits)",
+      "\u2013",
+      "QAOA p = 1",
+      "\u2013",
+      "\u2013",
+      "exact classical reductions (QAOA skipped when they solve the instance)",
+      "classical post-processing of the samples to a feasible set"
+     ],
+     [
+      "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
+      "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+      "\u2013",
+      "optimised sweep, 7 durations",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "greedy: remove vertices in conflict, then add free vertices"
+     ],
+     [
+      "Quantum annealing + the paper's classical post-processing (Harvard/QuEra)",
+      "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC)"
+     ],
+     [
+      "Quantum annealing, raw shots (Harvard/QuEra Rydberg array)",
+      "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw shots)"
+     ],
+     [
+      "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
+      "QuEra Aquila (Amazon Braket)",
+      "40,000 per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
+      "linear ramp, 4 annealing times",
+      "\u2013",
+      "none",
+      "\u2013",
+      "none"
+     ],
+     [
+      "Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample",
+      "D-Wave Advantage2_system1 (Zephyr)",
+      "90,000 per graph",
+      "linear ramp",
+      "\u2013",
+      "none",
+      "minor embedding",
+      "none (samples with broken chains discarded)"
+     ],
+     [
+      "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+      "QuEra Aquila",
+      "720 per graph (about 380 with a correctly filled lattice)",
+      "hardness-adapted piecewise-linear (H-linear), t_f = 4 \u00b5s",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "greedy fixup of Ebadi et al."
+     ],
+     [
+      "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+      "QuEra Aquila",
+      "720 per graph (about 380 with a correctly filled lattice)",
+      "linear, t_f = 4 \u00b5s",
+      "\u2013",
+      "none",
+      "\u2013",
+      "greedy fixup of Ebadi et al."
+     ],
+     [
+      "QAA on QuEra Aquila, raw samples",
+      "QuEra Aquila",
+      "\u2013",
+      "QAA, 4 durations",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw samples; the authors' greedy post-processing is not applied)"
+     ],
+     [
+      "QAOA on QuEra Aquila, raw samples",
+      "QuEra Aquila",
+      "\u2013",
+      "QAOA",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw samples; the authors' greedy post-processing is not applied)"
+     ],
+     [
+      "QAA on Pasqal Fresnel, raw samples",
+      "Pasqal Fresnel",
+      "\u2013",
+      "QAA, 4 durations",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw samples; the authors' greedy post-processing is not applied)"
+     ],
+     [
+      "QAOA on Pasqal Fresnel, raw samples",
+      "Pasqal Fresnel",
+      "\u2013",
+      "QAOA",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw samples; the authors' greedy post-processing is not applied)"
+     ],
+     [
+      "QAA on QuEra Aquila + greedy fixup",
+      "QuEra Aquila (Amazon Braket)",
+      "1,000 per graph",
+      "QAA",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "the authors' greedy fixup, applied by QvsC to the published shots"
+     ],
+     [
+      "QAA on QuEra Aquila, raw shots",
+      "QuEra Aquila (Amazon Braket)",
+      "1,000 per graph",
+      "QAA",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (shots with loading errors discarded by the authors)"
+     ],
+     [
+      "qReduMIS (reductions + QAA on QuEra Aquila)",
+      "QuEra Aquila (Amazon Braket) + CPU",
+      "\u2013",
+      "QAA",
+      "\u2013",
+      "\u2013",
+      "exact classical reductions, interleaved with the device runs",
+      "classical reductions on the vertices fixed by the device runs"
+     ],
+     [
+      "QAOA p = 1 + classical post-processing",
+      "ibm_fez (IBM Heron) + laptop",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Arvak PCE (qubit-compressed variational, statevector simulator)",
+      "Apple M3 Pro (statevector simulation)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Reductions + QAOA p = 15 (MPS simulator)",
+      "Qiskit Aer MPS simulator (classical CPU)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Reductions + QAOA (largest valid sample)",
+      "ibm_boston (IBM Heron)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Q-CTRL Fire Opal QAOA solver",
+      "ibm_boston (IBM Heron)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Qunova variational solver (log-encoded circuit + classical acceptance)",
+      "ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "JIJ SQOA solver (with pre- and post-processing)",
+      "ibm_boston (IBM Heron) + Apple M4",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Iterative warm-start QAOA with XY mixers (Aqarios)",
+      "ibm_fez (IBM Heron) + MacBook Pro M5",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + post-processing)",
+      "ibm_fez (IBM Heron, 100,000 shots) + Apple M3",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "HSQC (Kipu Quantum)",
+      "ibm_aachen (IBM Heron r3) + Apple M5 Max",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "CVaR-VQE + greedy repair and local search (MPS simulator)",
+      "Qiskit Aer MPS simulator on Apple M1 Pro",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "QAOA p \u2264 3, best sample (statevector simulator)",
+      "Qiskit Aer on 4 vCPU (classical CPU)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Reductions + QAOA marginals, greedy (IBM)",
+      "ibm_pittsburgh (IBM Heron r3) + 32-core VM",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
      ]
     ]
    }
@@ -2958,6 +5194,131 @@
     ]
    },
    {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "ARW iterated local search",
+      "10",
+      "78/78 [95%, 100%]",
+      "78/78 [95%, 100%]",
+      "78/78",
+      "100%",
+      "< 0.001 \u2013 < 0.001"
+     ],
+     [
+      "KaMIS ReduMIS",
+      "10",
+      "78/78 [95%, 100%]",
+      "78/78 [95%, 100%]",
+      "78/78",
+      "100%",
+      "0.038 \u2013 11.3"
+     ]
+    ]
+   },
+   {
+    "title": "Time breakdown",
+    "note": "Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.",
+    "head": [
+     "Method",
+     "QPU",
+     "Pre-processing",
+     "Post-processing",
+     "Total"
+    ],
+    "rows": [
+     [
+      "JIJ SQOA solver (with pre- and post-processing)",
+      "15",
+      "\u2013",
+      "\u2013",
+      "32.7"
+     ],
+     [
+      "Reductions + QAOA marginals, greedy (IBM)",
+      "64",
+      "\u2013",
+      "\u2013",
+      "9.05e+03"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + post-processing)",
+      "30",
+      "\u2013",
+      "\u2013",
+      "767"
+     ],
+     [
+      "HSQC (Kipu Quantum)",
+      "2.47",
+      "\u2013",
+      "\u2013",
+      "2.67"
+     ],
+     [
+      "Iterative warm-start QAOA with XY mixers (Aqarios)",
+      "281",
+      "\u2013",
+      "\u2013",
+      "42.3"
+     ],
+     [
+      "CVaR-VQE + greedy repair and local search (MPS simulator)",
+      "8",
+      "\u2013",
+      "\u2013",
+      "1.33e+03"
+     ],
+     [
+      "Q-CTRL Fire Opal QAOA solver",
+      "288",
+      "\u2013",
+      "\u2013",
+      "1.21e+03"
+     ],
+     [
+      "QAOA p = 1 + classical post-processing",
+      "60",
+      "\u2013",
+      "\u2013",
+      "170"
+     ],
+     [
+      "Qunova variational solver (log-encoded circuit + classical acceptance)",
+      "578",
+      "\u2013",
+      "\u2013",
+      "727"
+     ],
+     [
+      "Arvak PCE (qubit-compressed variational, statevector simulator)",
+      "669",
+      "\u2013",
+      "\u2013",
+      "0.6"
+     ]
+    ]
+   },
+   {
     "title": "Quantum and hybrid rows against the classical reference, on the same instances",
     "note": "For each quantum or hybrid row: the instances it attempted on this track, how many it solved to the target, and how many of the same instances KaMIS ReduMIS (600 s budget), KaMIS branch-and-reduce (exact, 3600 s) and the ILS baseline (10 s) solved to the target, with their median time to target. The quantum rows' times are in the main table and the notes.",
     "head": [
@@ -2987,7 +5348,7 @@
       "simulator",
       3,
       1,
-      "3 (median 0.048 s)",
+      "3 (median 0.044 s)",
       "3 (median < 0.001 s)",
       "3 (median < 0.001 s)"
      ],
@@ -2997,9 +5358,9 @@
       "simulator",
       2,
       2,
-      "2 (median 19.5 s)",
+      "2 (median 18 s)",
       "2 (median 0.72 s)",
-      "2 (median 0.0001 s)"
+      "2 (median 5e-05 s)"
      ],
      [
       "HSQC (Kipu Quantum)",
@@ -3007,7 +5368,7 @@
       "superconducting (IBM)",
       4,
       4,
-      "4 (median 32.2 s)",
+      "4 (median 31.5 s)",
       "4 (median 3.41 s)",
       "4 (median 5e-05 s)"
      ],
@@ -3017,7 +5378,7 @@
       "superconducting (IBM)",
       3,
       3,
-      "3 (median 24 s)",
+      "3 (median 25.5 s)",
       "3 (median 0.272 s)",
       "3 (median < 0.001 s)"
      ],
@@ -3027,7 +5388,7 @@
       "superconducting (IBM)",
       19,
       15,
-      "19 (median 11.6 s)",
+      "19 (median 9.2 s)",
       "19 (median 0.002 s)",
       "19 (median < 0.001 s)"
      ],
@@ -3037,7 +5398,7 @@
       "superconducting (IBM)",
       6,
       6,
-      "6 (median 0.092 s)",
+      "6 (median 0.0585 s)",
       "6 (median < 0.001 s)",
       "6 (median < 0.001 s)"
      ],
@@ -3047,9 +5408,9 @@
       "superconducting (IBM)",
       2,
       2,
-      "2 (median 12 s)",
+      "2 (median 12.8 s)",
       "2 (median 3.28 s)",
-      "2 (median 5e-05 s)"
+      "2 (median < 0.001 s)"
      ],
      [
       "QAOA p = 1 + classical post-processing",
@@ -3057,7 +5418,7 @@
       "superconducting (IBM)",
       2,
       2,
-      "2 (median 0.092 s)",
+      "2 (median 0.0585 s)",
       "2 (median < 0.001 s)",
       "2 (median < 0.001 s)"
      ],
@@ -3067,7 +5428,7 @@
       "superconducting (IBM)",
       11,
       4,
-      "11 (median 0.094 s)",
+      "11 (median 0.067 s)",
       "11 (median < 0.001 s)",
       "11 (median < 0.001 s)"
      ],
@@ -3077,7 +5438,7 @@
       "simulator",
       2,
       2,
-      "2 (median 0.074 s)",
+      "2 (median 0.0483 s)",
       "2 (median < 0.001 s)",
       "2 (median < 0.001 s)"
      ],
@@ -3087,9 +5448,9 @@
       "superconducting (IBM)",
       2,
       2,
-      "2 (median 0.048 s)",
+      "2 (median 0.031 s)",
       "2 (median < 0.001 s)",
-      "2 (median 0.0001 s)"
+      "2 (median < 0.001 s)"
      ],
      [
       "Reductions + QAOA marginals, greedy (IBM)",
@@ -3097,7 +5458,7 @@
       "superconducting (IBM)",
       13,
       12,
-      "13 (median 0.064 s)",
+      "13 (median 0.067 s)",
       "13 (median < 0.001 s)",
       "13 (median < 0.001 s)"
      ],
@@ -3107,9 +5468,165 @@
       "superconducting (IBM)",
       8,
       6,
-      "8 (median 0.0555 s)",
+      "8 (median 0.0483 s)",
       "8 (median < 0.001 s)",
       "8 (median < 0.001 s)"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated in the paper for published rows: \"not stated\" when the paper does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.",
+    "head": [
+     "Method",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+      "ibm_quebec (IBM Heron r2, 156 qubits)",
+      "\u2013",
+      "QAOA p = 1",
+      "\u2013",
+      "\u2013",
+      "reformulation of MIS as max-profit cover; QAOA parameters trained on the QTensor simulator",
+      "best sampled max-profit cover mapped back to an independent set"
+     ],
+     [
+      "Reductions + QAOA p = 1 + classical post-processing pipeline (IBM)",
+      "ibm_quebec (IBM Heron r2, 156 qubits)",
+      "\u2013",
+      "QAOA p = 1",
+      "\u2013",
+      "\u2013",
+      "exact classical reductions (QAOA skipped when they solve the instance)",
+      "classical post-processing of the samples to a feasible set"
+     ],
+     [
+      "QAOA p = 1 + classical post-processing",
+      "ibm_fez (IBM Heron) + laptop",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Arvak PCE (qubit-compressed variational, statevector simulator)",
+      "Apple M3 Pro (statevector simulation)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Q-CTRL Fire Opal QAOA solver",
+      "ibm_boston (IBM Heron)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Qunova variational solver (log-encoded circuit + classical acceptance)",
+      "ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "JIJ SQOA solver (with pre- and post-processing)",
+      "ibm_boston (IBM Heron) + Apple M4",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Iterative warm-start QAOA with XY mixers (Aqarios)",
+      "ibm_fez (IBM Heron) + MacBook Pro M5",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + post-processing)",
+      "ibm_fez (IBM Heron, 100,000 shots) + Apple M3",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "HSQC (Kipu Quantum)",
+      "ibm_aachen (IBM Heron r3) + Apple M5 Max",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "CVaR-VQE + greedy repair and local search (MPS simulator)",
+      "Qiskit Aer MPS simulator on Apple M1 Pro",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "QAOA p \u2264 3, best sample (statevector simulator)",
+      "Qiskit Aer on 4 vCPU (classical CPU)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Reductions + QAOA marginals, greedy (IBM)",
+      "ibm_pittsburgh (IBM Heron r3) + 32-core VM",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
      ]
     ]
    }
@@ -3129,6 +5646,103 @@
      [
       "best known, optimality open",
       0
+     ]
+    ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "ARW iterated local search",
+      "10",
+      "61/61 [94%, 100%]",
+      "61/61 [94%, 100%]",
+      "61/61",
+      "100%",
+      "< 0.001 \u2013 < 0.001"
+     ],
+     [
+      "KaMIS ReduMIS",
+      "10",
+      "61/61 [94%, 100%]",
+      "61/61 [94%, 100%]",
+      "61/61",
+      "100%",
+      "0.037 \u2013 10.8"
+     ]
+    ]
+   },
+   {
+    "title": "Time breakdown",
+    "note": "Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.",
+    "head": [
+     "Method",
+     "QPU",
+     "Pre-processing",
+     "Post-processing",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Reductions + QAOA marginals, greedy (IBM)",
+      "105",
+      "\u2013",
+      "\u2013",
+      "5.05e+04"
+     ],
+     [
+      "CVaR-VQE + greedy repair and local search (MPS simulator)",
+      "8",
+      "\u2013",
+      "\u2013",
+      "1.33e+03"
+     ],
+     [
+      "HSQC (Kipu Quantum)",
+      "2.47",
+      "\u2013",
+      "\u2013",
+      "2.67"
+     ],
+     [
+      "Iterative warm-start QAOA with XY mixers (Aqarios)",
+      "262",
+      "\u2013",
+      "\u2013",
+      "47.6"
+     ],
+     [
+      "JIJ SQOA solver (with pre- and post-processing)",
+      "24.6",
+      "\u2013",
+      "\u2013",
+      "54.8"
+     ],
+     [
+      "Q-CTRL Fire Opal QAOA solver",
+      "336",
+      "\u2013",
+      "\u2013",
+      "1.9e+03"
      ]
     ]
    },
@@ -3162,9 +5776,9 @@
       "simulator",
       2,
       2,
-      "2 (median 19.5 s)",
+      "2 (median 18 s)",
       "2 (median 0.72 s)",
-      "2 (median 0.0001 s)"
+      "2 (median 5e-05 s)"
      ],
      [
       "HSQC (Kipu Quantum)",
@@ -3172,7 +5786,7 @@
       "superconducting (IBM)",
       2,
       2,
-      "2 (median 20.5 s)",
+      "2 (median 21.8 s)",
       "2 (median 3.99 s)",
       "2 (median 5e-05 s)"
      ],
@@ -3182,7 +5796,7 @@
       "superconducting (IBM)",
       2,
       2,
-      "2 (median 12.2 s)",
+      "2 (median 13 s)",
       "2 (median 3.28 s)",
       "2 (median < 0.001 s)"
      ],
@@ -3192,9 +5806,9 @@
       "superconducting (IBM)",
       4,
       2,
-      "4 (median 19.5 s)",
+      "4 (median 18 s)",
       "4 (median 0.72 s)",
-      "4 (median 5e-05 s)"
+      "4 (median < 0.001 s)"
      ],
      [
       "Q-CTRL Fire Opal QAOA solver",
@@ -3202,7 +5816,7 @@
       "superconducting (IBM)",
       1,
       1,
-      "1 (median 24 s)",
+      "1 (median 25.5 s)",
       "1 (median 6.55 s)",
       "1 (median < 0.001 s)"
      ],
@@ -3212,9 +5826,9 @@
       "superconducting (IBM)",
       3,
       0,
-      "3 (median 22.1 s)",
+      "3 (median 18 s)",
       "3 (median 1.44 s)",
-      "3 (median 0.0001 s)"
+      "3 (median < 0.001 s)"
      ],
      [
       "Reductions + QAOA marginals, greedy (IBM)",
@@ -3222,9 +5836,105 @@
       "superconducting (IBM)",
       4,
       4,
-      "4 (median 19.5 s)",
+      "4 (median 18 s)",
       "4 (median 0.72 s)",
-      "4 (median 5e-05 s)"
+      "4 (median < 0.001 s)"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated in the paper for published rows: \"not stated\" when the paper does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.",
+    "head": [
+     "Method",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+      "ibm_quebec (IBM Heron r2, 156 qubits)",
+      "\u2013",
+      "QAOA p = 1",
+      "\u2013",
+      "\u2013",
+      "reformulation of MIS as max-profit cover; QAOA parameters trained on the QTensor simulator",
+      "best sampled max-profit cover mapped back to an independent set"
+     ],
+     [
+      "Q-CTRL Fire Opal QAOA solver",
+      "ibm_boston (IBM Heron)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "JIJ SQOA solver (with pre- and post-processing)",
+      "ibm_boston (IBM Heron) + Apple M4",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Iterative warm-start QAOA with XY mixers (Aqarios)",
+      "ibm_fez (IBM Heron) + MacBook Pro M5",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "HSQC (Kipu Quantum)",
+      "ibm_aachen (IBM Heron r3) + Apple M5 Max",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "CVaR-VQE + greedy repair and local search (MPS simulator)",
+      "Qiskit Aer MPS simulator on Apple M1 Pro",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Reductions + QAOA marginals, greedy (IBM)",
+      "ibm_pittsburgh (IBM Heron r3) + 32-core VM",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
      ]
     ]
    }
@@ -3246,6 +5956,48 @@
       0
      ]
     ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "ARW iterated local search",
+      "10",
+      "40/40 [91%, 100%]",
+      "40/40 [91%, 100%]",
+      "40/40",
+      "100%",
+      "< 0.001 \u2013 0.0003"
+     ],
+     [
+      "KaMIS ReduMIS",
+      "10",
+      "40/40 [91%, 100%]",
+      "40/40 [91%, 100%]",
+      "40/40",
+      "100%",
+      "10.6 \u2013 28"
+     ]
+    ]
    }
   ],
   "rydberg-udg": [
@@ -3263,6 +6015,48 @@
      [
       "best known, optimality open",
       0
+     ]
+    ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "ARW iterated local search",
+      "10",
+      "256/256 [99%, 100%]",
+      "256/256 [99%, 100%]",
+      "256/256",
+      "100%",
+      "< 0.001 \u2013 0.0005"
+     ],
+     [
+      "KaMIS ReduMIS",
+      "10",
+      "256/256 [99%, 100%]",
+      "256/256 [99%, 100%]",
+      "256/256",
+      "100%",
+      "0.036 \u2013 0.043"
      ]
     ]
    },
@@ -3296,9 +6090,9 @@
       "neutral atoms (Rydberg)",
       4,
       3,
-      "4 (median 0.046 s)",
+      "4 (median 0.034 s)",
       "4 (median < 0.001 s)",
-      "4 (median 0.0009 s)"
+      "4 (median 0.0006 s)"
      ],
      [
       "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
@@ -3306,9 +6100,9 @@
       "neutral atoms (Rydberg)",
       4,
       1,
-      "4 (median 0.046 s)",
+      "4 (median 0.034 s)",
       "4 (median < 0.001 s)",
-      "4 (median 0.0009 s)"
+      "4 (median 0.0006 s)"
      ],
      [
       "Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample",
@@ -3316,7 +6110,7 @@
       "quantum annealer (D-Wave)",
       9,
       9,
-      "9 (median 0.081 s)",
+      "9 (median 0.036 s)",
       "9 (median < 0.001 s)",
       "9 (median 0.0003 s)"
      ],
@@ -3326,7 +6120,7 @@
       "neutral atoms (Rydberg)",
       9,
       0,
-      "9 (median 0.081 s)",
+      "9 (median 0.036 s)",
       "9 (median < 0.001 s)",
       "9 (median 0.0003 s)"
      ],
@@ -3336,7 +6130,7 @@
       "neutral atoms (Rydberg)",
       15,
       11,
-      "15 (median 0.043 s)",
+      "15 (median 0.0385 s)",
       "15 (median < 0.001 s)",
       "15 (median < 0.001 s)"
      ],
@@ -3346,9 +6140,9 @@
       "neutral atoms (Rydberg)",
       43,
       35,
-      "43 (median 0.043 s)",
+      "43 (median 0.0375 s)",
       "43 (median < 0.001 s)",
-      "43 (median 0.0001 s)"
+      "43 (median 0.0002 s)"
      ],
      [
       "QAA on QuEra Aquila, raw samples",
@@ -3356,7 +6150,7 @@
       "neutral atoms (Rydberg)",
       14,
       12,
-      "14 (median 0.041 s)",
+      "14 (median 0.0385 s)",
       "14 (median < 0.001 s)",
       "14 (median < 0.001 s)"
      ],
@@ -3366,9 +6160,9 @@
       "neutral atoms (Rydberg)",
       43,
       19,
-      "43 (median 0.043 s)",
+      "43 (median 0.0375 s)",
       "43 (median < 0.001 s)",
-      "43 (median 0.0001 s)"
+      "43 (median 0.0002 s)"
      ],
      [
       "QAOA on Pasqal Fresnel, raw samples",
@@ -3376,7 +6170,7 @@
       "neutral atoms (Rydberg)",
       15,
       8,
-      "15 (median 0.043 s)",
+      "15 (median 0.0385 s)",
       "15 (median < 0.001 s)",
       "15 (median < 0.001 s)"
      ],
@@ -3386,7 +6180,7 @@
       "neutral atoms (Rydberg)",
       14,
       6,
-      "14 (median 0.041 s)",
+      "14 (median 0.0385 s)",
       "14 (median < 0.001 s)",
       "14 (median < 0.001 s)"
      ],
@@ -3396,9 +6190,9 @@
       "neutral atoms (Rydberg)",
       115,
       112,
-      "115 (median 0.045 s)",
+      "115 (median 0.038 s)",
       "115 (median < 0.001 s)",
-      "115 (median 0.0002 s)"
+      "115 (median 0.0003 s)"
      ],
      [
       "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
@@ -3406,7 +6200,7 @@
       "neutral atoms (Rydberg)",
       72,
       71,
-      "72 (median 0.046 s)",
+      "72 (median 0.041 s)",
       "72 (median < 0.001 s)",
       "72 (median < 0.001 s)"
      ],
@@ -3416,9 +6210,9 @@
       "neutral atoms (Rydberg)",
       115,
       90,
-      "115 (median 0.045 s)",
+      "115 (median 0.038 s)",
       "115 (median < 0.001 s)",
-      "115 (median 0.0002 s)"
+      "115 (median 0.0003 s)"
      ],
      [
       "qReduMIS (reductions + QAA on QuEra Aquila)",
@@ -3426,9 +6220,9 @@
       "neutral atoms (Rydberg)",
       43,
       43,
-      "43 (median 0.043 s)",
+      "43 (median 0.0375 s)",
       "43 (median < 0.001 s)",
-      "43 (median 0.0001 s)"
+      "43 (median 0.0002 s)"
      ]
     ]
    },
@@ -3515,6 +6309,172 @@
       "36.3%",
       "0.00%",
       "19/43"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated in the paper for published rows: \"not stated\" when the paper does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.",
+    "head": [
+     "Method",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
+      "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+      "\u2013",
+      "optimised sweep, 7 durations",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "greedy: remove vertices in conflict, then add free vertices"
+     ],
+     [
+      "Quantum annealing + the paper's classical post-processing (Harvard/QuEra)",
+      "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC)"
+     ],
+     [
+      "Quantum annealing, raw shots (Harvard/QuEra Rydberg array)",
+      "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw shots)"
+     ],
+     [
+      "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
+      "QuEra Aquila (Amazon Braket)",
+      "40,000 per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
+      "linear ramp, 4 annealing times",
+      "\u2013",
+      "none",
+      "\u2013",
+      "none"
+     ],
+     [
+      "Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample",
+      "D-Wave Advantage2_system1 (Zephyr)",
+      "90,000 per graph",
+      "linear ramp",
+      "\u2013",
+      "none",
+      "minor embedding",
+      "none (samples with broken chains discarded)"
+     ],
+     [
+      "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+      "QuEra Aquila",
+      "720 per graph (about 380 with a correctly filled lattice)",
+      "hardness-adapted piecewise-linear (H-linear), t_f = 4 \u00b5s",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "greedy fixup of Ebadi et al."
+     ],
+     [
+      "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+      "QuEra Aquila",
+      "720 per graph (about 380 with a correctly filled lattice)",
+      "linear, t_f = 4 \u00b5s",
+      "\u2013",
+      "none",
+      "\u2013",
+      "greedy fixup of Ebadi et al."
+     ],
+     [
+      "QAA on QuEra Aquila, raw samples",
+      "QuEra Aquila",
+      "\u2013",
+      "QAA, 4 durations",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw samples; the authors' greedy post-processing is not applied)"
+     ],
+     [
+      "QAOA on QuEra Aquila, raw samples",
+      "QuEra Aquila",
+      "\u2013",
+      "QAOA",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw samples; the authors' greedy post-processing is not applied)"
+     ],
+     [
+      "QAA on Pasqal Fresnel, raw samples",
+      "Pasqal Fresnel",
+      "\u2013",
+      "QAA, 4 durations",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw samples; the authors' greedy post-processing is not applied)"
+     ],
+     [
+      "QAOA on Pasqal Fresnel, raw samples",
+      "Pasqal Fresnel",
+      "\u2013",
+      "QAOA",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (raw samples; the authors' greedy post-processing is not applied)"
+     ],
+     [
+      "QAA on QuEra Aquila + greedy fixup",
+      "QuEra Aquila (Amazon Braket)",
+      "1,000 per graph",
+      "QAA",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "the authors' greedy fixup, applied by QvsC to the published shots"
+     ],
+     [
+      "QAA on QuEra Aquila, raw shots",
+      "QuEra Aquila (Amazon Braket)",
+      "1,000 per graph",
+      "QAA",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "none (shots with loading errors discarded by the authors)"
+     ],
+     [
+      "qReduMIS (reductions + QAA on QuEra Aquila)",
+      "QuEra Aquila (Amazon Braket) + CPU",
+      "\u2013",
+      "QAA",
+      "\u2013",
+      "\u2013",
+      "exact classical reductions, interleaved with the device runs",
+      "classical reductions on the vertices fixed by the device runs"
      ]
     ]
    }
@@ -11998,19 +14958,26 @@
     ],
     "paradigm": "classical",
     "date": "2026-11-25",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit_s": 10,
+    "runs_per_instance": 10,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/baselines",
     "description": "Iterated local search with (1,2)-swaps and random kicks, after Andrade, Resende and Werneck (J. Heuristics 2012).",
-    "reference": "https://doi.org/10.1007/s10732-012-9196-4"
+    "reference": "https://doi.org/10.1007/s10732-012-9196-4",
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz; added instances on GitHub-hosted runners; seeds 2\u201310: GitHub-hosted runners (column cpu of results.csv)",
+     "threads": 1
+    }
    },
    "sizes": {
     "C125-9": 34,
-    "C4000-5": 17,
+    "C4000-5": 18,
     "C500-9": 57,
     "MANN-a9": 3,
     "R_1000_005_1": 117,
-    "R_500_005_1": 90,
+    "R_500_005_1": 91,
     "a265032_1et-128": 28,
     "a265032_1et-64": 18,
     "a265032_1tc-128": 38,
@@ -12024,8 +14991,8 @@
     "brock200-2": 12,
     "brock200-3": 9,
     "brock200-4": 8,
-    "brock400-1": 25,
-    "brock800-1": 21,
+    "brock400-1": 27,
+    "brock800-1": 23,
     "c-fat200-1": 18,
     "chesapeake": 17,
     "ebadi22-L10-g61": 25,
@@ -12306,25 +15273,25 @@
     "evil-N99-p98-myc11x9": 18,
     "farm": 10,
     "football": 16,
-    "frb100-40": 93,
-    "frb45-21-3": 44,
-    "frb50-23-3": 48,
-    "frb53-24-1": 51,
+    "frb100-40": 94,
+    "frb45-21-3": 45,
+    "frb50-23-3": 49,
+    "frb53-24-1": 52,
     "frb59-26-2": 57,
     "gen200_p0-9_44": 44,
     "hamming10-4": 40,
-    "hamming6-2-comp": 32,
     "hamming6-2": 2,
-    "hamming6-4-comp": 4,
+    "hamming6-2-comp": 32,
     "hamming6-4": 12,
+    "hamming6-4-comp": 4,
     "ibm32": 13,
     "insecta-ant-colony1-day38": 6,
     "insecta-ant-colony3-day09": 9,
-    "johnson16-2-4-comp": 8,
     "johnson16-2-4": 15,
+    "johnson16-2-4-comp": 8,
     "johnson8-2-4": 7,
-    "johnson8-4-4-comp": 14,
     "johnson8-4-4": 5,
+    "johnson8-4-4-comp": 14,
     "juelich25-dugg-100": 34,
     "juelich25-dugg-102": 31,
     "juelich25-dugg-11": 4,
@@ -12402,11 +15369,11 @@
     "sloane_2dc_128": 5,
     "socfb-haverford76": 282,
     "socfb-trinity100": 499,
-    "sorrell4": 23,
-    "sorrell7": 196
+    "sorrell4": 24,
+    "sorrell7": 197
    },
    "reported": {},
-   "source": "verified"
+   "source": "verified, re-run"
   },
   "2026-11-25_cpsat_qvsc-baselines": {
    "meta": {
@@ -12418,9 +15385,16 @@
     "date": "2026-11-25",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads",
     "time_limit_s": 30,
+    "runs_per_instance": 1,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/baselines",
     "description": "Exact branch-and-bound / clause learning solver from Google OR-Tools, used as an anytime solver with a time limit; certifies optimality when it closes the gap.",
-    "exact": true
+    "exact": true,
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz; added instances on GitHub-hosted runners",
+     "threads": 4
+    }
    },
    "sizes": {
     "C125-9": 34,
@@ -12819,7 +15793,7 @@
     "sorrell7": 184
    },
    "reported": {},
-   "source": "verified"
+   "source": "verified, re-run"
   },
   "2026-11-25_greedy_qvsc-baselines": {
    "meta": {
@@ -12831,8 +15805,15 @@
     "date": "2026-11-25",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread",
     "time_limit_s": 0,
+    "runs_per_instance": 1,
+    "deterministic": true,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/baselines",
-    "description": "Adds a minimum-degree vertex, deletes its neighbourhood, repeats. Deterministic, single pass."
+    "description": "Adds a minimum-degree vertex, deletes its neighbourhood, repeats. Deterministic, single pass.",
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz; added instances on GitHub-hosted runners",
+     "threads": 1
+    }
    },
    "sizes": {
     "C125-9": 31,
@@ -13236,7 +16217,7 @@
     "sorrell7": 178
    },
    "reported": {},
-   "source": "verified"
+   "source": "verified, re-run"
   },
   "2026-12-03_kamis-branch-reduce_qvsc-baselines": {
    "meta": {
@@ -13246,13 +16227,20 @@
     ],
     "paradigm": "classical",
     "date": "2026-12-03",
-    "hardware": "5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit_s": 3600,
+    "runs_per_instance": 1,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis",
     "solver": "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS",
     "description": "Exact branch-and-reduce for maximum weight independent set (KaMIS v3.2, program weighted_branch_reduce), run with all weights equal to 1, twice per instance: with the reductions for sparse graphs (normal) and for dense graphs (dense), each with the time limit below. An instance is solved when either run finishes: the result is then optimal and results.csv gives its size as upper_bound (column config says which run). Otherwise the larger of the two sets found so far is reported, with no bound.",
     "reference": "https://arxiv.org/abs/1810.10834",
-    "exact": true
+    "exact": true,
+    "environment": {
+     "cpu": "GitHub-hosted runners, several CPU models (column cpu of results.csv)",
+     "threads": 1
+    }
    },
    "sizes": {
     "C125-9": 34,
@@ -13656,7 +16644,7 @@
     "sorrell7": 185
    },
    "reported": {},
-   "source": "verified"
+   "source": "verified, re-run"
   },
   "2026-12-03_kamis-online-mis_qvsc-baselines": {
    "meta": {
@@ -13666,12 +16654,19 @@
     ],
     "paradigm": "classical",
     "date": "2026-12-03",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
     "time_limit_s": 600,
+    "runs_per_instance": 1,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis",
     "solver": "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS",
     "description": "Iterated local search (ARW) that removes high-degree vertices and applies reductions on the fly (KaMIS v3.2, program online_mis). Heuristic: no optimality proof.",
-    "reference": "https://doi.org/10.1007/978-3-319-38851-9_9"
+    "reference": "https://doi.org/10.1007/978-3-319-38851-9_9",
+    "environment": {
+     "cpu": "GitHub-hosted runners, several CPU models (column cpu of results.csv)",
+     "threads": 1
+    }
    },
    "sizes": {
     "C125-9": 34,
@@ -14075,7 +17070,7 @@
     "sorrell7": 189
    },
    "reported": {},
-   "source": "verified"
+   "source": "verified, re-run"
   },
   "2026-12-03_kamis-redumis_qvsc-baselines": {
    "meta": {
@@ -14085,19 +17080,26 @@
     ],
     "paradigm": "classical",
     "date": "2026-12-03",
-    "hardware": "7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs",
+    "hardware": "7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit_s": 600,
+    "runs_per_instance": 10,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis",
     "solver": "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS",
     "description": "Evolutionary algorithm that alternates exact reductions with a memetic search on the reduced graph (KaMIS v3.2, program redumis, default configuration). Heuristic: no optimality proof.",
-    "reference": "https://doi.org/10.1007/s10732-017-9337-x"
+    "reference": "https://doi.org/10.1007/s10732-017-9337-x",
+    "environment": {
+     "cpu": "GitHub-hosted runners, several CPU models (column cpu of results.csv); seeds 2\u201310: GitHub-hosted runners (column cpu of results.csv)",
+     "threads": 1
+    }
    },
    "sizes": {
     "C125-9": 34,
     "C4000-5": 17,
     "C500-9": 57,
     "MANN-a9": 3,
-    "R_1000_005_1": 116,
+    "R_1000_005_1": 117,
     "R_500_005_1": 91,
     "a265032_1et-128": 28,
     "a265032_1et-64": 18,
@@ -14112,7 +17114,7 @@
     "brock200-2": 12,
     "brock200-3": 9,
     "brock200-4": 8,
-    "brock400-1": 25,
+    "brock400-1": 27,
     "brock800-1": 21,
     "c-fat200-1": 18,
     "chesapeake": 17,
@@ -14396,23 +17398,23 @@
     "football": 16,
     "frb100-40": 95,
     "frb45-21-3": 44,
-    "frb50-23-3": 48,
-    "frb53-24-1": 51,
+    "frb50-23-3": 49,
+    "frb53-24-1": 52,
     "frb59-26-2": 58,
     "gen200_p0-9_44": 44,
     "hamming10-4": 40,
-    "hamming6-2-comp": 32,
     "hamming6-2": 2,
-    "hamming6-4-comp": 4,
+    "hamming6-2-comp": 32,
     "hamming6-4": 12,
+    "hamming6-4-comp": 4,
     "ibm32": 13,
     "insecta-ant-colony1-day38": 6,
     "insecta-ant-colony3-day09": 9,
-    "johnson16-2-4-comp": 8,
     "johnson16-2-4": 15,
+    "johnson16-2-4-comp": 8,
     "johnson8-2-4": 7,
-    "johnson8-4-4-comp": 14,
     "johnson8-4-4": 5,
+    "johnson8-4-4-comp": 14,
     "juelich25-dugg-100": 34,
     "juelich25-dugg-102": 31,
     "juelich25-dugg-11": 4,
@@ -14491,10 +17493,10 @@
     "socfb-haverford76": 282,
     "socfb-trinity100": 499,
     "sorrell4": 24,
-    "sorrell7": 195
+    "sorrell7": 198
    },
    "reported": {},
-   "source": "verified"
+   "source": "verified, re-run"
   },
   "ref:literature/angara26-table1": {
    "meta": {
@@ -14511,6 +17513,12 @@
     "reference": "https://arxiv.org/abs/2604.25162",
     "platform": "superconducting (IBM)",
     "note": "Best sampled solution of QAOA (p = 1) on the max-profit-cover reformulation, mapped back to an independent set by classical post-processing; size of that set as in Table I (column Best). No solutions published, so not rechecked. aves-sparrow-social appears twice in Table I with the same values.",
+    "quantum": {
+     "device": "ibm_quebec (IBM Heron r2, 156 qubits)",
+     "schedule": "QAOA p = 1",
+     "classical_preprocessing": "reformulation of MIS as max-profit cover; QAOA parameters trained on the QTensor simulator",
+     "classical_postprocessing": "best sampled max-profit cover mapped back to an independent set"
+    },
     "time_limit_s": "sampling 268\u2013606 s per instance on the QPU"
    },
    "sizes": {},
@@ -14544,6 +17552,12 @@
     "reference": "https://arxiv.org/abs/2604.25162",
     "platform": "superconducting (IBM)",
     "note": "End-to-end pipeline: classical reductions, QAOA on the reduced graph (skipped when the reductions solve the instance: farm, football), classical post-processing to a feasible set; size of that set (column |Sol|). No solutions published, so not rechecked.",
+    "quantum": {
+     "device": "ibm_quebec (IBM Heron r2, 156 qubits)",
+     "schedule": "QAOA p = 1",
+     "classical_preprocessing": "exact classical reductions (QAOA skipped when they solve the instance)",
+     "classical_postprocessing": "classical post-processing of the samples to a feasible set"
+    },
     "time_limit_s": "as in the paper"
    },
    "sizes": {},
@@ -14575,6 +17589,11 @@
     "where": "Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement",
     "platform": "neutral atoms (Rydberg)",
     "note": "No shots published for these graphs: at target when the published P_MIS (post-processed, best sweep duration) is above 0; otherwise the size reached is not known, so the row has no mean gap.",
+    "quantum": {
+     "device": "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+     "schedule": "optimised sweep, 7 durations",
+     "classical_postprocessing": "greedy: remove vertices in conflict, then add free vertices"
+    },
     "time_limit_s": "7 sweep durations"
    },
    "sizes": {},
@@ -14668,6 +17687,10 @@
     "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
     "note": "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set.",
+    "quantum": {
+     "device": "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+     "classical_postprocessing": "greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC)"
+    },
     "time_limit_s": "all shots of all sweeps of the graph"
    },
    "sizes": {
@@ -14805,6 +17828,10 @@
     "platform": "neutral atoms (Rydberg)",
     "reference": "https://doi.org/10.1126/science.abo6587",
     "note": "Every measured configuration of the experiment of Fig. 3, as published, without the paper's post-processing: QvsC keeps the shots that are independent sets and reports the largest. A graph measured with several sweeps pools all of them.",
+    "quantum": {
+     "device": "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
+     "classical_postprocessing": "none (raw shots)"
+    },
     "time_limit_s": "all shots of all sweeps of the graph"
    },
    "sizes": {
@@ -14942,6 +17969,13 @@
     "reference": "https://arxiv.org/abs/2611.40254",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published shot. Shots with an atom missing at loading or with two excited neighbours are not independent sets of the graph and are discarded; QvsC reports the largest of the rest. The paper uses no classical post-processing. Recomputed valid counts and largest sets equal Table I.",
+    "quantum": {
+     "device": "QuEra Aquila (Amazon Braket)",
+     "shots_per_run": "40,000 per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
+     "schedule": "linear ramp, 4 annealing times",
+     "parameter_training": "none",
+     "classical_postprocessing": "none"
+    },
     "time_limit_s": "40,000 shots per graph (4 annealing times \u00d7 10 \u00d7 1,000)"
    },
    "sizes": {
@@ -14973,6 +18007,14 @@
     "reference": "https://arxiv.org/abs/2611.40254",
     "platform": "quantum annealer (D-Wave)",
     "note": "Largest valid independent set sampled, as in Table I; samples with broken chains are discarded, with no other post-processing (p. 1 and p. 5). The samples are published (Zenodo 10.5281/zenodo.24664711, DWave_results, 10.9 GB) but QvsC has not rechecked them yet, so the row is reported.",
+    "quantum": {
+     "device": "D-Wave Advantage2_system1 (Zephyr)",
+     "shots_per_run": "90,000 per graph",
+     "schedule": "linear ramp",
+     "parameter_training": "none",
+     "classical_preprocessing": "minor embedding",
+     "classical_postprocessing": "none (samples with broken chains discarded)"
+    },
     "time_limit_s": "90,000 samples per graph"
    },
    "sizes": {},
@@ -15004,6 +18046,12 @@
     "reference": "https://doi.org/10.1103/PhysRevApplied.23.064023",
     "platform": "neutral atoms (Rydberg)",
     "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6\u20137), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked.",
+    "quantum": {
+     "device": "QuEra Aquila",
+     "shots_per_run": "720 per graph (about 380 with a correctly filled lattice)",
+     "schedule": "hardness-adapted piecewise-linear (H-linear), t_f = 4 \u00b5s",
+     "classical_postprocessing": "greedy fixup of Ebadi et al."
+    },
     "time_limit_s": "720 shots per graph (about 380 with a correctly filled lattice)"
    },
    "sizes": {},
@@ -15030,6 +18078,13 @@
     "reference": "https://doi.org/10.1103/PhysRevApplied.23.064023",
     "platform": "neutral atoms (Rydberg)",
     "note": "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6\u20137), so the row is hybrid. The paper states that the standard linear protocol reaches the MIS only on the easiest graph (HP 1.478); the sizes reached on the other three are only shown as histograms, so they are left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked.",
+    "quantum": {
+     "device": "QuEra Aquila",
+     "shots_per_run": "720 per graph (about 380 with a correctly filled lattice)",
+     "schedule": "linear, t_f = 4 \u00b5s",
+     "parameter_training": "none",
+     "classical_postprocessing": "greedy fixup of Ebadi et al."
+    },
     "time_limit_s": "720 shots per graph (about 380 with a correctly filled lattice)"
    },
    "sizes": {},
@@ -15055,6 +18110,11 @@
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
+    "quantum": {
+     "device": "QuEra Aquila",
+     "schedule": "QAA, 4 durations",
+     "classical_postprocessing": "none (raw samples; the authors' greedy post-processing is not applied)"
+    },
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
    },
    "sizes": {
@@ -15090,6 +18150,11 @@
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
+    "quantum": {
+     "device": "QuEra Aquila",
+     "schedule": "QAOA",
+     "classical_postprocessing": "none (raw samples; the authors' greedy post-processing is not applied)"
+    },
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
    },
    "sizes": {
@@ -15125,6 +18190,11 @@
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
+    "quantum": {
+     "device": "Pasqal Fresnel",
+     "schedule": "QAA, 4 durations",
+     "classical_postprocessing": "none (raw samples; the authors' greedy post-processing is not applied)"
+    },
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
    },
    "sizes": {
@@ -15161,6 +18231,11 @@
     "where": "Table II, p. 5, and Figs. 4\u20135, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/",
     "platform": "neutral atoms (Rydberg)",
     "note": "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest.",
+    "quantum": {
+     "device": "Pasqal Fresnel",
+     "schedule": "QAOA",
+     "classical_postprocessing": "none (raw samples; the authors' greedy post-processing is not applied)"
+    },
     "time_limit_s": "all runs of the paper (3 days; 4 durations for QAA)"
    },
    "sizes": {
@@ -15197,6 +18272,12 @@
     "where": "Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code",
     "platform": "neutral atoms (Rydberg)",
     "note": "QvsC applies the authors' own fixup (remove one end of each conflicting edge, then add free vertices by increasing degree) to the published shots. On the four graphs of Table I this reproduces the published QAA P_MIS exactly (35.2%, 0.8%, 0.7%, 0%).",
+    "quantum": {
+     "device": "QuEra Aquila (Amazon Braket)",
+     "shots_per_run": "1,000 per graph",
+     "schedule": "QAA",
+     "classical_postprocessing": "the authors' greedy fixup, applied by QvsC to the published shots"
+    },
     "time_limit_s": "1,000 shots per graph"
    },
    "sizes": {
@@ -15261,6 +18342,12 @@
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware",
     "platform": "neutral atoms (Rydberg)",
     "note": "Shots with an atom-loading error are discarded by the authors; QvsC keeps the remaining shots that are independent sets and reports the largest.",
+    "quantum": {
+     "device": "QuEra Aquila (Amazon Braket)",
+     "shots_per_run": "1,000 per graph",
+     "schedule": "QAA",
+     "classical_postprocessing": "none (shots with loading errors discarded by the authors)"
+    },
     "time_limit_s": "1,000 shots per graph"
    },
    "sizes": {
@@ -15326,6 +18413,12 @@
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
     "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0.",
+    "quantum": {
+     "device": "QuEra Aquila (Amazon Braket) + CPU",
+     "schedule": "QAA",
+     "classical_preprocessing": "exact classical reductions, interleaved with the device runs",
+     "classical_postprocessing": "classical reductions on the vertices fixed by the device runs"
+    },
     "time_limit_s": "20 classical shots"
    },
    "sizes": {},

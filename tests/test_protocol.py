@@ -61,8 +61,8 @@ class TestRuns(unittest.TestCase):
             sol = Path(d) / "solutions"
             (sol / "b").mkdir(parents=True)
             (sol / "a.sol").write_text("1\n")
-            (sol / "b" / "seed-1.sol").write_text("1\n")
-            with gzip.open(sol / "b" / "seed-2.sol.gz", "wt") as fh:
+            (sol / "b" / "run-1.sol").write_text("1\n")
+            with gzip.open(sol / "b" / "run-2.sol.gz", "wt") as fh:
                 fh.write("2\n")
             files = protocol.solution_files(Path(d))
             self.assertEqual(set(files), {"a", "b"})
@@ -98,8 +98,8 @@ class TestRuns(unittest.TestCase):
                 '[submission]\nmethod = "T"\nauthors = ["A"]\nparadigm = "classical"\ndate = "2026-12-09"\n'
                 'hardware = "cpu"\ntime_limit_s = 1\nruns_per_instance = 2\ndeterministic = false\n'
                 'code = "https://x"\n[submission.environment]\ncpu = "x"\nthreads = 1\n')
-            (f / "solutions" / name / "seed-1.sol").write_text("1\n")
-            (f / "solutions" / name / "seed-2.sol").write_text("1\n10\n")   # vertices 1 and 10 are not adjacent
+            (f / "solutions" / name / "run-1.sol").write_text("1\n")
+            (f / "solutions" / name / "run-2.sol").write_text("1\n10\n")   # vertices 1 and 10 are not adjacent
             (f / "results.csv").write_text("instance,reported_size,time_to_best_s,total_time_s,seed,upper_bound\n"
                                            f"{name},1,0.1,1,1,\n{name},2,0.2,1,2,\n")
             s = mis_lb.load_submission(f, idx, {})

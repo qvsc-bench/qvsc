@@ -9,8 +9,8 @@ and, for Max-Cut, trajectories/<instance>.traj, plus cpu.txt (the CPU model of t
 
 The submission is rewritten to the layout of several runs per instance (METRICS.md, The evaluation protocol):
 
-    solutions/<instance>/seed-<k>.sol.gz         every run, gzipped (the existing run becomes its own seed, 1)
-    trajectories/<instance>/seed-<k>.traj.gz     Max-Cut
+    solutions/<instance>/run-<k>.sol.gz         every run, gzipped (the existing run becomes its own seed, 1)
+    trajectories/<instance>/run-<k>.traj.gz     Max-Cut
     results.csv                                  one row per run, with a column cpu
 
 Nothing is recomputed here: the leaderboard verifies every file afterwards.
@@ -42,7 +42,7 @@ def seed_of(rows: list[dict]) -> int:
 
 
 def to_seed_layout(sub: Path, kinds: list[tuple[str, str]]) -> None:
-    """Move flat files <instance><ext> to <instance>/seed-<k><ext>.gz, k from results.csv."""
+    """Move flat files <instance><ext> to <instance>/run-<k><ext>.gz, k from results.csv."""
     rows = list(csv.DictReader(open(sub / "results.csv", encoding="utf-8")))
     seed = {r["instance"]: int(r["seed"]) if (r.get("seed") or "").strip() else 1 for r in rows}
     for folder, ext in kinds:
@@ -51,7 +51,7 @@ def to_seed_layout(sub: Path, kinds: list[tuple[str, str]]) -> None:
             continue
         for p in sorted(d.glob(f"*{ext}")):
             name = p.name[: -len(ext)]
-            gz_copy(p, d / name / f"seed-{seed.get(name, 1)}{ext}.gz")
+            gz_copy(p, d / name / f"run-{seed.get(name, 1)}{ext}.gz")
             p.unlink()
 
 
@@ -87,7 +87,7 @@ def main(argv=None) -> int:
             for folder, ext in kinds:
                 src = run / folder / f"{r['instance']}{ext}"
                 if src.exists():
-                    gz_copy(src, sub / folder / r["instance"] / f"seed-{k}{ext}.gz")
+                    gz_copy(src, sub / folder / r["instance"] / f"run-{k}{ext}.gz")
     rows = old + new
     rows.sort(key=lambda r: (r["instance"].lower(), int(r["seed"] or 0)))
     with open(sub / "results.csv", "w", newline="", encoding="utf-8") as fh:

@@ -85,7 +85,7 @@ was submitted. Where the times come from:
 | Problem | Source of the time to target of one run |
 |:--|:--|
 | MIS | `time_to_best_s` of `results.csv`, when the run's verified solution is the one at target |
-| Max-Cut | first point at or above the target in the run's trajectory (`trajectories/<instance>.traj` or `trajectories/<instance>/seed-<k>.traj`), else `time_to_best_s` |
+| Max-Cut | first point at or above the target in the run's trajectory (`trajectories/<instance>.traj` or `trajectories/<instance>/run-<k>.traj`), else `time_to_best_s` |
 | K-SAT | run time to the first satisfying (or optimal) assignment, as reported |
 | LABS | `time_to_target_s` of the run in `results.csv` |
 | Market Split | time to the first x with A x = b, as reported (`results.csv`, or the QOBLIB summary files) |
@@ -205,7 +205,7 @@ Rows of levels 3 and 4 never move a best-known value or a target.
 
 ## What a submission must contain
 
-* **A certificate for every run.** `solutions/<instance>.sol` when R = 1, `solutions/<instance>/seed-<k>.sol`
+* **A certificate for every run.** `solutions/<instance>.sol` when R = 1, `solutions/<instance>/run-<k>.sol`
   when R > 1 (gzipped files `.sol.gz` are accepted). Values are always recomputed from these files.
 * **Optimality claims** (upper bounds): as before, `exact = true` and a review by a maintainer.
 * **`submission.toml`**, checked by CI ([`qvsc/protocol.py`](qvsc/protocol.py)):

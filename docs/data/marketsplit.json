@@ -24,8 +24,39 @@
     "attempted": 115,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 2.0,
     "tts_n": 114,
+    "tts_ci": [
+     0.0,
+     4.0
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 115,
+     "mean_p": 1.0,
+     "median_run_hits": 115,
+     "best_hits": 115,
+     "with_target": 156,
+     "wilson_best": [
+      0.6630047520301209,
+      0.799953985445837
+     ],
+     "wilson_median": [
+      0.6630047520301209,
+      0.799953985445837
+     ],
+     "all_runs_hits": 115,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 2.0
+    },
     "bands": {
      "3-7": [
       60,
@@ -60,15 +91,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 102,
     "with_target": 156,
     "attempted": 156,
     "total": 156,
     "gap": null,
+    "gap_ci": null,
     "tts": 3.335,
     "tts_n": 102,
+    "tts_ci": [
+     2.3834999999999997,
+     5.3975
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 12.333
+    },
     "bands": {
      "3-7": [
       60,
@@ -110,8 +152,39 @@
     "attempted": 96,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.37,
     "tts_n": 96,
+    "tts_ci": [
+     0.27,
+     1.285
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 96,
+     "mean_p": 1.0,
+     "median_run_hits": 96,
+     "best_hits": 96,
+     "with_target": 156,
+     "wilson_best": [
+      0.5371400167536211,
+      0.6880831528292772
+     ],
+     "wilson_median": [
+      0.5371400167536211,
+      0.6880831528292772
+     ],
+     "all_runs_hits": 96,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.37
+    },
     "bands": {
      "3-7": [
       60,
@@ -146,15 +219,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 71,
     "with_target": 156,
     "attempted": 156,
     "total": 156,
     "gap": null,
+    "gap_ci": null,
     "tts": 2.016,
     "tts_n": 71,
+    "tts_ci": [
+     1.096,
+     4.707
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 3.995
+    },
     "bands": {
      "3-7": [
       60,
@@ -196,8 +280,39 @@
     "attempted": 60,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0,
     "tts_n": 60,
+    "tts_ci": [
+     0.0,
+     9.5
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 60,
+     "mean_p": 1.0,
+     "median_run_hits": 60,
+     "best_hits": 60,
+     "with_target": 156,
+     "wilson_best": [
+      0.3119168471707227,
+      0.46285998324637895
+     ],
+     "wilson_median": [
+      0.3119168471707227,
+      0.46285998324637895
+     ],
+     "all_runs_hits": 60,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.0
+    },
     "bands": {
      "3-7": [
       60,
@@ -239,8 +354,39 @@
     "attempted": 60,
     "total": 156,
     "gap": 0.009986161582625245,
+    "gap_ci": [
+     0.005758052847327094,
+     0.01474190519534283
+    ],
     "tts": 0.206665,
     "tts_n": 42,
+    "tts_ci": [
+     0.021624499999999998,
+     7.461410000000001
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 60,
+     "mean_p": 0.7,
+     "median_run_hits": 42,
+     "best_hits": 42,
+     "with_target": 156,
+     "wilson_best": [
+      0.20579037179822735,
+      0.34376328903597597
+     ],
+     "wilson_median": [
+      0.20579037179822735,
+      0.34376328903597597
+     ],
+     "all_runs_hits": 42,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 26.2162
+    },
     "bands": {
      "3-7": [
       42,
@@ -275,15 +421,29 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 30,
     "with_target": 156,
     "attempted": 156,
     "total": 156,
     "gap": 0.14581381131352697,
+    "gap_ci": [
+     0.13069902365276004,
+     0.16127299785564153
+    ],
     "tts": 5.8155,
     "tts_n": 30,
+    "tts_ci": [
+     0.088,
+     40.138000000000005
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "3-7": [
       30,
@@ -318,15 +478,29 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 28,
     "with_target": 156,
     "attempted": 156,
     "total": 156,
     "gap": 0.1333662205327378,
+    "gap_ci": [
+     0.11749817047125585,
+     0.15007593957636978
+    ],
     "tts": 4.7865,
     "tts_n": 28,
+    "tts_ci": [
+     0.14650000000000002,
+     19.7935
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "3-7": [
       28,
@@ -368,8 +542,40 @@
     "attempted": 16,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 213.515,
     "tts_n": 16,
+    "tts_ci": [
+     190.39,
+     230.54
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 16,
+     "mean_p": 0.8125,
+     "median_run_hits": 13,
+     "best_hits": 16,
+     "with_target": 156,
+     "wilson_best": [
+      0.06412256662397428,
+      0.16010873814604257
+     ],
+     "wilson_median": [
+      0.0493456506521367,
+      0.1373484591873971
+     ],
+     "all_runs_hits": 10,
+     "time_iqr": null
+    },
+    "timing": {
+     "qpu": 70.32,
+     "total": 213.515
+    },
     "bands": {
      "3-7": [
       4,
@@ -411,8 +617,39 @@
     "attempted": 4,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 1.15,
     "tts_n": 4,
+    "tts_ci": [
+     0.9,
+     1.9
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 4,
+     "mean_p": 1.0,
+     "median_run_hits": 4,
+     "best_hits": 4,
+     "with_target": 156,
+     "wilson_best": [
+      0.010015466003460486,
+      0.06406705904462413
+     ],
+     "wilson_median": [
+      0.010015466003460486,
+      0.06406705904462413
+     ],
+     "all_runs_hits": 4,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 1.15
+    },
     "bands": {
      "3-7": [
       4,
@@ -454,8 +691,40 @@
     "attempted": 10,
     "total": 156,
     "gap": 0.0737907565288182,
+    "gap_ci": [
+     0.03281569834326634,
+     0.12163863697419633
+    ],
     "tts": 136.5752,
     "tts_n": 3,
+    "tts_ci": [
+     125.1012,
+     144.4302
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 10,
+     "mean_p": 0.3,
+     "median_run_hits": 3,
+     "best_hits": 3,
+     "with_target": 156,
+     "wilson_best": [
+      0.006561406337214231,
+      0.05500872040070938
+     ],
+     "wilson_median": [
+      0.006561406337214231,
+      0.05500872040070938
+     ],
+     "all_runs_hits": 3,
+     "time_iqr": null
+    },
+    "timing": {
+     "qpu": 29.0,
+     "total": 325.3856
+    },
     "bands": {
      "3-7": [
       3,
@@ -499,8 +768,39 @@
     "attempted": 115,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 2.0,
     "tts_n": 114,
+    "tts_ci": [
+     0.0,
+     4.0
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 115,
+     "mean_p": 1.0,
+     "median_run_hits": 115,
+     "best_hits": 115,
+     "with_target": 115,
+     "wilson_best": [
+      0.9676757680572317,
+      1.0
+     ],
+     "wilson_median": [
+      0.9676757680572317,
+      1.0
+     ],
+     "all_runs_hits": 115,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 2.0
+    },
     "bands": {
      "3-7": [
       60,
@@ -535,15 +835,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 100,
     "with_target": 115,
     "attempted": 115,
     "total": 115,
     "gap": null,
+    "gap_ci": null,
     "tts": 3.1864999999999997,
     "tts_n": 100,
+    "tts_ci": [
+     1.9345,
+     5.112
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 4.416
+    },
     "bands": {
      "3-7": [
       60,
@@ -585,8 +896,39 @@
     "attempted": 96,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.37,
     "tts_n": 96,
+    "tts_ci": [
+     0.27,
+     1.285
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 96,
+     "mean_p": 1.0,
+     "median_run_hits": 96,
+     "best_hits": 96,
+     "with_target": 115,
+     "wilson_best": [
+      0.7563201690412242,
+      0.8916018669623134
+     ],
+     "wilson_median": [
+      0.7563201690412242,
+      0.8916018669623134
+     ],
+     "all_runs_hits": 96,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.37
+    },
     "bands": {
      "3-7": [
       60,
@@ -621,15 +963,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 71,
     "with_target": 115,
     "attempted": 115,
     "total": 115,
     "gap": null,
+    "gap_ci": null,
     "tts": 2.016,
     "tts_n": 71,
+    "tts_ci": [
+     1.096,
+     4.707
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 33.448
+    },
     "bands": {
      "3-7": [
       60,
@@ -671,8 +1024,39 @@
     "attempted": 60,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0,
     "tts_n": 60,
+    "tts_ci": [
+     0.0,
+     9.5
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 60,
+     "mean_p": 1.0,
+     "median_run_hits": 60,
+     "best_hits": 60,
+     "with_target": 115,
+     "wilson_best": [
+      0.4312239825411934,
+      0.6108488769395557
+     ],
+     "wilson_median": [
+      0.4312239825411934,
+      0.6108488769395557
+     ],
+     "all_runs_hits": 60,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.0
+    },
     "bands": {
      "3-7": [
       60,
@@ -714,8 +1098,39 @@
     "attempted": 60,
     "total": 115,
     "gap": 0.009986161582625245,
+    "gap_ci": [
+     0.005758052847327094,
+     0.01474190519534283
+    ],
     "tts": 0.206665,
     "tts_n": 42,
+    "tts_ci": [
+     0.021624499999999998,
+     7.461410000000001
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 60,
+     "mean_p": 0.7,
+     "median_run_hits": 42,
+     "best_hits": 42,
+     "with_target": 115,
+     "wilson_best": [
+      0.28289757681929933,
+      0.4562506944000558
+     ],
+     "wilson_median": [
+      0.28289757681929933,
+      0.4562506944000558
+     ],
+     "all_runs_hits": 42,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 26.2162
+    },
     "bands": {
      "3-7": [
       42,
@@ -750,15 +1165,29 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 30,
     "with_target": 115,
     "attempted": 115,
     "total": 115,
     "gap": 0.10891265533632624,
+    "gap_ci": [
+     0.09272366558062584,
+     0.12543829151422842
+    ],
     "tts": 5.8155,
     "tts_n": 30,
+    "tts_ci": [
+     0.088,
+     40.138000000000005
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "3-7": [
       30,
@@ -793,15 +1222,29 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 28,
     "with_target": 115,
     "attempted": 115,
     "total": 115,
     "gap": 0.08908298488658004,
+    "gap_ci": [
+     0.07655999546676873,
+     0.10154117832284339
+    ],
     "tts": 4.7865,
     "tts_n": 28,
+    "tts_ci": [
+     0.14650000000000002,
+     19.7935
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "3-7": [
       28,
@@ -843,8 +1286,40 @@
     "attempted": 16,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 213.515,
     "tts_n": 16,
+    "tts_ci": [
+     190.39,
+     230.54
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 16,
+     "mean_p": 0.8125,
+     "median_run_hits": 13,
+     "best_hits": 16,
+     "with_target": 115,
+     "wilson_best": [
+      0.08748931399323864,
+      0.21410121862632478
+     ],
+     "wilson_median": [
+      0.06726407610406784,
+      0.18383902513859648
+     ],
+     "all_runs_hits": 10,
+     "time_iqr": null
+    },
+    "timing": {
+     "qpu": 70.32,
+     "total": 213.515
+    },
     "bands": {
      "3-7": [
       4,
@@ -886,8 +1361,39 @@
     "attempted": 4,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 1.15,
     "tts_n": 4,
+    "tts_ci": [
+     0.9,
+     1.9
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 4,
+     "mean_p": 1.0,
+     "median_run_hits": 4,
+     "best_hits": 4,
+     "with_target": 115,
+     "wilson_best": [
+      0.013607842695693477,
+      0.08603296441627376
+     ],
+     "wilson_median": [
+      0.013607842695693477,
+      0.08603296441627376
+     ],
+     "all_runs_hits": 4,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 1.15
+    },
     "bands": {
      "3-7": [
       4,
@@ -929,8 +1435,40 @@
     "attempted": 10,
     "total": 115,
     "gap": 0.0737907565288182,
+    "gap_ci": [
+     0.03281569834326634,
+     0.12163863697419633
+    ],
     "tts": 136.5752,
     "tts_n": 3,
+    "tts_ci": [
+     125.1012,
+     144.4302
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 10,
+     "mean_p": 0.3,
+     "median_run_hits": 3,
+     "best_hits": 3,
+     "with_target": 115,
+     "wilson_best": [
+      0.008911044665136196,
+      0.07390061865453137
+     ],
+     "wilson_median": [
+      0.008911044665136196,
+      0.07390061865453137
+     ],
+     "all_runs_hits": 3,
+     "time_iqr": null
+    },
+    "timing": {
+     "qpu": 29.0,
+     "total": 325.3856
+    },
     "bands": {
      "3-7": [
       3,
@@ -967,15 +1505,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 2,
     "with_target": 41,
     "attempted": 41,
     "total": 41,
     "gap": null,
+    "gap_ci": null,
     "tts": 344.9585,
     "tts_n": 2,
+    "tts_ci": [
+     272.935,
+     416.982
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "12-15": [
       2,
@@ -1000,15 +1549,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 41,
     "attempted": 41,
     "total": 41,
     "gap": 0.24931705368860216,
+    "gap_ci": [
+     0.23931124339914792,
+     0.25896457223213243
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "12-15": [
       0,
@@ -1033,15 +1593,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 41,
     "attempted": 41,
     "total": 41,
     "gap": 0.25757529612561925,
+    "gap_ci": [
+     0.23235166528636103,
+     0.28470262916845773
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "12-15": [
       0,
@@ -1066,15 +1637,23 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 41,
     "attempted": 41,
     "total": 41,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.12
+    },
     "bands": {
      "12-15": [
       0,
@@ -1101,15 +1680,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 19,
     "with_target": 72,
     "attempted": 72,
     "total": 72,
     "gap": null,
+    "gap_ci": null,
     "tts": 90.891,
     "tts_n": 19,
+    "tts_ci": [
+     17.06,
+     992.822
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "8-11": [
       15,
@@ -1139,15 +1729,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 72,
     "attempted": 72,
     "total": 72,
     "gap": 0.2208207698435976,
+    "gap_ci": [
+     0.20201639373221134,
+     0.24104988780747733
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "8-11": [
       0,
@@ -1177,15 +1778,26 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 72,
     "attempted": 72,
     "total": 72,
     "gap": 0.23153420895352678,
+    "gap_ci": [
+     0.22233691116361065,
+     0.24093847296659754
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "8-11": [
       0,
@@ -1215,15 +1827,23 @@
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 72,
     "attempted": 72,
     "total": 72,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 14.061499999999999
+    },
     "bands": {
      "8-11": [
       0,
@@ -1374,6 +1994,130 @@
       "29"
      ]
     ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "best of 5 runs",
+      "16/156 [6%, 16%]",
+      "13/156 [5%, 14%]",
+      "10/156",
+      "81%",
+      "\u2013"
+     ],
+     [
+      "GPU-parallel simulated annealing (penalty QUBO, proprietary)",
+      "best of 5 runs",
+      "4/156 [1%, 6%]",
+      "4/156 [1%, 6%]",
+      "4/156",
+      "100%",
+      "\u2013"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "best of 5 runs",
+      "3/156 [1%, 6%]",
+      "3/156 [1%, 6%]",
+      "3/156",
+      "30%",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Time breakdown",
+    "note": "Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.",
+    "head": [
+     "Method",
+     "QPU",
+     "Pre-processing",
+     "Post-processing",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "70.3",
+      "\u2013",
+      "\u2013",
+      "214"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "29",
+      "\u2013",
+      "\u2013",
+      "325"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated in the paper for published rows: \"not stated\" when the paper does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.",
+    "head": [
+     "Method",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "ibm_boston (IBM QPU, 100,000 shots) + Apple M3",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ]
+    ]
    }
   ],
   "solved": [
@@ -1500,6 +2244,130 @@
       "9.4",
       "15/50",
       "29"
+     ]
+    ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "best of 5 runs",
+      "16/115 [9%, 21%]",
+      "13/115 [7%, 18%]",
+      "10/115",
+      "81%",
+      "\u2013"
+     ],
+     [
+      "GPU-parallel simulated annealing (penalty QUBO, proprietary)",
+      "best of 5 runs",
+      "4/115 [1%, 9%]",
+      "4/115 [1%, 9%]",
+      "4/115",
+      "100%",
+      "\u2013"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "best of 5 runs",
+      "3/115 [1%, 7%]",
+      "3/115 [1%, 7%]",
+      "3/115",
+      "30%",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Time breakdown",
+    "note": "Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.",
+    "head": [
+     "Method",
+     "QPU",
+     "Pre-processing",
+     "Post-processing",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "70.3",
+      "\u2013",
+      "\u2013",
+      "214"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "29",
+      "\u2013",
+      "\u2013",
+      "325"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated in the paper for published rows: \"not stated\" when the paper does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.",
+    "head": [
+     "Method",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "ibm_boston (IBM QPU, 100,000 shots) + Apple M3",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
      ]
     ]
    }

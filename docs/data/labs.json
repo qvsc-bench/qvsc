@@ -16,16 +16,47 @@
     "authors": "QvsC maintainers",
     "hardware": "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run",
     "time_limit": 4800,
-    "budget": "4800 s",
-    "source": "verified",
+    "budget": "4800 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 66,
     "with_target": 126,
     "attempted": 126,
     "total": 126,
     "gap": 12.556017827902696,
-    "tts": 0.061325250000000005,
-    "tts_n": 60,
+    "gap_ci": [
+     9.910352481549477,
+     15.289757823569811
+    ],
+    "tts": 0.22755375,
+    "tts_n": 66,
+    "tts_ci": [
+     0.009260000000000001,
+     3.1969339999999997
+    ],
+    "measured": true,
+    "runs": "4\u201316",
+    "n_runs": 16,
+    "robust": {
+     "instances": 126,
+     "mean_p": 0.4806547619047619,
+     "median_run_hits": 60,
+     "best_hits": 66,
+     "with_target": 126,
+     "wilson_best": [
+      0.43719721138389567,
+      0.6090129902858602
+     ],
+     "wilson_median": [
+      0.39098700971413974,
+      0.5628027886161042
+     ],
+     "all_runs_hits": 55,
+     "time_iqr": [
+      0.000417,
+      9.590825
+     ]
+    },
     "ratio": 90.36867653794006,
     "b_28_40": {
      "b": 1.5464107615367673,
@@ -63,47 +94,78 @@
     "method": "Steepest descent with restarts",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run",
+    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run (seeds 1\u20134); AMD EPYC 9V74 80-Core Processor, 1 thread per run (seeds 5\u201310)",
     "time_limit": 60,
-    "budget": "60 s",
-    "source": "verified",
+    "budget": "60 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 50,
+    "hits": 53,
     "with_target": 126,
     "attempted": 64,
     "total": 126,
-    "gap": 3.247855885429138,
-    "tts": 0.008486,
-    "tts_n": 48,
-    "ratio": 97.29529132414206,
+    "gap": 2.3571947717920336,
+    "gap_ci": [
+     0.8968677022696462,
+     4.138863924329976
+    ],
+    "tts": 0.0176605,
+    "tts_n": 53,
+    "tts_ci": [
+     0.0008460000000000001,
+     0.232727
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 64,
+     "mean_p": 0.75625,
+     "median_run_hits": 49,
+     "best_hits": 53,
+     "with_target": 126,
+     "wilson_best": [
+      0.33803831278585333,
+      0.5079276816482938
+     ],
+     "wilson_median": [
+      0.3082596228583046,
+      0.47609276934950134
+     ],
+     "all_runs_hits": 44,
+     "time_iqr": [
+      5.925e-05,
+      1.05700275
+     ]
+    },
+    "ratio": 98.04340592848195,
     "b_28_40": {
-     "b": 1.5284532529744654,
+     "b": 1.5100486845081504,
      "ci": [
-      1.426604785004758,
-      1.6866754155795676
+      1.4283626991342186,
+      1.6388374771912197
      ],
      "n_min": 28,
      "n_max": 40,
      "points": 13,
-     "runs": 4,
+     "runs": 10,
      "window": "28-40",
      "skipped": 0,
      "censored_at": null,
      "unit": "s"
     },
     "b_28_66": {
-     "b": 1.4707840177030747,
+     "b": 1.4439158165574526,
      "ci": [
-      1.3748123534731442,
-      1.5323836101405852
+      1.3969729427519153,
+      1.4907780737478178
      ],
      "n_min": 28,
-     "n_max": 48,
-     "points": 21,
-     "runs": 4,
+     "n_max": 50,
+     "points": 23,
+     "runs": 10,
      "window": "28-66",
-     "skipped": 241,
-     "censored_at": 49,
+     "skipped": 326,
+     "censored_at": 51,
      "unit": "s"
     }
    }
@@ -116,16 +178,47 @@
     "authors": "QvsC maintainers",
     "hardware": "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run",
     "time_limit": 4800,
-    "budget": "4800 s",
-    "source": "verified",
+    "budget": "4800 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 64,
     "with_target": 64,
     "attempted": 64,
     "total": 64,
     "gap": 0.0,
-    "tts": 0.061325250000000005,
-    "tts_n": 60,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": 0.19251374999999998,
+    "tts_n": 64,
+    "tts_ci": [
+     0.007580750000000001,
+     2.33785825
+    ],
+    "measured": true,
+    "runs": "16",
+    "n_runs": 16,
+    "robust": {
+     "instances": 64,
+     "mean_p": 0.9384765625,
+     "median_run_hits": 60,
+     "best_hits": 64,
+     "with_target": 64,
+     "wilson_best": [
+      0.9433759393644894,
+      1.0
+     ],
+     "wilson_median": [
+      0.850025148169819,
+      0.9754287987741092
+     ],
+     "all_runs_hits": 55,
+     "time_iqr": [
+      0.000399,
+      9.5244955
+     ]
+    },
     "ratio": 100.0,
     "b_28_40": {
      "b": 1.5464107615367673,
@@ -163,47 +256,78 @@
     "method": "Steepest descent with restarts",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run",
+    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run (seeds 1\u20134); AMD EPYC 9V74 80-Core Processor, 1 thread per run (seeds 5\u201310)",
     "time_limit": 60,
-    "budget": "60 s",
-    "source": "verified",
+    "budget": "60 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 50,
+    "hits": 53,
     "with_target": 64,
     "attempted": 64,
     "total": 64,
-    "gap": 3.247855885429138,
-    "tts": 0.008486,
-    "tts_n": 48,
-    "ratio": 97.29529132414206,
+    "gap": 2.3571947717920336,
+    "gap_ci": [
+     0.8968677022696462,
+     4.138863924329976
+    ],
+    "tts": 0.0176605,
+    "tts_n": 53,
+    "tts_ci": [
+     0.0008460000000000001,
+     0.232727
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 64,
+     "mean_p": 0.75625,
+     "median_run_hits": 49,
+     "best_hits": 53,
+     "with_target": 64,
+     "wilson_best": [
+      0.7178678827866934,
+      0.9012225774212527
+     ],
+     "wilson_median": [
+      0.6486674231755662,
+      0.8525010446118186
+     ],
+     "all_runs_hits": 44,
+     "time_iqr": [
+      5.925e-05,
+      1.05700275
+     ]
+    },
+    "ratio": 98.04340592848195,
     "b_28_40": {
-     "b": 1.5284532529744654,
+     "b": 1.5100486845081504,
      "ci": [
-      1.426604785004758,
-      1.6866754155795676
+      1.4283626991342186,
+      1.6388374771912197
      ],
      "n_min": 28,
      "n_max": 40,
      "points": 13,
-     "runs": 4,
+     "runs": 10,
      "window": "28-40",
      "skipped": 0,
      "censored_at": null,
      "unit": "s"
     },
     "b_28_66": {
-     "b": 1.4707840177030747,
+     "b": 1.4439158165574526,
      "ci": [
-      1.3748123534731442,
-      1.5323836101405852
+      1.3969729427519153,
+      1.4907780737478178
      ],
      "n_min": 28,
-     "n_max": 48,
-     "points": 21,
-     "runs": 4,
+     "n_max": 50,
+     "points": 23,
+     "runs": 10,
      "window": "28-66",
-     "skipped": 241,
-     "censored_at": 49,
+     "skipped": 326,
+     "censored_at": 51,
      "unit": "s"
     }
    }
@@ -216,16 +340,47 @@
     "authors": "QvsC maintainers",
     "hardware": "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run",
     "time_limit": 4800,
-    "budget": "4800 s",
-    "source": "verified",
+    "budget": "4800 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 2,
     "with_target": 62,
     "attempted": 62,
     "total": 62,
     "gap": 25.517068488963545,
-    "tts": null,
-    "tts_n": 0,
+    "gap_ci": [
+     22.515633841422016,
+     28.39014633803564
+    ],
+    "tts": 417.476715,
+    "tts_n": 2,
+    "tts_ci": [
+     403.44231,
+     431.51112
+    ],
+    "measured": true,
+    "runs": "4",
+    "n_runs": 4,
+    "robust": {
+     "instances": 62,
+     "mean_p": 0.008064516129032258,
+     "median_run_hits": 0,
+     "best_hits": 2,
+     "with_target": 62,
+     "wilson_best": [
+      0.00889137141975764,
+      0.11020469684071603
+     ],
+     "wilson_median": [
+      0.0,
+      0.05834407296809256
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": [
+      396.42510749999997,
+      438.52832250000006
+     ]
+    },
     "ratio": 80.42666522226531
    }
   ],
@@ -237,16 +392,47 @@
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) 6975P-C, 1 thread per run",
     "time_limit": 300,
-    "budget": "300 s",
-    "source": "verified",
+    "budget": "300 s per run",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 56,
     "with_target": 63,
     "attempted": 63,
     "total": 63,
     "gap": 1.033430145894592,
-    "tts": 0.045811,
-    "tts_n": 47,
+    "gap_ci": [
+     0.24893959481865074,
+     2.0498831877300874
+    ],
+    "tts": 0.17081425,
+    "tts_n": 56,
+    "tts_ci": [
+     0.0176635,
+     2.51170225
+    ],
+    "measured": true,
+    "runs": "4",
+    "n_runs": 4,
+    "robust": {
+     "instances": 63,
+     "mean_p": 0.7857142857142857,
+     "median_run_hits": 49,
+     "best_hits": 56,
+     "with_target": 63,
+     "wilson_best": [
+      0.7879534415353472,
+      0.9451245136753444
+     ],
+     "wilson_median": [
+      0.660877187859102,
+      0.8627499230056779
+     ],
+     "all_runs_hits": 46,
+     "time_iqr": [
+      0.00038725,
+      3.1191252499999997
+     ]
+    },
     "ratio": 99.0921593442133
    }
   ]
@@ -271,9 +457,51 @@
      ],
      [
       "Steepest descent with restarts",
-      "97.30%",
-      "1.528 [1.427, 1.687] (N 28\u201340, s)",
-      "1.471 [1.375, 1.532] (N 28\u201348, s)"
+      "98.04%",
+      "1.510 [1.428, 1.639] (N 28\u201340, s)",
+      "1.444 [1.397, 1.491] (N 28\u201350, s)"
+     ]
+    ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Memetic tabu search",
+      "4\u201316",
+      "66/126 [44%, 61%]",
+      "60/126 [39%, 56%]",
+      "55/126",
+      "48%",
+      "0.000417 \u2013 9.59"
+     ],
+     [
+      "Steepest descent with restarts",
+      "10",
+      "53/126 [34%, 51%]",
+      "49/126 [31%, 48%]",
+      "44/126",
+      "76%",
+      "5.92e-05 \u2013 1.06"
      ]
     ]
    }
@@ -297,9 +525,51 @@
      ],
      [
       "Steepest descent with restarts",
-      "97.30%",
-      "1.528 [1.427, 1.687] (N 28\u201340, s)",
-      "1.471 [1.375, 1.532] (N 28\u201348, s)"
+      "98.04%",
+      "1.510 [1.428, 1.639] (N 28\u201340, s)",
+      "1.444 [1.397, 1.491] (N 28\u201350, s)"
+     ]
+    ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Memetic tabu search",
+      "16",
+      "64/64 [94%, 100%]",
+      "60/64 [85%, 98%]",
+      "55/64",
+      "94%",
+      "0.000399 \u2013 9.52"
+     ],
+     [
+      "Steepest descent with restarts",
+      "10",
+      "53/64 [72%, 90%]",
+      "49/64 [65%, 85%]",
+      "44/64",
+      "76%",
+      "5.92e-05 \u2013 1.06"
      ]
     ]
    }
@@ -318,6 +588,39 @@
       "80.43%"
      ]
     ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Memetic tabu search",
+      "4",
+      "2/62 [1%, 11%]",
+      "0/62 [0%, 6%]",
+      "0/62",
+      "1%",
+      "396 \u2013 439"
+     ]
+    ]
    }
   ],
   "skew": [
@@ -334,66 +637,99 @@
       "99.09%"
      ]
     ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Memetic tabu search (skew-symmetric subspace)",
+      "4",
+      "56/63 [79%, 95%]",
+      "49/63 [66%, 86%]",
+      "46/63",
+      "79%",
+      "0.000387 \u2013 3.12"
+     ]
+    ]
    }
   ]
  },
  "scaling": {
   "2026-11-30_ls_qvsc-baselines": {
    "28-40/s": {
-    "b": 1.5284532529744654,
+    "b": 1.5100486845081504,
     "ci": [
-     1.426604785004758,
-     1.6866754155795676
+     1.4283626991342186,
+     1.6388374771912197
     ],
     "n_min": 28,
     "n_max": 40,
     "points": 13,
-    "runs": 4,
+    "runs": 10,
     "window": "28-40",
     "skipped": 0,
     "censored_at": null
    },
    "28-40/evals": {
-    "b": 1.4906508274619084,
+    "b": 1.4725312343648047,
     "ci": [
-     1.389841920475742,
-     1.644935765899145
+     1.3925566604083428,
+     1.5973373558063502
     ],
     "n_min": 28,
     "n_max": 40,
     "points": 13,
-    "runs": 4,
+    "runs": 10,
     "window": "28-40",
     "skipped": 0,
     "censored_at": null
    },
    "28-66/s": {
-    "b": 1.4707840177030747,
+    "b": 1.4439158165574526,
     "ci": [
-     1.3748123534731442,
-     1.5323836101405852
+     1.3969729427519153,
+     1.4907780737478178
     ],
     "n_min": 28,
-    "n_max": 48,
-    "points": 21,
-    "runs": 4,
+    "n_max": 50,
+    "points": 23,
+    "runs": 10,
     "window": "28-66",
-    "skipped": 241,
-    "censored_at": 49
+    "skipped": 326,
+    "censored_at": 51
    },
    "28-66/evals": {
-    "b": 1.4389375751098015,
+    "b": 1.4109758462047237,
     "ci": [
-     1.3455168250351188,
-     1.5005080140662062
+     1.3645605738220548,
+     1.4576566630368328
     ],
     "n_min": 28,
-    "n_max": 48,
-    "points": 21,
-    "runs": 4,
+    "n_max": 50,
+    "points": 23,
+    "runs": 10,
     "window": "28-66",
-    "skipped": 241,
-    "censored_at": 49
+    "skipped": 326,
+    "censored_at": 51
    }
   },
   "2026-11-30_mts-skew_qvsc-baselines": {
@@ -3055,14 +3391,21 @@
     ],
     "paradigm": "classical",
     "date": "2026-11-30",
-    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run",
+    "hardware": "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run (seeds 1\u20134); AMD EPYC 9V74 80-Core Processor, 1 thread per run (seeds 5\u201310)",
     "time_limit_s": 60,
+    "runs_per_instance": 10,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "cost_units": [
      "seconds",
      "evaluations"
     ],
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
-    "description": "Steepest-descent local search (best single flip) from a random sequence until a local minimum, then a new random restart. A deliberately simple floor."
+    "description": "Steepest-descent local search (best single flip) from a random sequence until a local minimum, then a new random restart. A deliberately simple floor.",
+    "environment": {
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C (GitHub-hosted runner) (seeds 1\u20134); AMD EPYC 9V74 80-Core Processor (seeds 5\u201310)",
+     "threads": 1
+    }
    },
    "energies": {
     "labs-10": 13,
@@ -3109,21 +3452,21 @@
     "labs-49": 136,
     "labs-5": 2,
     "labs-50": 153,
-    "labs-51": 161,
+    "labs-51": 153,
     "labs-52": 166,
     "labs-53": 178,
-    "labs-54": 199,
+    "labs-54": 175,
     "labs-55": 171,
-    "labs-56": 208,
-    "labs-57": 228,
-    "labs-58": 221,
+    "labs-56": 192,
+    "labs-57": 220,
+    "labs-58": 213,
     "labs-59": 213,
     "labs-6": 7,
     "labs-60": 222,
-    "labs-61": 262,
-    "labs-62": 275,
+    "labs-61": 230,
+    "labs-62": 267,
     "labs-63": 271,
-    "labs-64": 276,
+    "labs-64": 268,
     "labs-65": 284,
     "labs-66": 313,
     "labs-7": 3,
@@ -3141,13 +3484,20 @@
     "date": "2026-11-30",
     "hardware": "Intel(R) Xeon(R) 6975P-C, 1 thread per run",
     "time_limit_s": 300,
+    "runs_per_instance": 4,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "cost_units": [
      "seconds",
      "evaluations"
     ],
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
     "description": "Memetic algorithm with tabu-search improvement of every child, in the style of Gallardo, Cotta & Fernandez (2009). Population 100, one-point crossover with probability 0.9, tournament selection of size 2, bit-flip mutation with rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of the iterations.",
-    "reference": "https://doi.org/10.1016/j.asoc.2009.03.005"
+    "reference": "https://doi.org/10.1016/j.asoc.2009.03.005",
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C (GitHub-hosted runner)",
+     "threads": 1
+    }
    },
    "energies": {
     "labs-skew-101": 578,
@@ -3225,6 +3575,9 @@
     "date": "2026-11-30",
     "hardware": "GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run",
     "time_limit_s": 4800,
+    "runs_per_instance": 16,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "scaling_unit": "evaluations",
     "cost_units": [
      "seconds",
@@ -3233,7 +3586,11 @@
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
     "description": "Memetic algorithm with tabu-search improvement of every child, in the style of Gallardo, Cotta & Fernandez (2009). Population 100, one-point crossover with probability 0.9, tournament selection of size 2, bit-flip mutation with rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of the iterations.",
     "reference": "https://doi.org/10.1016/j.asoc.2009.03.005",
-    "notes": "Campaign run 46443638206 of the labs-baselines workflow. CPU per job: N 3-50, 61, 63, 64, 66, 67-128 AMD EPYC 7763; N 51-57, 60 AMD EPYC 9V74; N 59, 65 AMD EPYC 9V45; N 58 Intel Xeon 8370C; N 62 Intel Xeon 8573C. 16 runs per N for N <= 66, 4 runs per N for N >= 67."
+    "notes": "Campaign run 46443638206 of the labs-baselines workflow. CPU per job: N 3-50, 61, 63, 64, 66, 67-128 AMD EPYC 7763; N 51-57, 60 AMD EPYC 9V74; N 59, 65 AMD EPYC 9V45; N 58 Intel Xeon 8370C; N 62 Intel Xeon 8573C. 16 runs per N for N <= 66, 4 runs per N for N >= 67.",
+    "environment": {
+     "cpu": "GitHub-hosted runners, one CPU model per job (see notes)",
+     "threads": 1
+    }
    },
    "energies": {
     "labs-10": 13,

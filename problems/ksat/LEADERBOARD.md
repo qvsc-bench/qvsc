@@ -8,12 +8,15 @@
 > (unsatisfied clauses − target) / M. *Reported* rows come from the paper (no assignments published);
 > *verified* rows are recomputed by QvsC from the submitted assignments.
 >
-> **Main table (same columns for every problem of QvsC).** **At target** = instances where the verified
-> solution reaches the target / instances of the track with a known target. **Mean gap** = mean of
-> |value − target| / scale over the attempted instances, in %: 0 means always at target, lower is better.
-> **Median time to target** = median, over the instances at target, of the time at which the run first
-> reached the target (self-reported). **Source** = *verified* when QvsC recomputed the values from the
-> submitted solutions. Budgets and hardware differ between rows: read them before comparing.
+> **Main table (same columns for every problem of QvsC).** **At target** = instances where the best of the
+> R runs reaches the target (verified solution) / instances of the track with a known target. **Runs** = R,
+> runs per instance (published rows: shots, or "best reported"). **Mean gap** = mean of |value − target| / scale
+> of the best run over the attempted instances, in %: 0 means always at target, lower is better.
+> **Median time to target** = median, over the instances at target, of the per-instance time to target
+> (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).
+> [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*
+> when QvsC recomputed the values from the submitted solutions. Budgets and hardware differ between rows:
+> read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
 >
 > Below each main table, specific to K-SAT (definitions of the paper): **score S** = solved / known
 > satisfiable among the attempted instances, **residual energy** = mean unsatisfied clauses / M over the
@@ -24,14 +27,14 @@
 
 42000 instances, 28656 known satisfiable.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 28656/28656 | 42000/42000 | 0% | 0.011 | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 28653/28656 | 42000/42000 | < 0.001% | 0.0164 | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 3 | Simulated annealing (SA) | classical | reported (paper) | 28299/28656 | 42000/42000 | 0.0059% | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 4 | QuerySAT | classical | reported (paper) | 26476/28656 | 42000/42000 | 0.04% | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 5 | NeuroSAT (unsupervised) | classical | reported (paper) | 24212/28656 | 42000/42000 | 0.08% | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 6 | Survey propagation + decimation (SP) | classical | reported (paper) | 23580/28656 | 42000/42000 | 2.49% | 0.0191 | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 28656/28656 | 42000/42000 | best reported | 0% | *0.011 [0.011, 0.011]* | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 28653/28656 | 42000/42000 | best reported | < 0.001% [< 0.001, < 0.001] | *0.0164 [0.0164, 0.0164]* | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 3 | Simulated annealing (SA) | classical | reported (paper) | 28299/28656 | 42000/42000 | best reported | 0.0059% [0.0050, 0.0068] | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 4 | QuerySAT | classical | reported (paper) | 26476/28656 | 42000/42000 | best reported | 0.04% [0.04, 0.04] | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 5 | NeuroSAT (unsupervised) | classical | reported (paper) | 24212/28656 | 42000/42000 | best reported | 0.08% [0.08, 0.09] | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 6 | Survey propagation + decimation (SP) | classical | reported (paper) | 23580/28656 | 42000/42000 | best reported | 2.49% [2.40, 2.58] | *0.0191 [0.0188, 0.0193]* | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -50,14 +53,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 16800 instances, 10480 known satisfiable.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 10479/10480 | 16800/16800 | < 0.001% | 0.0183 | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 10455/10480 | 16800/16800 | < 0.001% | 0.0261 | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 3 | Simulated annealing (SA) | classical | reported (paper) | 9986/10480 | 16800/16800 | 0.0018% | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 4 | Survey propagation + decimation (SP) | classical | reported (paper) | 9537/10480 | 16800/16800 | 1.01% | 0.054 | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 5 | QuerySAT | classical | reported (paper) | 9386/10480 | 16800/16800 | 0.0053% | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 7450/10480 | 16800/16800 | 0.03% | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 10479/10480 | 16800/16800 | best reported | < 0.001% [< 0.001, < 0.001] | *0.0183 [0.018, 0.0186]* | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 10455/10480 | 16800/16800 | best reported | < 0.001% [< 0.001, < 0.001] | *0.0261 [0.0257, 0.0266]* | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 3 | Simulated annealing (SA) | classical | reported (paper) | 9986/10480 | 16800/16800 | best reported | 0.0018% [0.0016, 0.0020] | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 4 | Survey propagation + decimation (SP) | classical | reported (paper) | 9537/10480 | 16800/16800 | best reported | 1.01% [0.93, 1.09] | *0.054 [0.0537, 0.0543]* | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 5 | QuerySAT | classical | reported (paper) | 9386/10480 | 16800/16800 | best reported | 0.0053% [0.0050, 0.0057] | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 7450/10480 | 16800/16800 | best reported | 0.03% [0.03, 0.03] | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -76,14 +79,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 21000 instances, 19806 known satisfiable.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 18859/19806 | 21000/21000 | 0.02% | 0.0142 | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 18846/19806 | 21000/21000 | 0.02% | 0.0205 | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 3 | Simulated annealing (SA) | classical | reported (paper) | 16364/19806 | 21000/21000 | 0.05% | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 4 | QuerySAT | classical | reported (paper) | 13185/19806 | 21000/21000 | 0.09% | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 5 | Survey propagation + decimation (SP) | classical | reported (paper) | 11928/19806 | 21000/21000 | 2.31% | 0.0385 | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 9417/19806 | 21000/21000 | 0.14% | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 18859/19806 | 21000/21000 | best reported | 0.02% [0.02, 0.02] | *0.0142 [0.014, 0.0143]* | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 18846/19806 | 21000/21000 | best reported | 0.02% [0.02, 0.02] | *0.0205 [0.0203, 0.0208]* | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 3 | Simulated annealing (SA) | classical | reported (paper) | 16364/19806 | 21000/21000 | best reported | 0.05% [0.04, 0.05] | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 4 | QuerySAT | classical | reported (paper) | 13185/19806 | 21000/21000 | best reported | 0.09% [0.08, 0.09] | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 5 | Survey propagation + decimation (SP) | classical | reported (paper) | 11928/19806 | 21000/21000 | best reported | 2.31% [2.24, 2.37] | *0.0385 [0.038, 0.0389]* | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 9417/19806 | 21000/21000 | best reported | 0.14% [0.14, 0.15] | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -102,14 +105,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 8400 instances, 7799 known satisfiable.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 7798/7799 | 8400/8400 | < 0.001% | 0.201 | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 7690/7799 | 8400/8400 | < 0.001% | 0.229 | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 3 | Simulated annealing (SA) | classical | reported (paper) | 6342/7799 | 8400/8400 | 0.0068% | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 4 | Survey propagation + decimation (SP) | classical | reported (paper) | 5970/7799 | 8400/8400 | 1.47% | 0.29 | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 5 | QuerySAT | classical | reported (paper) | 4679/7799 | 8400/8400 | 0.02% | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 1194/7799 | 8400/8400 | 0.07% | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 7798/7799 | 8400/8400 | best reported | < 0.001% [< 0.001, < 0.001] | *0.201 [0.19, 0.214]* | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 7690/7799 | 8400/8400 | best reported | < 0.001% [< 0.001, < 0.001] | *0.229 [0.215, 0.245]* | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 3 | Simulated annealing (SA) | classical | reported (paper) | 6342/7799 | 8400/8400 | best reported | 0.0068% [0.0064, 0.0072] | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 4 | Survey propagation + decimation (SP) | classical | reported (paper) | 5970/7799 | 8400/8400 | best reported | 1.47% [1.39, 1.55] | *0.29 [0.283, 0.298]* | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 5 | QuerySAT | classical | reported (paper) | 4679/7799 | 8400/8400 | best reported | 0.02% [0.02, 0.02] | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 1194/7799 | 8400/8400 | best reported | 0.07% [0.06, 0.07] | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -128,13 +131,13 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 17 instances, 17 with a proven optimum or a known satisfying assignment.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Exhaustive search (Gray code) | classical | verified | 17/17 | 17/17 | 0% | 6.2e-05 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
-| 2 | QAOA on IonQ Forte | quantum | published samples, rechecked | 14/17 | 17/17 | 0.24% | – | best of all measured shots, all depths p | IonQ Forte | Pelofske et al. |
-| 3 | QAOA on Quantinuum H1-1 | quantum | published samples, rechecked | 11/17 | 15/17 | 0.43% | – | best of all measured shots, all depths p | Quantinuum H1-1 | Pelofske et al. |
-| 4 | QAOA on IonQ Harmony | quantum | published samples, rechecked | 5/17 | 6/17 | 0.38% | – | best of all measured shots, all depths p | IonQ Harmony | Pelofske et al. |
-| 5 | QAOA on IonQ Aria 1 | quantum | published samples, rechecked | 5/17 | 15/17 | 2.39% | – | best of all measured shots, all depths p | IonQ Aria 1 | Pelofske et al. |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Exhaustive search (Gray code) | classical | verified, re-run | 17/17 | 17/17 | 1 (deterministic) | 0% | 6.2e-05 [1.3e-05, 0.000276] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
+| 2 | QAOA on IonQ Forte | quantum | published samples, rechecked | 14/17 | 17/17 | best of all shots | 0.24% [0, 0.49] | – | best of all measured shots, all depths p | IonQ Forte | Pelofske et al. |
+| 3 | QAOA on Quantinuum H1-1 | quantum | published samples, rechecked | 11/17 | 15/17 | best of all shots | 0.43% [0.10, 0.82] | – | best of all measured shots, all depths p | Quantinuum H1-1 | Pelofske et al. |
+| 4 | QAOA on IonQ Harmony | quantum | published samples, rechecked | 5/17 | 6/17 | best of all shots | 0.38% [0, 1.14] | – | best of all measured shots, all depths p | IonQ Harmony | Pelofske et al. |
+| 5 | QAOA on IonQ Aria 1 | quantum | published samples, rechecked | 5/17 | 15/17 | best of all shots | 2.39% [1.38, 3.45] | – | best of all measured shots, all depths p | IonQ Aria 1 | Pelofske et al. |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -148,13 +151,24 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 | QAOA on IonQ Harmony | QAOA (hardware) | 83.33% | 0.0227 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | – | – | – | – | – | – | – | – | – | – | – |
 | QAOA on IonQ Aria 1 | QAOA (hardware) | 33.33% | 0.0384 | 100.0 | 100.0 | 100.0 | 0.0 | 100.0 | 100.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | – | – |
 
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated in the paper for published rows: "not stated" when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+
+| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA on IonQ Aria 1 | IonQ Aria 1 | – | – | – | – | – | – |
+| QAOA on IonQ Forte | IonQ Forte | – | – | – | – | – | – |
+| QAOA on IonQ Harmony | IonQ Harmony | – | – | – | – | – | – |
+| QAOA on Quantinuum H1-1 | Quantinuum H1-1 | – | – | – | – | – | – |
+
 ## SATLIB uf20-91 (n = 20, satisfiable)
 
 1000 instances, 1000 with a proven optimum or a known satisfying assignment.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Exhaustive search (Gray code) | classical | verified | 1000/1000 | 1000/1000 | 0% | 0.00788 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Exhaustive search (Gray code) | classical | verified, re-run | 1000/1000 | 1000/1000 | 1 (deterministic) | 0% | 0.00788 [0.00713, 0.00861] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 

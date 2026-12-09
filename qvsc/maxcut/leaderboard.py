@@ -4,9 +4,9 @@
     python -m qvsc.maxcut.leaderboard           # validate, update records, write LEADERBOARD.md + docs/data/maxcut.json
 
 A submission is a folder problems/maxcut/submissions/<YYYY-MM-DD>_<method>_<team>/ with
-submission.toml, solutions/<instance>.sol (one run) or solutions/<instance>/seed-<k>.sol (one file per run),
+submission.toml, solutions/<instance>.sol (one run) or solutions/<instance>/run-<k>.sol (one file per run),
 results.csv (one row per run) and optionally trajectories/<instance>.traj or
-trajectories/<instance>/seed-<k>.traj (one "time_s cut" line per improvement of the best cut; files may be gzipped).
+trajectories/<instance>/run-<k>.traj (one "time_s cut" line per improvement of the best cut; files may be gzipped).
 Cut values are always recomputed from the solution files: reported numbers are never trusted.
 
 Metrics, per track
@@ -95,8 +95,8 @@ def load_submission(folder: Path, idx: dict, graphs: dict) -> Submission:
             if p.is_file() and p.name.endswith((".traj", ".traj.gz")):
                 trajs[(p.name.split(".traj")[0], None)] = p
             elif p.is_dir():
-                for f in sorted(p.glob("seed-*.traj*")):
-                    trajs[(p.name, int(f.name[5:].split(".")[0]))] = f
+                for f in sorted(p.glob("run-*.traj*")):
+                    trajs[(p.name, int(f.name[4:].split(".")[0]))] = f
     files = protocol.solution_files(folder)
     if not files:
         s.errors.append("no solutions/*.sol files")

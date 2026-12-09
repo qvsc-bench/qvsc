@@ -4,30 +4,33 @@
 > **Target** = a binary x with A x = b (every instance is feasible: QOBLIB checked it, and the hidden
 > instances are feasible by construction). Gap of an instance = Σ_i |b_i − (Ax)_i| / Σ_i b_i.
 >
-> **Main table (same columns for every problem of QvsC).** **At target** = instances where the verified
-> solution reaches the target / instances of the track with a known target. **Mean gap** = mean of
-> |value − target| / scale over the attempted instances, in %: 0 means always at target, lower is better.
-> **Median time to target** = median, over the instances at target, of the time at which the run first
-> reached the target (self-reported). **Source** = *verified* when QvsC recomputed the values from the
-> submitted solutions. Budgets and hardware differ between rows: read them before comparing.
+> **Main table (same columns for every problem of QvsC).** **At target** = instances where the best of the
+> R runs reaches the target (verified solution) / instances of the track with a known target. **Runs** = R,
+> runs per instance (published rows: shots, or "best reported"). **Mean gap** = mean of |value − target| / scale
+> of the best run over the attempted instances, in %: 0 means always at target, lower is better.
+> **Median time to target** = median, over the instances at target, of the per-instance time to target
+> (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).
+> [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*
+> when QvsC recomputed the values from the submitted solutions. Budgets and hardware differ between rows:
+> read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
 >
 > How to read these numbers, and where each row comes from: [README.md](README.md).
 
 ## QOBLIB, all 156 instances (m = 3–15)
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | solvediophant (BKZ-40 + enumeration) | classical | published solutions, rechecked | 115/156 | 115/156 | 0% | 2 | until solved (QOBLIB) | Intel Xeon E-2288G, 1 core | [QOBLIB 20250715_Lattice_Wassermann](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20250715_Lattice_Wassermann) |
-| 2 | solvediophant (BKZ-40 + enumeration), QvsC rerun | classical | verified | 102/156 | 156/156 | – | 3.33 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_solvediophant_qvsc-baselines](submissions/2026-12-04_solvediophant_qvsc-baselines) |
-| 3 | Schroeppel–Shamir, CPU+GPU | classical | reported (QOBLIB) | 96/156 | 96/156 | 0% | 0.37 | until solved (QOBLIB) | NVIDIA GH200 (H200 GPU + 72-core Grace CPU) | [QOBLIB 20250715_SchroeppelShamir_Kempke](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20250715_SchroeppelShamir_Kempke) |
-| 4 | Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun | classical | verified | 71/156 | 156/156 | – | 2.02 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv) | [2026-12-04_schroeppel-shamir-cpu_qvsc-baselines](submissions/2026-12-04_schroeppel-shamir-cpu_qvsc-baselines) |
-| 5 | Gurobi 11 (binary linear program) | classical | reported (QOBLIB) | 60/156 | 60/156 | 0% | < 1 | until solved (QOBLIB) | AMD EPYC 7542 (32 cores) | [QOBLIB 20241224_MIP_Schicker](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20241224_MIP_Schicker) |
-| 6 | ABS2 (GPU QUBO solver) | classical | published solutions, rechecked | 42/156 | 60/156 | 0.0100% | 0.207 | 600 s | 4× NVIDIA Tesla V100 | [QOBLIB 20241222_Abs2_Schicker](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20241222_Abs2_Schicker) |
-| 7 | Simulated annealing on the QUBO model | classical | verified | 30/156 | 156/156 | 0.15% | 5.82 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_sa-qubo_qvsc-baselines](submissions/2026-12-04_sa-qubo_qvsc-baselines) |
-| 8 | OR-Tools CP-SAT (slack minimisation) | classical | verified | 28/156 | 156/156 | 0.13% | 4.79 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
-| 9 | Lattice pre-conditioning + variational quantum sampling (IBM) | hybrid | published solutions, rechecked | 16/156 | 16/156 | 0% | 214 | 5 runs per instance | ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max | [QOBLIB 20260826_QHybrid_Verma](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260826_QHybrid_Verma) |
-| 10 | GPU-parallel simulated annealing (penalty QUBO, proprietary) | classical | published solutions, rechecked | 4/156 | 4/156 | 0% | 1.15 | 60 s per run, 5 runs | Apple M5 Max (CPU backend) | [QOBLIB 20260709_SA_QBridge](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260709_SA_QBridge) |
-| 11 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | hybrid | published solutions, rechecked | 3/156 | 10/156 | 0.07% | 137 | 5 runs; QPU time ≈ 30 s per instance | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | [QOBLIB 20260728_Parity_Twine_Optimizer](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260728_Parity_Twine_Optimizer) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | solvediophant (BKZ-40 + enumeration) | classical | published solutions, rechecked | 115/156 | 115/156 | 1 run | 0% | *2 [< 0.001, 4]* | until solved (QOBLIB) | Intel Xeon E-2288G, 1 core | [QOBLIB 20250715_Lattice_Wassermann](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20250715_Lattice_Wassermann) |
+| 2 | solvediophant (BKZ-40 + enumeration), QvsC rerun | classical | verified, re-run | 102/156 | 156/156 | 1 (deterministic) | – | 3.33 [2.38, 5.4] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_solvediophant_qvsc-baselines](submissions/2026-12-04_solvediophant_qvsc-baselines) |
+| 3 | Schroeppel–Shamir, CPU+GPU | classical | reported (QOBLIB) | 96/156 | 96/156 | 1 run | 0% | *0.37 [0.27, 1.28]* | until solved (QOBLIB) | NVIDIA GH200 (H200 GPU + 72-core Grace CPU) | [QOBLIB 20250715_SchroeppelShamir_Kempke](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20250715_SchroeppelShamir_Kempke) |
+| 4 | Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun | classical | verified, re-run | 71/156 | 156/156 | 1 (deterministic) | – | 2.02 [1.1, 4.71] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv) | [2026-12-04_schroeppel-shamir-cpu_qvsc-baselines](submissions/2026-12-04_schroeppel-shamir-cpu_qvsc-baselines) |
+| 5 | Gurobi 11 (binary linear program) | classical | reported (QOBLIB) | 60/156 | 60/156 | 1 run | 0% | *< 1 [< 1, 9.5]* | until solved (QOBLIB) | AMD EPYC 7542 (32 cores) | [QOBLIB 20241224_MIP_Schicker](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20241224_MIP_Schicker) |
+| 6 | ABS2 (GPU QUBO solver) | classical | published solutions, rechecked | 42/156 | 60/156 | 1 run | 0.0100% [0.0058, 0.01] | *0.207 [0.0216, 7.46]* | 600 s | 4× NVIDIA Tesla V100 | [QOBLIB 20241222_Abs2_Schicker](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20241222_Abs2_Schicker) |
+| 7 | Simulated annealing on the QUBO model | classical | verified, re-run | 30/156 | 156/156 | 1 | 0.15% [0.13, 0.16] | 5.82 [0.088, 40.1] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_sa-qubo_qvsc-baselines](submissions/2026-12-04_sa-qubo_qvsc-baselines) |
+| 8 | OR-Tools CP-SAT (slack minimisation) | classical | verified, re-run | 28/156 | 156/156 | 1 | 0.13% [0.12, 0.15] | 4.79 [0.147, 19.8] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
+| 9 | Lattice pre-conditioning + variational quantum sampling (IBM) | hybrid | published solutions, rechecked | 16/156 | 16/156 | best of 5 runs | 0% | *214 [190, 231]* | 5 runs per instance | ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max | [QOBLIB 20260826_QHybrid_Verma](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260826_QHybrid_Verma) |
+| 10 | GPU-parallel simulated annealing (penalty QUBO, proprietary) | classical | published solutions, rechecked | 4/156 | 4/156 | best of 5 runs | 0% | *1.15 [0.9, 1.9]* | 60 s per run, 5 runs | Apple M5 Max (CPU backend) | [QOBLIB 20260709_SA_QBridge](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260709_SA_QBridge) |
+| 11 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | hybrid | published solutions, rechecked | 3/156 | 10/156 | best of 5 runs | 0.07% [0.03, 0.12] | *137 [125, 144]* | 5 runs; QPU time ≈ 30 s per instance | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | [QOBLIB 20260728_Parity_Twine_Optimizer](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260728_Parity_Twine_Optimizer) |
 
 **Specific to Market Split**
 
@@ -47,6 +50,34 @@ At target per range of m (instances at target / instances of the range). For the
 | GPU-parallel simulated annealing (penalty QUBO, proprietary) | 4/60 (4 attempted) | 0/48 (0 attempted) | 0/48 (0 attempted) | – | – | 20/20 | – |
 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | 3/60 (9 attempted) | 0/48 (1 attempted) | 0/48 (0 attempted) | 3.71 | 9.4 | 15/50 | 29 |
 
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| Lattice pre-conditioning + variational quantum sampling (IBM) | best of 5 runs | 16/156 [6%, 16%] | 13/156 [5%, 14%] | 10/156 | 81% | – |
+| GPU-parallel simulated annealing (penalty QUBO, proprietary) | best of 5 runs | 4/156 [1%, 6%] | 4/156 [1%, 6%] | 4/156 | 100% | – |
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | best of 5 runs | 3/156 [1%, 6%] | 3/156 [1%, 6%] | 3/156 | 30% | – |
+
+**Time breakdown**
+
+Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.
+
+| Method | QPU | Pre-processing | Post-processing | Total |
+|:--|--:|--:|--:|--:|
+| Lattice pre-conditioning + variational quantum sampling (IBM) | 70.3 | – | – | 214 |
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | 29 | – | – | 325 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated in the paper for published rows: "not stated" when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+
+| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | – | – | – | – | – | – |
+| Lattice pre-conditioning + variational quantum sampling (IBM) | ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max | – | – | – | – | – | – |
+
 Notes:
 
 * **solvediophant (BKZ-40 + enumeration)**: Time = 'Total Runtime' of the QOBLIB summary files (no separate time to the first solution is given); for the instances where the solver enumerated all solutions it includes that enumeration.
@@ -57,19 +88,19 @@ Notes:
 
 ## QOBLIB, solved blind (115 instances, m = 3–12)
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | solvediophant (BKZ-40 + enumeration) | classical | published solutions, rechecked | 115/115 | 115/115 | 0% | 2 | until solved (QOBLIB) | Intel Xeon E-2288G, 1 core | [QOBLIB 20250715_Lattice_Wassermann](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20250715_Lattice_Wassermann) |
-| 2 | solvediophant (BKZ-40 + enumeration), QvsC rerun | classical | verified | 100/115 | 115/115 | – | 3.19 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_solvediophant_qvsc-baselines](submissions/2026-12-04_solvediophant_qvsc-baselines) |
-| 3 | Schroeppel–Shamir, CPU+GPU | classical | reported (QOBLIB) | 96/115 | 96/115 | 0% | 0.37 | until solved (QOBLIB) | NVIDIA GH200 (H200 GPU + 72-core Grace CPU) | [QOBLIB 20250715_SchroeppelShamir_Kempke](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20250715_SchroeppelShamir_Kempke) |
-| 4 | Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun | classical | verified | 71/115 | 115/115 | – | 2.02 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv) | [2026-12-04_schroeppel-shamir-cpu_qvsc-baselines](submissions/2026-12-04_schroeppel-shamir-cpu_qvsc-baselines) |
-| 5 | Gurobi 11 (binary linear program) | classical | reported (QOBLIB) | 60/115 | 60/115 | 0% | < 1 | until solved (QOBLIB) | AMD EPYC 7542 (32 cores) | [QOBLIB 20241224_MIP_Schicker](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20241224_MIP_Schicker) |
-| 6 | ABS2 (GPU QUBO solver) | classical | published solutions, rechecked | 42/115 | 60/115 | 0.0100% | 0.207 | 600 s | 4× NVIDIA Tesla V100 | [QOBLIB 20241222_Abs2_Schicker](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20241222_Abs2_Schicker) |
-| 7 | Simulated annealing on the QUBO model | classical | verified | 30/115 | 115/115 | 0.11% | 5.82 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_sa-qubo_qvsc-baselines](submissions/2026-12-04_sa-qubo_qvsc-baselines) |
-| 8 | OR-Tools CP-SAT (slack minimisation) | classical | verified | 28/115 | 115/115 | 0.09% | 4.79 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
-| 9 | Lattice pre-conditioning + variational quantum sampling (IBM) | hybrid | published solutions, rechecked | 16/115 | 16/115 | 0% | 214 | 5 runs per instance | ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max | [QOBLIB 20260826_QHybrid_Verma](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260826_QHybrid_Verma) |
-| 10 | GPU-parallel simulated annealing (penalty QUBO, proprietary) | classical | published solutions, rechecked | 4/115 | 4/115 | 0% | 1.15 | 60 s per run, 5 runs | Apple M5 Max (CPU backend) | [QOBLIB 20260709_SA_QBridge](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260709_SA_QBridge) |
-| 11 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | hybrid | published solutions, rechecked | 3/115 | 10/115 | 0.07% | 137 | 5 runs; QPU time ≈ 30 s per instance | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | [QOBLIB 20260728_Parity_Twine_Optimizer](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260728_Parity_Twine_Optimizer) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | solvediophant (BKZ-40 + enumeration) | classical | published solutions, rechecked | 115/115 | 115/115 | 1 run | 0% | *2 [< 0.001, 4]* | until solved (QOBLIB) | Intel Xeon E-2288G, 1 core | [QOBLIB 20250715_Lattice_Wassermann](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20250715_Lattice_Wassermann) |
+| 2 | solvediophant (BKZ-40 + enumeration), QvsC rerun | classical | verified, re-run | 100/115 | 115/115 | 1 (deterministic) | – | 3.19 [1.93, 5.11] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_solvediophant_qvsc-baselines](submissions/2026-12-04_solvediophant_qvsc-baselines) |
+| 3 | Schroeppel–Shamir, CPU+GPU | classical | reported (QOBLIB) | 96/115 | 96/115 | 1 run | 0% | *0.37 [0.27, 1.28]* | until solved (QOBLIB) | NVIDIA GH200 (H200 GPU + 72-core Grace CPU) | [QOBLIB 20250715_SchroeppelShamir_Kempke](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20250715_SchroeppelShamir_Kempke) |
+| 4 | Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun | classical | verified, re-run | 71/115 | 115/115 | 1 (deterministic) | – | 2.02 [1.1, 4.71] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv) | [2026-12-04_schroeppel-shamir-cpu_qvsc-baselines](submissions/2026-12-04_schroeppel-shamir-cpu_qvsc-baselines) |
+| 5 | Gurobi 11 (binary linear program) | classical | reported (QOBLIB) | 60/115 | 60/115 | 1 run | 0% | *< 1 [< 1, 9.5]* | until solved (QOBLIB) | AMD EPYC 7542 (32 cores) | [QOBLIB 20241224_MIP_Schicker](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20241224_MIP_Schicker) |
+| 6 | ABS2 (GPU QUBO solver) | classical | published solutions, rechecked | 42/115 | 60/115 | 1 run | 0.0100% [0.0058, 0.01] | *0.207 [0.0216, 7.46]* | 600 s | 4× NVIDIA Tesla V100 | [QOBLIB 20241222_Abs2_Schicker](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20241222_Abs2_Schicker) |
+| 7 | Simulated annealing on the QUBO model | classical | verified, re-run | 30/115 | 115/115 | 1 | 0.11% [0.09, 0.13] | 5.82 [0.088, 40.1] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_sa-qubo_qvsc-baselines](submissions/2026-12-04_sa-qubo_qvsc-baselines) |
+| 8 | OR-Tools CP-SAT (slack minimisation) | classical | verified, re-run | 28/115 | 115/115 | 1 | 0.09% [0.08, 0.10] | 4.79 [0.147, 19.8] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
+| 9 | Lattice pre-conditioning + variational quantum sampling (IBM) | hybrid | published solutions, rechecked | 16/115 | 16/115 | best of 5 runs | 0% | *214 [190, 231]* | 5 runs per instance | ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max | [QOBLIB 20260826_QHybrid_Verma](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260826_QHybrid_Verma) |
+| 10 | GPU-parallel simulated annealing (penalty QUBO, proprietary) | classical | published solutions, rechecked | 4/115 | 4/115 | best of 5 runs | 0% | *1.15 [0.9, 1.9]* | 60 s per run, 5 runs | Apple M5 Max (CPU backend) | [QOBLIB 20260709_SA_QBridge](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260709_SA_QBridge) |
+| 11 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | hybrid | published solutions, rechecked | 3/115 | 10/115 | best of 5 runs | 0.07% [0.03, 0.12] | *137 [125, 144]* | 5 runs; QPU time ≈ 30 s per instance | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | [QOBLIB 20260728_Parity_Twine_Optimizer](https://github.com/ZIB-AOPT/QOBLIB/tree/main/01-marketsplit/submissions/20260728_Parity_Twine_Optimizer) |
 
 **Specific to Market Split**
 
@@ -89,6 +120,34 @@ At target per range of m (instances at target / instances of the range). For the
 | GPU-parallel simulated annealing (penalty QUBO, proprietary) | 4/60 (4 attempted) | 0/48 (0 attempted) | 0/7 (0 attempted) | – | – | 20/20 | – |
 | Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | 3/60 (9 attempted) | 0/48 (1 attempted) | 0/7 (0 attempted) | 3.71 | 9.4 | 15/50 | 29 |
 
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| Lattice pre-conditioning + variational quantum sampling (IBM) | best of 5 runs | 16/115 [9%, 21%] | 13/115 [7%, 18%] | 10/115 | 81% | – |
+| GPU-parallel simulated annealing (penalty QUBO, proprietary) | best of 5 runs | 4/115 [1%, 9%] | 4/115 [1%, 9%] | 4/115 | 100% | – |
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | best of 5 runs | 3/115 [1%, 7%] | 3/115 [1%, 7%] | 3/115 | 30% | – |
+
+**Time breakdown**
+
+Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.
+
+| Method | QPU | Pre-processing | Post-processing | Total |
+|:--|--:|--:|--:|--:|
+| Lattice pre-conditioning + variational quantum sampling (IBM) | 70.3 | – | – | 214 |
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | 29 | – | – | 325 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated in the paper for published rows: "not stated" when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+
+| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | ibm_boston (IBM QPU, 100,000 shots) + Apple M3 | – | – | – | – | – | – |
+| Lattice pre-conditioning + variational quantum sampling (IBM) | ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max | – | – | – | – | – | – |
+
 Notes:
 
 * **solvediophant (BKZ-40 + enumeration)**: Time = 'Total Runtime' of the QOBLIB summary files (no separate time to the first solution is given); for the instances where the solver enumerated all solutions it includes that enumeration.
@@ -99,12 +158,12 @@ Notes:
 
 ## QOBLIB, not yet solved blind (41 instances, m = 12–15)
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | solvediophant (BKZ-40 + enumeration), QvsC rerun | classical | verified | 2/41 | 41/41 | – | 345 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_solvediophant_qvsc-baselines](submissions/2026-12-04_solvediophant_qvsc-baselines) |
-| 2 | Simulated annealing on the QUBO model | classical | verified | 0/41 | 41/41 | 0.25% | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_sa-qubo_qvsc-baselines](submissions/2026-12-04_sa-qubo_qvsc-baselines) |
-| 3 | OR-Tools CP-SAT (slack minimisation) | classical | verified | 0/41 | 41/41 | 0.26% | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
-| 4 | Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun | classical | verified | 0/41 | 41/41 | – | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv) | [2026-12-04_schroeppel-shamir-cpu_qvsc-baselines](submissions/2026-12-04_schroeppel-shamir-cpu_qvsc-baselines) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | solvediophant (BKZ-40 + enumeration), QvsC rerun | classical | verified, re-run | 2/41 | 41/41 | 1 (deterministic) | – | 345 [273, 417] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_solvediophant_qvsc-baselines](submissions/2026-12-04_solvediophant_qvsc-baselines) |
+| 2 | Simulated annealing on the QUBO model | classical | verified, re-run | 0/41 | 41/41 | 1 | 0.25% [0.24, 0.26] | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_sa-qubo_qvsc-baselines](submissions/2026-12-04_sa-qubo_qvsc-baselines) |
+| 3 | OR-Tools CP-SAT (slack minimisation) | classical | verified, re-run | 0/41 | 41/41 | 1 | 0.26% [0.23, 0.28] | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
+| 4 | Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun | classical | verified, re-run | 0/41 | 41/41 | 1 (deterministic) | – | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv) | [2026-12-04_schroeppel-shamir-cpu_qvsc-baselines](submissions/2026-12-04_schroeppel-shamir-cpu_qvsc-baselines) |
 
 **Specific to Market Split**
 
@@ -119,12 +178,12 @@ At target per range of m (instances at target / instances of the range). For the
 
 ## Hidden planted (72 instances, m = 10–15, solution secret)
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | solvediophant (BKZ-40 + enumeration), QvsC rerun | classical | verified | 19/72 | 72/72 | – | 90.9 | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_solvediophant_qvsc-baselines](submissions/2026-12-04_solvediophant_qvsc-baselines) |
-| 2 | OR-Tools CP-SAT (slack minimisation) | classical | verified | 0/72 | 72/72 | 0.22% | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
-| 3 | Simulated annealing on the QUBO model | classical | verified | 0/72 | 72/72 | 0.23% | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_sa-qubo_qvsc-baselines](submissions/2026-12-04_sa-qubo_qvsc-baselines) |
-| 4 | Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun | classical | verified | 0/72 | 72/72 | – | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv) | [2026-12-04_schroeppel-shamir-cpu_qvsc-baselines](submissions/2026-12-04_schroeppel-shamir-cpu_qvsc-baselines) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | solvediophant (BKZ-40 + enumeration), QvsC rerun | classical | verified, re-run | 19/72 | 72/72 | 1 (deterministic) | – | 90.9 [17.1, 993] | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_solvediophant_qvsc-baselines](submissions/2026-12-04_solvediophant_qvsc-baselines) |
+| 2 | OR-Tools CP-SAT (slack minimisation) | classical | verified, re-run | 0/72 | 72/72 | 1 | 0.22% [0.20, 0.24] | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv) | [2026-12-04_cpsat_qvsc-baselines](submissions/2026-12-04_cpsat_qvsc-baselines) |
+| 3 | Simulated annealing on the QUBO model | classical | verified, re-run | 0/72 | 72/72 | 1 | 0.23% [0.22, 0.24] | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv) | [2026-12-04_sa-qubo_qvsc-baselines](submissions/2026-12-04_sa-qubo_qvsc-baselines) |
+| 4 | Schroeppel–Shamir (Kempke & Koch), CPU build, QvsC rerun | classical | verified, re-run | 0/72 | 72/72 | 1 (deterministic) | – | – | 3600 s | GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv) | [2026-12-04_schroeppel-shamir-cpu_qvsc-baselines](submissions/2026-12-04_schroeppel-shamir-cpu_qvsc-baselines) |
 
 **Specific to Market Split**
 

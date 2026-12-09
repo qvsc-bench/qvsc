@@ -7,7 +7,7 @@ A submission folder:
     submission.toml                     [submission], [submission.environment], [submission.quantum]
     results.csv                         one row per run: instance, seed, value, times
     solutions/<instance>.sol            one run per instance (R = 1), or
-    solutions/<instance>/seed-<k>.sol   one file per run (R > 1); every file may be gzipped (.sol.gz)
+    solutions/<instance>/run-<k>.sol   one file per run (R > 1); every file may be gzipped (.sol.gz)
 
 Published results (problems/<problem>/reference/...) are not submissions: they keep their meta.toml,
 whose fields are shown as they are; a protocol field not transcribed from the paper reads "–".
@@ -88,7 +88,7 @@ def solution_files(folder: Path, suffix: str = ".sol") -> dict[str, dict[int | N
             out.setdefault(name, {})[None] = p
         elif p.is_dir():
             for f in sorted(p.iterdir()):
-                m = re.match(rf"^seed-(\d+){re.escape(suffix)}(\.gz)?$", f.name)
+                m = re.match(rf"^run-(\d+){re.escape(suffix)}(\.gz)?$", f.name)
                 if m:
                     out.setdefault(p.name, {})[int(m.group(1))] = f
     return out

@@ -4,7 +4,7 @@
     python -m qvsc.labs.leaderboard           # validate, update records, write LEADERBOARD.md + docs/data/labs.json
 
 A submission is a folder problems/labs/submissions/<YYYY-MM-DD>_<method>_<team>/ with submission.toml,
-solutions/<instance>.sol (the best sequence found for that instance) or solutions/<instance>/seed-<k>.sol
+solutions/<instance>.sol (the best sequence found for that instance) or solutions/<instance>/run-<k>.sol
 (one per run), and results.csv with one row per independent run (instance, seed, energy, reached,
 time_to_target_s, evals_to_target, ...). Energies are always recomputed from the solution files; the
 other runs of results.csv are taken as logged (QvsC's own LABS runs keep only the best sequence).

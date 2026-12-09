@@ -3,7 +3,7 @@ method = "Steepest descent with restarts"
 authors = ["QvsC maintainers"]
 paradigm = "classical"   # classical | quantum | hybrid
 date = "2026-11-30"
-hardware = "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run"
+hardware = "INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run (seeds 1–4); AMD EPYC 9V74 80-Core Processor, 1 thread per run (seeds 5–10)"
 time_limit_s = 60   # wall-clock budget per run
 runs_per_instance = 10   # independent runs (seeds) per instance
 deterministic = false
@@ -13,5 +13,6 @@ code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines"
 description = "Steepest-descent local search (best single flip) from a random sequence until a local minimum, then a new random restart. A deliberately simple floor."
 
 [submission.environment]
-cpu = "INTEL(R) XEON(R) PLATINUM 8573C (GitHub-hosted runner)"
+cpu = "INTEL(R) XEON(R) PLATINUM 8573C (GitHub-hosted runner) (seeds 1–4); AMD EPYC 9V74 80-Core Processor (seeds 5–10)"
 threads = 1   # per run
+# seeds 5-10 added by the protocol-runs workflow, GitHub Actions run 48273037539 (2026-12-09), same settings

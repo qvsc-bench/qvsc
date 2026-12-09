@@ -3,7 +3,7 @@ method = "Burer-Monteiro SDP + rounding"
 authors = ["QvsC maintainers"]
 paradigm = "classical"   # classical | quantum | hybrid
 date = "2026-11-27"
-hardware = "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread"
+hardware = "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv"
 time_limit_s = 10   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 10   # independent runs (seeds) per instance
 deterministic = false
@@ -13,5 +13,6 @@ description = "Low-rank SDP relaxation solved by the mixing method, Goemans-Will
 reference = "https://doi.org/10.1137/S1052623400382467"
 
 [submission.environment]
-cpu = "Intel(R) Xeon(R) Processor @ 2.10GHz"
+cpu = "Intel(R) Xeon(R) Processor @ 2.10GHz; seeds 2–10: GitHub-hosted runners (column cpu of results.csv)"
 threads = 1   # per run
+# seeds 2-10 added by the protocol-runs workflow, GitHub Actions run 48273037539 (2026-12-09), same settings; CPU of each run in column cpu of results.csv
