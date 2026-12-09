@@ -5,60 +5,63 @@
 > see below). Gap of an instance = (target − size) / target. Times to target = `time_to_best_s` of
 > results.csv for the instances at target.
 >
-> **Main table (same columns for every problem of QvsC).** **At target** = instances where the verified
-> solution reaches the target / instances of the track with a known target. **Mean gap** = mean of
-> |value − target| / scale over the attempted instances, in %: 0 means always at target, lower is better.
-> **Median time to target** = median, over the instances at target, of the time at which the run first
-> reached the target (self-reported). **Source** = *verified* when QvsC recomputed the values from the
-> submitted solutions. Budgets and hardware differ between rows: read them before comparing.
+> **Main table (same columns for every problem of QvsC).** **At target** = instances where the best of the
+> R runs reaches the target (verified solution) / instances of the track with a known target. **Runs** = R,
+> runs per instance (published rows: shots, or "best reported"). **Mean gap** = mean of |value − target| / scale
+> of the best run over the attempted instances, in %: 0 means always at target, lower is better.
+> **Median time to target** = median, over the instances at target, of the per-instance time to target
+> (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).
+> [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*
+> when QvsC recomputed the values from the submitted solutions. Budgets and hardware differ between rows:
+> read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
 > How to read these numbers: [README.md](README.md#how-the-leaderboard-works).
 
 ## All instances
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | KaMIS ReduMIS | classical | verified | 389/399 | 399/399 | 0.09% | 0.048 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 2 | ARW iterated local search | classical | verified | 388/399 | 399/399 | 0.11% | 0.0001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 3 | KaMIS OnlineMIS | classical | verified | 381/399 | 399/399 | 0.27% | 0.014 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 4 | KaMIS branch-and-reduce (exact) | classical | verified | 381/399 | 399/399 | 0.30% | < 0.001 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 5 | OR-Tools CP-SAT (edge formulation) | classical | verified | 378/399 | 394/399 | 0.29% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 6 | Minimum-degree greedy | classical | verified | 218/399 | 399/399 | 2.56% | 0.0004 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
-| 7 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | [published samples, rechecked, Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14–15 (arXiv v1)](https://arxiv.org/pdf/2202.09372v1#page=14) | 112/399 | 115/399 | 0.04% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-postprocessed](reference/literature/ebadi22-postprocessed) |
-| 8 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | [published samples, rechecked, Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://arxiv.org/pdf/2202.09372v1#page=4) | 90/399 | 115/399 | 0.37% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-raw](reference/literature/ebadi22-raw) |
-| 9 | Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | [reported (paper), Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement](https://arxiv.org/pdf/2202.09372v1#page=6) | 71/399 | 72/399 | – | – | 7 sweep durations | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-fig4](reference/literature/ebadi22-fig4) |
-| 10 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 48/399 | 50/399 | 0.05% | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
-| 11 | NuMVC local search (vertex cover) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli) | 45/399 | 50/399 | 0.51% | – | QOBLIB submission | Apple M5 Pro, 1 thread per run | [qoblib/20261102_NuMVC_Canli](reference/qoblib/20261102_NuMVC_Canli) |
-| 12 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | [reported (paper), Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json](https://arxiv.org/pdf/2503.12551v3#page=5) | 43/399 | 43/399 | 0% | – | 20 classical shots | QuEra Aquila (Amazon Braket) + CPU | [literature/schuetz26-qredumis](reference/literature/schuetz26-qredumis) |
-| 13 | ABS2 (GPU QUBO solver) | classical | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker) | 42/399 | 50/399 | 0.54% | – | QOBLIB baseline | 4× NVIDIA A40 | [qoblib/20250715_Abs2_Schicker](reference/qoblib/20250715_Abs2_Schicker) |
-| 14 | QAA on QuEra Aquila + greedy fixup | hybrid | [published samples, rechecked, Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code](https://arxiv.org/pdf/2503.12551v3#page=5) | 35/399 | 43/399 | 0.49% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-fixup](reference/literature/schuetz26-qaa-fixup) |
-| 15 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 35/399 | 50/399 | 2.98% | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
-| 16 | Quicopt v0.1 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode) | 33/399 | 50/399 | 2.12% | – | QOBLIB submission | AMD EPYC-Rome, 1 core | [qoblib/20260813_Quicopt_Bode](reference/qoblib/20260813_Quicopt_Bode) |
-| 17 | QAA on QuEra Aquila, raw shots | quantum | [published samples, rechecked, Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://arxiv.org/pdf/2503.12551v3#page=5) | 19/399 | 43/399 | 9.25% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-raw](reference/literature/schuetz26-qaa-raw) |
-| 18 | JIJ SQOA solver (with pre- and post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ) | 17/399 | 26/399 | 5.96% | – | 10 runs | ibm_boston (IBM Heron) + Apple M4 | [qoblib/20260709_JIJ](reference/qoblib/20260709_JIJ) |
-| 19 | Reductions + QAOA marginals, greedy (IBM) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek) | 14/399 | 15/399 | 0.42% | – | 10 runs | ibm_pittsburgh (IBM Heron r3) + 32-core VM | [qoblib/20260907_QAOA_Vivek](reference/qoblib/20260907_QAOA_Vivek) |
-| 20 | QAA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 12/399 | 14/399 | 0.88% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaa](reference/literature/rava25-aquila-qaa) |
-| 21 | QAA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 11/399 | 15/399 | 1.54% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaa](reference/literature/rava25-fresnel-qaa) |
-| 22 | Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | quantum | [reported (paper), Table I, p. 5 (arXiv v1)](https://arxiv.org/pdf/2611.40254v1#page=5) | 9/399 | 9/399 | 0% | – | 90,000 samples per graph | D-Wave Advantage2_system1 (Zephyr) | [literature/pelofske26-dwave](reference/literature/pelofske26-dwave) |
-| 23 | QAOA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 8/399 | 15/399 | 4.12% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaoa](reference/literature/rava25-fresnel-qaoa) |
-| 24 | CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta) | 7/399 | 8/399 | 0.93% | – | 6 runs × 10 trials × 100,000 shots | Qiskit Aer MPS simulator on Apple M1 Pro | [qoblib/20260831_VQE_Dasgupta](reference/qoblib/20260831_VQE_Dasgupta) |
-| 25 | HSQC (Kipu Quantum) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade) | 6/399 | 6/399 | 0% | – | 5 runs | ibm_aachen (IBM Heron r3) + Apple M5 Max | [qoblib/20260804_HSQC_Hegade](reference/qoblib/20260804_HSQC_Hegade) |
-| 26 | Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260730_Parity_Twine_Optimizer) | 6/399 | 6/399 | 0% | – | 5 runs | ibm_fez (IBM Heron, 100,000 shots) + Apple M3 | [qoblib/20260730_Parity_Twine_Optimizer](reference/qoblib/20260730_Parity_Twine_Optimizer) |
-| 27 | Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | hybrid | [reported (paper), Table II, p. 10 (rows with P = MAX IS)](https://arxiv.org/pdf/2604.25162v2#page=10) | 6/399 | 10/399 | 3.02% | – | as in the paper | ibm_quebec (IBM Heron r2, 156 qubits) + CPU | [literature/angara26-table2](reference/literature/angara26-table2) |
-| 28 | QAOA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 6/399 | 14/399 | 5.97% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaoa](reference/literature/rava25-aquila-qaoa) |
-| 29 | Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer) | 5/399 | 5/399 | 0% | – | 5 runs × 10 iterations × 500 shots | ibm_fez (IBM Heron) + MacBook Pro M5 | [qoblib/20260711_Aqarios_Optimizer](reference/qoblib/20260711_Aqarios_Optimizer) |
-| 30 | GPU-parallel simulated annealing + repair (Q-Bridge) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge) | 4/399 | 4/399 | 0% | – | QOBLIB submission | Apple M5 Max (CPU backend) | [qoblib/20260709_SA_QBridge](reference/qoblib/20260709_SA_QBridge) |
-| 31 | QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | [reported (paper), Table I, p. 10](https://arxiv.org/pdf/2604.25162v2#page=10) | 4/399 | 11/399 | 8.86% | – | sampling 268–606 s per instance on the QPU | ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator | [literature/angara26-table1](reference/literature/angara26-table1) |
-| 32 | Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | hybrid | [reported (paper), Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)](https://arxiv.org/pdf/2410.08995v3#page=8) | 3/399 | 4/399 | – | – | 720 shots per graph (about 380 with a correctly filled lattice) | QuEra Aquila (neutral atoms), t_f = 4 µs | [literature/perseguers25-hlinear](reference/literature/perseguers25-hlinear) |
-| 33 | Q-CTRL Fire Opal QAOA solver | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller) | 2/399 | 2/399 | 0% | – | 1 run, 16 iterations × 8,192 shots | ibm_boston (IBM Heron) | [qoblib/20260624_QctrlSolver_Maller](reference/qoblib/20260624_QctrlSolver_Maller) |
-| 34 | QAOA p = 1 + classical post-processing | hybrid | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250115_QAOA_Egger) | 2/399 | 2/399 | 0% | – | 5 runs | ibm_fez (IBM Heron) + laptop | [qoblib/20250115_QAOA_Egger](reference/qoblib/20250115_QAOA_Egger) |
-| 35 | QAOA p ≤ 3, best sample (statevector simulator) | quantum | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260902_QAOA_TheStructure) | 2/399 | 2/399 | 0% | – | 10 restarts × 3 depths × 4,096 shots | Qiskit Aer on 4 vCPU (classical CPU) | [qoblib/20260902_QAOA_TheStructure](reference/qoblib/20260902_QAOA_TheStructure) |
-| 36 | Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee) | 2/399 | 5/399 | 2.85% | – | 5 runs | ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K | [qoblib/20260630_Qunova_Lee](reference/qoblib/20260630_Qunova_Lee) |
-| 37 | Quicopt 2025 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250627_Quicopt_Bode) | 2/399 | 6/399 | 6.47% | – | QOBLIB submission | Apple M1 Pro | [qoblib/20250627_Quicopt_Bode](reference/qoblib/20250627_Quicopt_Bode) |
-| 38 | Reductions + QAOA p = 15 (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260611_QAOA_AerMPS_Montanez) | 1/399 | 1/399 | 0% | – | 2,000 shots | Qiskit Aer MPS simulator (classical CPU) | [qoblib/20260611_QAOA_AerMPS_Montanez](reference/qoblib/20260611_QAOA_AerMPS_Montanez) |
-| 39 | Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | hybrid | [reported (paper), Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)](https://arxiv.org/pdf/2410.08995v3#page=8) | 1/399 | 4/399 | – | – | 720 shots per graph (about 380 with a correctly filled lattice) | QuEra Aquila (neutral atoms), t_f = 4 µs | [literature/perseguers25-linear](reference/literature/perseguers25-linear) |
-| 40 | Arvak PCE (qubit-compressed variational, statevector simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260308_Arvak_Hinderink) | 1/399 | 3/399 | – | – | 1 run | Apple M3 Pro (statevector simulation) | [qoblib/20260308_Arvak_Hinderink](reference/qoblib/20260308_Arvak_Hinderink) |
-| 41 | Linear-ramp quantum annealing on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results](https://arxiv.org/pdf/2611.40254v1#page=5) | 0/399 | 9/399 | 7.87% | – | 40,000 shots per graph (4 annealing times × 10 × 1,000) | QuEra Aquila (Amazon Braket) | [literature/pelofske26-aquila](reference/literature/pelofske26-aquila) |
-| 42 | Reductions + QAOA (largest valid sample) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260611_QAOA_ibm_boston_Montanez) | 0/399 | 1/399 | 9.09% | – | 20,000 shots | ibm_boston (IBM Heron) | [qoblib/20260611_QAOA_ibm_boston_Montanez](reference/qoblib/20260611_QAOA_ibm_boston_Montanez) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | ARW iterated local search | classical | verified, re-run | 394/399 | 399/399 | 10 | 0.03% [0.0050, 0.06] | 0.0001 [5e-05, 0.0001] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 2 | KaMIS ReduMIS | classical | verified, re-run | 392/399 | 399/399 | 10 | 0.06% [0.01, 0.12] | 0.0395 [0.039, 0.04] | 600 s per run | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 3 | KaMIS OnlineMIS | classical | verified, re-run | 381/399 | 399/399 | 1 | 0.27% [0.15, 0.41] | 0.014 [0.013, 0.014] | 600 s | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 4 | KaMIS branch-and-reduce (exact) | classical | verified, re-run | 381/399 | 399/399 | 1 | 0.30% [0.16, 0.47] | < 0.001 [< 0.001, < 0.001] | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 5 | OR-Tools CP-SAT (edge formulation) | classical | verified, re-run | 378/399 | 394/399 | 1 | 0.29% [0.14, 0.47] | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified, re-run | 218/399 | 399/399 | 1 (deterministic) | 2.56% [2.13, 3.01] | 0.0004 [0.0002, 0.00045] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 7 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | [published samples, rechecked, Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14–15 (arXiv v1)](https://arxiv.org/pdf/2202.09372v1#page=14) | 112/399 | 115/399 | best of 2,000–4,000 shots | 0.04% [0, 0.09] | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-postprocessed](reference/literature/ebadi22-postprocessed) |
+| 8 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | [published samples, rechecked, Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://arxiv.org/pdf/2202.09372v1#page=4) | 90/399 | 115/399 | best of 2,000–4,000 shots | 0.37% [0.24, 0.51] | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-raw](reference/literature/ebadi22-raw) |
+| 9 | Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | [reported (paper), Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement](https://arxiv.org/pdf/2202.09372v1#page=6) | 71/399 | 72/399 | best reported | – | – | 7 sweep durations | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-fig4](reference/literature/ebadi22-fig4) |
+| 10 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 48/399 | 50/399 | best of 10 runs | 0.05% [0, 0.14] | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
+| 11 | NuMVC local search (vertex cover) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli) | 45/399 | 50/399 | best of 5–7 runs | 0.51% [0.08, 1.07] | – | QOBLIB submission | Apple M5 Pro, 1 thread per run | [qoblib/20261102_NuMVC_Canli](reference/qoblib/20261102_NuMVC_Canli) |
+| 12 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | [reported (paper), Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json](https://arxiv.org/pdf/2503.12551v3#page=5) | 43/399 | 43/399 | best reported | 0% | – | 20 classical shots | QuEra Aquila (Amazon Braket) + CPU | [literature/schuetz26-qredumis](reference/literature/schuetz26-qredumis) |
+| 13 | ABS2 (GPU QUBO solver) | classical | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker) | 42/399 | 50/399 | 1 run | 0.54% [0.20, 0.93] | – | QOBLIB baseline | 4× NVIDIA A40 | [qoblib/20250715_Abs2_Schicker](reference/qoblib/20250715_Abs2_Schicker) |
+| 14 | QAA on QuEra Aquila + greedy fixup | hybrid | [published samples, rechecked, Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code](https://arxiv.org/pdf/2503.12551v3#page=5) | 35/399 | 43/399 | best of 49–946 shots | 0.49% [0.17, 0.89] | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-fixup](reference/literature/schuetz26-qaa-fixup) |
+| 15 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 35/399 | 50/399 | 1 run | 2.98% [1.26, 5.15] | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
+| 16 | Quicopt v0.1 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode) | 33/399 | 50/399 | best of 20 runs | 2.12% [1.18, 3.18] | – | QOBLIB submission | AMD EPYC-Rome, 1 core | [qoblib/20260813_Quicopt_Bode](reference/qoblib/20260813_Quicopt_Bode) |
+| 17 | QAA on QuEra Aquila, raw shots | quantum | [published samples, rechecked, Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://arxiv.org/pdf/2503.12551v3#page=5) | 19/399 | 43/399 | best of 49–946 shots | 9.25% [2.48, 17.53] | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-raw](reference/literature/schuetz26-qaa-raw) |
+| 18 | JIJ SQOA solver (with pre- and post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ) | 17/399 | 26/399 | best of 10 runs | 5.96% [1.80, 11.43] | – | 10 runs | ibm_boston (IBM Heron) + Apple M4 | [qoblib/20260709_JIJ](reference/qoblib/20260709_JIJ) |
+| 19 | Reductions + QAOA marginals, greedy (IBM) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek) | 14/399 | 15/399 | best of 5–40 runs | 0.42% [0, 1.25] | – | 10 runs | ibm_pittsburgh (IBM Heron r3) + 32-core VM | [qoblib/20260907_QAOA_Vivek](reference/qoblib/20260907_QAOA_Vivek) |
+| 20 | QAA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 12/399 | 14/399 | best of 1,001–3,692 shots | 0.88% [0, 2.18] | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaa](reference/literature/rava25-aquila-qaa) |
+| 21 | QAA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 11/399 | 15/399 | best of 2,500–6,000 shots | 1.54% [0.28, 3.18] | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaa](reference/literature/rava25-fresnel-qaa) |
+| 22 | Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | quantum | [reported (paper), Table I, p. 5 (arXiv v1)](https://arxiv.org/pdf/2611.40254v1#page=5) | 9/399 | 9/399 | best reported | 0% | – | 90,000 samples per graph | D-Wave Advantage2_system1 (Zephyr) | [literature/pelofske26-dwave](reference/literature/pelofske26-dwave) |
+| 23 | QAOA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 8/399 | 15/399 | best of 1,500 shots | 4.12% [1.77, 6.64] | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaoa](reference/literature/rava25-fresnel-qaoa) |
+| 24 | CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta) | 7/399 | 8/399 | best of 3–10 runs | 0.93% [0, 2.78] | – | 6 runs × 10 trials × 100,000 shots | Qiskit Aer MPS simulator on Apple M1 Pro | [qoblib/20260831_VQE_Dasgupta](reference/qoblib/20260831_VQE_Dasgupta) |
+| 25 | HSQC (Kipu Quantum) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade) | 6/399 | 6/399 | best of 5–10 runs | 0% | – | 5 runs | ibm_aachen (IBM Heron r3) + Apple M5 Max | [qoblib/20260804_HSQC_Hegade](reference/qoblib/20260804_HSQC_Hegade) |
+| 26 | Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260730_Parity_Twine_Optimizer) | 6/399 | 6/399 | best of 5 runs | 0% | – | 5 runs | ibm_fez (IBM Heron, 100,000 shots) + Apple M3 | [qoblib/20260730_Parity_Twine_Optimizer](reference/qoblib/20260730_Parity_Twine_Optimizer) |
+| 27 | Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | hybrid | [reported (paper), Table II, p. 10 (rows with P = MAX IS)](https://arxiv.org/pdf/2604.25162v2#page=10) | 6/399 | 10/399 | best reported | 3.02% [0.73, 5.52] | – | as in the paper | ibm_quebec (IBM Heron r2, 156 qubits) + CPU | [literature/angara26-table2](reference/literature/angara26-table2) |
+| 28 | QAOA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 6/399 | 14/399 | best of 273–708 shots | 5.97% [2.90, 9.25] | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaoa](reference/literature/rava25-aquila-qaoa) |
+| 29 | Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer) | 5/399 | 5/399 | best of 5 runs | 0% | – | 5 runs × 10 iterations × 500 shots | ibm_fez (IBM Heron) + MacBook Pro M5 | [qoblib/20260711_Aqarios_Optimizer](reference/qoblib/20260711_Aqarios_Optimizer) |
+| 30 | GPU-parallel simulated annealing + repair (Q-Bridge) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge) | 4/399 | 4/399 | best of 5 runs | 0% | – | QOBLIB submission | Apple M5 Max (CPU backend) | [qoblib/20260709_SA_QBridge](reference/qoblib/20260709_SA_QBridge) |
+| 31 | QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | [reported (paper), Table I, p. 10](https://arxiv.org/pdf/2604.25162v2#page=10) | 4/399 | 11/399 | best reported | 8.86% [3.84, 14.22] | – | sampling 268–606 s per instance on the QPU | ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator | [literature/angara26-table1](reference/literature/angara26-table1) |
+| 32 | Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | hybrid | [reported (paper), Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)](https://arxiv.org/pdf/2410.08995v3#page=8) | 3/399 | 4/399 | best reported | – | – | 720 shots per graph (about 380 with a correctly filled lattice) | QuEra Aquila (neutral atoms), t_f = 4 µs | [literature/perseguers25-hlinear](reference/literature/perseguers25-hlinear) |
+| 33 | Q-CTRL Fire Opal QAOA solver | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller) | 2/399 | 2/399 | 1 run | 0% | – | 1 run, 16 iterations × 8,192 shots | ibm_boston (IBM Heron) | [qoblib/20260624_QctrlSolver_Maller](reference/qoblib/20260624_QctrlSolver_Maller) |
+| 34 | QAOA p = 1 + classical post-processing | hybrid | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250115_QAOA_Egger) | 2/399 | 2/399 | best of 5 runs | 0% | – | 5 runs | ibm_fez (IBM Heron) + laptop | [qoblib/20250115_QAOA_Egger](reference/qoblib/20250115_QAOA_Egger) |
+| 35 | QAOA p ≤ 3, best sample (statevector simulator) | quantum | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260902_QAOA_TheStructure) | 2/399 | 2/399 | best of 10 runs | 0% | – | 10 restarts × 3 depths × 4,096 shots | Qiskit Aer on 4 vCPU (classical CPU) | [qoblib/20260902_QAOA_TheStructure](reference/qoblib/20260902_QAOA_TheStructure) |
+| 36 | Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee) | 2/399 | 5/399 | best of 5 runs | 2.85% [0.45, 5.24] | – | 5 runs | ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K | [qoblib/20260630_Qunova_Lee](reference/qoblib/20260630_Qunova_Lee) |
+| 37 | Quicopt 2025 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250627_Quicopt_Bode) | 2/399 | 6/399 | 1 run | 6.47% [1.22, 12.02] | – | QOBLIB submission | Apple M1 Pro | [qoblib/20250627_Quicopt_Bode](reference/qoblib/20250627_Quicopt_Bode) |
+| 38 | Reductions + QAOA p = 15 (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260611_QAOA_AerMPS_Montanez) | 1/399 | 1/399 | 1 run | 0% | – | 2,000 shots | Qiskit Aer MPS simulator (classical CPU) | [qoblib/20260611_QAOA_AerMPS_Montanez](reference/qoblib/20260611_QAOA_AerMPS_Montanez) |
+| 39 | Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | hybrid | [reported (paper), Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)](https://arxiv.org/pdf/2410.08995v3#page=8) | 1/399 | 4/399 | best reported | – | – | 720 shots per graph (about 380 with a correctly filled lattice) | QuEra Aquila (neutral atoms), t_f = 4 µs | [literature/perseguers25-linear](reference/literature/perseguers25-linear) |
+| 40 | Arvak PCE (qubit-compressed variational, statevector simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260308_Arvak_Hinderink) | 1/399 | 3/399 | 1 run | – | – | 1 run | Apple M3 Pro (statevector simulation) | [qoblib/20260308_Arvak_Hinderink](reference/qoblib/20260308_Arvak_Hinderink) |
+| 41 | Linear-ramp quantum annealing on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results](https://arxiv.org/pdf/2611.40254v1#page=5) | 0/399 | 9/399 | best of 40,000 shots | 7.87% [5.92, 9.96] | – | 40,000 shots per graph (4 annealing times × 10 × 1,000) | QuEra Aquila (Amazon Braket) | [literature/pelofske26-aquila](reference/literature/pelofske26-aquila) |
+| 42 | Reductions + QAOA (largest valid sample) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260611_QAOA_ibm_boston_Montanez) | 0/399 | 1/399 | 1 run | 9.09% | – | 20,000 shots | ibm_boston (IBM Heron) | [qoblib/20260611_QAOA_ibm_boston_Montanez](reference/qoblib/20260611_QAOA_ibm_boston_Montanez) |
 
 **Targets of this track**
 
@@ -67,41 +70,68 @@
 | proven optimum (best known = proven upper bound) | 389 |
 | best known, optimality open | 10 |
 
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| ARW iterated local search | 10 | 394/399 [97%, 99%] | 388/399 [95%, 98%] | 386/399 | 97% | < 0.001 – 0.0004 |
+| KaMIS ReduMIS | 10 | 392/399 [96%, 99%] | 389/399 [95%, 99%] | 388/399 | 98% | 0.036 – 0.0617 |
+
+**Time breakdown**
+
+Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.
+
+| Method | QPU | Pre-processing | Post-processing | Total |
+|:--|--:|--:|--:|--:|
+| JIJ SQOA solver (with pre- and post-processing) | 16.1 | – | – | 44.4 |
+| Reductions + QAOA marginals, greedy (IBM) | 64 | – | – | 1.24e+04 |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | 8 | – | – | 2.18e+03 |
+| HSQC (Kipu Quantum) | 2.43 | – | – | 2.51 |
+| Parity Twine Optimizer (QAOA p = 1 + post-processing) | 30 | – | – | 767 |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | 242 | – | – | 52.9 |
+| Q-CTRL Fire Opal QAOA solver | 288 | – | – | 1.21e+03 |
+| QAOA p = 1 + classical post-processing | 60 | – | – | 170 |
+| Qunova variational solver (log-encoded circuit + classical acceptance) | 455 | – | – | 576 |
+| Arvak PCE (qubit-compressed variational, statevector simulator) | 669 | – | – | 0.6 |
+| Reductions + QAOA (largest valid sample) | 10 | – | – | – |
+
 **Quantum and hybrid rows against the classical reference, on the same instances**
 
 For each quantum or hybrid row: the instances it attempted on this track, how many it solved to the target, and how many of the same instances KaMIS ReduMIS (600 s budget), KaMIS branch-and-reduce (exact, 3600 s) and the ILS baseline (10 s) solved to the target, with their median time to target. The quantum rows' times are in the main table and the notes.
 
 | Method | Paradigm | Platform | Instances | At target | KaMIS ReduMIS | KaMIS B&R (exact) | ILS baseline |
 |:--|:--|:--|--:|--:|--:|--:|--:|
-| Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | hybrid | neutral atoms (Rydberg) | 4 | 3 | 4 (median 0.046 s) | 4 (median < 0.001 s) | 4 (median 0.0009 s) |
-| Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | hybrid | neutral atoms (Rydberg) | 4 | 1 | 4 (median 0.046 s) | 4 (median < 0.001 s) | 4 (median 0.0009 s) |
-| Arvak PCE (qubit-compressed variational, statevector simulator) | hybrid | simulator | 3 | 1 | 3 (median 0.048 s) | 3 (median < 0.001 s) | 3 (median < 0.001 s) |
-| CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | simulator | 8 | 7 | 7 (median 185 s) | 7 (median 19.3 s) | 7 (median 0.0002 s) |
-| HSQC (Kipu Quantum) | hybrid | superconducting (IBM) | 6 | 6 | 6 (median 20.5 s) | 6 (median 0.855 s) | 6 (median 0.0001 s) |
-| Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | superconducting (IBM) | 5 | 5 | 5 (median 0.418 s) | 5 (median 0.001 s) | 5 (median 0.0001 s) |
-| JIJ SQOA solver (with pre- and post-processing) | hybrid | superconducting (IBM) | 26 | 17 | 26 (median 12 s) | 26 (median 0.004 s) | 26 (median < 0.001 s) |
-| Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | quantum | quantum annealer (D-Wave) | 9 | 9 | 9 (median 0.081 s) | 9 (median < 0.001 s) | 9 (median 0.0003 s) |
-| Linear-ramp quantum annealing on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 9 | 0 | 9 (median 0.081 s) | 9 (median < 0.001 s) | 9 (median 0.0003 s) |
-| Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | superconducting (IBM) | 6 | 6 | 6 (median 0.092 s) | 6 (median < 0.001 s) | 6 (median < 0.001 s) |
-| Q-CTRL Fire Opal QAOA solver | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 12 s) | 2 (median 3.28 s) | 2 (median 5e-05 s) |
-| QAA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 11 | 15 (median 0.043 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
-| QAA on QuEra Aquila + greedy fixup | hybrid | neutral atoms (Rydberg) | 43 | 35 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
-| QAA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 12 | 14 (median 0.041 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
-| QAA on QuEra Aquila, raw shots | quantum | neutral atoms (Rydberg) | 43 | 19 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
-| QAOA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 8 | 15 (median 0.043 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
-| QAOA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 6 | 14 (median 0.041 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
-| QAOA p = 1 + classical post-processing | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 0.092 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
-| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | superconducting (IBM) | 11 | 4 | 11 (median 0.094 s) | 11 (median < 0.001 s) | 11 (median < 0.001 s) |
-| QAOA p ≤ 3, best sample (statevector simulator) | quantum | simulator | 2 | 2 | 2 (median 0.074 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
-| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | neutral atoms (Rydberg) | 115 | 112 | 115 (median 0.045 s) | 115 (median < 0.001 s) | 115 (median 0.0002 s) |
-| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | neutral atoms (Rydberg) | 72 | 71 | 72 (median 0.046 s) | 72 (median < 0.001 s) | 72 (median < 0.001 s) |
-| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | neutral atoms (Rydberg) | 115 | 90 | 115 (median 0.045 s) | 115 (median < 0.001 s) | 115 (median 0.0002 s) |
-| Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | superconducting (IBM) | 5 | 2 | 5 (median 0.042 s) | 5 (median < 0.001 s) | 5 (median 0.0004 s) |
-| Reductions + QAOA (largest valid sample) | hybrid | superconducting (IBM) | 1 | 0 | 1 (median 0.042 s) | 1 (median < 0.001 s) | 1 (median 0.0008 s) |
-| Reductions + QAOA marginals, greedy (IBM) | hybrid | superconducting (IBM) | 15 | 14 | 15 (median 0.062 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
-| Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | hybrid | superconducting (IBM) | 10 | 6 | 10 (median 0.052 s) | 10 (median < 0.001 s) | 10 (median < 0.001 s) |
-| Reductions + QAOA p = 15 (MPS simulator) | hybrid | simulator | 1 | 1 | 1 (median 0.042 s) | 1 (median < 0.001 s) | 1 (median 0.0008 s) |
-| qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | neutral atoms (Rydberg) | 43 | 43 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
+| Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | hybrid | neutral atoms (Rydberg) | 4 | 3 | 4 (median 0.034 s) | 4 (median < 0.001 s) | 4 (median 0.0006 s) |
+| Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | hybrid | neutral atoms (Rydberg) | 4 | 1 | 4 (median 0.034 s) | 4 (median < 0.001 s) | 4 (median 0.0006 s) |
+| Arvak PCE (qubit-compressed variational, statevector simulator) | hybrid | simulator | 3 | 1 | 3 (median 0.044 s) | 3 (median < 0.001 s) | 3 (median < 0.001 s) |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | simulator | 8 | 7 | 8 (median 202 s) | 7 (median 19.3 s) | 8 (median 0.000125 s) |
+| HSQC (Kipu Quantum) | hybrid | superconducting (IBM) | 6 | 6 | 6 (median 21.8 s) | 6 (median 0.855 s) | 6 (median 0.0001 s) |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | superconducting (IBM) | 5 | 5 | 5 (median 0.494 s) | 5 (median 0.001 s) | 5 (median 0.0001 s) |
+| JIJ SQOA solver (with pre- and post-processing) | hybrid | superconducting (IBM) | 26 | 17 | 26 (median 10.5 s) | 26 (median 0.004 s) | 26 (median < 0.001 s) |
+| Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | quantum | quantum annealer (D-Wave) | 9 | 9 | 9 (median 0.036 s) | 9 (median < 0.001 s) | 9 (median 0.0003 s) |
+| Linear-ramp quantum annealing on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 9 | 0 | 9 (median 0.036 s) | 9 (median < 0.001 s) | 9 (median 0.0003 s) |
+| Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | superconducting (IBM) | 6 | 6 | 6 (median 0.0585 s) | 6 (median < 0.001 s) | 6 (median < 0.001 s) |
+| Q-CTRL Fire Opal QAOA solver | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 12.8 s) | 2 (median 3.28 s) | 2 (median < 0.001 s) |
+| QAA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 11 | 15 (median 0.0385 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| QAA on QuEra Aquila + greedy fixup | hybrid | neutral atoms (Rydberg) | 43 | 35 | 43 (median 0.0375 s) | 43 (median < 0.001 s) | 43 (median 0.0002 s) |
+| QAA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 12 | 14 (median 0.0385 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
+| QAA on QuEra Aquila, raw shots | quantum | neutral atoms (Rydberg) | 43 | 19 | 43 (median 0.0375 s) | 43 (median < 0.001 s) | 43 (median 0.0002 s) |
+| QAOA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 8 | 15 (median 0.0385 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| QAOA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 6 | 14 (median 0.0385 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
+| QAOA p = 1 + classical post-processing | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 0.0585 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
+| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | superconducting (IBM) | 11 | 4 | 11 (median 0.067 s) | 11 (median < 0.001 s) | 11 (median < 0.001 s) |
+| QAOA p ≤ 3, best sample (statevector simulator) | quantum | simulator | 2 | 2 | 2 (median 0.0483 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
+| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | neutral atoms (Rydberg) | 115 | 112 | 115 (median 0.038 s) | 115 (median < 0.001 s) | 115 (median 0.0003 s) |
+| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | neutral atoms (Rydberg) | 72 | 71 | 72 (median 0.041 s) | 72 (median < 0.001 s) | 72 (median < 0.001 s) |
+| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | neutral atoms (Rydberg) | 115 | 90 | 115 (median 0.038 s) | 115 (median < 0.001 s) | 115 (median 0.0003 s) |
+| Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | superconducting (IBM) | 5 | 2 | 5 (median 0.0305 s) | 5 (median < 0.001 s) | 5 (median < 0.001 s) |
+| Reductions + QAOA (largest valid sample) | hybrid | superconducting (IBM) | 1 | 0 | 1 (median 0.029 s) | 1 (median < 0.001 s) | 1 (median 0.0006 s) |
+| Reductions + QAOA marginals, greedy (IBM) | hybrid | superconducting (IBM) | 15 | 14 | 15 (median 0.0545 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | hybrid | superconducting (IBM) | 10 | 6 | 10 (median 0.0442 s) | 10 (median < 0.001 s) | 10 (median < 0.001 s) |
+| Reductions + QAOA p = 15 (MPS simulator) | hybrid | simulator | 1 | 1 | 1 (median 0.029 s) | 1 (median < 0.001 s) | 1 (median 0.0006 s) |
+| qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | neutral atoms (Rydberg) | 43 | 43 | 43 (median 0.0375 s) | 43 (median < 0.001 s) | 43 (median 0.0002 s) |
 
 **Shots of the published samples**
 
@@ -118,6 +148,42 @@ Over the instances of this track for which the authors published every shot: sho
 | QAOA on Pasqal Fresnel, raw samples | 15 | 22,500 | 21.4% | 0.20% | 8/15 |
 | QAA on QuEra Aquila + greedy fixup | 43 | 18,759 | 100.0% | 4.95% | 35/43 |
 | QAA on QuEra Aquila, raw shots | 43 | 18,759 | 36.3% | 0.00% | 19/43 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated in the paper for published rows: "not stated" when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+
+| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | ibm_quebec (IBM Heron r2, 156 qubits) | – | QAOA p = 1 | – | – | reformulation of MIS as max-profit cover; QAOA parameters trained on the QTensor simulator | best sampled max-profit cover mapped back to an independent set |
+| Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | ibm_quebec (IBM Heron r2, 156 qubits) | – | QAOA p = 1 | – | – | exact classical reductions (QAOA skipped when they solve the instance) | classical post-processing of the samples to a feasible set |
+| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | 289-atom Rb-87 Rydberg array (Harvard/QuEra) | – | optimised sweep, 7 durations | – | – | – | greedy: remove vertices in conflict, then add free vertices |
+| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | 289-atom Rb-87 Rydberg array (Harvard/QuEra) | – | – | – | – | – | greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC) |
+| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | 289-atom Rb-87 Rydberg array (Harvard/QuEra) | – | – | – | – | – | none (raw shots) |
+| Linear-ramp quantum annealing on QuEra Aquila, raw samples | QuEra Aquila (Amazon Braket) | 40,000 per graph (4 annealing times × 10 × 1,000) | linear ramp, 4 annealing times | – | none | – | none |
+| Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | D-Wave Advantage2_system1 (Zephyr) | 90,000 per graph | linear ramp | – | none | minor embedding | none (samples with broken chains discarded) |
+| Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | QuEra Aquila | 720 per graph (about 380 with a correctly filled lattice) | hardness-adapted piecewise-linear (H-linear), t_f = 4 µs | – | – | – | greedy fixup of Ebadi et al. |
+| Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | QuEra Aquila | 720 per graph (about 380 with a correctly filled lattice) | linear, t_f = 4 µs | – | none | – | greedy fixup of Ebadi et al. |
+| QAA on QuEra Aquila, raw samples | QuEra Aquila | – | QAA, 4 durations | – | – | – | none (raw samples; the authors' greedy post-processing is not applied) |
+| QAOA on QuEra Aquila, raw samples | QuEra Aquila | – | QAOA | – | – | – | none (raw samples; the authors' greedy post-processing is not applied) |
+| QAA on Pasqal Fresnel, raw samples | Pasqal Fresnel | – | QAA, 4 durations | – | – | – | none (raw samples; the authors' greedy post-processing is not applied) |
+| QAOA on Pasqal Fresnel, raw samples | Pasqal Fresnel | – | QAOA | – | – | – | none (raw samples; the authors' greedy post-processing is not applied) |
+| QAA on QuEra Aquila + greedy fixup | QuEra Aquila (Amazon Braket) | 1,000 per graph | QAA | – | – | – | the authors' greedy fixup, applied by QvsC to the published shots |
+| QAA on QuEra Aquila, raw shots | QuEra Aquila (Amazon Braket) | 1,000 per graph | QAA | – | – | – | none (shots with loading errors discarded by the authors) |
+| qReduMIS (reductions + QAA on QuEra Aquila) | QuEra Aquila (Amazon Braket) + CPU | – | QAA | – | – | exact classical reductions, interleaved with the device runs | classical reductions on the vertices fixed by the device runs |
+| QAOA p = 1 + classical post-processing | ibm_fez (IBM Heron) + laptop | – | – | – | – | – | – |
+| Arvak PCE (qubit-compressed variational, statevector simulator) | Apple M3 Pro (statevector simulation) | – | – | – | – | – | – |
+| Reductions + QAOA p = 15 (MPS simulator) | Qiskit Aer MPS simulator (classical CPU) | – | – | – | – | – | – |
+| Reductions + QAOA (largest valid sample) | ibm_boston (IBM Heron) | – | – | – | – | – | – |
+| Q-CTRL Fire Opal QAOA solver | ibm_boston (IBM Heron) | – | – | – | – | – | – |
+| Qunova variational solver (log-encoded circuit + classical acceptance) | ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K | – | – | – | – | – | – |
+| JIJ SQOA solver (with pre- and post-processing) | ibm_boston (IBM Heron) + Apple M4 | – | – | – | – | – | – |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | ibm_fez (IBM Heron) + MacBook Pro M5 | – | – | – | – | – | – |
+| Parity Twine Optimizer (QAOA p = 1 + post-processing) | ibm_fez (IBM Heron, 100,000 shots) + Apple M3 | – | – | – | – | – | – |
+| HSQC (Kipu Quantum) | ibm_aachen (IBM Heron r3) + Apple M5 Max | – | – | – | – | – | – |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | Qiskit Aer MPS simulator on Apple M1 Pro | – | – | – | – | – | – |
+| QAOA p ≤ 3, best sample (statevector simulator) | Qiskit Aer on 4 vCPU (classical CPU) | – | – | – | – | – | – |
+| Reductions + QAOA marginals, greedy (IBM) | ibm_pittsburgh (IBM Heron r3) + 32-core VM | – | – | – | – | – | – |
 
 Notes on the published rows:
 
@@ -153,34 +219,34 @@ Notes on the published rows:
 
 ## Quantum-scale (n ≤ 128)
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | ARW iterated local search | classical | verified | 78/78 | 78/78 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 2 | KaMIS branch-and-reduce (exact) | classical | verified | 78/78 | 78/78 | 0% | 0.005 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 3 | KaMIS ReduMIS | classical | verified | 78/78 | 78/78 | 0% | 0.0785 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified | 78/78 | 78/78 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 5 | KaMIS OnlineMIS | classical | verified | 76/78 | 78/78 | 0.12% | < 0.001 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 6 | Minimum-degree greedy | classical | verified | 59/78 | 78/78 | 2.17% | 0.0002 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
-| 7 | ABS2 (GPU QUBO solver) | classical | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker) | 21/78 | 21/78 | 0% | – | QOBLIB baseline | 4× NVIDIA A40 | [qoblib/20250715_Abs2_Schicker](reference/qoblib/20250715_Abs2_Schicker) |
-| 8 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 21/78 | 21/78 | 0% | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
-| 9 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 21/78 | 21/78 | 0% | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
-| 10 | NuMVC local search (vertex cover) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli) | 21/78 | 21/78 | 0% | – | QOBLIB submission | Apple M5 Pro, 1 thread per run | [qoblib/20261102_NuMVC_Canli](reference/qoblib/20261102_NuMVC_Canli) |
-| 11 | Quicopt v0.1 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode) | 21/78 | 21/78 | 0% | – | QOBLIB submission | AMD EPYC-Rome, 1 core | [qoblib/20260813_Quicopt_Bode](reference/qoblib/20260813_Quicopt_Bode) |
-| 12 | JIJ SQOA solver (with pre- and post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ) | 15/78 | 19/78 | 4.56% | – | 10 runs | ibm_boston (IBM Heron) + Apple M4 | [qoblib/20260709_JIJ](reference/qoblib/20260709_JIJ) |
-| 13 | Reductions + QAOA marginals, greedy (IBM) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek) | 12/78 | 13/78 | 0.48% | – | 10 runs | ibm_pittsburgh (IBM Heron r3) + 32-core VM | [qoblib/20260907_QAOA_Vivek](reference/qoblib/20260907_QAOA_Vivek) |
-| 14 | Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260730_Parity_Twine_Optimizer) | 6/78 | 6/78 | 0% | – | 5 runs | ibm_fez (IBM Heron, 100,000 shots) + Apple M3 | [qoblib/20260730_Parity_Twine_Optimizer](reference/qoblib/20260730_Parity_Twine_Optimizer) |
-| 15 | Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | hybrid | [reported (paper), Table II, p. 10 (rows with P = MAX IS)](https://arxiv.org/pdf/2604.25162v2#page=10) | 6/78 | 8/78 | 1.53% | – | as in the paper | ibm_quebec (IBM Heron r2, 156 qubits) + CPU | [literature/angara26-table2](reference/literature/angara26-table2) |
-| 16 | HSQC (Kipu Quantum) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade) | 4/78 | 4/78 | 0% | – | 5 runs | ibm_aachen (IBM Heron r3) + Apple M5 Max | [qoblib/20260804_HSQC_Hegade](reference/qoblib/20260804_HSQC_Hegade) |
-| 17 | QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | [reported (paper), Table I, p. 10](https://arxiv.org/pdf/2604.25162v2#page=10) | 4/78 | 11/78 | 8.86% | – | sampling 268–606 s per instance on the QPU | ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator | [literature/angara26-table1](reference/literature/angara26-table1) |
-| 18 | GPU-parallel simulated annealing + repair (Q-Bridge) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge) | 3/78 | 3/78 | 0% | – | QOBLIB submission | Apple M5 Max (CPU backend) | [qoblib/20260709_SA_QBridge](reference/qoblib/20260709_SA_QBridge) |
-| 19 | Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer) | 3/78 | 3/78 | 0% | – | 5 runs × 10 iterations × 500 shots | ibm_fez (IBM Heron) + MacBook Pro M5 | [qoblib/20260711_Aqarios_Optimizer](reference/qoblib/20260711_Aqarios_Optimizer) |
-| 20 | CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta) | 2/78 | 2/78 | 0% | – | 6 runs × 10 trials × 100,000 shots | Qiskit Aer MPS simulator on Apple M1 Pro | [qoblib/20260831_VQE_Dasgupta](reference/qoblib/20260831_VQE_Dasgupta) |
-| 21 | Q-CTRL Fire Opal QAOA solver | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller) | 2/78 | 2/78 | 0% | – | 1 run, 16 iterations × 8,192 shots | ibm_boston (IBM Heron) | [qoblib/20260624_QctrlSolver_Maller](reference/qoblib/20260624_QctrlSolver_Maller) |
-| 22 | QAOA p = 1 + classical post-processing | hybrid | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250115_QAOA_Egger) | 2/78 | 2/78 | 0% | – | 5 runs | ibm_fez (IBM Heron) + laptop | [qoblib/20250115_QAOA_Egger](reference/qoblib/20250115_QAOA_Egger) |
-| 23 | QAOA p ≤ 3, best sample (statevector simulator) | quantum | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260902_QAOA_TheStructure) | 2/78 | 2/78 | 0% | – | 10 restarts × 3 depths × 4,096 shots | Qiskit Aer on 4 vCPU (classical CPU) | [qoblib/20260902_QAOA_TheStructure](reference/qoblib/20260902_QAOA_TheStructure) |
-| 24 | Quicopt 2025 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250627_Quicopt_Bode) | 2/78 | 2/78 | 0% | – | QOBLIB submission | Apple M1 Pro | [qoblib/20250627_Quicopt_Bode](reference/qoblib/20250627_Quicopt_Bode) |
-| 25 | Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee) | 2/78 | 2/78 | 0% | – | 5 runs | ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K | [qoblib/20260630_Qunova_Lee](reference/qoblib/20260630_Qunova_Lee) |
-| 26 | Arvak PCE (qubit-compressed variational, statevector simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260308_Arvak_Hinderink) | 1/78 | 3/78 | – | – | 1 run | Apple M3 Pro (statevector simulation) | [qoblib/20260308_Arvak_Hinderink](reference/qoblib/20260308_Arvak_Hinderink) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | ARW iterated local search | classical | verified, re-run | 78/78 | 78/78 | 10 | 0% | < 0.001 [< 0.001, < 0.001] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 2 | KaMIS branch-and-reduce (exact) | classical | verified, re-run | 78/78 | 78/78 | 1 | 0% | 0.005 [0.0005, 0.015] | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 3 | KaMIS ReduMIS | classical | verified, re-run | 78/78 | 78/78 | 10 | 0% | 0.066 [0.0417, 2.31] | 600 s per run | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified, re-run | 78/78 | 78/78 | 1 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 5 | KaMIS OnlineMIS | classical | verified, re-run | 76/78 | 78/78 | 1 | 0.12% [0, 0.32] | < 0.001 [< 0.001, < 0.001] | 600 s | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified, re-run | 59/78 | 78/78 | 1 (deterministic) | 2.17% [1.14, 3.43] | 0.0002 [0.0002, 0.0004] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 7 | ABS2 (GPU QUBO solver) | classical | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker) | 21/78 | 21/78 | 1 run | 0% | – | QOBLIB baseline | 4× NVIDIA A40 | [qoblib/20250715_Abs2_Schicker](reference/qoblib/20250715_Abs2_Schicker) |
+| 8 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 21/78 | 21/78 | best of 10 runs | 0% | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
+| 9 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 21/78 | 21/78 | 1 run | 0% | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
+| 10 | NuMVC local search (vertex cover) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli) | 21/78 | 21/78 | best of 5–7 runs | 0% | – | QOBLIB submission | Apple M5 Pro, 1 thread per run | [qoblib/20261102_NuMVC_Canli](reference/qoblib/20261102_NuMVC_Canli) |
+| 11 | Quicopt v0.1 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode) | 21/78 | 21/78 | best of 20 runs | 0% | – | QOBLIB submission | AMD EPYC-Rome, 1 core | [qoblib/20260813_Quicopt_Bode](reference/qoblib/20260813_Quicopt_Bode) |
+| 12 | JIJ SQOA solver (with pre- and post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ) | 15/78 | 19/78 | best of 10 runs | 4.56% [0.31, 11.27] | – | 10 runs | ibm_boston (IBM Heron) + Apple M4 | [qoblib/20260709_JIJ](reference/qoblib/20260709_JIJ) |
+| 13 | Reductions + QAOA marginals, greedy (IBM) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek) | 12/78 | 13/78 | best of 5–40 runs | 0.48% [0, 1.44] | – | 10 runs | ibm_pittsburgh (IBM Heron r3) + 32-core VM | [qoblib/20260907_QAOA_Vivek](reference/qoblib/20260907_QAOA_Vivek) |
+| 14 | Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260730_Parity_Twine_Optimizer) | 6/78 | 6/78 | best of 5 runs | 0% | – | 5 runs | ibm_fez (IBM Heron, 100,000 shots) + Apple M3 | [qoblib/20260730_Parity_Twine_Optimizer](reference/qoblib/20260730_Parity_Twine_Optimizer) |
+| 15 | Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | hybrid | [reported (paper), Table II, p. 10 (rows with P = MAX IS)](https://arxiv.org/pdf/2604.25162v2#page=10) | 6/78 | 8/78 | best reported | 1.53% [0, 3.64] | – | as in the paper | ibm_quebec (IBM Heron r2, 156 qubits) + CPU | [literature/angara26-table2](reference/literature/angara26-table2) |
+| 16 | HSQC (Kipu Quantum) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade) | 4/78 | 4/78 | best of 5–10 runs | 0% | – | 5 runs | ibm_aachen (IBM Heron r3) + Apple M5 Max | [qoblib/20260804_HSQC_Hegade](reference/qoblib/20260804_HSQC_Hegade) |
+| 17 | QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | [reported (paper), Table I, p. 10](https://arxiv.org/pdf/2604.25162v2#page=10) | 4/78 | 11/78 | best reported | 8.86% [3.84, 14.22] | – | sampling 268–606 s per instance on the QPU | ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator | [literature/angara26-table1](reference/literature/angara26-table1) |
+| 18 | GPU-parallel simulated annealing + repair (Q-Bridge) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge) | 3/78 | 3/78 | best of 5 runs | 0% | – | QOBLIB submission | Apple M5 Max (CPU backend) | [qoblib/20260709_SA_QBridge](reference/qoblib/20260709_SA_QBridge) |
+| 19 | Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer) | 3/78 | 3/78 | best of 5 runs | 0% | – | 5 runs × 10 iterations × 500 shots | ibm_fez (IBM Heron) + MacBook Pro M5 | [qoblib/20260711_Aqarios_Optimizer](reference/qoblib/20260711_Aqarios_Optimizer) |
+| 20 | CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta) | 2/78 | 2/78 | best of 3–10 runs | 0% | – | 6 runs × 10 trials × 100,000 shots | Qiskit Aer MPS simulator on Apple M1 Pro | [qoblib/20260831_VQE_Dasgupta](reference/qoblib/20260831_VQE_Dasgupta) |
+| 21 | Q-CTRL Fire Opal QAOA solver | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller) | 2/78 | 2/78 | 1 run | 0% | – | 1 run, 16 iterations × 8,192 shots | ibm_boston (IBM Heron) | [qoblib/20260624_QctrlSolver_Maller](reference/qoblib/20260624_QctrlSolver_Maller) |
+| 22 | QAOA p = 1 + classical post-processing | hybrid | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250115_QAOA_Egger) | 2/78 | 2/78 | best of 5 runs | 0% | – | 5 runs | ibm_fez (IBM Heron) + laptop | [qoblib/20250115_QAOA_Egger](reference/qoblib/20250115_QAOA_Egger) |
+| 23 | QAOA p ≤ 3, best sample (statevector simulator) | quantum | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260902_QAOA_TheStructure) | 2/78 | 2/78 | best of 10 runs | 0% | – | 10 restarts × 3 depths × 4,096 shots | Qiskit Aer on 4 vCPU (classical CPU) | [qoblib/20260902_QAOA_TheStructure](reference/qoblib/20260902_QAOA_TheStructure) |
+| 24 | Quicopt 2025 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250627_Quicopt_Bode) | 2/78 | 2/78 | 1 run | 0% | – | QOBLIB submission | Apple M1 Pro | [qoblib/20250627_Quicopt_Bode](reference/qoblib/20250627_Quicopt_Bode) |
+| 25 | Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee) | 2/78 | 2/78 | best of 5 runs | 0% | – | 5 runs | ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K | [qoblib/20260630_Qunova_Lee](reference/qoblib/20260630_Qunova_Lee) |
+| 26 | Arvak PCE (qubit-compressed variational, statevector simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260308_Arvak_Hinderink) | 1/78 | 3/78 | 1 run | – | – | 1 run | Apple M3 Pro (statevector simulation) | [qoblib/20260308_Arvak_Hinderink](reference/qoblib/20260308_Arvak_Hinderink) |
 
 **Targets of this track**
 
@@ -189,25 +255,71 @@ Notes on the published rows:
 | proven optimum (best known = proven upper bound) | 78 |
 | best known, optimality open | 0 |
 
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| ARW iterated local search | 10 | 78/78 [95%, 100%] | 78/78 [95%, 100%] | 78/78 | 100% | < 0.001 – < 0.001 |
+| KaMIS ReduMIS | 10 | 78/78 [95%, 100%] | 78/78 [95%, 100%] | 78/78 | 100% | 0.038 – 11.3 |
+
+**Time breakdown**
+
+Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.
+
+| Method | QPU | Pre-processing | Post-processing | Total |
+|:--|--:|--:|--:|--:|
+| JIJ SQOA solver (with pre- and post-processing) | 15 | – | – | 32.7 |
+| Reductions + QAOA marginals, greedy (IBM) | 64 | – | – | 9.05e+03 |
+| Parity Twine Optimizer (QAOA p = 1 + post-processing) | 30 | – | – | 767 |
+| HSQC (Kipu Quantum) | 2.47 | – | – | 2.67 |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | 281 | – | – | 42.3 |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | 8 | – | – | 1.33e+03 |
+| Q-CTRL Fire Opal QAOA solver | 288 | – | – | 1.21e+03 |
+| QAOA p = 1 + classical post-processing | 60 | – | – | 170 |
+| Qunova variational solver (log-encoded circuit + classical acceptance) | 578 | – | – | 727 |
+| Arvak PCE (qubit-compressed variational, statevector simulator) | 669 | – | – | 0.6 |
+
 **Quantum and hybrid rows against the classical reference, on the same instances**
 
 For each quantum or hybrid row: the instances it attempted on this track, how many it solved to the target, and how many of the same instances KaMIS ReduMIS (600 s budget), KaMIS branch-and-reduce (exact, 3600 s) and the ILS baseline (10 s) solved to the target, with their median time to target. The quantum rows' times are in the main table and the notes.
 
 | Method | Paradigm | Platform | Instances | At target | KaMIS ReduMIS | KaMIS B&R (exact) | ILS baseline |
 |:--|:--|:--|--:|--:|--:|--:|--:|
-| Arvak PCE (qubit-compressed variational, statevector simulator) | hybrid | simulator | 3 | 1 | 3 (median 0.048 s) | 3 (median < 0.001 s) | 3 (median < 0.001 s) |
-| CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | simulator | 2 | 2 | 2 (median 19.5 s) | 2 (median 0.72 s) | 2 (median 0.0001 s) |
-| HSQC (Kipu Quantum) | hybrid | superconducting (IBM) | 4 | 4 | 4 (median 32.2 s) | 4 (median 3.41 s) | 4 (median 5e-05 s) |
-| Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | superconducting (IBM) | 3 | 3 | 3 (median 24 s) | 3 (median 0.272 s) | 3 (median < 0.001 s) |
-| JIJ SQOA solver (with pre- and post-processing) | hybrid | superconducting (IBM) | 19 | 15 | 19 (median 11.6 s) | 19 (median 0.002 s) | 19 (median < 0.001 s) |
-| Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | superconducting (IBM) | 6 | 6 | 6 (median 0.092 s) | 6 (median < 0.001 s) | 6 (median < 0.001 s) |
-| Q-CTRL Fire Opal QAOA solver | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 12 s) | 2 (median 3.28 s) | 2 (median 5e-05 s) |
-| QAOA p = 1 + classical post-processing | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 0.092 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
-| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | superconducting (IBM) | 11 | 4 | 11 (median 0.094 s) | 11 (median < 0.001 s) | 11 (median < 0.001 s) |
-| QAOA p ≤ 3, best sample (statevector simulator) | quantum | simulator | 2 | 2 | 2 (median 0.074 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
-| Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 0.048 s) | 2 (median < 0.001 s) | 2 (median 0.0001 s) |
-| Reductions + QAOA marginals, greedy (IBM) | hybrid | superconducting (IBM) | 13 | 12 | 13 (median 0.064 s) | 13 (median < 0.001 s) | 13 (median < 0.001 s) |
-| Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | hybrid | superconducting (IBM) | 8 | 6 | 8 (median 0.0555 s) | 8 (median < 0.001 s) | 8 (median < 0.001 s) |
+| Arvak PCE (qubit-compressed variational, statevector simulator) | hybrid | simulator | 3 | 1 | 3 (median 0.044 s) | 3 (median < 0.001 s) | 3 (median < 0.001 s) |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | simulator | 2 | 2 | 2 (median 18 s) | 2 (median 0.72 s) | 2 (median 5e-05 s) |
+| HSQC (Kipu Quantum) | hybrid | superconducting (IBM) | 4 | 4 | 4 (median 31.5 s) | 4 (median 3.41 s) | 4 (median 5e-05 s) |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | superconducting (IBM) | 3 | 3 | 3 (median 25.5 s) | 3 (median 0.272 s) | 3 (median < 0.001 s) |
+| JIJ SQOA solver (with pre- and post-processing) | hybrid | superconducting (IBM) | 19 | 15 | 19 (median 9.2 s) | 19 (median 0.002 s) | 19 (median < 0.001 s) |
+| Parity Twine Optimizer (QAOA p = 1 + post-processing) | hybrid | superconducting (IBM) | 6 | 6 | 6 (median 0.0585 s) | 6 (median < 0.001 s) | 6 (median < 0.001 s) |
+| Q-CTRL Fire Opal QAOA solver | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 12.8 s) | 2 (median 3.28 s) | 2 (median < 0.001 s) |
+| QAOA p = 1 + classical post-processing | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 0.0585 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
+| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | superconducting (IBM) | 11 | 4 | 11 (median 0.067 s) | 11 (median < 0.001 s) | 11 (median < 0.001 s) |
+| QAOA p ≤ 3, best sample (statevector simulator) | quantum | simulator | 2 | 2 | 2 (median 0.0483 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
+| Qunova variational solver (log-encoded circuit + classical acceptance) | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 0.031 s) | 2 (median < 0.001 s) | 2 (median < 0.001 s) |
+| Reductions + QAOA marginals, greedy (IBM) | hybrid | superconducting (IBM) | 13 | 12 | 13 (median 0.067 s) | 13 (median < 0.001 s) | 13 (median < 0.001 s) |
+| Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | hybrid | superconducting (IBM) | 8 | 6 | 8 (median 0.0483 s) | 8 (median < 0.001 s) | 8 (median < 0.001 s) |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated in the paper for published rows: "not stated" when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+
+| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | ibm_quebec (IBM Heron r2, 156 qubits) | – | QAOA p = 1 | – | – | reformulation of MIS as max-profit cover; QAOA parameters trained on the QTensor simulator | best sampled max-profit cover mapped back to an independent set |
+| Reductions + QAOA p = 1 + classical post-processing pipeline (IBM) | ibm_quebec (IBM Heron r2, 156 qubits) | – | QAOA p = 1 | – | – | exact classical reductions (QAOA skipped when they solve the instance) | classical post-processing of the samples to a feasible set |
+| QAOA p = 1 + classical post-processing | ibm_fez (IBM Heron) + laptop | – | – | – | – | – | – |
+| Arvak PCE (qubit-compressed variational, statevector simulator) | Apple M3 Pro (statevector simulation) | – | – | – | – | – | – |
+| Q-CTRL Fire Opal QAOA solver | ibm_boston (IBM Heron) | – | – | – | – | – | – |
+| Qunova variational solver (log-encoded circuit + classical acceptance) | ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K | – | – | – | – | – | – |
+| JIJ SQOA solver (with pre- and post-processing) | ibm_boston (IBM Heron) + Apple M4 | – | – | – | – | – | – |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | ibm_fez (IBM Heron) + MacBook Pro M5 | – | – | – | – | – | – |
+| Parity Twine Optimizer (QAOA p = 1 + post-processing) | ibm_fez (IBM Heron, 100,000 shots) + Apple M3 | – | – | – | – | – | – |
+| HSQC (Kipu Quantum) | ibm_aachen (IBM Heron r3) + Apple M5 Max | – | – | – | – | – | – |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | Qiskit Aer MPS simulator on Apple M1 Pro | – | – | – | – | – | – |
+| QAOA p ≤ 3, best sample (statevector simulator) | Qiskit Aer on 4 vCPU (classical CPU) | – | – | – | – | – | – |
+| Reductions + QAOA marginals, greedy (IBM) | ibm_pittsburgh (IBM Heron r3) + 32-core VM | – | – | – | – | – | – |
 
 Notes on the published rows:
 
@@ -227,27 +339,27 @@ Notes on the published rows:
 
 ## Quantum benchmark set of Marino, Buffoni & Zavalnij (2026)
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | ARW iterated local search | classical | verified | 61/61 | 61/61 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 2 | KaMIS branch-and-reduce (exact) | classical | verified | 61/61 | 61/61 | 0% | 0.006 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 3 | KaMIS ReduMIS | classical | verified | 61/61 | 61/61 | 0% | 0.069 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified | 61/61 | 61/61 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 5 | KaMIS OnlineMIS | classical | verified | 60/61 | 61/61 | 0.05% | < 0.001 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 6 | Minimum-degree greedy | classical | verified | 47/61 | 61/61 | 1.90% | 0.0002 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
-| 7 | ABS2 (GPU QUBO solver) | classical | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker) | 4/61 | 4/61 | 0% | – | QOBLIB baseline | 4× NVIDIA A40 | [qoblib/20250715_Abs2_Schicker](reference/qoblib/20250715_Abs2_Schicker) |
-| 8 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 4/61 | 4/61 | 0% | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
-| 9 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 4/61 | 4/61 | 0% | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
-| 10 | NuMVC local search (vertex cover) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli) | 4/61 | 4/61 | 0% | – | QOBLIB submission | Apple M5 Pro, 1 thread per run | [qoblib/20261102_NuMVC_Canli](reference/qoblib/20261102_NuMVC_Canli) |
-| 11 | Quicopt v0.1 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode) | 4/61 | 4/61 | 0% | – | QOBLIB submission | AMD EPYC-Rome, 1 core | [qoblib/20260813_Quicopt_Bode](reference/qoblib/20260813_Quicopt_Bode) |
-| 12 | Reductions + QAOA marginals, greedy (IBM) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek) | 4/61 | 4/61 | 0% | – | 10 runs | ibm_pittsburgh (IBM Heron r3) + 32-core VM | [qoblib/20260907_QAOA_Vivek](reference/qoblib/20260907_QAOA_Vivek) |
-| 13 | CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta) | 2/61 | 2/61 | 0% | – | 6 runs × 10 trials × 100,000 shots | Qiskit Aer MPS simulator on Apple M1 Pro | [qoblib/20260831_VQE_Dasgupta](reference/qoblib/20260831_VQE_Dasgupta) |
-| 14 | HSQC (Kipu Quantum) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade) | 2/61 | 2/61 | 0% | – | 5 runs | ibm_aachen (IBM Heron r3) + Apple M5 Max | [qoblib/20260804_HSQC_Hegade](reference/qoblib/20260804_HSQC_Hegade) |
-| 15 | Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer) | 2/61 | 2/61 | 0% | – | 5 runs × 10 iterations × 500 shots | ibm_fez (IBM Heron) + MacBook Pro M5 | [qoblib/20260711_Aqarios_Optimizer](reference/qoblib/20260711_Aqarios_Optimizer) |
-| 16 | JIJ SQOA solver (with pre- and post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ) | 2/61 | 4/61 | 4.25% | – | 10 runs | ibm_boston (IBM Heron) + Apple M4 | [qoblib/20260709_JIJ](reference/qoblib/20260709_JIJ) |
-| 17 | GPU-parallel simulated annealing + repair (Q-Bridge) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge) | 1/61 | 1/61 | 0% | – | QOBLIB submission | Apple M5 Max (CPU backend) | [qoblib/20260709_SA_QBridge](reference/qoblib/20260709_SA_QBridge) |
-| 18 | Q-CTRL Fire Opal QAOA solver | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller) | 1/61 | 1/61 | 0% | – | 1 run, 16 iterations × 8,192 shots | ibm_boston (IBM Heron) | [qoblib/20260624_QctrlSolver_Maller](reference/qoblib/20260624_QctrlSolver_Maller) |
-| 19 | QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | [reported (paper), Table I, p. 10](https://arxiv.org/pdf/2604.25162v2#page=10) | 0/61 | 3/61 | 14.40% | – | sampling 268–606 s per instance on the QPU | ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator | [literature/angara26-table1](reference/literature/angara26-table1) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | ARW iterated local search | classical | verified, re-run | 61/61 | 61/61 | 10 | 0% | < 0.001 [< 0.001, < 0.001] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 2 | KaMIS branch-and-reduce (exact) | classical | verified, re-run | 61/61 | 61/61 | 1 | 0% | 0.006 [0.001, 0.019] | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 3 | KaMIS ReduMIS | classical | verified, re-run | 61/61 | 61/61 | 10 | 0% | 0.0435 [0.0395, 4.74] | 600 s per run | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified, re-run | 61/61 | 61/61 | 1 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 5 | KaMIS OnlineMIS | classical | verified, re-run | 60/61 | 61/61 | 1 | 0.05% [0, 0.15] | < 0.001 [< 0.001, < 0.001] | 600 s | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified, re-run | 47/61 | 61/61 | 1 (deterministic) | 1.90% [0.94, 3.00] | 0.0002 [0.0002, 0.0004] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 7 | ABS2 (GPU QUBO solver) | classical | [reported (QOBLIB)](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_Abs2_Schicker) | 4/61 | 4/61 | 1 run | 0% | – | QOBLIB baseline | 4× NVIDIA A40 | [qoblib/20250715_Abs2_Schicker](reference/qoblib/20250715_Abs2_Schicker) |
+| 8 | Cooperative parallel ILS (Kipu Quantum, classical) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260806_ParallelILS_Hegade) | 4/61 | 4/61 | best of 10 runs | 0% | – | QOBLIB submission | Apple M5 Max, 18 cores | [qoblib/20260806_ParallelILS_Hegade](reference/qoblib/20260806_ParallelILS_Hegade) |
+| 9 | Gurobi (binary linear program) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20250715_MIP_Schicker) | 4/61 | 4/61 | 1 run | 0% | – | QOBLIB baseline | Intel Xeon Gold 6338 | [qoblib/20250715_MIP_Schicker](reference/qoblib/20250715_MIP_Schicker) |
+| 10 | NuMVC local search (vertex cover) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20261102_NuMVC_Canli) | 4/61 | 4/61 | best of 5–7 runs | 0% | – | QOBLIB submission | Apple M5 Pro, 1 thread per run | [qoblib/20261102_NuMVC_Canli](reference/qoblib/20261102_NuMVC_Canli) |
+| 11 | Quicopt v0.1 (mean-field AOA, quantum-inspired) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260813_Quicopt_Bode) | 4/61 | 4/61 | best of 20 runs | 0% | – | QOBLIB submission | AMD EPYC-Rome, 1 core | [qoblib/20260813_Quicopt_Bode](reference/qoblib/20260813_Quicopt_Bode) |
+| 12 | Reductions + QAOA marginals, greedy (IBM) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260907_QAOA_Vivek) | 4/61 | 4/61 | best of 5–40 runs | 0% | – | 10 runs | ibm_pittsburgh (IBM Heron r3) + 32-core VM | [qoblib/20260907_QAOA_Vivek](reference/qoblib/20260907_QAOA_Vivek) |
+| 13 | CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260831_VQE_Dasgupta) | 2/61 | 2/61 | best of 3–10 runs | 0% | – | 6 runs × 10 trials × 100,000 shots | Qiskit Aer MPS simulator on Apple M1 Pro | [qoblib/20260831_VQE_Dasgupta](reference/qoblib/20260831_VQE_Dasgupta) |
+| 14 | HSQC (Kipu Quantum) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260804_HSQC_Hegade) | 2/61 | 2/61 | best of 5–10 runs | 0% | – | 5 runs | ibm_aachen (IBM Heron r3) + Apple M5 Max | [qoblib/20260804_HSQC_Hegade](reference/qoblib/20260804_HSQC_Hegade) |
+| 15 | Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260711_Aqarios_Optimizer) | 2/61 | 2/61 | best of 5 runs | 0% | – | 5 runs × 10 iterations × 500 shots | ibm_fez (IBM Heron) + MacBook Pro M5 | [qoblib/20260711_Aqarios_Optimizer](reference/qoblib/20260711_Aqarios_Optimizer) |
+| 16 | JIJ SQOA solver (with pre- and post-processing) | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_JIJ) | 2/61 | 4/61 | best of 10 runs | 4.25% [0, 8.50] | – | 10 runs | ibm_boston (IBM Heron) + Apple M4 | [qoblib/20260709_JIJ](reference/qoblib/20260709_JIJ) |
+| 17 | GPU-parallel simulated annealing + repair (Q-Bridge) | classical | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260709_SA_QBridge) | 1/61 | 1/61 | best of 5 runs | 0% | – | QOBLIB submission | Apple M5 Max (CPU backend) | [qoblib/20260709_SA_QBridge](reference/qoblib/20260709_SA_QBridge) |
+| 18 | Q-CTRL Fire Opal QAOA solver | hybrid | [published solutions, rechecked](https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260624_QctrlSolver_Maller) | 1/61 | 1/61 | 1 run | 0% | – | 1 run, 16 iterations × 8,192 shots | ibm_boston (IBM Heron) | [qoblib/20260624_QctrlSolver_Maller](reference/qoblib/20260624_QctrlSolver_Maller) |
+| 19 | QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | [reported (paper), Table I, p. 10](https://arxiv.org/pdf/2604.25162v2#page=10) | 0/61 | 3/61 | best reported | 14.40% [5.56, 20.00] | – | sampling 268–606 s per instance on the QPU | ibm_quebec (IBM Heron r2, 156 qubits); parameters trained on the QTensor simulator | [literature/angara26-table1](reference/literature/angara26-table1) |
 
 **Targets of this track**
 
@@ -256,19 +368,55 @@ Notes on the published rows:
 | proven optimum (best known = proven upper bound) | 61 |
 | best known, optimality open | 0 |
 
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| ARW iterated local search | 10 | 61/61 [94%, 100%] | 61/61 [94%, 100%] | 61/61 | 100% | < 0.001 – < 0.001 |
+| KaMIS ReduMIS | 10 | 61/61 [94%, 100%] | 61/61 [94%, 100%] | 61/61 | 100% | 0.037 – 10.8 |
+
+**Time breakdown**
+
+Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.
+
+| Method | QPU | Pre-processing | Post-processing | Total |
+|:--|--:|--:|--:|--:|
+| Reductions + QAOA marginals, greedy (IBM) | 105 | – | – | 5.05e+04 |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | 8 | – | – | 1.33e+03 |
+| HSQC (Kipu Quantum) | 2.47 | – | – | 2.67 |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | 262 | – | – | 47.6 |
+| JIJ SQOA solver (with pre- and post-processing) | 24.6 | – | – | 54.8 |
+| Q-CTRL Fire Opal QAOA solver | 336 | – | – | 1.9e+03 |
+
 **Quantum and hybrid rows against the classical reference, on the same instances**
 
 For each quantum or hybrid row: the instances it attempted on this track, how many it solved to the target, and how many of the same instances KaMIS ReduMIS (600 s budget), KaMIS branch-and-reduce (exact, 3600 s) and the ILS baseline (10 s) solved to the target, with their median time to target. The quantum rows' times are in the main table and the notes.
 
 | Method | Paradigm | Platform | Instances | At target | KaMIS ReduMIS | KaMIS B&R (exact) | ILS baseline |
 |:--|:--|:--|--:|--:|--:|--:|--:|
-| CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | simulator | 2 | 2 | 2 (median 19.5 s) | 2 (median 0.72 s) | 2 (median 0.0001 s) |
-| HSQC (Kipu Quantum) | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 20.5 s) | 2 (median 3.99 s) | 2 (median 5e-05 s) |
-| Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 12.2 s) | 2 (median 3.28 s) | 2 (median < 0.001 s) |
-| JIJ SQOA solver (with pre- and post-processing) | hybrid | superconducting (IBM) | 4 | 2 | 4 (median 19.5 s) | 4 (median 0.72 s) | 4 (median 5e-05 s) |
-| Q-CTRL Fire Opal QAOA solver | hybrid | superconducting (IBM) | 1 | 1 | 1 (median 24 s) | 1 (median 6.55 s) | 1 (median < 0.001 s) |
-| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | superconducting (IBM) | 3 | 0 | 3 (median 22.1 s) | 3 (median 1.44 s) | 3 (median 0.0001 s) |
-| Reductions + QAOA marginals, greedy (IBM) | hybrid | superconducting (IBM) | 4 | 4 | 4 (median 19.5 s) | 4 (median 0.72 s) | 4 (median 5e-05 s) |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | hybrid | simulator | 2 | 2 | 2 (median 18 s) | 2 (median 0.72 s) | 2 (median 5e-05 s) |
+| HSQC (Kipu Quantum) | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 21.8 s) | 2 (median 3.99 s) | 2 (median 5e-05 s) |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | hybrid | superconducting (IBM) | 2 | 2 | 2 (median 13 s) | 2 (median 3.28 s) | 2 (median < 0.001 s) |
+| JIJ SQOA solver (with pre- and post-processing) | hybrid | superconducting (IBM) | 4 | 2 | 4 (median 18 s) | 4 (median 0.72 s) | 4 (median < 0.001 s) |
+| Q-CTRL Fire Opal QAOA solver | hybrid | superconducting (IBM) | 1 | 1 | 1 (median 25.5 s) | 1 (median 6.55 s) | 1 (median < 0.001 s) |
+| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | hybrid | superconducting (IBM) | 3 | 0 | 3 (median 18 s) | 3 (median 1.44 s) | 3 (median < 0.001 s) |
+| Reductions + QAOA marginals, greedy (IBM) | hybrid | superconducting (IBM) | 4 | 4 | 4 (median 18 s) | 4 (median 0.72 s) | 4 (median < 0.001 s) |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated in the paper for published rows: "not stated" when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+
+| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM) | ibm_quebec (IBM Heron r2, 156 qubits) | – | QAOA p = 1 | – | – | reformulation of MIS as max-profit cover; QAOA parameters trained on the QTensor simulator | best sampled max-profit cover mapped back to an independent set |
+| Q-CTRL Fire Opal QAOA solver | ibm_boston (IBM Heron) | – | – | – | – | – | – |
+| JIJ SQOA solver (with pre- and post-processing) | ibm_boston (IBM Heron) + Apple M4 | – | – | – | – | – | – |
+| Iterative warm-start QAOA with XY mixers (Aqarios) | ibm_fez (IBM Heron) + MacBook Pro M5 | – | – | – | – | – | – |
+| HSQC (Kipu Quantum) | ibm_aachen (IBM Heron r3) + Apple M5 Max | – | – | – | – | – | – |
+| CVaR-VQE + greedy repair and local search (MPS simulator) | Qiskit Aer MPS simulator on Apple M1 Pro | – | – | – | – | – | – |
+| Reductions + QAOA marginals, greedy (IBM) | ibm_pittsburgh (IBM Heron r3) + 32-core VM | – | – | – | – | – | – |
 
 Notes on the published rows:
 
@@ -282,14 +430,14 @@ Notes on the published rows:
 
 ## EVIL set
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | ARW iterated local search | classical | verified | 40/40 | 40/40 | 0% | < 0.001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 2 | KaMIS OnlineMIS | classical | verified | 40/40 | 40/40 | 0% | 0.0055 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 3 | KaMIS ReduMIS | classical | verified | 40/40 | 40/40 | 0% | 14.6 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 4 | KaMIS branch-and-reduce (exact) | classical | verified | 38/40 | 40/40 | 0.13% | 12 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 5 | OR-Tools CP-SAT (edge formulation) | classical | verified | 38/40 | 40/40 | 0.22% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 6 | Minimum-degree greedy | classical | verified | 25/40 | 40/40 | 1.27% | 0.0013 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | ARW iterated local search | classical | verified, re-run | 40/40 | 40/40 | 10 | 0% | 2.5e-05 [< 0.001, 0.0001] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 2 | KaMIS OnlineMIS | classical | verified, re-run | 40/40 | 40/40 | 1 | 0% | 0.0055 [< 0.001, 0.0175] | 600 s | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 3 | KaMIS ReduMIS | classical | verified, re-run | 40/40 | 40/40 | 10 | 0% | 15.7 [12.4, 19.9] | 600 s per run | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 4 | KaMIS branch-and-reduce (exact) | classical | verified, re-run | 38/40 | 40/40 | 1 | 0.13% [0, 0.36] | 12 [0.385, 28.4] | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 5 | OR-Tools CP-SAT (edge formulation) | classical | verified, re-run | 38/40 | 40/40 | 1 | 0.22% [0, 0.59] | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified, re-run | 25/40 | 40/40 | 1 (deterministic) | 1.27% [0.65, 2.02] | 0.0013 [0.0008, 0.004] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
 
 **Targets of this track**
 
@@ -298,30 +446,39 @@ Notes on the published rows:
 | proven optimum (best known = proven upper bound) | 40 |
 | best known, optimality open | 0 |
 
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| ARW iterated local search | 10 | 40/40 [91%, 100%] | 40/40 [91%, 100%] | 40/40 | 100% | < 0.001 – 0.0003 |
+| KaMIS ReduMIS | 10 | 40/40 [91%, 100%] | 40/40 [91%, 100%] | 40/40 | 100% | 10.6 – 28 |
+
 ## Rydberg-native unit-disk graphs (quantum hardware literature)
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | KaMIS branch-and-reduce (exact) | classical | verified | 256/256 | 256/256 | 0% | < 0.001 | 3600 s | 5 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
-| 2 | ARW iterated local search | classical | verified | 256/256 | 256/256 | 0% | 0.0001 | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
-| 3 | KaMIS ReduMIS | classical | verified | 256/256 | 256/256 | 0% | 0.0445 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
-| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified | 256/256 | 256/256 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
-| 5 | KaMIS OnlineMIS | classical | verified | 253/256 | 256/256 | 0.07% | 0.014 | 600 s | 7 CPU models, see column cpu of results.csv, see column cpu of results.csv, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
-| 6 | Minimum-degree greedy | classical | verified | 131/256 | 256/256 | 1.84% | 0.0003 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
-| 7 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | [published samples, rechecked, Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14–15 (arXiv v1)](https://arxiv.org/pdf/2202.09372v1#page=14) | 112/256 | 115/256 | 0.04% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-postprocessed](reference/literature/ebadi22-postprocessed) |
-| 8 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | [published samples, rechecked, Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://arxiv.org/pdf/2202.09372v1#page=4) | 90/256 | 115/256 | 0.37% | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-raw](reference/literature/ebadi22-raw) |
-| 9 | Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | [reported (paper), Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement](https://arxiv.org/pdf/2202.09372v1#page=6) | 71/256 | 72/256 | – | – | 7 sweep durations | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-fig4](reference/literature/ebadi22-fig4) |
-| 10 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | [reported (paper), Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json](https://arxiv.org/pdf/2503.12551v3#page=5) | 43/256 | 43/256 | 0% | – | 20 classical shots | QuEra Aquila (Amazon Braket) + CPU | [literature/schuetz26-qredumis](reference/literature/schuetz26-qredumis) |
-| 11 | QAA on QuEra Aquila + greedy fixup | hybrid | [published samples, rechecked, Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code](https://arxiv.org/pdf/2503.12551v3#page=5) | 35/256 | 43/256 | 0.49% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-fixup](reference/literature/schuetz26-qaa-fixup) |
-| 12 | QAA on QuEra Aquila, raw shots | quantum | [published samples, rechecked, Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://arxiv.org/pdf/2503.12551v3#page=5) | 19/256 | 43/256 | 9.25% | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-raw](reference/literature/schuetz26-qaa-raw) |
-| 13 | QAA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 12/256 | 14/256 | 0.88% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaa](reference/literature/rava25-aquila-qaa) |
-| 14 | QAA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 11/256 | 15/256 | 1.54% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaa](reference/literature/rava25-fresnel-qaa) |
-| 15 | Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | quantum | [reported (paper), Table I, p. 5 (arXiv v1)](https://arxiv.org/pdf/2611.40254v1#page=5) | 9/256 | 9/256 | 0% | – | 90,000 samples per graph | D-Wave Advantage2_system1 (Zephyr) | [literature/pelofske26-dwave](reference/literature/pelofske26-dwave) |
-| 16 | QAOA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 8/256 | 15/256 | 4.12% | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaoa](reference/literature/rava25-fresnel-qaoa) |
-| 17 | QAOA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 6/256 | 14/256 | 5.97% | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaoa](reference/literature/rava25-aquila-qaoa) |
-| 18 | Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | hybrid | [reported (paper), Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)](https://arxiv.org/pdf/2410.08995v3#page=8) | 3/256 | 4/256 | – | – | 720 shots per graph (about 380 with a correctly filled lattice) | QuEra Aquila (neutral atoms), t_f = 4 µs | [literature/perseguers25-hlinear](reference/literature/perseguers25-hlinear) |
-| 19 | Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | hybrid | [reported (paper), Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)](https://arxiv.org/pdf/2410.08995v3#page=8) | 1/256 | 4/256 | – | – | 720 shots per graph (about 380 with a correctly filled lattice) | QuEra Aquila (neutral atoms), t_f = 4 µs | [literature/perseguers25-linear](reference/literature/perseguers25-linear) |
-| 20 | Linear-ramp quantum annealing on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results](https://arxiv.org/pdf/2611.40254v1#page=5) | 0/256 | 9/256 | 7.87% | – | 40,000 shots per graph (4 annealing times × 10 × 1,000) | QuEra Aquila (Amazon Braket) | [literature/pelofske26-aquila](reference/literature/pelofske26-aquila) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | KaMIS branch-and-reduce (exact) | classical | verified, re-run | 256/256 | 256/256 | 1 | 0% | < 0.001 [< 0.001, < 0.001] | 3600 s | 5 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-branch-reduce_qvsc-baselines](submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines) |
+| 2 | ARW iterated local search | classical | verified, re-run | 256/256 | 256/256 | 10 | 0% | 0.00015 [0.0001, 0.0002] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-25_arw_ils_qvsc-baselines](submissions/2026-11-25_arw_ils_qvsc-baselines) |
+| 3 | KaMIS ReduMIS | classical | verified, re-run | 256/256 | 256/256 | 10 | 0% | 0.0385 [0.038, 0.0385] | 600 s per run | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-12-03_kamis-redumis_qvsc-baselines](submissions/2026-12-03_kamis-redumis_qvsc-baselines) |
+| 4 | OR-Tools CP-SAT (edge formulation) | classical | verified, re-run | 256/256 | 256/256 | 1 | 0% | – | 30 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads; added instances: AMD EPYC 9V74 80-Core Processor, 4 CP-SAT threads; added instances: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CP-SAT threads | [2026-11-25_cpsat_qvsc-baselines](submissions/2026-11-25_cpsat_qvsc-baselines) |
+| 5 | KaMIS OnlineMIS | classical | verified, re-run | 253/256 | 256/256 | 1 | 0.07% [0, 0.16] | 0.014 [0.014, 0.015] | 600 s | 7 CPU models, see column cpu of results.csv, 1 thread per instance, 2 instances in parallel on 4 logical CPUs | [2026-12-03_kamis-online-mis_qvsc-baselines](submissions/2026-12-03_kamis-online-mis_qvsc-baselines) |
+| 6 | Minimum-degree greedy | classical | verified, re-run | 131/256 | 256/256 | 1 (deterministic) | 1.84% [1.56, 2.13] | 0.0003 [0.0002, 0.0004] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread | [2026-11-25_greedy_qvsc-baselines](submissions/2026-11-25_greedy_qvsc-baselines) |
+| 7 | Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | [published samples, rechecked, Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14–15 (arXiv v1)](https://arxiv.org/pdf/2202.09372v1#page=14) | 112/256 | 115/256 | best of 2,000–4,000 shots | 0.04% [0, 0.09] | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-postprocessed](reference/literature/ebadi22-postprocessed) |
+| 8 | Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | [published samples, rechecked, Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_and_S15/*_quera](https://arxiv.org/pdf/2202.09372v1#page=4) | 90/256 | 115/256 | best of 2,000–4,000 shots | 0.37% [0.24, 0.51] | – | all shots of all sweeps of the graph | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-raw](reference/literature/ebadi22-raw) |
+| 9 | Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | [reported (paper), Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement](https://arxiv.org/pdf/2202.09372v1#page=6) | 71/256 | 72/256 | best reported | – | – | 7 sweep durations | 289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021 | [literature/ebadi22-fig4](reference/literature/ebadi22-fig4) |
+| 10 | qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | [reported (paper), Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json](https://arxiv.org/pdf/2503.12551v3#page=5) | 43/256 | 43/256 | best reported | 0% | – | 20 classical shots | QuEra Aquila (Amazon Braket) + CPU | [literature/schuetz26-qredumis](reference/literature/schuetz26-qredumis) |
+| 11 | QAA on QuEra Aquila + greedy fixup | hybrid | [published samples, rechecked, Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code](https://arxiv.org/pdf/2503.12551v3#page=5) | 35/256 | 43/256 | best of 49–946 shots | 0.49% [0.17, 0.89] | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-fixup](reference/literature/schuetz26-qaa-fixup) |
+| 12 | QAA on QuEra Aquila, raw shots | quantum | [published samples, rechecked, Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware](https://arxiv.org/pdf/2503.12551v3#page=5) | 19/256 | 43/256 | best of 49–946 shots | 9.25% [2.48, 17.53] | – | 1,000 shots per graph | QuEra Aquila (Amazon Braket) | [literature/schuetz26-qaa-raw](reference/literature/schuetz26-qaa-raw) |
+| 13 | QAA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 12/256 | 14/256 | best of 1,001–3,692 shots | 0.88% [0, 2.18] | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaa](reference/literature/rava25-aquila-qaa) |
+| 14 | QAA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 11/256 | 15/256 | best of 2,500–6,000 shots | 1.54% [0.28, 3.18] | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaa](reference/literature/rava25-fresnel-qaa) |
+| 15 | Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | quantum | [reported (paper), Table I, p. 5 (arXiv v1)](https://arxiv.org/pdf/2611.40254v1#page=5) | 9/256 | 9/256 | best reported | 0% | – | 90,000 samples per graph | D-Wave Advantage2_system1 (Zephyr) | [literature/pelofske26-dwave](reference/literature/pelofske26-dwave) |
+| 16 | QAOA on Pasqal Fresnel, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 8/256 | 15/256 | best of 1,500 shots | 4.12% [1.77, 6.64] | – | all runs of the paper (3 days; 4 durations for QAA) | Pasqal Fresnel | [literature/rava25-fresnel-qaoa](reference/literature/rava25-fresnel-qaoa) |
+| 17 | QAOA on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/](https://arxiv.org/pdf/2511.22967v2#page=5) | 6/256 | 14/256 | best of 273–708 shots | 5.97% [2.90, 9.25] | – | all runs of the paper (3 days; 4 durations for QAA) | QuEra Aquila | [literature/rava25-aquila-qaoa](reference/literature/rava25-aquila-qaoa) |
+| 18 | Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | hybrid | [reported (paper), Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)](https://arxiv.org/pdf/2410.08995v3#page=8) | 3/256 | 4/256 | best reported | – | – | 720 shots per graph (about 380 with a correctly filled lattice) | QuEra Aquila (neutral atoms), t_f = 4 µs | [literature/perseguers25-hlinear](reference/literature/perseguers25-hlinear) |
+| 19 | Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | hybrid | [reported (paper), Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)](https://arxiv.org/pdf/2410.08995v3#page=8) | 1/256 | 4/256 | best reported | – | – | 720 shots per graph (about 380 with a correctly filled lattice) | QuEra Aquila (neutral atoms), t_f = 4 µs | [literature/perseguers25-linear](reference/literature/perseguers25-linear) |
+| 20 | Linear-ramp quantum annealing on QuEra Aquila, raw samples | quantum | [published samples, rechecked, Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results](https://arxiv.org/pdf/2611.40254v1#page=5) | 0/256 | 9/256 | best of 40,000 shots | 7.87% [5.92, 9.96] | – | 40,000 shots per graph (4 annealing times × 10 × 1,000) | QuEra Aquila (Amazon Braket) | [literature/pelofske26-aquila](reference/literature/pelofske26-aquila) |
 
 **Targets of this track**
 
@@ -330,26 +487,35 @@ Notes on the published rows:
 | proven optimum (best known = proven upper bound) | 256 |
 | best known, optimality open | 0 |
 
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| ARW iterated local search | 10 | 256/256 [99%, 100%] | 256/256 [99%, 100%] | 256/256 | 100% | < 0.001 – 0.0005 |
+| KaMIS ReduMIS | 10 | 256/256 [99%, 100%] | 256/256 [99%, 100%] | 256/256 | 100% | 0.036 – 0.043 |
+
 **Quantum and hybrid rows against the classical reference, on the same instances**
 
 For each quantum or hybrid row: the instances it attempted on this track, how many it solved to the target, and how many of the same instances KaMIS ReduMIS (600 s budget), KaMIS branch-and-reduce (exact, 3600 s) and the ILS baseline (10 s) solved to the target, with their median time to target. The quantum rows' times are in the main table and the notes.
 
 | Method | Paradigm | Platform | Instances | At target | KaMIS ReduMIS | KaMIS B&R (exact) | ILS baseline |
 |:--|:--|:--|--:|--:|--:|--:|--:|
-| Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | hybrid | neutral atoms (Rydberg) | 4 | 3 | 4 (median 0.046 s) | 4 (median < 0.001 s) | 4 (median 0.0009 s) |
-| Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | hybrid | neutral atoms (Rydberg) | 4 | 1 | 4 (median 0.046 s) | 4 (median < 0.001 s) | 4 (median 0.0009 s) |
-| Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | quantum | quantum annealer (D-Wave) | 9 | 9 | 9 (median 0.081 s) | 9 (median < 0.001 s) | 9 (median 0.0003 s) |
-| Linear-ramp quantum annealing on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 9 | 0 | 9 (median 0.081 s) | 9 (median < 0.001 s) | 9 (median 0.0003 s) |
-| QAA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 11 | 15 (median 0.043 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
-| QAA on QuEra Aquila + greedy fixup | hybrid | neutral atoms (Rydberg) | 43 | 35 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
-| QAA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 12 | 14 (median 0.041 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
-| QAA on QuEra Aquila, raw shots | quantum | neutral atoms (Rydberg) | 43 | 19 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
-| QAOA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 8 | 15 (median 0.043 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
-| QAOA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 6 | 14 (median 0.041 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
-| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | neutral atoms (Rydberg) | 115 | 112 | 115 (median 0.045 s) | 115 (median < 0.001 s) | 115 (median 0.0002 s) |
-| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | neutral atoms (Rydberg) | 72 | 71 | 72 (median 0.046 s) | 72 (median < 0.001 s) | 72 (median < 0.001 s) |
-| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | neutral atoms (Rydberg) | 115 | 90 | 115 (median 0.045 s) | 115 (median < 0.001 s) | 115 (median 0.0002 s) |
-| qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | neutral atoms (Rydberg) | 43 | 43 | 43 (median 0.043 s) | 43 (median < 0.001 s) | 43 (median 0.0001 s) |
+| Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | hybrid | neutral atoms (Rydberg) | 4 | 3 | 4 (median 0.034 s) | 4 (median < 0.001 s) | 4 (median 0.0006 s) |
+| Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | hybrid | neutral atoms (Rydberg) | 4 | 1 | 4 (median 0.034 s) | 4 (median < 0.001 s) | 4 (median 0.0006 s) |
+| Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | quantum | quantum annealer (D-Wave) | 9 | 9 | 9 (median 0.036 s) | 9 (median < 0.001 s) | 9 (median 0.0003 s) |
+| Linear-ramp quantum annealing on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 9 | 0 | 9 (median 0.036 s) | 9 (median < 0.001 s) | 9 (median 0.0003 s) |
+| QAA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 11 | 15 (median 0.0385 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| QAA on QuEra Aquila + greedy fixup | hybrid | neutral atoms (Rydberg) | 43 | 35 | 43 (median 0.0375 s) | 43 (median < 0.001 s) | 43 (median 0.0002 s) |
+| QAA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 12 | 14 (median 0.0385 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
+| QAA on QuEra Aquila, raw shots | quantum | neutral atoms (Rydberg) | 43 | 19 | 43 (median 0.0375 s) | 43 (median < 0.001 s) | 43 (median 0.0002 s) |
+| QAOA on Pasqal Fresnel, raw samples | quantum | neutral atoms (Rydberg) | 15 | 8 | 15 (median 0.0385 s) | 15 (median < 0.001 s) | 15 (median < 0.001 s) |
+| QAOA on QuEra Aquila, raw samples | quantum | neutral atoms (Rydberg) | 14 | 6 | 14 (median 0.0385 s) | 14 (median < 0.001 s) | 14 (median < 0.001 s) |
+| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | hybrid | neutral atoms (Rydberg) | 115 | 112 | 115 (median 0.038 s) | 115 (median < 0.001 s) | 115 (median 0.0003 s) |
+| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | hybrid | neutral atoms (Rydberg) | 72 | 71 | 72 (median 0.041 s) | 72 (median < 0.001 s) | 72 (median < 0.001 s) |
+| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | quantum | neutral atoms (Rydberg) | 115 | 90 | 115 (median 0.038 s) | 115 (median < 0.001 s) | 115 (median 0.0003 s) |
+| qReduMIS (reductions + QAA on QuEra Aquila) | hybrid | neutral atoms (Rydberg) | 43 | 43 | 43 (median 0.0375 s) | 43 (median < 0.001 s) | 43 (median 0.0002 s) |
 
 **Shots of the published samples**
 
@@ -366,6 +532,27 @@ Over the instances of this track for which the authors published every shot: sho
 | QAOA on Pasqal Fresnel, raw samples | 15 | 22,500 | 21.4% | 0.20% | 8/15 |
 | QAA on QuEra Aquila + greedy fixup | 43 | 18,759 | 100.0% | 4.95% | 35/43 |
 | QAA on QuEra Aquila, raw shots | 43 | 18,759 | 36.3% | 0.00% | 19/43 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated in the paper for published rows: "not stated" when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+
+| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs | 289-atom Rb-87 Rydberg array (Harvard/QuEra) | – | optimised sweep, 7 durations | – | – | – | greedy: remove vertices in conflict, then add free vertices |
+| Quantum annealing + the paper's classical post-processing (Harvard/QuEra) | 289-atom Rb-87 Rydberg array (Harvard/QuEra) | – | – | – | – | – | greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC) |
+| Quantum annealing, raw shots (Harvard/QuEra Rydberg array) | 289-atom Rb-87 Rydberg array (Harvard/QuEra) | – | – | – | – | – | none (raw shots) |
+| Linear-ramp quantum annealing on QuEra Aquila, raw samples | QuEra Aquila (Amazon Braket) | 40,000 per graph (4 annealing times × 10 × 1,000) | linear ramp, 4 annealing times | – | none | – | none |
+| Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample | D-Wave Advantage2_system1 (Zephyr) | 90,000 per graph | linear ramp | – | none | minor embedding | none (samples with broken chains discarded) |
+| Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom) | QuEra Aquila | 720 per graph (about 380 with a correctly filled lattice) | hardness-adapted piecewise-linear (H-linear), t_f = 4 µs | – | – | – | greedy fixup of Ebadi et al. |
+| Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom) | QuEra Aquila | 720 per graph (about 380 with a correctly filled lattice) | linear, t_f = 4 µs | – | none | – | greedy fixup of Ebadi et al. |
+| QAA on QuEra Aquila, raw samples | QuEra Aquila | – | QAA, 4 durations | – | – | – | none (raw samples; the authors' greedy post-processing is not applied) |
+| QAOA on QuEra Aquila, raw samples | QuEra Aquila | – | QAOA | – | – | – | none (raw samples; the authors' greedy post-processing is not applied) |
+| QAA on Pasqal Fresnel, raw samples | Pasqal Fresnel | – | QAA, 4 durations | – | – | – | none (raw samples; the authors' greedy post-processing is not applied) |
+| QAOA on Pasqal Fresnel, raw samples | Pasqal Fresnel | – | QAOA | – | – | – | none (raw samples; the authors' greedy post-processing is not applied) |
+| QAA on QuEra Aquila + greedy fixup | QuEra Aquila (Amazon Braket) | 1,000 per graph | QAA | – | – | – | the authors' greedy fixup, applied by QvsC to the published shots |
+| QAA on QuEra Aquila, raw shots | QuEra Aquila (Amazon Braket) | 1,000 per graph | QAA | – | – | – | none (shots with loading errors discarded by the authors) |
+| qReduMIS (reductions + QAA on QuEra Aquila) | QuEra Aquila (Amazon Braket) + CPU | – | QAA | – | – | exact classical reductions, interleaved with the device runs | classical reductions on the vertices fixed by the device runs |
 
 Notes on the published rows:
 
@@ -523,25 +710,25 @@ Notes on the published rows:
 | brock200-4 | qoblib | 200 | 13089 | 8 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **8** | **8** | **8** | **8** | **8** | **8** |
 | c-fat200-1 | qoblib | 200 | 1534 | 18 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **18** | **18** | **18** | **18** | **18** | **18** |
 | gen200_p0-9_44 | qoblib | 200 | 1990 | 44 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **44** | **44** | 37 | **44** | 40 | **44** |
-| brock400-1 | qoblib | 400 | 20077 | 27 | optimal | qoblib | 25 | 25 | 22 | 24 | 24 | 25 |
+| brock400-1 | qoblib | 400 | 20077 | 27 | optimal | qoblib | **27** | 25 | 22 | 24 | 24 | **27** |
 | C500-9 | qoblib | 500 | 12418 | 57 | best-known | 2026-11-25_cpsat_qvsc-baselines | **57** | 52 | 52 | 52 | 55 | **57** |
-| R_500_005_1 | qoblib | 500 | 6256 | 91 | best-known | 2026-11-25_cpsat_qvsc-baselines | 90 | 88 | 84 | 87 | 90 | **91** |
-| brock800-1 | qoblib | 800 | 112095 | 23 | optimal | qoblib | 21 | 19 | 17 | 20 | 21 | 21 |
-| frb45-21-3 | qoblib | 945 | 58245 | 45 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines | 44 | 40 | 35 | 41 | 42 | 44 |
-| R_1000_005_1 | qoblib | 1000 | 24670 | 117 | best-known | 2026-11-25_cpsat_qvsc-baselines | **117** | 105 | 105 | 109 | 107 | 116 |
+| R_500_005_1 | qoblib | 500 | 6256 | 91 | best-known | 2026-11-25_cpsat_qvsc-baselines | **91** | 88 | 84 | 87 | 90 | **91** |
+| brock800-1 | qoblib | 800 | 112095 | 23 | optimal | qoblib | **23** | 19 | 17 | 20 | 21 | 21 |
+| frb45-21-3 | qoblib | 945 | 58245 | 45 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines | **45** | 40 | 35 | 41 | 42 | 44 |
+| R_1000_005_1 | qoblib | 1000 | 24670 | 117 | best-known | 2026-11-25_cpsat_qvsc-baselines | **117** | 105 | 105 | 109 | 107 | **117** |
 | hamming10-4 | qoblib | 1024 | 89600 | 40 | best-known | 2026-11-25_cpsat_qvsc-baselines | **40** | 38 | 36 | 38 | **40** | **40** |
-| frb50-23-3 | qoblib | 1150 | 81068 | 50 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines | 48 | 44 | 43 | 46 | 48 | 48 |
-| frb53-24-1 | qoblib | 1272 | 94227 | 53 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines | 51 | 48 | 43 | 49 | 49 | 51 |
+| frb50-23-3 | qoblib | 1150 | 81068 | 50 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines | 49 | 44 | 43 | 46 | 48 | 49 |
+| frb53-24-1 | qoblib | 1272 | 94227 | 53 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines | 52 | 48 | 43 | 49 | 49 | 52 |
 | socfb-haverford76 | qoblib | 1446 | 59589 | 282 | best-known | 2026-11-25_cpsat_qvsc-baselines | **282** | 280 | 261 | **282** | **282** | **282** |
 | p_hat1500-1 | qoblib | 1500 | 839327 | 12 | optimal | qoblib, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **12** |  | 10 | **12** | **12** | **12** |
 | p_hat1500-3 | qoblib | 1500 | 277006 | 94 | optimal | qoblib | **94** | 93 | 85 | **94** | **94** | **94** |
 | frb59-26-2 | qoblib | 1534 | 126163 | 59 | optimal | qoblib, 2026-11-25_cpsat_qvsc-baselines | 57 | 52 | 46 | 53 | 56 | 58 |
-| sorrell4 | qoblib | 2048 | 504451 | 24 | optimal | qoblib | 23 |  | 21 | 23 | **24** | **24** |
-| sorrell7 | qoblib | 2048 | 39424 | 198 | best-known | 2026-11-25_cpsat_qvsc-baselines | 196 | 184 | 178 | 185 | 189 | 195 |
+| sorrell4 | qoblib | 2048 | 504451 | 24 | optimal | qoblib | **24** |  | 21 | 23 | **24** | **24** |
+| sorrell7 | qoblib | 2048 | 39424 | 198 | best-known | 2026-11-25_cpsat_qvsc-baselines | 197 | 184 | 178 | 185 | 189 | **198** |
 | socfb-trinity100 | qoblib | 2613 | 111996 | 499 | best-known | 2026-11-25_cpsat_qvsc-baselines | **499** | 493 | 472 | 498 | **499** | **499** |
 | keller6 | qoblib | 3361 | 1026582 | 59 | best-known |  | **59** |  | 48 | 54 | **59** | **59** |
-| C4000-5 | qoblib | 4000 | 3997732 | 18 | best-known |  | 17 |  | 14 | 17 | 17 | 17 |
-| frb100-40 | qoblib | 4000 | 572774 | 97 | best-known |  | 93 |  | 81 | 90 | 93 | 95 |
+| C4000-5 | qoblib | 4000 | 3997732 | 18 | best-known |  | **18** |  | 14 | 17 | 17 | 17 |
+| frb100-40 | qoblib | 4000 | 572774 | 97 | best-known |  | 94 |  | 81 | 90 | 93 | 95 |
 | qredumis-L3-s3849 | rydberg-udg | 7 | 12 | 3 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **3** | **3** | **3** | **3** | **3** | **3** |
 | juelich25-dugg-11 | rydberg-udg | 11 | 17 | 4 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **4** | **4** | **4** | **4** | **4** | **4** |
 | juelich25-dugg-13 | rydberg-udg | 13 | 27 | 4 | optimal | 2026-11-25_cpsat_qvsc-baselines, 2026-12-03_kamis-branch-reduce_qvsc-baselines | **4** | **4** | **4** | **4** | **4** | **4** |

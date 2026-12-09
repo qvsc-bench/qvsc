@@ -16,54 +16,156 @@
     "method": "Simulated annealing",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 285,
+    "hits": 322,
     "with_target": 401,
     "attempted": 401,
     "total": 401,
-    "gap": 0.23924621300639173,
-    "tts": 0.012939,
-    "tts_n": 285
+    "gap": 0.13032581083481504,
+    "gap_ci": [
+     0.08076700899261255,
+     0.18707223433628123
+    ],
+    "tts": 0.012777,
+    "tts_n": 322,
+    "tts_ci": [
+     0.0078685,
+     0.023252500000000002
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 401,
+     "mean_p": 0.6503740648379053,
+     "median_run_hits": 258,
+     "best_hits": 322,
+     "with_target": 401,
+     "wilson_best": [
+      0.7612671130705083,
+      0.8389678546412601
+     ],
+     "wilson_median": [
+      0.5953516791435937,
+      0.6887101368516878
+     ],
+     "all_runs_hits": 228,
+     "time_iqr": [
+      0.0010187500000000001,
+      0.08283950000000001
+     ]
+    },
+    "timing": {
+     "total": 10.000093
+    }
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
     "method": "Tabu search (1-flip)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 242,
+    "hits": 276,
     "with_target": 401,
     "attempted": 401,
     "total": 401,
-    "gap": 0.49465671626956703,
-    "tts": 0.0004035,
-    "tts_n": 242
+    "gap": 0.3288908635990686,
+    "gap_ci": [
+     0.24413932437281904,
+     0.4197920505843068
+    ],
+    "tts": 0.000389,
+    "tts_n": 276,
+    "tts_ci": [
+     0.00026675,
+     0.000571
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 401,
+     "mean_p": 0.5815461346633416,
+     "median_run_hits": 231,
+     "best_hits": 276,
+     "with_target": 401,
+     "wilson_best": [
+      0.641337226633919,
+      0.7316482882816244
+     ],
+     "wilson_median": [
+      0.5271943205467455,
+      0.6234819470681428
+     ],
+     "all_runs_hits": 215,
+     "time_iqr": [
+      8.6e-05,
+      0.00164525
+     ]
+    },
+    "timing": {
+     "total": 10.000092
+    }
    },
    {
     "id": "2026-11-27_bm_qvsc-baselines",
     "method": "Burer-Monteiro SDP + rounding",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 237,
+    "hits": 247,
     "with_target": 401,
     "attempted": 401,
     "total": 401,
-    "gap": 0.8518517794038697,
-    "tts": 0.0021,
-    "tts_n": 237
+    "gap": 0.776375043854288,
+    "gap_ci": [
+     0.6362228780588284,
+     0.9230713786600144
+    ],
+    "tts": 0.0024904999999999997,
+    "tts_n": 247,
+    "tts_ci": [
+     0.0019665,
+     0.00334
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 401,
+     "mean_p": 0.5950124688279301,
+     "median_run_hits": 240,
+     "best_hits": 247,
+     "with_target": 401,
+     "wilson_best": [
+      0.5674697282193155,
+      0.6622498273246948
+     ],
+     "wilson_median": [
+      0.5498092063501467,
+      0.6453289107248728
+     ],
+     "all_runs_hits": 232,
+     "time_iqr": [
+      0.000603,
+      0.010957999999999999
+     ]
+    },
+    "timing": {
+     "total": 10.000034
+    }
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -73,15 +175,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit": 10,
     "budget": "10 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 69,
     "with_target": 401,
     "attempted": 250,
     "total": 401,
     "gap": 5.6068454825736485,
+    "gap_ci": [
+     4.591846506893622,
+     6.741194875442489
+    ],
     "tts": null,
-    "tts_n": 0
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 250,
+     "mean_p": 0.276,
+     "median_run_hits": 69,
+     "best_hits": 69,
+     "with_target": 401,
+     "wilson_best": [
+      0.13828333537298582,
+      0.21207964195954443
+     ],
+     "wilson_median": [
+      0.13828333537298582,
+      0.21207964195954443
+     ],
+     "all_runs_hits": 69,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 10.0145
+    }
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -91,15 +221,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 16,
     "with_target": 401,
     "attempted": 16,
     "total": 401,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 1.2472310000000002,
-    "tts_n": 16
+    "tts_n": 16,
+    "tts_ci": [
+     0.005791,
+     55.676047
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 16,
+     "mean_p": 1.0,
+     "median_run_hits": 16,
+     "best_hits": 16,
+     "with_target": 401,
+     "wilson_best": [
+      0.024706924548918475,
+      0.06382516151839586
+     ],
+     "wilson_median": [
+      0.024706924548918475,
+      0.06382516151839586
+     ],
+     "all_runs_hits": 16,
+     "time_iqr": [
+      0.00554425,
+      67.55494375
+     ]
+    },
+    "timing": {
+     "total": 1.2472500000000002
+    }
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -109,15 +273,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 8,
     "with_target": 401,
     "attempted": 401,
     "total": 401,
-    "gap": 10.639246418744202,
+    "gap": 10.656290194105814,
+    "gap_ci": [
+     9.913642123141145,
+     11.414294377318267
+    ],
     "tts": 0.0008,
-    "tts_n": 8
+    "tts_n": 8,
+    "tts_ci": [
+     0.0003,
+     0.0073
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 401,
+     "mean_p": 0.0199501246882793,
+     "median_run_hits": 8,
+     "best_hits": 8,
+     "with_target": 401,
+     "wilson_best": [
+      0.010142944202372191,
+      0.038867497900381257
+     ],
+     "wilson_median": [
+      0.010142944202372191,
+      0.038867497900381257
+     ],
+     "all_runs_hits": 8,
+     "time_iqr": [
+      0.000325,
+      0.00695
+     ]
+    },
+    "timing": {
+     "total": 0.0029
+    }
    }
   ],
   "literature": [
@@ -126,54 +324,156 @@
     "method": "Simulated annealing",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 187,
+    "hits": 215,
     "with_target": 283,
     "attempted": 283,
     "total": 283,
-    "gap": 0.1832023528663051,
-    "tts": 0.009999,
-    "tts_n": 187
+    "gap": 0.08487543163459856,
+    "gap_ci": [
+     0.06132058190386579,
+     0.11047160551674619
+    ],
+    "tts": 0.008757000000000001,
+    "tts_n": 215,
+    "tts_ci": [
+     0.006311499999999999,
+     0.014266499999999998
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 283,
+     "mean_p": 0.6367491166077738,
+     "median_run_hits": 179,
+     "best_hits": 215,
+     "with_target": 283,
+     "wilson_best": [
+      0.7066728317150853,
+      0.8058053873447096
+     ],
+     "wilson_median": [
+      0.5749124893814015,
+      0.686555989730739
+     ],
+     "all_runs_hits": 159,
+     "time_iqr": [
+      0.0012462500000000002,
+      0.058876250000000005
+     ]
+    },
+    "timing": {
+     "total": 10.000098
+    }
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
     "method": "Tabu search (1-flip)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 173,
+    "hits": 200,
     "with_target": 283,
     "attempted": 283,
     "total": 283,
-    "gap": 0.3109608142844801,
-    "tts": 0.000422,
-    "tts_n": 173
+    "gap": 0.1775728634279512,
+    "gap_ci": [
+     0.12141808464990464,
+     0.23964432509212996
+    ],
+    "tts": 0.000345,
+    "tts_n": 200,
+    "tts_ci": [
+     0.00024675,
+     0.0005025
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 283,
+     "mean_p": 0.5848056537102474,
+     "median_run_hits": 163,
+     "best_hits": 200,
+     "with_target": 283,
+     "wilson_best": [
+      0.6511867912713848,
+      0.7567040361435541
+     ],
+     "wilson_median": [
+      0.5177545859892092,
+      0.6321540087017512
+     ],
+     "all_runs_hits": 152,
+     "time_iqr": [
+      0.000104,
+      0.000979
+     ]
+    },
+    "timing": {
+     "total": 10.000092
+    }
    },
    {
     "id": "2026-11-27_bm_qvsc-baselines",
     "method": "Burer-Monteiro SDP + rounding",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 169,
+    "hits": 175,
     "with_target": 283,
     "attempted": 283,
     "total": 283,
-    "gap": 0.8775144703187947,
-    "tts": 0.003162,
-    "tts_n": 169
+    "gap": 0.8080514536762654,
+    "gap_ci": [
+     0.6387158686774984,
+     0.987502619995659
+    ],
+    "tts": 0.00334,
+    "tts_n": 175,
+    "tts_ci": [
+     0.0024185,
+     0.0048284999999999995
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 283,
+     "mean_p": 0.6000000000000001,
+     "median_run_hits": 171,
+     "best_hits": 175,
+     "with_target": 283,
+     "wilson_best": [
+      0.5605493968651973,
+      0.673029111141648
+     ],
+     "wilson_median": [
+      0.5462360007257404,
+      0.65945253617581
+     ],
+     "all_runs_hits": 166,
+     "time_iqr": [
+      0.0010445,
+      0.01341575
+     ]
+    },
+    "timing": {
+     "total": 10.000043
+    }
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -183,15 +483,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit": 10,
     "budget": "10 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 29,
     "with_target": 283,
     "attempted": 182,
     "total": 283,
     "gap": 5.168940963881714,
+    "gap_ci": [
+     4.210617367773302,
+     6.1631043261641425
+    ],
     "tts": null,
-    "tts_n": 0
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 182,
+     "mean_p": 0.15934065934065933,
+     "median_run_hits": 29,
+     "best_hits": 29,
+     "with_target": 283,
+     "wilson_best": [
+      0.07229987533237811,
+      0.14329468733120093
+     ],
+     "wilson_median": [
+      0.07229987533237811,
+      0.14329468733120093
+     ],
+     "all_runs_hits": 29,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 10.015
+    }
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -201,15 +529,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 4,
     "with_target": 283,
     "attempted": 283,
     "total": 283,
-    "gap": 9.363067135904341,
+    "gap": 9.375537708548464,
+    "gap_ci": [
+     8.604660681591586,
+     10.128860907424967
+    ],
     "tts": 0.0066,
-    "tts_n": 4
+    "tts_n": 4,
+    "tts_ci": [
+     0.0011,
+     0.0093
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 283,
+     "mean_p": 0.014134275618374558,
+     "median_run_hits": 4,
+     "best_hits": 4,
+     "with_target": 283,
+     "wilson_best": [
+      0.005509907771746311,
+      0.035772335483739176
+     ],
+     "wilson_median": [
+      0.005509907771746311,
+      0.035772335483739176
+     ],
+     "all_runs_hits": 4,
+     "time_iqr": [
+      0.0023,
+      0.008799999999999999
+     ]
+    },
+    "timing": {
+     "total": 0.003
+    }
    }
   ],
   "hardware-native": [
@@ -218,54 +580,156 @@
     "method": "Simulated annealing",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 44,
+    "hits": 50,
     "with_target": 51,
     "attempted": 51,
     "total": 51,
-    "gap": 0.11219393143642646,
-    "tts": 0.057998,
-    "tts_n": 44
-   },
-   {
-    "id": "2026-11-27_bm_qvsc-baselines",
-    "method": "Burer-Monteiro SDP + rounding",
-    "paradigm": "classical",
-    "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
-    "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
-    "verified": true,
-    "hits": 31,
-    "with_target": 51,
-    "attempted": 51,
-    "total": 51,
-    "gap": 0.8631820117101681,
-    "tts": 0.000649,
-    "tts_n": 31
+    "gap": 0.004416180886769122,
+    "gap_ci": [
+     0.0,
+     0.013248542660307366
+    ],
+    "tts": 0.05583275,
+    "tts_n": 50,
+    "tts_ci": [
+     0.019695999999999998,
+     0.69639575
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 51,
+     "mean_p": 0.7411764705882352,
+     "median_run_hits": 37,
+     "best_hits": 50,
+     "with_target": 51,
+     "wilson_best": [
+      0.8969543117128449,
+      0.9965303073973102
+     ],
+     "wilson_median": [
+      0.590533491271036,
+      0.8288572483112817
+     ],
+     "all_runs_hits": 32,
+     "time_iqr": [
+      0.0015022500000000001,
+      0.11817549999999999
+     ]
+    },
+    "timing": {
+     "total": 10.000077
+    }
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
     "method": "Tabu search (1-flip)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 31,
+    "hits": 36,
     "with_target": 51,
     "attempted": 51,
     "total": 51,
-    "gap": 0.8706288683151825,
-    "tts": 0.000407,
-    "tts_n": 31
+    "gap": 0.5068963297856628,
+    "gap_ci": [
+     0.21137116664272987,
+     0.857121717850903
+    ],
+    "tts": 0.001766,
+    "tts_n": 36,
+    "tts_ci": [
+     0.0002985,
+     0.011135
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 51,
+     "mean_p": 0.6098039215686275,
+     "median_run_hits": 31,
+     "best_hits": 36,
+     "with_target": 51,
+     "wilson_best": [
+      0.5700092431281116,
+      0.8129127364905264
+     ],
+     "wilson_median": [
+      0.47085158877595645,
+      0.7297265910242824
+     ],
+     "all_runs_hits": 28,
+     "time_iqr": [
+      8.8e-05,
+      0.008678
+     ]
+    },
+    "timing": {
+     "total": 10.000074
+    }
+   },
+   {
+    "id": "2026-11-27_bm_qvsc-baselines",
+    "method": "Burer-Monteiro SDP + rounding",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
+    "time_limit": 10,
+    "budget": "10 s per run",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 33,
+    "with_target": 51,
+    "attempted": 51,
+    "total": 51,
+    "gap": 0.8232789698692714,
+    "gap_ci": [
+     0.4480207110219961,
+     1.253883052112919
+    ],
+    "tts": 0.0007935,
+    "tts_n": 33,
+    "tts_ci": [
+     0.000501,
+     0.002638
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 51,
+     "mean_p": 0.6235294117647059,
+     "median_run_hits": 32,
+     "best_hits": 33,
+     "with_target": 51,
+     "wilson_best": [
+      0.5098605834569597,
+      0.763655116270639
+     ],
+     "wilson_median": [
+      0.49025213361206255,
+      0.7467948061518562
+     ],
+     "all_runs_hits": 31,
+     "time_iqr": [
+      0.00035875,
+      0.004749
+     ]
+    },
+    "timing": {
+     "total": 10.00003
+    }
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -275,15 +739,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit": 10,
     "budget": "10 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 20,
     "with_target": 51,
     "attempted": 28,
     "total": 51,
     "gap": 2.982080801844745,
+    "gap_ci": [
+     1.2407334258224465,
+     5.019879649345616
+    ],
     "tts": null,
-    "tts_n": 0
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 28,
+     "mean_p": 0.7142857142857143,
+     "median_run_hits": 20,
+     "best_hits": 20,
+     "with_target": 51,
+     "wilson_best": [
+      0.2702734089757175,
+      0.5291484112240434
+     ],
+     "wilson_median": [
+      0.2702734089757175,
+      0.5291484112240434
+     ],
+     "all_runs_hits": 20,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.034499999999999996
+    }
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -293,15 +785,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 2,
     "with_target": 51,
     "attempted": 2,
     "total": 51,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0011459999999999999,
-    "tts_n": 2
+    "tts_n": 2,
+    "tts_ci": [
+     0.001106,
+     0.001186
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 2,
+     "mean_p": 1.0,
+     "median_run_hits": 2,
+     "best_hits": 2,
+     "with_target": 51,
+     "wilson_best": [
+      0.01082108325538797,
+      0.13216305759813654
+     ],
+     "wilson_median": [
+      0.01082108325538797,
+      0.13216305759813654
+     ],
+     "all_runs_hits": 2,
+     "time_iqr": [
+      0.0010860000000000002,
+      0.0012059999999999998
+     ]
+    },
+    "timing": {
+     "total": 0.001147
+    }
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -311,15 +837,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 51,
     "attempted": 51,
     "total": 51,
-    "gap": 21.22851682472612,
+    "gap": 21.262296196878538,
+    "gap_ci": [
+     19.082543133720062,
+     23.71703602278329
+    ],
     "tts": null,
-    "tts_n": 0
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 51,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 51,
+     "wilson_best": [
+      0.0,
+      0.07004662092616488
+     ],
+     "wilson_median": [
+      0.0,
+      0.07004662092616488
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.0014
+    }
    }
   ],
   "qaoa": [
@@ -328,54 +882,156 @@
     "method": "Simulated annealing",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 48,
+    "hits": 50,
     "with_target": 50,
     "attempted": 50,
     "total": 50,
-    "gap": 0.005414336647551038,
-    "tts": 0.01515,
-    "tts_n": 48
+    "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": 0.03143225,
+    "tts_n": 50,
+    "tts_ci": [
+     0.00222175,
+     0.8704075
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 50,
+     "mean_p": 0.752,
+     "median_run_hits": 37,
+     "best_hits": 50,
+     "with_target": 50,
+     "wilson_best": [
+      0.9286523998213857,
+      0.9999999999999999
+     ],
+     "wilson_median": [
+      0.6044684262151608,
+      0.8412847256991044
+     ],
+     "all_runs_hits": 32,
+     "time_iqr": [
+      0.000129,
+      0.139923
+     ]
+    },
+    "timing": {
+     "total": 10.0000415
+    }
    },
    {
     "id": "2026-11-27_bm_qvsc-baselines",
     "method": "Burer-Monteiro SDP + rounding",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 33,
+    "hits": 34,
     "with_target": 50,
     "attempted": 50,
     "total": 50,
-    "gap": 0.20435586352259416,
-    "tts": 0.000232,
-    "tts_n": 33
+    "gap": 0.17672524941065815,
+    "gap_ci": [
+     0.09369679814184996,
+     0.2749626237830706
+    ],
+    "tts": 0.00035999999999999997,
+    "tts_n": 34,
+    "tts_ci": [
+     0.0001155,
+     0.0012855
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 50,
+     "mean_p": 0.6559999999999999,
+     "median_run_hits": 33,
+     "best_hits": 34,
+     "with_target": 50,
+     "wilson_best": [
+      0.5418970258032244,
+      0.7924178381324746
+     ],
+     "wilson_median": [
+      0.5215382593969471,
+      0.7756305085458965
+     ],
+     "all_runs_hits": 31,
+     "time_iqr": [
+      6.825e-05,
+      0.0019464999999999999
+     ]
+    },
+    "timing": {
+     "total": 10.0000135
+    }
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
     "method": "Tabu search (1-flip)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 32,
+    "hits": 34,
     "with_target": 50,
     "attempted": 50,
     "total": 50,
-    "gap": 0.5413394262223087,
-    "tts": 9.05e-05,
-    "tts_n": 32
+    "gap": 0.4155680071692338,
+    "gap_ci": [
+     0.20604840729745855,
+     0.6514882665582656
+    ],
+    "tts": 0.000107,
+    "tts_n": 34,
+    "tts_ci": [
+     1.725e-05,
+     0.0017764999999999999
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 50,
+     "mean_p": 0.618,
+     "median_run_hits": 31,
+     "best_hits": 34,
+     "with_target": 50,
+     "wilson_best": [
+      0.5418970258032244,
+      0.7924178381324746
+     ],
+     "wilson_median": [
+      0.4815044682285895,
+      0.741372107728543
+     ],
+     "all_runs_hits": 30,
+     "time_iqr": [
+      1.0500000000000001e-05,
+      0.0026385000000000002
+     ]
+    },
+    "timing": {
+     "total": 10.000097
+    }
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -385,15 +1041,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit": 10,
     "budget": "10 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 19,
     "with_target": 50,
     "attempted": 30,
     "total": 50,
     "gap": 9.047491531820997,
+    "gap_ci": [
+     3.597777446552667,
+     15.588438443383973
+    ],
     "tts": null,
-    "tts_n": 0
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 30,
+     "mean_p": 0.6333333333333333,
+     "median_run_hits": 19,
+     "best_hits": 19,
+     "with_target": 50,
+     "wilson_best": [
+      0.2586278922714569,
+      0.5184955317714105
+     ],
+     "wilson_median": [
+      0.2586278922714569,
+      0.5184955317714105
+     ],
+     "all_runs_hits": 19,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 2.8729999999999998
+    }
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -403,15 +1087,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 12,
     "with_target": 50,
     "attempted": 12,
     "total": 50,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 1.2472310000000002,
-    "tts_n": 12
+    "tts_n": 12,
+    "tts_ci": [
+     0.0250265,
+     30.0645775
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 12,
+     "mean_p": 1.0,
+     "median_run_hits": 12,
+     "best_hits": 12,
+     "with_target": 50,
+     "wilson_best": [
+      0.14297391337326584,
+      0.3741268387196135
+     ],
+     "wilson_median": [
+      0.14297391337326584,
+      0.3741268387196135
+     ],
+     "all_runs_hits": 12,
+     "time_iqr": [
+      0.01540875,
+      42.87031225
+     ]
+    },
+    "timing": {
+     "total": 1.2472500000000002
+    }
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -421,71 +1139,207 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 4,
     "with_target": 50,
     "attempted": 50,
     "total": 50,
-    "gap": 7.2252044209236175,
+    "gap": 7.256857098562546,
+    "gap_ci": [
+     6.1781234279780985,
+     8.3835494320177
+    ],
     "tts": 0.00035,
-    "tts_n": 4
+    "tts_n": 4,
+    "tts_ci": [
+     0.0001,
+     0.0005
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 50,
+     "mean_p": 0.08,
+     "median_run_hits": 4,
+     "best_hits": 4,
+     "with_target": 50,
+     "wilson_best": [
+      0.031549513869311444,
+      0.1883824702807244
+     ],
+     "wilson_median": [
+      0.031549513869311444,
+      0.1883824702807244
+     ],
+     "all_runs_hits": 4,
+     "time_iqr": [
+      0.00015000000000000001,
+      0.000475
+     ]
+    },
+    "timing": {
+     "total": 0.0026
+    }
    }
   ],
   "planted": [
-   {
-    "id": "2026-11-27_bm_qvsc-baselines",
-    "method": "Burer-Monteiro SDP + rounding",
-    "paradigm": "classical",
-    "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
-    "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
-    "verified": true,
-    "hits": 12,
-    "with_target": 28,
-    "attempted": 28,
-    "total": 28,
-    "gap": 1.5292990120596184,
-    "tts": 0.0025415,
-    "tts_n": 12
-   },
    {
     "id": "2026-11-27_sa_qvsc-baselines",
     "method": "Simulated annealing",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 12,
+    "hits": 17,
     "with_target": 28,
     "attempted": 28,
     "total": 28,
-    "gap": 1.5314810994977905,
-    "tts": 0.039099,
-    "tts_n": 12
+    "gap": 1.008603678291766,
+    "gap_ci": [
+     0.42383122088158465,
+     1.6614383521009393
+    ],
+    "tts": 0.1138835,
+    "tts_n": 17,
+    "tts_ci": [
+     0.0185245,
+     2.575425
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 28,
+     "mean_p": 0.4571428571428572,
+     "median_run_hits": 12,
+     "best_hits": 17,
+     "with_target": 28,
+     "wilson_best": [
+      0.42409044159980325,
+      0.7643431355917387
+     ],
+     "wilson_median": [
+      0.2650854701640365,
+      0.6092921450416022
+     ],
+     "all_runs_hits": 11,
+     "time_iqr": [
+      0.0048715,
+      0.38375875000000004
+     ]
+    },
+    "timing": {
+     "total": 10.0001415
+    }
+   },
+   {
+    "id": "2026-11-27_bm_qvsc-baselines",
+    "method": "Burer-Monteiro SDP + rounding",
+    "paradigm": "classical",
+    "authors": "QvsC maintainers",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
+    "time_limit": 10,
+    "budget": "10 s per run",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 14,
+    "with_target": 28,
+    "attempted": 28,
+    "total": 28,
+    "gap": 1.2385880619434864,
+    "gap_ci": [
+     0.6030541588324637,
+     1.9416044163245871
+    ],
+    "tts": 0.00270175,
+    "tts_n": 14,
+    "tts_ci": [
+     0.001464,
+     0.0282075
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 28,
+     "mean_p": 0.43928571428571433,
+     "median_run_hits": 12,
+     "best_hits": 14,
+     "with_target": 28,
+     "wilson_best": [
+      0.32633127336832435,
+      0.6736687266316757
+     ],
+     "wilson_median": [
+      0.2650854701640365,
+      0.6092921450416022
+     ],
+     "all_runs_hits": 12,
+     "time_iqr": [
+      0.001034,
+      0.008084
+     ]
+    },
+    "timing": {
+     "total": 10.0000275
+    }
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
     "method": "Tabu search (1-flip)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 9,
+    "hits": 10,
     "with_target": 28,
     "attempted": 28,
     "total": 28,
-    "gap": 2.6047257082800703,
-    "tts": 0.174479,
-    "tts_n": 9
+    "gap": 1.944493009932504,
+    "gap_ci": [
+     1.18423327362977,
+     2.732948590195612
+    ],
+    "tts": 0.048326999999999995,
+    "tts_n": 10,
+    "tts_ci": [
+     0.0007325,
+     0.33081499999999997
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 28,
+     "mean_p": 0.31071428571428567,
+     "median_run_hits": 9,
+     "best_hits": 10,
+     "with_target": 28,
+     "wilson_best": [
+      0.20705829414358318,
+      0.5416969362676942
+     ],
+     "wilson_median": [
+      0.179332468369093,
+      0.5066115696450038
+     ],
+     "all_runs_hits": 7,
+     "time_iqr": [
+      0.000422,
+      0.268697
+     ]
+    },
+    "timing": {
+     "total": 10.000111
+    }
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -495,15 +1349,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit": 10,
     "budget": "10 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 3,
     "with_target": 28,
     "attempted": 12,
     "total": 28,
     "gap": 8.836758900888105,
+    "gap_ci": [
+     5.02693715366852,
+     12.825594927988703
+    ],
     "tts": null,
-    "tts_n": 0
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.25,
+     "median_run_hits": 3,
+     "best_hits": 3,
+     "with_target": 28,
+     "wilson_best": [
+      0.037118366539643996,
+      0.2719585170913687
+     ],
+     "wilson_median": [
+      0.037118366539643996,
+      0.2719585170913687
+     ],
+     "all_runs_hits": 3,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 10.0175
+    }
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -513,15 +1395,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 2,
     "with_target": 28,
     "attempted": 2,
     "total": 28,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 191.5566035,
-    "tts_n": 2
+    "tts_n": 2,
+    "tts_ci": [
+     177.066533,
+     206.046674
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 2,
+     "mean_p": 1.0,
+     "median_run_hits": 2,
+     "best_hits": 2,
+     "with_target": 28,
+     "wilson_best": [
+      0.019812063936445176,
+      0.22645362729738683
+     ],
+     "wilson_median": [
+      0.019812063936445176,
+      0.22645362729738683
+     ],
+     "all_runs_hits": 2,
+     "time_iqr": [
+      169.82149775,
+      213.29170925
+     ]
+    },
+    "timing": {
+     "total": 191.55661
+    }
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -531,15 +1447,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 28,
     "attempted": 28,
     "total": 28,
     "gap": 14.94627107266815,
+    "gap_ci": [
+     11.785612813880697,
+     18.265852609621284
+    ],
     "tts": null,
-    "tts_n": 0
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 28,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 28,
+     "wilson_best": [
+      0.0,
+      0.12064330643947074
+     ],
+     "wilson_median": [
+      0.0,
+      0.12064330643947074
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 0.0055
+    }
    }
   ],
   "gate-scale": [
@@ -548,54 +1492,156 @@
     "method": "Burer-Monteiro SDP + rounding",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 203,
+    "hits": 204,
     "with_target": 210,
     "attempted": 210,
     "total": 210,
-    "gap": 0.10404141057752696,
-    "tts": 0.001774,
-    "tts_n": 203
+    "gap": 0.07732189976465134,
+    "gap_ci": [
+     0.013827483088785028,
+     0.15700441127503817
+    ],
+    "tts": 0.00195225,
+    "tts_n": 204,
+    "tts_ci": [
+     0.0014515,
+     0.00248
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 210,
+     "mean_p": 0.9676190476190476,
+     "median_run_hits": 203,
+     "best_hits": 204,
+     "with_target": 210,
+     "wilson_best": [
+      0.9390785549053264,
+      0.9868410541163759
+     ],
+     "wilson_median": [
+      0.9328056076561677,
+      0.983761278042083
+     ],
+     "all_runs_hits": 203,
+     "time_iqr": [
+      0.0004935,
+      0.00707975
+     ]
+    },
+    "timing": {
+     "total": 10.000011
+    }
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
     "method": "Tabu search (1-flip)",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 194,
+    "hits": 202,
     "with_target": 210,
     "attempted": 210,
     "total": 210,
-    "gap": 0.08461587259981282,
-    "tts": 0.0002085,
-    "tts_n": 194
+    "gap": 0.0633080779970227,
+    "gap_ci": [
+     0.006899648630456701,
+     0.13378799344711537
+    ],
+    "tts": 0.000186,
+    "tts_n": 202,
+    "tts_ci": [
+     0.0001505,
+     0.00024025
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 210,
+     "mean_p": 0.9323809523809524,
+     "median_run_hits": 196,
+     "best_hits": 202,
+     "with_target": 210,
+     "wilson_best": [
+      0.9266418066927936,
+      0.9805723556820055
+     ],
+     "wilson_median": [
+      0.8912216566901134,
+      0.9598761657439765
+     ],
+     "all_runs_hits": 194,
+     "time_iqr": [
+      7.1e-05,
+      0.000536
+     ]
+    },
+    "timing": {
+     "total": 10.000056
+    }
    },
    {
     "id": "2026-11-27_sa_qvsc-baselines",
     "method": "Simulated annealing",
     "paradigm": "classical",
     "authors": "QvsC maintainers",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit": 10,
-    "budget": "10 s",
-    "source": "verified",
+    "budget": "10 s per run",
+    "source": "verified, re-run",
     "verified": true,
-    "hits": 194,
+    "hits": 200,
     "with_target": 210,
     "attempted": 210,
     "total": 210,
-    "gap": 0.13770298172373283,
-    "tts": 0.0042155000000000005,
-    "tts_n": 194
+    "gap": 0.07719385942769466,
+    "gap_ci": [
+     0.014993766254001967,
+     0.1550134680005293
+    ],
+    "tts": 0.0030355,
+    "tts_n": 200,
+    "tts_ci": [
+     0.0020340000000000002,
+     0.004361500000000001
+    ],
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 210,
+     "mean_p": 0.9161904761904762,
+     "median_run_hits": 191,
+     "best_hits": 200,
+     "with_target": 210,
+     "wilson_best": [
+      0.9145771320733742,
+      0.9739315836545217
+     ],
+     "wilson_median": [
+      0.8630213831815138,
+      0.9413128226353186
+     ],
+     "all_runs_hits": 191,
+     "time_iqr": [
+      0.00063425,
+      0.009870249999999999
+     ]
+    },
+    "timing": {
+     "total": 10.000039
+    }
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -605,15 +1651,43 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit": 10,
     "budget": "10 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 59,
     "with_target": 210,
     "attempted": 210,
     "total": 210,
     "gap": 5.464839248565614,
+    "gap_ci": [
+     4.525481836009607,
+     6.426867275955793
+    ],
     "tts": null,
-    "tts_n": 0
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "robust": {
+     "instances": 210,
+     "mean_p": 0.28095238095238095,
+     "median_run_hits": 59,
+     "best_hits": 59,
+     "with_target": 210,
+     "wilson_best": [
+      0.22451726934007477,
+      0.3452574577811546
+     ],
+     "wilson_median": [
+      0.22451726934007477,
+      0.3452574577811546
+     ],
+     "all_runs_hits": 59,
+     "time_iqr": null
+    },
+    "timing": {
+     "total": 10.014
+    }
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -623,15 +1697,49 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 16,
     "with_target": 210,
     "attempted": 16,
     "total": 210,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 1.2472310000000002,
-    "tts_n": 16
+    "tts_n": 16,
+    "tts_ci": [
+     0.005791,
+     55.676047
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 16,
+     "mean_p": 1.0,
+     "median_run_hits": 16,
+     "best_hits": 16,
+     "with_target": 210,
+     "wilson_best": [
+      0.04743938754016971,
+      0.12016823667264351
+     ],
+     "wilson_median": [
+      0.04743938754016971,
+      0.12016823667264351
+     ],
+     "all_runs_hits": 16,
+     "time_iqr": [
+      0.00554425,
+      67.55494375
+     ]
+    },
+    "timing": {
+     "total": 1.2472500000000002
+    }
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -641,19 +1749,372 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 5,
     "with_target": 210,
     "attempted": 210,
     "total": 210,
     "gap": 9.15582806363493,
+    "gap_ci": [
+     8.130098397372059,
+     10.235895233974446
+    ],
     "tts": 0.0004,
-    "tts_n": 5
+    "tts_n": 5,
+    "tts_ci": [
+     0.0001,
+     0.0011
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "robust": {
+     "instances": 210,
+     "mean_p": 0.023809523809523808,
+     "median_run_hits": 5,
+     "best_hits": 5,
+     "with_target": 210,
+     "wilson_best": [
+      0.010211903474177667,
+      0.0545157641806686
+     ],
+     "wilson_median": [
+      0.010211903474177667,
+      0.0545157641806686
+     ],
+     "all_runs_hits": 5,
+     "time_iqr": [
+      0.00019999999999999998,
+      0.0008
+     ]
+    },
+    "timing": {
+     "total": 0.0009
+    }
    }
   ]
  },
- "specific": {},
+ "specific": {
+  "all": [
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Simulated annealing",
+      "10",
+      "322/401 [76%, 84%]",
+      "258/401 [60%, 69%]",
+      "228/401",
+      "65%",
+      "0.00102 \u2013 0.0828"
+     ],
+     [
+      "Tabu search (1-flip)",
+      "10",
+      "276/401 [64%, 73%]",
+      "231/401 [53%, 62%]",
+      "215/401",
+      "58%",
+      "8.6e-05 \u2013 0.00165"
+     ],
+     [
+      "Burer-Monteiro SDP + rounding",
+      "10",
+      "247/401 [57%, 66%]",
+      "240/401 [55%, 65%]",
+      "232/401",
+      "60%",
+      "0.000603 \u2013 0.011"
+     ]
+    ]
+   }
+  ],
+  "literature": [
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Simulated annealing",
+      "10",
+      "215/283 [71%, 81%]",
+      "179/283 [57%, 69%]",
+      "159/283",
+      "64%",
+      "0.00125 \u2013 0.0589"
+     ],
+     [
+      "Tabu search (1-flip)",
+      "10",
+      "200/283 [65%, 76%]",
+      "163/283 [52%, 63%]",
+      "152/283",
+      "58%",
+      "0.000104 \u2013 0.000979"
+     ],
+     [
+      "Burer-Monteiro SDP + rounding",
+      "10",
+      "175/283 [56%, 67%]",
+      "171/283 [55%, 66%]",
+      "166/283",
+      "60%",
+      "0.00104 \u2013 0.0134"
+     ]
+    ]
+   }
+  ],
+  "hardware-native": [
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Simulated annealing",
+      "10",
+      "50/51 [90%, 100%]",
+      "37/51 [59%, 83%]",
+      "32/51",
+      "74%",
+      "0.0015 \u2013 0.118"
+     ],
+     [
+      "Tabu search (1-flip)",
+      "10",
+      "36/51 [57%, 81%]",
+      "31/51 [47%, 73%]",
+      "28/51",
+      "61%",
+      "8.8e-05 \u2013 0.00868"
+     ],
+     [
+      "Burer-Monteiro SDP + rounding",
+      "10",
+      "33/51 [51%, 76%]",
+      "32/51 [49%, 75%]",
+      "31/51",
+      "62%",
+      "0.000359 \u2013 0.00475"
+     ]
+    ]
+   }
+  ],
+  "qaoa": [
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Simulated annealing",
+      "10",
+      "50/50 [93%, 100%]",
+      "37/50 [60%, 84%]",
+      "32/50",
+      "75%",
+      "0.000129 \u2013 0.14"
+     ],
+     [
+      "Burer-Monteiro SDP + rounding",
+      "10",
+      "34/50 [54%, 79%]",
+      "33/50 [52%, 78%]",
+      "31/50",
+      "66%",
+      "6.83e-05 \u2013 0.00195"
+     ],
+     [
+      "Tabu search (1-flip)",
+      "10",
+      "34/50 [54%, 79%]",
+      "31/50 [48%, 74%]",
+      "30/50",
+      "62%",
+      "1.05e-05 \u2013 0.00264"
+     ]
+    ]
+   }
+  ],
+  "planted": [
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Simulated annealing",
+      "10",
+      "17/28 [42%, 76%]",
+      "12/28 [27%, 61%]",
+      "11/28",
+      "46%",
+      "0.00487 \u2013 0.384"
+     ],
+     [
+      "Burer-Monteiro SDP + rounding",
+      "10",
+      "14/28 [33%, 67%]",
+      "12/28 [27%, 61%]",
+      "12/28",
+      "44%",
+      "0.00103 \u2013 0.00808"
+     ],
+     [
+      "Tabu search (1-flip)",
+      "10",
+      "10/28 [21%, 54%]",
+      "9/28 [18%, 51%]",
+      "7/28",
+      "31%",
+      "0.000422 \u2013 0.269"
+     ]
+    ]
+   }
+  ],
+  "gate-scale": [
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Burer-Monteiro SDP + rounding",
+      "10",
+      "204/210 [94%, 99%]",
+      "203/210 [93%, 98%]",
+      "203/210",
+      "97%",
+      "0.000494 \u2013 0.00708"
+     ],
+     [
+      "Tabu search (1-flip)",
+      "10",
+      "202/210 [93%, 98%]",
+      "196/210 [89%, 96%]",
+      "194/210",
+      "93%",
+      "7.1e-05 \u2013 0.000536"
+     ],
+     [
+      "Simulated annealing",
+      "10",
+      "200/210 [91%, 97%]",
+      "191/210 [86%, 94%]",
+      "191/210",
+      "92%",
+      "0.000634 \u2013 0.00987"
+     ]
+    ]
+   }
+  ]
+ },
  "instances": {
   "g05_60.0": {
    "name": "g05_60.0",
@@ -4026,8 +5487,8 @@
    "n": 200,
    "m": 10492,
    "weights": "integer",
-   "best_known": 5560064,
-   "status": "below-reference",
+   "best_known": 5560824,
+   "status": "best-known",
    "upper_bound": 5823518,
    "reference_value": 5560824,
    "reference_source": "Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",
@@ -4173,7 +5634,7 @@
    "n": 250,
    "m": 26522,
    "weights": "integer",
-   "best_known": 7916108,
+   "best_known": 7919143,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 7919449,
@@ -4194,7 +5655,7 @@
    "n": 250,
    "m": 26533,
    "weights": "integer",
-   "best_known": 6922049,
+   "best_known": 6922648,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 6925717,
@@ -4215,8 +5676,8 @@
    "n": 250,
    "m": 26534,
    "weights": "integer",
-   "best_known": 6596744,
-   "status": "below-reference",
+   "best_known": 6596797,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 6596797,
    "reference_source": "Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",
@@ -4236,8 +5697,8 @@
    "n": 250,
    "m": 12039,
    "weights": "integer",
-   "best_known": 7822051,
-   "status": "below-reference",
+   "best_known": 7823791,
+   "status": "best-known",
    "upper_bound": 8324401,
    "reference_value": 7823791,
    "reference_source": "Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",
@@ -4257,8 +5718,8 @@
    "n": 250,
    "m": 12008,
    "weights": "integer",
-   "best_known": 6898880,
-   "status": "below-reference",
+   "best_known": 6903351,
+   "status": "best-known",
    "upper_bound": 7425636,
    "reference_value": 6903351,
    "reference_source": "Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",
@@ -4299,7 +5760,7 @@
    "n": 300,
    "m": 34576,
    "weights": "integer",
-   "best_known": 8570080,
+   "best_known": 8572591,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 8579363,
@@ -4320,7 +5781,7 @@
    "n": 300,
    "m": 34753,
    "weights": "integer",
-   "best_known": 9086820,
+   "best_known": 9098732,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 9102033,
@@ -4341,7 +5802,7 @@
    "n": 300,
    "m": 34717,
    "weights": "integer",
-   "best_known": 8310750,
+   "best_known": 8316557,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 8323804,
@@ -4362,7 +5823,7 @@
    "n": 300,
    "m": 14011,
    "weights": "integer",
-   "best_known": 8485903,
+   "best_known": 8489959,
    "status": "below-reference",
    "upper_bound": 9314584,
    "reference_value": 8493173,
@@ -4383,8 +5844,8 @@
    "n": 300,
    "m": 13882,
    "weights": "integer",
-   "best_known": 8913412,
-   "status": "below-reference",
+   "best_known": 8915110,
+   "status": "best-known",
    "upper_bound": 9662808,
    "reference_value": 8915110,
    "reference_source": "Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",
@@ -4404,7 +5865,7 @@
    "n": 300,
    "m": 13983,
    "weights": "integer",
-   "best_known": 8240666,
+   "best_known": 8241481,
    "status": "below-reference",
    "upper_bound": 9138840,
    "reference_value": 8242904,
@@ -4467,8 +5928,8 @@
    "n": 343,
    "m": 1029,
    "weights": "integer",
-   "best_known": 29109603,
-   "status": "below-reference",
+   "best_known": 29118445,
+   "status": "best-known",
    "upper_bound": 39120716,
    "reference_value": 29118445,
    "reference_source": "Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",
@@ -4488,12 +5949,12 @@
    "n": 400,
    "m": 800,
    "weights": "integer",
-   "best_known": 24760088,
+   "best_known": 24761356,
    "status": "below-reference",
    "upper_bound": 27482900,
    "reference_value": 24838942,
    "reference_source": "Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",
-   "record_source": "2026-11-27_cpsat_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "cf28a4ee83f39a09b54dd6c39721adff0a607a41823f73d5a03620c353f79306",
    "origin": "https://biqmac.aau.at/biqmaclib.html (via MQLib S3)",
    "license": "see upstream",
@@ -4530,7 +5991,7 @@
    "n": 400,
    "m": 800,
    "weights": "integer",
-   "best_known": 28300042,
+   "best_known": 28300105,
    "status": "below-reference",
    "upper_bound": 31126162,
    "reference_value": 28349398,
@@ -4572,12 +6033,12 @@
    "n": 800,
    "m": 19176,
    "weights": "pm1",
-   "best_known": 1999,
-   "status": "below-reference",
+   "best_known": 2000,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 2000,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
-   "record_source": "2026-11-27_sa_qvsc-baselines",
+   "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "69c4af04ea548a255f868206710a83d60e066c1798d54db98923b52418e97521",
    "origin": "https://web.stanford.edu/~yyye/yyye/Gset/ (via MQLib S3)",
    "license": "see upstream",
@@ -4677,8 +6138,8 @@
    "n": 800,
    "m": 4661,
    "weights": "unit",
-   "best_known": 3049,
-   "status": "below-reference",
+   "best_known": 3050,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 3050,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -4698,8 +6159,8 @@
    "n": 800,
    "m": 4672,
    "weights": "unit",
-   "best_known": 3046,
-   "status": "below-reference",
+   "best_known": 3052,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 3052,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -4782,8 +6243,8 @@
    "n": 800,
    "m": 19176,
    "weights": "unit",
-   "best_known": 11617,
-   "status": "below-reference",
+   "best_known": 11620,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 11620,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -4824,8 +6285,8 @@
    "n": 800,
    "m": 4667,
    "weights": "pm1",
-   "best_known": 927,
-   "status": "below-reference",
+   "best_known": 931,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 931,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -4866,12 +6327,12 @@
    "n": 800,
    "m": 19176,
    "weights": "unit",
-   "best_known": 11643,
-   "status": "below-reference",
+   "best_known": 11646,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 11646,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "021c546713b4bb68bbb8489f70dab14ccac1f62ac11e5ca043d4832d525ee75e",
    "origin": "https://web.stanford.edu/~yyye/yyye/Gset/ (via MQLib S3)",
    "license": "see upstream",
@@ -5034,12 +6495,12 @@
    "n": 1000,
    "m": 9990,
    "weights": "unit",
-   "best_known": 6650,
-   "status": "below-reference",
+   "best_known": 6654,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 6654,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "d0c36fbabeef1b619fdd358629f72729ff019bf800c40451af788b3afc6d2993",
    "origin": "https://web.stanford.edu/~yyye/yyye/Gset/ (via MQLib S3)",
    "license": "see upstream",
@@ -5076,8 +6537,8 @@
    "n": 1000,
    "m": 9990,
    "weights": "unit",
-   "best_known": 6656,
-   "status": "below-reference",
+   "best_known": 6657,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 6657,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -5097,8 +6558,8 @@
    "n": 1000,
    "m": 5909,
    "weights": "unit",
-   "best_known": 3841,
-   "status": "below-reference",
+   "best_known": 3848,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 3848,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -5139,7 +6600,7 @@
    "n": 1000,
    "m": 5914,
    "weights": "unit",
-   "best_known": 3844,
+   "best_known": 3849,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 3850,
@@ -5160,7 +6621,7 @@
    "n": 1000,
    "m": 5916,
    "weights": "unit",
-   "best_known": 3845,
+   "best_known": 3851,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 3852,
@@ -5181,8 +6642,8 @@
    "n": 2000,
    "m": 19990,
    "weights": "unit",
-   "best_known": 13358,
-   "status": "below-reference",
+   "best_known": 13359,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 13359,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -5202,8 +6663,8 @@
    "n": 2000,
    "m": 19990,
    "weights": "unit",
-   "best_known": 13333,
-   "status": "below-reference",
+   "best_known": 13344,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 13344,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -5223,8 +6684,8 @@
    "n": 2000,
    "m": 19990,
    "weights": "unit",
-   "best_known": 13335,
-   "status": "below-reference",
+   "best_known": 13337,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 13337,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -5244,7 +6705,7 @@
    "n": 2000,
    "m": 19990,
    "weights": "unit",
-   "best_known": 13330,
+   "best_known": 13338,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 13340,
@@ -5265,7 +6726,7 @@
    "n": 2000,
    "m": 19990,
    "weights": "unit",
-   "best_known": 13319,
+   "best_known": 13326,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 13328,
@@ -5286,8 +6747,8 @@
    "n": 2000,
    "m": 19990,
    "weights": "pm1",
-   "best_known": 3333,
-   "status": "below-reference",
+   "best_known": 3341,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 3341,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
@@ -5328,12 +6789,12 @@
    "n": 2000,
    "m": 19990,
    "weights": "pm1",
-   "best_known": 3397,
-   "status": "below-reference",
+   "best_known": 3405,
+   "status": "best-known",
    "upper_bound": null,
    "reference_value": 3405,
    "reference_source": "Ma & Hao, Ann. Oper. Res. 248:365 (2017), doi:10.1007/s10479-016-2234-0, Table 6 (column f_pre)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "df17a0f8341457b3d82f97c0f40ca650224817483e96d8e84239936f52b0bb2f",
    "origin": "https://web.stanford.edu/~yyye/yyye/Gset/ (via MQLib S3)",
    "license": "see upstream",
@@ -5370,7 +6831,7 @@
    "n": 2000,
    "m": 19990,
    "weights": "pm1",
-   "best_known": 3304,
+   "best_known": 3309,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 3310,
@@ -5391,7 +6852,7 @@
    "n": 2000,
    "m": 4000,
    "weights": "pm1",
-   "best_known": 1402,
+   "best_known": 1408,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 1410,
@@ -5412,7 +6873,7 @@
    "n": 2000,
    "m": 4000,
    "weights": "pm1",
-   "best_known": 1374,
+   "best_known": 1378,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 1382,
@@ -5454,7 +6915,7 @@
    "n": 2000,
    "m": 11778,
    "weights": "unit",
-   "best_known": 7664,
+   "best_known": 7680,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 7687,
@@ -5496,7 +6957,7 @@
    "n": 2000,
    "m": 11785,
    "weights": "unit",
-   "best_known": 7680,
+   "best_known": 7683,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 7691,
@@ -5517,7 +6978,7 @@
    "n": 2000,
    "m": 11779,
    "weights": "unit",
-   "best_known": 7673,
+   "best_known": 7683,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 7688,
@@ -5538,7 +6999,7 @@
    "n": 2000,
    "m": 11778,
    "weights": "pm1",
-   "best_known": 2390,
+   "best_known": 2405,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 2408,
@@ -5559,7 +7020,7 @@
    "n": 2000,
    "m": 11766,
    "weights": "pm1",
-   "best_known": 2380,
+   "best_known": 2397,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 2400,
@@ -5580,7 +7041,7 @@
    "n": 2000,
    "m": 11785,
    "weights": "pm1",
-   "best_known": 2394,
+   "best_known": 2403,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 2405,
@@ -5601,7 +7062,7 @@
    "n": 2000,
    "m": 11779,
    "weights": "pm1",
-   "best_known": 2468,
+   "best_known": 2475,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 2481,
@@ -5685,7 +7146,7 @@
    "n": 5000,
    "m": 12498,
    "weights": "unit",
-   "best_known": 10273,
+   "best_known": 10288,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 10299,
@@ -5706,7 +7167,7 @@
    "n": 5000,
    "m": 12498,
    "weights": "pm1",
-   "best_known": 4002,
+   "best_known": 4008,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 4017,
@@ -5727,7 +7188,7 @@
    "n": 5000,
    "m": 10000,
    "weights": "pm1",
-   "best_known": 3466,
+   "best_known": 3472,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 3494,
@@ -5748,7 +7209,7 @@
    "n": 5000,
    "m": 29570,
    "weights": "unit",
-   "best_known": 19227,
+   "best_known": 19254,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 19294,
@@ -5769,7 +7230,7 @@
    "n": 5000,
    "m": 29570,
    "weights": "pm1",
-   "best_known": 6020,
+   "best_known": 6045,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 6088,
@@ -5790,7 +7251,7 @@
    "n": 7000,
    "m": 17148,
    "weights": "unit",
-   "best_known": 14153,
+   "best_known": 14174,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 14190,
@@ -5811,7 +7272,7 @@
    "n": 7000,
    "m": 17148,
    "weights": "pm1",
-   "best_known": 5771,
+   "best_known": 5772,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 5799,
@@ -5832,7 +7293,7 @@
    "n": 7000,
    "m": 14000,
    "weights": "pm1",
-   "best_known": 4818,
+   "best_known": 4828,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 4872,
@@ -5853,7 +7314,7 @@
    "n": 7000,
    "m": 41459,
    "weights": "unit",
-   "best_known": 26951,
+   "best_known": 26982,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 27045,
@@ -5895,7 +7356,7 @@
    "n": 8000,
    "m": 16000,
    "weights": "pm1",
-   "best_known": 5498,
+   "best_known": 5522,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 5562,
@@ -5916,7 +7377,7 @@
    "n": 9000,
    "m": 18000,
    "weights": "pm1",
-   "best_known": 6294,
+   "best_known": 6298,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 6364,
@@ -5958,7 +7419,7 @@
    "n": 10000,
    "m": 9999,
    "weights": "unit",
-   "best_known": 9547,
+   "best_known": 9564,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 9595,
@@ -5979,7 +7440,7 @@
    "n": 10000,
    "m": 20000,
    "weights": "pm1",
-   "best_known": 6928,
+   "best_known": 6942,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 7008,
@@ -6000,7 +7461,7 @@
    "n": 14000,
    "m": 28000,
    "weights": "pm1",
-   "best_known": 9822,
+   "best_known": 9850,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 9940,
@@ -6021,7 +7482,7 @@
    "n": 20000,
    "m": 40000,
    "weights": "pm1",
-   "best_known": 13880,
+   "best_known": 13908,
    "status": "below-reference",
    "upper_bound": null,
    "reference_value": 14060,
@@ -6673,16 +8134,16 @@
    "n": 512,
    "m": 1536,
    "weights": "integer",
-   "best_known": 41539101,
+   "best_known": 41684814,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 41528502,
    "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
-   "record_source": "2026-11-27_sa_qvsc-baselines",
+   "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "9a4d97d8c8fad6df8e0b55e5aebc9d127823b665ccc3146291f5121e7f0b9d8d",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 41539101
+   "target": 41684814
   },
   "sg3dl101000": {
    "name": "sg3dl101000",
@@ -6757,7 +8218,7 @@
    "n": 1000,
    "m": 3000,
    "weights": "pm1",
-   "best_known": 890,
+   "best_known": 892,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 880,
@@ -6766,7 +8227,7 @@
    "sha256": "a6d0f54444e6089aad300cc17bfaa4f7b844cb22fe81f3f8e8d2ea32f5f9df86",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 890
+   "target": 892
   },
   "sg3dl104000": {
    "name": "sg3dl104000",
@@ -6799,7 +8260,7 @@
    "n": 1000,
    "m": 3000,
    "weights": "pm1",
-   "best_known": 884,
+   "best_known": 886,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 882,
@@ -6808,7 +8269,7 @@
    "sha256": "0113f2b61bed879ec1a002720b2dabcd5b349e79c09b979a0b6ae71cd57a723d",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 884
+   "target": 886
   },
   "sg3dl106000": {
    "name": "sg3dl106000",
@@ -6841,7 +8302,7 @@
    "n": 1000,
    "m": 3000,
    "weights": "pm1",
-   "best_known": 896,
+   "best_known": 900,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 890,
@@ -6850,7 +8311,7 @@
    "sha256": "2452db94c2305840f38cd01eb813c9fdc2fb893d998e480c0105bcc083e30c21",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 896
+   "target": 900
   },
   "sg3dl108000": {
    "name": "sg3dl108000",
@@ -6883,16 +8344,16 @@
    "n": 1000,
    "m": 3000,
    "weights": "pm1",
-   "best_known": 900,
+   "best_known": 902,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 890,
    "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "2dd60d336fd3c2a41f27e97b8260a46963bc58388aad1d57a86d7e3deb541a47",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 900
+   "target": 902
   },
   "sg3dl141000": {
    "name": "sg3dl141000",
@@ -6904,7 +8365,7 @@
    "n": 2744,
    "m": 8232,
    "weights": "pm1",
-   "best_known": 2430,
+   "best_known": 2438,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2406,
@@ -6913,7 +8374,7 @@
    "sha256": "95ae3a25cdceb4edfc903ecc7f19204cf45a58b52e740d4b9acacd6194020855",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2430
+   "target": 2438
   },
   "sg3dl1410000": {
    "name": "sg3dl1410000",
@@ -6925,16 +8386,16 @@
    "n": 2744,
    "m": 8232,
    "weights": "pm1",
-   "best_known": 2444,
+   "best_known": 2452,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2412,
    "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
-   "record_source": "2026-11-27_sa_qvsc-baselines",
+   "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "d20273287670f948b5c16320c7fd54615378a56e65624b7b3f10624f3b2367fd",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2444
+   "target": 2452
   },
   "sg3dl142000": {
    "name": "sg3dl142000",
@@ -6967,16 +8428,16 @@
    "n": 2744,
    "m": 8232,
    "weights": "pm1",
-   "best_known": 2430,
+   "best_known": 2434,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2410,
    "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "4d4264eed25db09291bae7191c254617bee2b8e95e4e18ed55200c59c4fb9a14",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2430
+   "target": 2434
   },
   "sg3dl144000": {
    "name": "sg3dl144000",
@@ -6988,16 +8449,16 @@
    "n": 2744,
    "m": 8232,
    "weights": "pm1",
-   "best_known": 2440,
+   "best_known": 2444,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2412,
    "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "751c7c258debb6366e6847e9dbd3e78ffc11f5e0e0e0f83d5dd9dbdc344d8d3e",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2440
+   "target": 2444
   },
   "sg3dl145000": {
    "name": "sg3dl145000",
@@ -7009,7 +8470,7 @@
    "n": 2744,
    "m": 8232,
    "weights": "pm1",
-   "best_known": 2438,
+   "best_known": 2442,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2404,
@@ -7018,7 +8479,7 @@
    "sha256": "34b73c3b859168c55b26a85b0c806fd31214127f6c64a1804db5b9f21d7b8366",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2438
+   "target": 2442
   },
   "sg3dl146000": {
    "name": "sg3dl146000",
@@ -7030,16 +8491,16 @@
    "n": 2744,
    "m": 8232,
    "weights": "pm1",
-   "best_known": 2444,
+   "best_known": 2446,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2416,
    "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "cd7dd946b2d8144c102be9de97b4ce977ddc0cdf06b597031b4da9bd6246196a",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2444
+   "target": 2446
   },
   "sg3dl147000": {
    "name": "sg3dl147000",
@@ -7051,7 +8512,7 @@
    "n": 2744,
    "m": 8232,
    "weights": "pm1",
-   "best_known": 2422,
+   "best_known": 2436,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2408,
@@ -7060,7 +8521,7 @@
    "sha256": "3bfc8f928b1c24898fa1af6688bd69bd87bc89e82668fb475b4dc4177d6a039c",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2422
+   "target": 2436
   },
   "sg3dl148000": {
    "name": "sg3dl148000",
@@ -7072,7 +8533,7 @@
    "n": 2744,
    "m": 8232,
    "weights": "pm1",
-   "best_known": 2438,
+   "best_known": 2442,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2406,
@@ -7081,7 +8542,7 @@
    "sha256": "5a21b7fbeb89235759116dcd133bc8bfbf6102d0f60070318d1be13794345dae",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2438
+   "target": 2442
   },
   "sg3dl149000": {
    "name": "sg3dl149000",
@@ -7114,16 +8575,16 @@
    "n": 3375,
    "m": 10125,
    "weights": "pm1",
-   "best_known": 2996,
+   "best_known": 3006,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 2968,
    "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "f468f39b21ebac7e1f69300c3cfd16b89378951c84d610c37dde8c96ef5749ab",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2996
+   "target": 3006
   },
   "Torusg_3_15": {
    "name": "Torusg_3_15",
@@ -7135,7 +8596,7 @@
    "n": 3375,
    "m": 10125,
    "weights": "integer",
-   "best_known": 282684782,
+   "best_known": 283807744,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": 282534518,
@@ -7144,7 +8605,7 @@
    "sha256": "58164a708cbbbf10a41740d6a6261e5c7f0777cc2381226f504b01e3bb7ff008",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 282684782
+   "target": 283807744
   },
   "pegasus-P2-pm1-s1": {
    "name": "pegasus-P2-pm1-s1",
@@ -7286,7 +8747,7 @@
    "n": 680,
    "m": 4484,
    "weights": "pm1",
-   "best_known": 901,
+   "best_known": 902,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -7295,7 +8756,7 @@
    "sha256": "c84a607660e6c0764c570c3322bdca2919a4d131bb41868f0ffa90bc6fb99436",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 901
+   "target": 902
   },
   "pegasus-P6-pm1-s2": {
    "name": "pegasus-P6-pm1-s2",
@@ -7328,7 +8789,7 @@
    "n": 1288,
    "m": 8804,
    "weights": "pm1",
-   "best_known": 1740,
+   "best_known": 1742,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -7337,7 +8798,7 @@
    "sha256": "e2fa1596c636f1f1140e57f60c49c7f4f21c0cec47204ee1107b03b69e99529b",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 1740
+   "target": 1742
   },
   "pegasus-P8-pm1-s2": {
    "name": "pegasus-P8-pm1-s2",
@@ -7349,7 +8810,7 @@
    "n": 1288,
    "m": 8804,
    "weights": "pm1",
-   "best_known": 1719,
+   "best_known": 1722,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -7358,7 +8819,7 @@
    "sha256": "c64a36244e136f336ebad6cc20f23b2b6e1d761ec9a59b8333ace5c19e3d99d0",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 1719
+   "target": 1722
   },
   "pegasus-P16-pm1-s1": {
    "name": "pegasus-P16-pm1-s1",
@@ -7370,7 +8831,7 @@
    "n": 5640,
    "m": 40484,
    "weights": "pm1",
-   "best_known": 7772,
+   "best_known": 7808,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -7379,7 +8840,7 @@
    "sha256": "c3e5fa12b41b0bed131fb38de12519f4d4c76e77efeebc8a4b566346db9c7a81",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 7772
+   "target": 7808
   },
   "pegasus-P16-pm1-s2": {
    "name": "pegasus-P16-pm1-s2",
@@ -7391,7 +8852,7 @@
    "n": 5640,
    "m": 40484,
    "weights": "pm1",
-   "best_known": 8110,
+   "best_known": 8133,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -7400,7 +8861,7 @@
    "sha256": "76cd5b1a08aececf1e5d2671d22e6c177b9c93d033c1bbd8f45616f13e14973a",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 8110
+   "target": 8133
   },
   "planted-wishart-n32-a0.25": {
    "name": "planted-wishart-n32-a0.25",
@@ -7523,7 +8984,7 @@
    "n": 100,
    "m": 4414,
    "weights": "integer",
-   "best_known": 1222,
+   "best_known": 1226,
    "status": "below-reference",
    "upper_bound": 1266,
    "reference_value": 1266,
@@ -7568,7 +9029,7 @@
    "n": 128,
    "m": 7012,
    "weights": "integer",
-   "best_known": 1216,
+   "best_known": 1220,
    "status": "below-reference",
    "upper_bound": 1224,
    "reference_value": 1224,
@@ -7590,7 +9051,7 @@
    "n": 128,
    "m": 7321,
    "weights": "integer",
-   "best_known": 1608,
+   "best_known": 1616,
    "status": "below-reference",
    "upper_bound": 1696,
    "reference_value": 1696,
@@ -7657,7 +9118,7 @@
    "n": 156,
    "m": 11039,
    "weights": "integer",
-   "best_known": 2962,
+   "best_known": 2970,
    "status": "below-reference",
    "upper_bound": 3094,
    "reference_value": 3094,
@@ -7678,7 +9139,7 @@
    "n": 256,
    "m": 29502,
    "weights": "integer",
-   "best_known": 5084,
+   "best_known": 5092,
    "status": "below-reference",
    "upper_bound": 5156,
    "reference_value": 5156,
@@ -7699,12 +9160,12 @@
    "n": 256,
    "m": 30322,
    "weights": "integer",
-   "best_known": 9048,
+   "best_known": 9096,
    "status": "below-reference",
    "upper_bound": 9472,
    "reference_value": 9472,
    "reference_source": "optimum known by construction (planted)",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "cdda024306b8e8c39fd1712ca7be40afcf5b03e7624cd8747ab31227755f73ed",
    "origin": "generated (integer Wishart planted ensemble)",
    "license": "CC-BY-4.0 (QvsC)",
@@ -7741,7 +9202,7 @@
    "n": 512,
    "m": 121767,
    "weights": "integer",
-   "best_known": 16616,
+   "best_known": 16636,
    "status": "below-reference",
    "upper_bound": 16964,
    "reference_value": 16964,
@@ -7762,7 +9223,7 @@
    "n": 512,
    "m": 124339,
    "weights": "integer",
-   "best_known": 30960,
+   "best_known": 31100,
    "status": "below-reference",
    "upper_bound": 32780,
    "reference_value": 32780,
@@ -7893,7 +9354,7 @@
    "n": 4096,
    "m": 4495,
    "weights": "integer",
-   "best_known": 2416,
+   "best_known": 2438,
    "status": "below-reference",
    "upper_bound": 2442,
    "reference_value": 2442,
@@ -7936,8 +9397,8 @@
    "n": 4800,
    "m": 7091,
    "weights": "integer",
-   "best_known": 3236,
-   "status": "below-reference",
+   "best_known": 3270,
+   "status": "optimal",
    "upper_bound": 3270,
    "reference_value": 3270,
    "reference_source": "optimum known by construction (planted)",
@@ -7980,7 +9441,7 @@
    "n": 5640,
    "m": 7887,
    "weights": "integer",
-   "best_known": 3532,
+   "best_known": 3544,
    "status": "below-reference",
    "upper_bound": 3552,
    "reference_value": 3552,
@@ -8002,8 +9463,8 @@
    "n": 5640,
    "m": 14142,
    "weights": "integer",
-   "best_known": 7242,
-   "status": "below-reference",
+   "best_known": 7246,
+   "status": "optimal",
    "upper_bound": 7246,
    "reference_value": 7246,
    "reference_source": "optimum known by construction (planted)",
@@ -8434,7 +9895,7 @@
    "n": 1000,
    "m": 1500,
    "weights": "unit",
-   "best_known": 1379,
+   "best_known": 1380,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -8443,7 +9904,7 @@
    "sha256": "fe73058d9119da7ee97666c01c15344752948f4d4f230d376bf38f946d462ab9",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 1379
+   "target": 1380
   },
   "reg3-n1000-s3": {
    "name": "reg3-n1000-s3",
@@ -8455,7 +9916,7 @@
    "n": 1000,
    "m": 1500,
    "weights": "unit",
-   "best_known": 1378,
+   "best_known": 1381,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -8464,7 +9925,7 @@
    "sha256": "346f998574a9e4d5b5f13dfc716cd3f347963753cf7dd88a8e0a975307dbe219",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 1378
+   "target": 1381
   },
   "reg3-n2000-s1": {
    "name": "reg3-n2000-s1",
@@ -8476,7 +9937,7 @@
    "n": 2000,
    "m": 3000,
    "weights": "unit",
-   "best_known": 2761,
+   "best_known": 2765,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -8485,7 +9946,7 @@
    "sha256": "75e35b26718d7cfbe202f534ae2621ae2c982d3dc47ea6a35608d743e5532e39",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 2761
+   "target": 2765
   },
   "reg3-n2000-s2": {
    "name": "reg3-n2000-s2",
@@ -8497,7 +9958,7 @@
    "n": 2000,
    "m": 3000,
    "weights": "unit",
-   "best_known": 2766,
+   "best_known": 2767,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -8506,7 +9967,7 @@
    "sha256": "774cdfafe7b9e42218f45e1e3eeba837c9698e815092ed772b78aabc5cb803cb",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 2766
+   "target": 2767
   },
   "reg3-n2000-s3": {
    "name": "reg3-n2000-s3",
@@ -8518,7 +9979,7 @@
    "n": 2000,
    "m": 3000,
    "weights": "unit",
-   "best_known": 2764,
+   "best_known": 2765,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -8527,52 +9988,10 @@
    "sha256": "7835f983d193e127a9d5d33ec2db9be4803315c827f3bfabf0113288616d558f",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 2764
+   "target": 2765
   },
   "reg3-n5000-s1": {
    "name": "reg3-n5000-s1",
-   "family": "reg3",
-   "tracks": [
-    "all",
-    "qaoa"
-   ],
-   "n": 5000,
-   "m": 7500,
-   "weights": "unit",
-   "best_known": 6907,
-   "status": "best-known",
-   "upper_bound": null,
-   "reference_value": null,
-   "reference_source": "",
-   "record_source": "2026-11-27_sa_qvsc-baselines",
-   "sha256": "0809c855aaf2b9e1b2bca90d4d2de77bd88500558f321827e0d6441b5244acab",
-   "origin": "generated (qvsc.maxcut.generators.random_regular)",
-   "license": "CC-BY-4.0 (QvsC)",
-   "target": 6907
-  },
-  "reg3-n5000-s2": {
-   "name": "reg3-n5000-s2",
-   "family": "reg3",
-   "tracks": [
-    "all",
-    "qaoa"
-   ],
-   "n": 5000,
-   "m": 7500,
-   "weights": "unit",
-   "best_known": 6909,
-   "status": "best-known",
-   "upper_bound": null,
-   "reference_value": null,
-   "reference_source": "",
-   "record_source": "2026-11-27_sa_qvsc-baselines",
-   "sha256": "b384fc8d8a33f9ebbeb03396013dd282464d5f958eb55e50851e4cbf2cb11960",
-   "origin": "generated (qvsc.maxcut.generators.random_regular)",
-   "license": "CC-BY-4.0 (QvsC)",
-   "target": 6909
-  },
-  "reg3-n5000-s3": {
-   "name": "reg3-n5000-s3",
    "family": "reg3",
    "tracks": [
     "all",
@@ -8587,10 +10006,52 @@
    "reference_value": null,
    "reference_source": "",
    "record_source": "2026-11-27_sa_qvsc-baselines",
-   "sha256": "d98ccf90813b132fe0909bbb0af55bfbea71674b26ae0d9b18f43bc091b24f31",
+   "sha256": "0809c855aaf2b9e1b2bca90d4d2de77bd88500558f321827e0d6441b5244acab",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
    "target": 6912
+  },
+  "reg3-n5000-s2": {
+   "name": "reg3-n5000-s2",
+   "family": "reg3",
+   "tracks": [
+    "all",
+    "qaoa"
+   ],
+   "n": 5000,
+   "m": 7500,
+   "weights": "unit",
+   "best_known": 6919,
+   "status": "best-known",
+   "upper_bound": null,
+   "reference_value": null,
+   "reference_source": "",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
+   "sha256": "b384fc8d8a33f9ebbeb03396013dd282464d5f958eb55e50851e4cbf2cb11960",
+   "origin": "generated (qvsc.maxcut.generators.random_regular)",
+   "license": "CC-BY-4.0 (QvsC)",
+   "target": 6919
+  },
+  "reg3-n5000-s3": {
+   "name": "reg3-n5000-s3",
+   "family": "reg3",
+   "tracks": [
+    "all",
+    "qaoa"
+   ],
+   "n": 5000,
+   "m": 7500,
+   "weights": "unit",
+   "best_known": 6915,
+   "status": "best-known",
+   "upper_bound": null,
+   "reference_value": null,
+   "reference_source": "",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
+   "sha256": "d98ccf90813b132fe0909bbb0af55bfbea71674b26ae0d9b18f43bc091b24f31",
+   "origin": "generated (qvsc.maxcut.generators.random_regular)",
+   "license": "CC-BY-4.0 (QvsC)",
+   "target": 6915
   },
   "reg3-n10000-s1": {
    "name": "reg3-n10000-s1",
@@ -8602,7 +10063,7 @@
    "n": 10000,
    "m": 15000,
    "weights": "unit",
-   "best_known": 13789,
+   "best_known": 13796,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -8611,7 +10072,7 @@
    "sha256": "c07c1f6d6c912148537499be05401c71c3773fcbe358bd00f5116e0267e6c77f",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 13789
+   "target": 13796
   },
   "reg3-n10000-s2": {
    "name": "reg3-n10000-s2",
@@ -8623,7 +10084,7 @@
    "n": 10000,
    "m": 15000,
    "weights": "unit",
-   "best_known": 13787,
+   "best_known": 13807,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -8632,7 +10093,7 @@
    "sha256": "a4cab0bdb2494c36ca03b47dbb84d7d1dab40f3804ad574c2f444851f1170fca",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 13787
+   "target": 13807
   },
   "reg3-n10000-s3": {
    "name": "reg3-n10000-s3",
@@ -8644,7 +10105,7 @@
    "n": 10000,
    "m": 15000,
    "weights": "unit",
-   "best_known": 13801,
+   "best_known": 13808,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -8653,7 +10114,7 @@
    "sha256": "3388e6455d539b1436118c7aa1e45523cc6d46f97375b31b24101819ec576410",
    "origin": "generated (qvsc.maxcut.generators.random_regular)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 13801
+   "target": 13808
   },
   "sk-n20-s1": {
    "name": "sk-n20-s1",
@@ -9013,16 +10474,16 @@
    "n": 500,
    "m": 124750,
    "weights": "pm1",
-   "best_known": 4090,
+   "best_known": 4093,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
    "reference_source": "",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "dafd25b59b51f1d094d76f8e6d7cc13253a8cd338462459d97534750043d1ed0",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 4090
+   "target": 4093
   },
   "sk-n500-s3": {
    "name": "sk-n500-s3",
@@ -9076,16 +10537,16 @@
    "n": 2000,
    "m": 1999000,
    "weights": "pm1",
-   "best_known": 32910,
+   "best_known": 33115,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
    "reference_source": "",
-   "record_source": "2026-11-27_tabu_qvsc-baselines",
+   "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "8f4407a96f41c838a87cd0b8435354b794c176df6baafa695483fa97b5cc9063",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 32910
+   "target": 33115
   },
   "zephyr-Z2-pm1-s1": {
    "name": "zephyr-Z2-pm1-s1",
@@ -9181,7 +10642,7 @@
    "n": 576,
    "m": 5032,
    "weights": "pm1",
-   "best_known": 922,
+   "best_known": 924,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -9190,7 +10651,7 @@
    "sha256": "09a26e0247131c8d5729daa633efda55999d373d5d01dc371b4f4951784f1019",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 922
+   "target": 924
   },
   "zephyr-Z4-pm1-s2": {
    "name": "zephyr-Z4-pm1-s2",
@@ -9265,7 +10726,7 @@
    "n": 4800,
    "m": 45864,
    "weights": "pm1",
-   "best_known": 7711,
+   "best_known": 7744,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -9274,7 +10735,7 @@
    "sha256": "6af2fa1a340d836b076dc422b0788d8cb63250de7ee99f9e80bc8cbc50409b59",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 7711
+   "target": 7744
   },
   "zephyr-Z12-pm1-s2": {
    "name": "zephyr-Z12-pm1-s2",
@@ -9286,7 +10747,7 @@
    "n": 4800,
    "m": 45864,
    "weights": "pm1",
-   "best_known": 7579,
+   "best_known": 7597,
    "status": "best-known",
    "upper_bound": null,
    "reference_value": null,
@@ -9295,7 +10756,7 @@
    "sha256": "4f64cbaf596f46250dff4be5d4f66039f9da45b00867c2fbd2f718625a6986d5",
    "origin": "generated (qvsc.maxcut.generators.pm1_weights)",
    "license": "CC-BY-4.0 (QvsC)",
-   "target": 7579
+   "target": 7597
   }
  },
  "submissions": {
@@ -9307,88 +10768,95 @@
     ],
     "paradigm": "classical",
     "date": "2026-11-27",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit_s": 10,
+    "runs_per_instance": 10,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines",
     "description": "Low-rank SDP relaxation solved by the mixing method, Goemans-Williamson hyperplane rounding and 1-flip local search, restarted until the budget ends.",
-    "reference": "https://doi.org/10.1137/S1052623400382467"
+    "reference": "https://doi.org/10.1137/S1052623400382467",
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz; seeds 2\u201310: GitHub-hosted runners (column cpu of results.csv)",
+     "threads": 1
+    }
    },
    "cuts": {
-    "G1": 11591,
-    "G10": 1960,
-    "G11": 548,
-    "G12": 546,
-    "G13": 572,
-    "G14": 3036,
-    "G15": 3025,
-    "G16": 3027,
+    "G1": 11598,
+    "G10": 1976,
+    "G11": 552,
+    "G12": 548,
+    "G13": 574,
+    "G14": 3041,
+    "G15": 3031,
+    "G16": 3029,
     "G17": 3023,
-    "G18": 969,
+    "G18": 976,
     "G19": 891,
-    "G2": 11580,
-    "G20": 925,
-    "G21": 911,
-    "G22": 13235,
-    "G23": 13231,
-    "G24": 13210,
-    "G25": 13218,
-    "G26": 13216,
-    "G27": 3215,
-    "G28": 3184,
-    "G29": 3287,
-    "G3": 11589,
-    "G30": 3295,
+    "G2": 11596,
+    "G20": 926,
+    "G21": 918,
+    "G22": 13252,
+    "G23": 13236,
+    "G24": 13235,
+    "G25": 13235,
+    "G26": 13222,
+    "G27": 3247,
+    "G28": 3195,
+    "G29": 3290,
+    "G3": 11592,
+    "G30": 3316,
     "G31": 3198,
-    "G32": 1346,
-    "G33": 1324,
-    "G34": 1326,
-    "G35": 7599,
-    "G36": 7584,
-    "G37": 7605,
-    "G38": 7601,
-    "G39": 2331,
-    "G4": 11611,
-    "G40": 2321,
-    "G41": 2322,
-    "G42": 2402,
-    "G43": 6619,
-    "G44": 6607,
-    "G45": 6609,
-    "G46": 6603,
-    "G47": 6614,
+    "G32": 1352,
+    "G33": 1326,
+    "G34": 1336,
+    "G35": 7605,
+    "G36": 7592,
+    "G37": 7610,
+    "G38": 7608,
+    "G39": 2334,
+    "G4": 11626,
+    "G40": 2325,
+    "G41": 2346,
+    "G42": 2425,
+    "G43": 6640,
+    "G44": 6616,
+    "G45": 6611,
+    "G46": 6614,
+    "G47": 6625,
     "G48": 6000,
     "G49": 6000,
     "G5": 11605,
-    "G50": 5866,
-    "G51": 3812,
+    "G50": 5876,
+    "G51": 3815,
     "G52": 3818,
     "G53": 3816,
-    "G54": 3814,
-    "G55": 10124,
-    "G56": 3846,
-    "G57": 3294,
-    "G58": 19007,
-    "G59": 5822,
-    "G6": 2135,
-    "G60": 13942,
+    "G54": 3819,
+    "G55": 10134,
+    "G56": 3856,
+    "G57": 3310,
+    "G58": 19030,
+    "G59": 5827,
+    "G6": 2147,
+    "G60": 13956,
     "G61": 5555,
-    "G62": 4580,
-    "G63": 26644,
+    "G62": 4602,
+    "G63": 26657,
     "G64": 8376,
-    "G65": 5232,
-    "G66": 5964,
-    "G67": 6518,
-    "G7": 1969,
-    "G70": 9508,
-    "G72": 6580,
-    "G77": 9306,
-    "G8": 1970,
-    "G81": 13134,
-    "G9": 2013,
-    "Torus_3_15_50": 2864,
+    "G65": 5250,
+    "G66": 5976,
+    "G67": 6534,
+    "G7": 1972,
+    "G70": 9519,
+    "G72": 6594,
+    "G77": 9332,
+    "G8": 1981,
+    "G81": 13152,
+    "G9": 2023,
+    "Torus_3_15_50": 2866,
     "Torus_3_8_50": 450,
-    "Torusg_3_15": 277550770,
-    "Torusg_3_8": 41370464,
+    "Torusg_3_15": 278923324,
+    "Torusg_3_8": 41471593,
     "g05_100.0": 1430,
     "g05_100.1": 1425,
     "g05_100.2": 1432,
@@ -9421,7 +10889,7 @@
     "g05_80.9": 923,
     "heavyhex-d11-pm1-s1": 148,
     "heavyhex-d11-pm1-s2": 143,
-    "heavyhex-d15-pm1-s1": 312,
+    "heavyhex-d15-pm1-s1": 313,
     "heavyhex-d15-pm1-s2": 291,
     "heavyhex-d3-pm1-s1": 10,
     "heavyhex-d3-pm1-s2": 7,
@@ -9446,12 +10914,12 @@
     "ising2.5-200_5555": 6294701,
     "ising2.5-200_6666": 6795365,
     "ising2.5-200_7777": 5568272,
-    "ising2.5-250_5555": 7916108,
-    "ising2.5-250_6666": 6922049,
-    "ising2.5-250_7777": 6596744,
-    "ising2.5-300_5555": 8570080,
-    "ising2.5-300_6666": 9086820,
-    "ising2.5-300_7777": 8310750,
+    "ising2.5-250_5555": 7919143,
+    "ising2.5-250_6666": 6922648,
+    "ising2.5-250_7777": 6596797,
+    "ising2.5-300_5555": 8572591,
+    "ising2.5-300_6666": 9098732,
+    "ising2.5-300_7777": 8316557,
     "ising3.0-100_5555": 2448189,
     "ising3.0-100_6666": 1984099,
     "ising3.0-100_7777": 3335814,
@@ -9460,53 +10928,53 @@
     "ising3.0-150_7777": 4211158,
     "ising3.0-200_5555": 6215531,
     "ising3.0-200_6666": 6756263,
-    "ising3.0-200_7777": 5560064,
-    "ising3.0-250_5555": 7822051,
-    "ising3.0-250_6666": 6898880,
-    "ising3.0-250_7777": 6418211,
-    "ising3.0-300_5555": 8485903,
-    "ising3.0-300_6666": 8913412,
-    "ising3.0-300_7777": 8240666,
-    "pegasus-P16-pm1-s1": 7464,
-    "pegasus-P16-pm1-s2": 7811,
+    "ising3.0-200_7777": 5560824,
+    "ising3.0-250_5555": 7823791,
+    "ising3.0-250_6666": 6903351,
+    "ising3.0-250_7777": 6418276,
+    "ising3.0-300_5555": 8489959,
+    "ising3.0-300_6666": 8915110,
+    "ising3.0-300_7777": 8241481,
+    "pegasus-P16-pm1-s1": 7479,
+    "pegasus-P16-pm1-s2": 7835,
     "pegasus-P2-pm1-s1": 41,
     "pegasus-P2-pm1-s2": 37,
     "pegasus-P3-pm1-s1": 144,
     "pegasus-P3-pm1-s2": 150,
-    "pegasus-P4-pm1-s1": 330,
+    "pegasus-P4-pm1-s1": 331,
     "pegasus-P4-pm1-s2": 334,
-    "pegasus-P6-pm1-s1": 883,
-    "pegasus-P6-pm1-s2": 919,
+    "pegasus-P6-pm1-s1": 884,
+    "pegasus-P6-pm1-s2": 920,
     "pegasus-P8-pm1-s1": 1699,
-    "pegasus-P8-pm1-s2": 1666,
-    "planted-loops-cubic-L16-a0.15": 2410,
-    "planted-loops-cubic-L16-a0.3": 4322,
+    "pegasus-P8-pm1-s2": 1669,
+    "planted-loops-cubic-L16-a0.15": 2418,
+    "planted-loops-cubic-L16-a0.3": 4326,
     "planted-loops-cubic-L8-a0.2": 478,
     "planted-loops-heavyhex-d15-a0.1": 434,
     "planted-loops-ibm-eagle127-a0.1": 110,
     "planted-loops-ibm-heron156-a0.1": 104,
-    "planted-loops-pegasus-P16-a0.15": 3484,
-    "planted-loops-pegasus-P16-a0.3": 7242,
+    "planted-loops-pegasus-P16-a0.15": 3494,
+    "planted-loops-pegasus-P16-a0.3": 7246,
     "planted-loops-pegasus-P6-a0.15": 392,
     "planted-loops-pegasus-P6-a0.3": 844,
-    "planted-loops-zephyr-Z12-a0.15": 3210,
+    "planted-loops-zephyr-Z12-a0.15": 3230,
     "planted-loops-zephyr-Z12-a0.3": 6428,
     "planted-loops-zephyr-Z4-a0.15": 352,
     "planted-loops-zephyr-Z4-a0.3": 738,
     "planted-wishart-n100-a0.25": 573,
-    "planted-wishart-n100-a0.5": 1214,
-    "planted-wishart-n128-a0.25": 1208,
-    "planted-wishart-n128-a0.5": 1592,
-    "planted-wishart-n156-a0.25": 1923,
-    "planted-wishart-n156-a0.5": 2942,
+    "planted-wishart-n100-a0.5": 1218,
+    "planted-wishart-n128-a0.25": 1212,
+    "planted-wishart-n128-a0.5": 1612,
+    "planted-wishart-n156-a0.25": 1927,
+    "planted-wishart-n156-a0.5": 2952,
     "planted-wishart-n256-a0.25": 5076,
-    "planted-wishart-n256-a0.5": 8984,
+    "planted-wishart-n256-a0.5": 9048,
     "planted-wishart-n32-a0.25": 96,
     "planted-wishart-n32-a0.5": 144,
-    "planted-wishart-n512-a0.25": 16548,
-    "planted-wishart-n512-a0.5": 30644,
+    "planted-wishart-n512-a0.25": 16564,
+    "planted-wishart-n512-a0.5": 30772,
     "planted-wishart-n64-a0.25": 108,
-    "planted-wishart-n64-a0.5": 356,
+    "planted-wishart-n64-a0.5": 368,
     "pm1d_100.0": 340,
     "pm1d_100.1": 324,
     "pm1d_100.2": 389,
@@ -9580,21 +11048,21 @@
     "reg3-n100-s1": 137,
     "reg3-n100-s2": 137,
     "reg3-n100-s3": 137,
-    "reg3-n1000-s1": 1378,
-    "reg3-n1000-s2": 1376,
+    "reg3-n1000-s1": 1379,
+    "reg3-n1000-s2": 1377,
     "reg3-n1000-s3": 1376,
-    "reg3-n10000-s1": 13701,
-    "reg3-n10000-s2": 13714,
-    "reg3-n10000-s3": 13724,
+    "reg3-n10000-s1": 13713,
+    "reg3-n10000-s2": 13716,
+    "reg3-n10000-s3": 13725,
     "reg3-n20-s1": 27,
     "reg3-n20-s2": 27,
     "reg3-n20-s3": 26,
     "reg3-n200-s1": 274,
     "reg3-n200-s2": 272,
     "reg3-n200-s3": 276,
-    "reg3-n2000-s1": 2748,
-    "reg3-n2000-s2": 2753,
-    "reg3-n2000-s3": 2755,
+    "reg3-n2000-s1": 2753,
+    "reg3-n2000-s2": 2756,
+    "reg3-n2000-s3": 2757,
     "reg3-n30-s1": 41,
     "reg3-n30-s2": 42,
     "reg3-n30-s3": 40,
@@ -9604,9 +11072,9 @@
     "reg3-n500-s1": 691,
     "reg3-n500-s2": 692,
     "reg3-n500-s3": 689,
-    "reg3-n5000-s1": 6864,
-    "reg3-n5000-s2": 6868,
-    "reg3-n5000-s3": 6869,
+    "reg3-n5000-s1": 6868,
+    "reg3-n5000-s2": 6872,
+    "reg3-n5000-s3": 6871,
     "sg3dl051000": 110,
     "sg3dl0510000": 112,
     "sg3dl052000": 112,
@@ -9618,53 +11086,53 @@
     "sg3dl058000": 108,
     "sg3dl059000": 110,
     "sg3dl101000": 864,
-    "sg3dl1010000": 870,
+    "sg3dl1010000": 872,
     "sg3dl102000": 876,
-    "sg3dl103000": 862,
+    "sg3dl103000": 864,
     "sg3dl104000": 874,
-    "sg3dl105000": 858,
-    "sg3dl106000": 856,
-    "sg3dl107000": 870,
-    "sg3dl108000": 862,
-    "sg3dl109000": 868,
-    "sg3dl141000": 2320,
-    "sg3dl1410000": 2330,
-    "sg3dl142000": 2338,
-    "sg3dl143000": 2322,
+    "sg3dl105000": 864,
+    "sg3dl106000": 860,
+    "sg3dl107000": 874,
+    "sg3dl108000": 864,
+    "sg3dl109000": 870,
+    "sg3dl141000": 2330,
+    "sg3dl1410000": 2340,
+    "sg3dl142000": 2342,
+    "sg3dl143000": 2330,
     "sg3dl144000": 2344,
-    "sg3dl145000": 2322,
-    "sg3dl146000": 2332,
-    "sg3dl147000": 2322,
-    "sg3dl148000": 2336,
-    "sg3dl149000": 2296,
+    "sg3dl145000": 2326,
+    "sg3dl146000": 2334,
+    "sg3dl147000": 2328,
+    "sg3dl148000": 2348,
+    "sg3dl149000": 2302,
     "sk-n100-s1": 380,
     "sk-n100-s2": 377,
     "sk-n100-s3": 329,
-    "sk-n1000-s1": 11777,
+    "sk-n1000-s1": 11832,
     "sk-n20-s1": 20,
     "sk-n20-s2": 21,
     "sk-n20-s3": 28,
     "sk-n200-s1": 959,
     "sk-n200-s2": 1012,
     "sk-n200-s3": 1074,
-    "sk-n2000-s1": 32379,
+    "sk-n2000-s1": 32593,
     "sk-n30-s1": 55,
     "sk-n30-s2": 71,
     "sk-n30-s3": 56,
     "sk-n50-s1": 146,
     "sk-n50-s2": 147,
     "sk-n50-s3": 130,
-    "sk-n500-s1": 4189,
-    "sk-n500-s2": 4063,
-    "sk-n500-s3": 4038,
+    "sk-n500-s1": 4213,
+    "sk-n500-s2": 4082,
+    "sk-n500-s3": 4045,
     "t2g10_5555": 6049461,
     "t2g10_6666": 5757868,
     "t2g10_7777": 6509837,
     "t2g15_5555": 15031588,
     "t2g15_6666": 15763716,
     "t2g15_7777": 15269399,
-    "t2g20_5555": 24737959,
-    "t2g20_6666": 29203489,
+    "t2g20_5555": 24754046,
+    "t2g20_6666": 29254704,
     "t2g20_7777": 28238799,
     "t3g5_5555": 10933215,
     "t3g5_6666": 11582216,
@@ -9672,9 +11140,9 @@
     "t3g6_5555": 17434469,
     "t3g6_6666": 20214949,
     "t3g6_7777": 19475011,
-    "t3g7_5555": 28188041,
+    "t3g7_5555": 28235737,
     "t3g7_6666": 33542142,
-    "t3g7_7777": 28936837,
+    "t3g7_7777": 28969392,
     "w01_100.0": 651,
     "w01_100.1": 719,
     "w01_100.2": 676,
@@ -9705,16 +11173,16 @@
     "w09_100.7": 2252,
     "w09_100.8": 1843,
     "w09_100.9": 2043,
-    "zephyr-Z12-pm1-s1": 7293,
-    "zephyr-Z12-pm1-s2": 7161,
+    "zephyr-Z12-pm1-s1": 7317,
+    "zephyr-Z12-pm1-s2": 7193,
     "zephyr-Z2-pm1-s1": 247,
     "zephyr-Z2-pm1-s2": 220,
     "zephyr-Z3-pm1-s1": 473,
-    "zephyr-Z3-pm1-s2": 457,
+    "zephyr-Z3-pm1-s2": 458,
     "zephyr-Z4-pm1-s1": 906,
     "zephyr-Z4-pm1-s2": 823,
     "zephyr-Z6-pm1-s1": 2012,
-    "zephyr-Z6-pm1-s2": 1985
+    "zephyr-Z6-pm1-s2": 1997
    }
   },
   "2026-11-27_cpsat_qvsc-baselines": {
@@ -9727,9 +11195,16 @@
     "date": "2026-11-27",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads",
     "time_limit_s": 10,
+    "runs_per_instance": 1,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines",
     "description": "Exact solver from Google OR-Tools on the XOR formulation, used as an anytime solver with a time limit; certifies optimality when it closes the gap.",
-    "exact": true
+    "exact": true,
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "threads": 4
+    }
    },
    "cuts": {
     "g05_100.0": 1412,
@@ -9994,9 +11469,16 @@
     "date": "2026-11-27",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit_s": 0,
+    "runs_per_instance": 1,
+    "deterministic": true,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines",
     "description": "Gray-code enumeration of all 2^(n-1) cuts: certifies the optimum of instances with n <= 30.",
-    "exact": true
+    "exact": true,
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "threads": 1
+    }
    },
    "cuts": {
     "heavyhex-d3-pm1-s1": 10,
@@ -10027,8 +11509,15 @@
     "date": "2026-11-27",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
     "time_limit_s": 0,
+    "runs_per_instance": 1,
+    "deterministic": true,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines",
-    "description": "Places vertices one at a time on the better side, then moves single vertices while the cut grows. Deterministic, single pass: the floor."
+    "description": "Places vertices one at a time on the better side, then moves single vertices while the cut grows. Deterministic, single pass: the floor.",
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "threads": 1
+    }
    },
    "cuts": {
     "G1": 11404,
@@ -10442,11 +11931,18 @@
     ],
     "paradigm": "classical",
     "date": "2026-11-27",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit_s": 10,
+    "runs_per_instance": 10,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines",
     "description": "Metropolis 1-flip simulated annealing, geometric schedule scaled to the instance, restarts with doubled length until the budget ends.",
-    "reference": "https://doi.org/10.1126/science.220.4598.671"
+    "reference": "https://doi.org/10.1126/science.220.4598.671",
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz; seeds 2\u201310: GitHub-hosted runners (column cpu of results.csv)",
+     "threads": 1
+    }
    },
    "cuts": {
     "G1": 11624,
@@ -10455,75 +11951,75 @@
     "G12": 556,
     "G13": 582,
     "G14": 3063,
-    "G15": 3049,
-    "G16": 3046,
+    "G15": 3050,
+    "G16": 3052,
     "G17": 3047,
-    "G18": 988,
+    "G18": 991,
     "G19": 906,
-    "G2": 11617,
+    "G2": 11620,
     "G20": 941,
-    "G21": 927,
-    "G22": 13358,
-    "G23": 13333,
-    "G24": 13335,
-    "G25": 13330,
-    "G26": 13319,
-    "G27": 3333,
+    "G21": 931,
+    "G22": 13359,
+    "G23": 13344,
+    "G24": 13337,
+    "G25": 13338,
+    "G26": 13326,
+    "G27": 3341,
     "G28": 3298,
-    "G29": 3390,
+    "G29": 3405,
     "G3": 11622,
     "G30": 3412,
-    "G31": 3304,
-    "G32": 1400,
-    "G33": 1374,
+    "G31": 3309,
+    "G32": 1406,
+    "G33": 1378,
     "G34": 1380,
-    "G35": 7664,
+    "G35": 7680,
     "G36": 7669,
-    "G37": 7680,
-    "G38": 7673,
-    "G39": 2390,
-    "G4": 11641,
-    "G40": 2380,
-    "G41": 2394,
-    "G42": 2468,
+    "G37": 7683,
+    "G38": 7683,
+    "G39": 2405,
+    "G4": 11646,
+    "G40": 2397,
+    "G41": 2403,
+    "G42": 2475,
     "G43": 6660,
     "G44": 6650,
-    "G45": 6649,
+    "G45": 6654,
     "G46": 6649,
-    "G47": 6656,
+    "G47": 6657,
     "G48": 6000,
     "G49": 6000,
     "G5": 11631,
     "G50": 5880,
-    "G51": 3841,
+    "G51": 3848,
     "G52": 3849,
-    "G53": 3844,
-    "G54": 3845,
-    "G55": 10273,
-    "G56": 4002,
-    "G57": 3466,
-    "G58": 19227,
-    "G59": 6020,
+    "G53": 3849,
+    "G54": 3851,
+    "G55": 10288,
+    "G56": 4008,
+    "G57": 3472,
+    "G58": 19254,
+    "G59": 6045,
     "G6": 2178,
-    "G60": 14153,
-    "G61": 5771,
-    "G62": 4818,
-    "G63": 26951,
+    "G60": 14174,
+    "G61": 5772,
+    "G62": 4828,
+    "G63": 26982,
     "G64": 8720,
-    "G65": 5498,
-    "G66": 6294,
+    "G65": 5522,
+    "G66": 6298,
     "G67": 6892,
     "G7": 2006,
-    "G70": 9547,
-    "G72": 6928,
-    "G77": 9822,
+    "G70": 9564,
+    "G72": 6942,
+    "G77": 9850,
     "G8": 2005,
-    "G81": 13880,
+    "G81": 13908,
     "G9": 2054,
-    "Torus_3_15_50": 2992,
+    "Torus_3_15_50": 3006,
     "Torus_3_8_50": 458,
-    "Torusg_3_15": 282684782,
-    "Torusg_3_8": 41539101,
+    "Torusg_3_15": 283807744,
+    "Torusg_3_8": 41679408,
     "g05_100.0": 1430,
     "g05_100.1": 1425,
     "g05_100.2": 1432,
@@ -10556,7 +12052,7 @@
     "g05_80.9": 923,
     "heavyhex-d11-pm1-s1": 148,
     "heavyhex-d11-pm1-s2": 143,
-    "heavyhex-d15-pm1-s1": 311,
+    "heavyhex-d15-pm1-s1": 313,
     "heavyhex-d15-pm1-s2": 291,
     "heavyhex-d3-pm1-s1": 10,
     "heavyhex-d3-pm1-s2": 7,
@@ -10572,76 +12068,76 @@
     "ibm-heron133-pm1-s2": 65,
     "ibm-heron156-pm1-s1": 82,
     "ibm-heron156-pm1-s2": 93,
-    "ising2.5-100_5555": 2453087,
-    "ising2.5-100_6666": 1998907,
+    "ising2.5-100_5555": 2460049,
+    "ising2.5-100_6666": 2031217,
     "ising2.5-100_7777": 3363230,
-    "ising2.5-150_5555": 4353632,
-    "ising2.5-150_6666": 4025433,
-    "ising2.5-150_7777": 4233355,
-    "ising2.5-200_5555": 6208266,
-    "ising2.5-200_6666": 6756011,
-    "ising2.5-200_7777": 5532626,
+    "ising2.5-150_5555": 4354687,
+    "ising2.5-150_6666": 4050730,
+    "ising2.5-150_7777": 4238120,
+    "ising2.5-200_5555": 6265836,
+    "ising2.5-200_6666": 6765378,
+    "ising2.5-200_7777": 5552091,
     "ising2.5-250_5555": 7875883,
-    "ising2.5-250_6666": 6834820,
-    "ising2.5-250_7777": 6478603,
-    "ising2.5-300_5555": 8465175,
-    "ising2.5-300_6666": 8998838,
+    "ising2.5-250_6666": 6899680,
+    "ising2.5-250_7777": 6542986,
+    "ising2.5-300_5555": 8507902,
+    "ising2.5-300_6666": 9013502,
     "ising2.5-300_7777": 8252617,
-    "ising3.0-100_5555": 2434501,
-    "ising3.0-100_6666": 1970327,
-    "ising3.0-100_7777": 3331308,
+    "ising3.0-100_5555": 2448189,
+    "ising3.0-100_6666": 1984099,
+    "ising3.0-100_7777": 3335814,
     "ising3.0-150_5555": 4279261,
-    "ising3.0-150_6666": 3899289,
-    "ising3.0-150_7777": 4188148,
-    "ising3.0-200_5555": 6152345,
-    "ising3.0-200_6666": 6686545,
-    "ising3.0-200_7777": 5522726,
-    "ising3.0-250_5555": 7746118,
-    "ising3.0-250_6666": 6826658,
-    "ising3.0-250_7777": 6321935,
+    "ising3.0-150_6666": 3945007,
+    "ising3.0-150_7777": 4197117,
+    "ising3.0-200_5555": 6208487,
+    "ising3.0-200_6666": 6723333,
+    "ising3.0-200_7777": 5542231,
+    "ising3.0-250_5555": 7783244,
+    "ising3.0-250_6666": 6858842,
+    "ising3.0-250_7777": 6385491,
     "ising3.0-300_5555": 8436340,
-    "ising3.0-300_6666": 8774757,
-    "ising3.0-300_7777": 8103573,
-    "pegasus-P16-pm1-s1": 7772,
-    "pegasus-P16-pm1-s2": 8110,
+    "ising3.0-300_6666": 8866756,
+    "ising3.0-300_7777": 8201194,
+    "pegasus-P16-pm1-s1": 7808,
+    "pegasus-P16-pm1-s2": 8133,
     "pegasus-P2-pm1-s1": 41,
     "pegasus-P2-pm1-s2": 37,
     "pegasus-P3-pm1-s1": 144,
     "pegasus-P3-pm1-s2": 150,
-    "pegasus-P4-pm1-s1": 332,
+    "pegasus-P4-pm1-s1": 333,
     "pegasus-P4-pm1-s2": 337,
-    "pegasus-P6-pm1-s1": 901,
+    "pegasus-P6-pm1-s1": 902,
     "pegasus-P6-pm1-s2": 933,
-    "pegasus-P8-pm1-s1": 1740,
-    "pegasus-P8-pm1-s2": 1719,
-    "planted-loops-cubic-L16-a0.15": 2416,
+    "pegasus-P8-pm1-s1": 1742,
+    "pegasus-P8-pm1-s2": 1722,
+    "planted-loops-cubic-L16-a0.15": 2438,
     "planted-loops-cubic-L16-a0.3": 4330,
     "planted-loops-cubic-L8-a0.2": 478,
-    "planted-loops-heavyhex-d15-a0.1": 432,
+    "planted-loops-heavyhex-d15-a0.1": 434,
     "planted-loops-ibm-eagle127-a0.1": 110,
     "planted-loops-ibm-heron156-a0.1": 104,
-    "planted-loops-pegasus-P16-a0.15": 3532,
-    "planted-loops-pegasus-P16-a0.3": 7182,
+    "planted-loops-pegasus-P16-a0.15": 3544,
+    "planted-loops-pegasus-P16-a0.3": 7246,
     "planted-loops-pegasus-P6-a0.15": 392,
     "planted-loops-pegasus-P6-a0.3": 844,
-    "planted-loops-zephyr-Z12-a0.15": 3236,
-    "planted-loops-zephyr-Z12-a0.3": 6310,
+    "planted-loops-zephyr-Z12-a0.15": 3270,
+    "planted-loops-zephyr-Z12-a0.3": 6428,
     "planted-loops-zephyr-Z4-a0.15": 352,
     "planted-loops-zephyr-Z4-a0.3": 738,
     "planted-wishart-n100-a0.25": 577,
-    "planted-wishart-n100-a0.5": 1206,
-    "planted-wishart-n128-a0.25": 1204,
-    "planted-wishart-n128-a0.5": 1600,
-    "planted-wishart-n156-a0.25": 1923,
-    "planted-wishart-n156-a0.5": 2946,
-    "planted-wishart-n256-a0.25": 5064,
-    "planted-wishart-n256-a0.5": 9032,
+    "planted-wishart-n100-a0.5": 1218,
+    "planted-wishart-n128-a0.25": 1212,
+    "planted-wishart-n128-a0.5": 1612,
+    "planted-wishart-n156-a0.25": 1927,
+    "planted-wishart-n156-a0.5": 2960,
+    "planted-wishart-n256-a0.25": 5084,
+    "planted-wishart-n256-a0.5": 9096,
     "planted-wishart-n32-a0.25": 96,
     "planted-wishart-n32-a0.5": 144,
-    "planted-wishart-n512-a0.25": 16548,
-    "planted-wishart-n512-a0.5": 30960,
+    "planted-wishart-n512-a0.25": 16612,
+    "planted-wishart-n512-a0.5": 31100,
     "planted-wishart-n64-a0.25": 108,
-    "planted-wishart-n64-a0.5": 352,
+    "planted-wishart-n64-a0.5": 368,
     "pm1d_100.0": 340,
     "pm1d_100.1": 324,
     "pm1d_100.2": 389,
@@ -10716,20 +12212,20 @@
     "reg3-n100-s2": 137,
     "reg3-n100-s3": 137,
     "reg3-n1000-s1": 1382,
-    "reg3-n1000-s2": 1379,
-    "reg3-n1000-s3": 1378,
-    "reg3-n10000-s1": 13789,
-    "reg3-n10000-s2": 13787,
-    "reg3-n10000-s3": 13801,
+    "reg3-n1000-s2": 1380,
+    "reg3-n1000-s3": 1381,
+    "reg3-n10000-s1": 13796,
+    "reg3-n10000-s2": 13807,
+    "reg3-n10000-s3": 13808,
     "reg3-n20-s1": 27,
     "reg3-n20-s2": 27,
     "reg3-n20-s3": 26,
     "reg3-n200-s1": 274,
     "reg3-n200-s2": 272,
     "reg3-n200-s3": 276,
-    "reg3-n2000-s1": 2761,
-    "reg3-n2000-s2": 2766,
-    "reg3-n2000-s3": 2764,
+    "reg3-n2000-s1": 2765,
+    "reg3-n2000-s2": 2767,
+    "reg3-n2000-s3": 2765,
     "reg3-n30-s1": 41,
     "reg3-n30-s2": 42,
     "reg3-n30-s3": 40,
@@ -10739,9 +12235,9 @@
     "reg3-n500-s1": 691,
     "reg3-n500-s2": 692,
     "reg3-n500-s3": 689,
-    "reg3-n5000-s1": 6907,
-    "reg3-n5000-s2": 6909,
-    "reg3-n5000-s3": 6912,
+    "reg3-n5000-s1": 6912,
+    "reg3-n5000-s2": 6919,
+    "reg3-n5000-s3": 6915,
     "sg3dl051000": 110,
     "sg3dl0510000": 112,
     "sg3dl052000": 112,
@@ -10752,25 +12248,25 @@
     "sg3dl057000": 112,
     "sg3dl058000": 108,
     "sg3dl059000": 110,
-    "sg3dl101000": 888,
-    "sg3dl1010000": 888,
+    "sg3dl101000": 894,
+    "sg3dl1010000": 894,
     "sg3dl102000": 900,
-    "sg3dl103000": 890,
+    "sg3dl103000": 892,
     "sg3dl104000": 898,
-    "sg3dl105000": 882,
+    "sg3dl105000": 884,
     "sg3dl106000": 888,
-    "sg3dl107000": 896,
-    "sg3dl108000": 878,
-    "sg3dl109000": 898,
-    "sg3dl141000": 2430,
-    "sg3dl1410000": 2444,
-    "sg3dl142000": 2450,
-    "sg3dl143000": 2424,
-    "sg3dl144000": 2438,
-    "sg3dl145000": 2438,
-    "sg3dl146000": 2438,
-    "sg3dl147000": 2422,
-    "sg3dl148000": 2434,
+    "sg3dl107000": 900,
+    "sg3dl108000": 880,
+    "sg3dl109000": 902,
+    "sg3dl141000": 2438,
+    "sg3dl1410000": 2448,
+    "sg3dl142000": 2454,
+    "sg3dl143000": 2434,
+    "sg3dl144000": 2444,
+    "sg3dl145000": 2442,
+    "sg3dl146000": 2446,
+    "sg3dl147000": 2436,
+    "sg3dl148000": 2440,
     "sg3dl149000": 2420,
     "sk-n100-s1": 380,
     "sk-n100-s2": 377,
@@ -10782,7 +12278,7 @@
     "sk-n200-s1": 959,
     "sk-n200-s2": 1012,
     "sk-n200-s3": 1074,
-    "sk-n2000-s1": 32837,
+    "sk-n2000-s1": 33115,
     "sk-n30-s1": 55,
     "sk-n30-s2": 71,
     "sk-n30-s3": 56,
@@ -10790,17 +12286,17 @@
     "sk-n50-s2": 147,
     "sk-n50-s3": 130,
     "sk-n500-s1": 4213,
-    "sk-n500-s2": 4088,
+    "sk-n500-s2": 4093,
     "sk-n500-s3": 4050,
     "t2g10_5555": 6049461,
     "t2g10_6666": 5757868,
     "t2g10_7777": 6509837,
     "t2g15_5555": 15051133,
-    "t2g15_6666": 15724600,
-    "t2g15_7777": 15251632,
-    "t2g20_5555": 24592290,
-    "t2g20_6666": 29146734,
-    "t2g20_7777": 28300042,
+    "t2g15_6666": 15763716,
+    "t2g15_7777": 15269399,
+    "t2g20_5555": 24761356,
+    "t2g20_6666": 29234286,
+    "t2g20_7777": 28300105,
     "t3g5_5555": 10933215,
     "t3g5_6666": 11582216,
     "t3g5_7777": 11552046,
@@ -10809,7 +12305,7 @@
     "t3g6_7777": 19475011,
     "t3g7_5555": 28302918,
     "t3g7_6666": 33611981,
-    "t3g7_7777": 29109603,
+    "t3g7_7777": 29118445,
     "w01_100.0": 651,
     "w01_100.1": 719,
     "w01_100.2": 676,
@@ -10840,13 +12336,13 @@
     "w09_100.7": 2252,
     "w09_100.8": 1843,
     "w09_100.9": 2043,
-    "zephyr-Z12-pm1-s1": 7711,
-    "zephyr-Z12-pm1-s2": 7579,
+    "zephyr-Z12-pm1-s1": 7744,
+    "zephyr-Z12-pm1-s2": 7597,
     "zephyr-Z2-pm1-s1": 247,
     "zephyr-Z2-pm1-s2": 220,
     "zephyr-Z3-pm1-s1": 475,
     "zephyr-Z3-pm1-s2": 459,
-    "zephyr-Z4-pm1-s1": 922,
+    "zephyr-Z4-pm1-s1": 924,
     "zephyr-Z4-pm1-s2": 832,
     "zephyr-Z6-pm1-s1": 2081,
     "zephyr-Z6-pm1-s2": 2059
@@ -10860,88 +12356,95 @@
     ],
     "paradigm": "classical",
     "date": "2026-11-27",
-    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread",
+    "hardware": "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2\u201310: GitHub-hosted runners, CPU per run in column cpu of results.csv",
     "time_limit_s": 10,
+    "runs_per_instance": 10,
+    "deterministic": false,
+    "rerun_by_qvsc": true,
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines",
     "description": "1-flip tabu search with incremental gains, random tenure, aspiration and perturbation restarts from the best cut.",
-    "reference": "https://doi.org/10.1016/j.engappai.2012.09.001"
+    "reference": "https://doi.org/10.1016/j.engappai.2012.09.001",
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz; seeds 2\u201310: GitHub-hosted runners (column cpu of results.csv)",
+     "threads": 1
+    }
    },
    "cuts": {
     "G1": 11624,
-    "G10": 1996,
+    "G10": 2000,
     "G11": 564,
-    "G12": 554,
-    "G13": 580,
-    "G14": 3052,
-    "G15": 3038,
-    "G16": 3040,
-    "G17": 3036,
+    "G12": 556,
+    "G13": 582,
+    "G14": 3063,
+    "G15": 3042,
+    "G16": 3048,
+    "G17": 3042,
     "G18": 991,
-    "G19": 901,
-    "G2": 11614,
-    "G20": 914,
-    "G21": 927,
-    "G22": 13349,
-    "G23": 13312,
-    "G24": 13296,
-    "G25": 13314,
-    "G26": 13304,
+    "G19": 906,
+    "G2": 11617,
+    "G20": 941,
+    "G21": 931,
+    "G22": 13352,
+    "G23": 13342,
+    "G24": 13332,
+    "G25": 13330,
+    "G26": 13315,
     "G27": 3311,
-    "G28": 3254,
-    "G29": 3397,
+    "G28": 3280,
+    "G29": 3400,
     "G3": 11622,
-    "G30": 3397,
-    "G31": 3254,
-    "G32": 1402,
-    "G33": 1366,
+    "G30": 3412,
+    "G31": 3295,
+    "G32": 1408,
+    "G33": 1374,
     "G34": 1380,
-    "G35": 7651,
-    "G36": 7635,
-    "G37": 7643,
-    "G38": 7628,
-    "G39": 2353,
-    "G4": 11643,
+    "G35": 7661,
+    "G36": 7642,
+    "G37": 7671,
+    "G38": 7660,
+    "G39": 2366,
+    "G4": 11646,
     "G40": 2363,
     "G41": 2387,
-    "G42": 2425,
-    "G43": 6654,
-    "G44": 6637,
+    "G42": 2447,
+    "G43": 6660,
+    "G44": 6650,
     "G45": 6650,
     "G46": 6647,
-    "G47": 6639,
+    "G47": 6655,
     "G48": 6000,
     "G49": 6000,
-    "G5": 11620,
+    "G5": 11631,
     "G50": 5880,
-    "G51": 3828,
-    "G52": 3843,
-    "G53": 3841,
-    "G54": 3826,
-    "G55": 10214,
-    "G56": 3925,
+    "G51": 3841,
+    "G52": 3847,
+    "G53": 3847,
+    "G54": 3840,
+    "G55": 10237,
+    "G56": 3972,
     "G57": 3442,
-    "G58": 19140,
-    "G59": 5853,
-    "G6": 2176,
-    "G60": 14023,
-    "G61": 5635,
-    "G62": 4778,
-    "G63": 26841,
-    "G64": 8408,
-    "G65": 5446,
-    "G66": 6226,
-    "G67": 6792,
+    "G58": 19168,
+    "G59": 5936,
+    "G6": 2178,
+    "G60": 14094,
+    "G61": 5696,
+    "G62": 4792,
+    "G63": 26867,
+    "G64": 8513,
+    "G65": 5466,
+    "G66": 6236,
+    "G67": 6804,
     "G7": 2006,
     "G70": 9264,
-    "G72": 6848,
-    "G77": 9714,
-    "G8": 1994,
-    "G81": 13734,
+    "G72": 6854,
+    "G77": 9748,
+    "G8": 2003,
+    "G81": 13746,
     "G9": 2054,
-    "Torus_3_15_50": 2996,
-    "Torus_3_8_50": 456,
-    "Torusg_3_15": 272920544,
-    "Torusg_3_8": 41347069,
+    "Torus_3_15_50": 3006,
+    "Torus_3_8_50": 458,
+    "Torusg_3_15": 274391046,
+    "Torusg_3_8": 41684814,
     "g05_100.0": 1430,
     "g05_100.1": 1425,
     "g05_100.2": 1432,
@@ -10990,74 +12493,74 @@
     "ibm-heron133-pm1-s2": 65,
     "ibm-heron156-pm1-s1": 82,
     "ibm-heron156-pm1-s2": 93,
-    "ising2.5-100_5555": 2457741,
-    "ising2.5-100_6666": 2018896,
+    "ising2.5-100_5555": 2460049,
+    "ising2.5-100_6666": 2031217,
     "ising2.5-100_7777": 3363230,
-    "ising2.5-150_5555": 4347857,
+    "ising2.5-150_5555": 4363532,
     "ising2.5-150_6666": 4049125,
-    "ising2.5-150_7777": 4238839,
-    "ising2.5-200_5555": 6286061,
-    "ising2.5-200_6666": 6788672,
-    "ising2.5-200_7777": 5554376,
-    "ising2.5-250_5555": 7902289,
-    "ising2.5-250_6666": 6884557,
-    "ising2.5-250_7777": 6540033,
-    "ising2.5-300_5555": 8544126,
-    "ising2.5-300_6666": 9012410,
-    "ising2.5-300_7777": 8298503,
-    "ising3.0-100_5555": 2432711,
-    "ising3.0-100_6666": 1975792,
-    "ising3.0-100_7777": 3328814,
-    "ising3.0-150_5555": 4267137,
-    "ising3.0-150_6666": 3937643,
-    "ising3.0-150_7777": 4195636,
-    "ising3.0-200_5555": 6201214,
-    "ising3.0-200_6666": 6745290,
-    "ising3.0-200_7777": 5543238,
-    "ising3.0-250_5555": 7809329,
-    "ising3.0-250_6666": 6850496,
-    "ising3.0-250_7777": 6385596,
-    "ising3.0-300_5555": 8459658,
-    "ising3.0-300_6666": 8896174,
-    "ising3.0-300_7777": 8194901,
-    "pegasus-P16-pm1-s1": 7633,
-    "pegasus-P16-pm1-s2": 7939,
+    "ising2.5-150_7777": 4243269,
+    "ising2.5-200_5555": 6292051,
+    "ising2.5-200_6666": 6791117,
+    "ising2.5-200_7777": 5563058,
+    "ising2.5-250_5555": 7912891,
+    "ising2.5-250_6666": 6900328,
+    "ising2.5-250_7777": 6575152,
+    "ising2.5-300_5555": 8545414,
+    "ising2.5-300_6666": 9093418,
+    "ising2.5-300_7777": 8309186,
+    "ising3.0-100_5555": 2448189,
+    "ising3.0-100_6666": 1980555,
+    "ising3.0-100_7777": 3335814,
+    "ising3.0-150_5555": 4279261,
+    "ising3.0-150_6666": 3949317,
+    "ising3.0-150_7777": 4207282,
+    "ising3.0-200_5555": 6205007,
+    "ising3.0-200_6666": 6749508,
+    "ising3.0-200_7777": 5552641,
+    "ising3.0-250_5555": 7814543,
+    "ising3.0-250_6666": 6887373,
+    "ising3.0-250_7777": 6409579,
+    "ising3.0-300_5555": 8476800,
+    "ising3.0-300_6666": 8903057,
+    "ising3.0-300_7777": 8215491,
+    "pegasus-P16-pm1-s1": 7657,
+    "pegasus-P16-pm1-s2": 8023,
     "pegasus-P2-pm1-s1": 41,
     "pegasus-P2-pm1-s2": 37,
     "pegasus-P3-pm1-s1": 144,
     "pegasus-P3-pm1-s2": 150,
     "pegasus-P4-pm1-s1": 333,
     "pegasus-P4-pm1-s2": 337,
-    "pegasus-P6-pm1-s1": 898,
-    "pegasus-P6-pm1-s2": 927,
-    "pegasus-P8-pm1-s1": 1725,
-    "pegasus-P8-pm1-s2": 1697,
-    "planted-loops-cubic-L16-a0.15": 2348,
-    "planted-loops-cubic-L16-a0.3": 4016,
+    "pegasus-P6-pm1-s1": 902,
+    "pegasus-P6-pm1-s2": 933,
+    "pegasus-P8-pm1-s1": 1734,
+    "pegasus-P8-pm1-s2": 1706,
+    "planted-loops-cubic-L16-a0.15": 2362,
+    "planted-loops-cubic-L16-a0.3": 4054,
     "planted-loops-cubic-L8-a0.2": 478,
-    "planted-loops-heavyhex-d15-a0.1": 422,
+    "planted-loops-heavyhex-d15-a0.1": 430,
     "planted-loops-ibm-eagle127-a0.1": 110,
     "planted-loops-ibm-heron156-a0.1": 104,
     "planted-loops-pegasus-P16-a0.15": 3426,
-    "planted-loops-pegasus-P16-a0.3": 6610,
-    "planted-loops-pegasus-P6-a0.15": 384,
-    "planted-loops-pegasus-P6-a0.3": 792,
+    "planted-loops-pegasus-P16-a0.3": 6832,
+    "planted-loops-pegasus-P6-a0.15": 388,
+    "planted-loops-pegasus-P6-a0.3": 844,
     "planted-loops-zephyr-Z12-a0.15": 3130,
-    "planted-loops-zephyr-Z12-a0.3": 6158,
-    "planted-loops-zephyr-Z4-a0.15": 344,
+    "planted-loops-zephyr-Z12-a0.3": 6210,
+    "planted-loops-zephyr-Z4-a0.15": 350,
     "planted-loops-zephyr-Z4-a0.3": 738,
     "planted-wishart-n100-a0.25": 577,
-    "planted-wishart-n100-a0.5": 1222,
-    "planted-wishart-n128-a0.25": 1216,
-    "planted-wishart-n128-a0.5": 1608,
+    "planted-wishart-n100-a0.5": 1226,
+    "planted-wishart-n128-a0.25": 1220,
+    "planted-wishart-n128-a0.5": 1616,
     "planted-wishart-n156-a0.25": 1939,
-    "planted-wishart-n156-a0.5": 2962,
-    "planted-wishart-n256-a0.25": 5084,
-    "planted-wishart-n256-a0.5": 9048,
+    "planted-wishart-n156-a0.5": 2970,
+    "planted-wishart-n256-a0.25": 5092,
+    "planted-wishart-n256-a0.5": 9096,
     "planted-wishart-n32-a0.25": 96,
     "planted-wishart-n32-a0.5": 144,
-    "planted-wishart-n512-a0.25": 16616,
-    "planted-wishart-n512-a0.5": 30924,
+    "planted-wishart-n512-a0.25": 16636,
+    "planted-wishart-n512-a0.5": 31016,
     "planted-wishart-n64-a0.25": 108,
     "planted-wishart-n64-a0.5": 368,
     "pm1d_100.0": 340,
@@ -11134,11 +12637,11 @@
     "reg3-n100-s2": 137,
     "reg3-n100-s3": 137,
     "reg3-n1000-s1": 1376,
-    "reg3-n1000-s2": 1367,
+    "reg3-n1000-s2": 1371,
     "reg3-n1000-s3": 1372,
-    "reg3-n10000-s1": 13354,
-    "reg3-n10000-s2": 13349,
-    "reg3-n10000-s3": 13295,
+    "reg3-n10000-s1": 13445,
+    "reg3-n10000-s2": 13466,
+    "reg3-n10000-s3": 13473,
     "reg3-n20-s1": 27,
     "reg3-n20-s2": 27,
     "reg3-n20-s3": 26,
@@ -11146,20 +12649,20 @@
     "reg3-n200-s2": 272,
     "reg3-n200-s3": 276,
     "reg3-n2000-s1": 2726,
-    "reg3-n2000-s2": 2714,
-    "reg3-n2000-s3": 2728,
+    "reg3-n2000-s2": 2730,
+    "reg3-n2000-s3": 2731,
     "reg3-n30-s1": 41,
     "reg3-n30-s2": 42,
     "reg3-n30-s3": 40,
     "reg3-n50-s1": 68,
     "reg3-n50-s2": 69,
     "reg3-n50-s3": 67,
-    "reg3-n500-s1": 689,
-    "reg3-n500-s2": 691,
-    "reg3-n500-s3": 684,
-    "reg3-n5000-s1": 6680,
-    "reg3-n5000-s2": 6701,
-    "reg3-n5000-s3": 6717,
+    "reg3-n500-s1": 690,
+    "reg3-n500-s2": 692,
+    "reg3-n500-s3": 688,
+    "reg3-n5000-s1": 6716,
+    "reg3-n5000-s2": 6773,
+    "reg3-n5000-s3": 6761,
     "sg3dl051000": 110,
     "sg3dl0510000": 112,
     "sg3dl052000": 112,
@@ -11173,61 +12676,61 @@
     "sg3dl101000": 894,
     "sg3dl1010000": 894,
     "sg3dl102000": 900,
-    "sg3dl103000": 886,
-    "sg3dl104000": 896,
-    "sg3dl105000": 884,
+    "sg3dl103000": 890,
+    "sg3dl104000": 898,
+    "sg3dl105000": 886,
     "sg3dl106000": 888,
-    "sg3dl107000": 894,
+    "sg3dl107000": 898,
     "sg3dl108000": 880,
-    "sg3dl109000": 900,
-    "sg3dl141000": 2430,
-    "sg3dl1410000": 2430,
+    "sg3dl109000": 902,
+    "sg3dl141000": 2438,
+    "sg3dl1410000": 2452,
     "sg3dl142000": 2454,
-    "sg3dl143000": 2430,
-    "sg3dl144000": 2440,
-    "sg3dl145000": 2428,
+    "sg3dl143000": 2434,
+    "sg3dl144000": 2444,
+    "sg3dl145000": 2442,
     "sg3dl146000": 2444,
-    "sg3dl147000": 2418,
-    "sg3dl148000": 2438,
-    "sg3dl149000": 2412,
+    "sg3dl147000": 2432,
+    "sg3dl148000": 2442,
+    "sg3dl149000": 2416,
     "sk-n100-s1": 380,
     "sk-n100-s2": 377,
     "sk-n100-s3": 329,
-    "sk-n1000-s1": 11919,
+    "sk-n1000-s1": 11964,
     "sk-n20-s1": 20,
     "sk-n20-s2": 21,
     "sk-n20-s3": 28,
     "sk-n200-s1": 959,
     "sk-n200-s2": 1012,
     "sk-n200-s3": 1074,
-    "sk-n2000-s1": 32910,
+    "sk-n2000-s1": 33073,
     "sk-n30-s1": 55,
     "sk-n30-s2": 71,
     "sk-n30-s3": 56,
     "sk-n50-s1": 146,
     "sk-n50-s2": 147,
     "sk-n50-s3": 130,
-    "sk-n500-s1": 4207,
-    "sk-n500-s2": 4090,
-    "sk-n500-s3": 4048,
+    "sk-n500-s1": 4213,
+    "sk-n500-s2": 4093,
+    "sk-n500-s3": 4050,
     "t2g10_5555": 6049461,
     "t2g10_6666": 5757868,
     "t2g10_7777": 6509837,
-    "t2g15_5555": 14837213,
-    "t2g15_6666": 15738991,
-    "t2g15_7777": 15250092,
-    "t2g20_5555": 24526164,
+    "t2g15_5555": 15051133,
+    "t2g15_6666": 15752637,
+    "t2g15_7777": 15269399,
+    "t2g20_5555": 24717785,
     "t2g20_6666": 29290570,
-    "t2g20_7777": 28063780,
+    "t2g20_7777": 28210924,
     "t3g5_5555": 10933215,
     "t3g5_6666": 11582216,
     "t3g5_7777": 11552046,
-    "t3g6_5555": 17047735,
-    "t3g6_6666": 20132989,
+    "t3g6_5555": 17434469,
+    "t3g6_6666": 20217380,
     "t3g6_7777": 19475011,
     "t3g7_5555": 28302918,
     "t3g7_6666": 33611981,
-    "t3g7_7777": 28905387,
+    "t3g7_7777": 29109603,
     "w01_100.0": 651,
     "w01_100.1": 719,
     "w01_100.2": 676,
@@ -11258,16 +12761,16 @@
     "w09_100.7": 2252,
     "w09_100.8": 1843,
     "w09_100.9": 2043,
-    "zephyr-Z12-pm1-s1": 7634,
-    "zephyr-Z12-pm1-s2": 7520,
+    "zephyr-Z12-pm1-s1": 7683,
+    "zephyr-Z12-pm1-s2": 7538,
     "zephyr-Z2-pm1-s1": 247,
     "zephyr-Z2-pm1-s2": 220,
     "zephyr-Z3-pm1-s1": 475,
     "zephyr-Z3-pm1-s2": 459,
-    "zephyr-Z4-pm1-s1": 918,
+    "zephyr-Z4-pm1-s1": 924,
     "zephyr-Z4-pm1-s2": 831,
-    "zephyr-Z6-pm1-s1": 2062,
-    "zephyr-Z6-pm1-s2": 2057
+    "zephyr-Z6-pm1-s1": 2081,
+    "zephyr-Z6-pm1-s2": 2058
    }
   }
  }

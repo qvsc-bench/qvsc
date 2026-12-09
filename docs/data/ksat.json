@@ -53,8 +53,20 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.010979,
     "tts_n": 28656,
+    "tts_ci": [
+     0.010969,
+     0.010989
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": false,
     "solved": 28656,
@@ -84,8 +96,20 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 9.585297965606453e-06,
+    "gap_ci": [
+     -1.2616038055272624e-06,
+     2.043219973674017e-05
+    ],
     "tts": 0.01639,
     "tts_n": 28653,
+    "tts_ci": [
+     0.01637,
+     0.016409
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 28653,
@@ -115,8 +139,17 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 0.005924456154339288,
+    "gap_ci": [
+     0.005030752034708323,
+     0.006818160273970251
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 28299,
@@ -146,8 +179,17 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 0.04156057206571111,
+    "gap_ci": [
+     0.03923695975286784,
+     0.043884184378554375
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 26476,
@@ -177,8 +219,17 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 0.08177053155946887,
+    "gap_ci": [
+     0.07852568294220243,
+     0.08501538017673531
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 24212,
@@ -208,8 +259,20 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 2.493568844468436,
+    "gap_ci": [
+     2.4032591741609264,
+     2.5838785147759458
+    ],
     "tts": 0.0190518,
     "tts_n": 23580,
+    "tts_ci": [
+     0.0187531,
+     0.0193337
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "message passing",
     "in_table1": false,
     "solved": 23580,
@@ -241,8 +304,20 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 2.218550275011492e-06,
+    "gap_ci": [
+     -2.1297283962011316e-06,
+     6.566828946224116e-06
+    ],
     "tts": 0.018283,
     "tts_n": 10479,
+    "tts_ci": [
+     0.017991,
+     0.018599
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": false,
     "solved": 10479,
@@ -269,8 +344,20 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 7.034783940823778e-05,
+    "gap_ci": [
+     4.10601848968335e-05,
+     9.963549391964206e-05
+    ],
     "tts": 0.026115,
     "tts_n": 10455,
+    "tts_ci": [
+     0.02575,
+     0.026597
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 10455,
@@ -297,8 +384,17 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 0.001784443854061864,
+    "gap_ci": [
+     0.0016179885962222154,
+     0.0019508991119015122
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 9986,
@@ -325,8 +421,20 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 1.0116367092012861,
+    "gap_ci": [
+     0.9309856210396646,
+     1.0922877973629077
+    ],
     "tts": 0.0540122,
     "tts_n": 9537,
+    "tts_ci": [
+     0.0536511,
+     0.0543404
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "message passing",
     "in_table1": false,
     "solved": 9537,
@@ -353,8 +461,17 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 0.00534286962319617,
+    "gap_ci": [
+     0.004994765216259306,
+     0.005690974030133035
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 9386,
@@ -381,8 +498,17 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 0.0271973522349784,
+    "gap_ci": [
+     0.0261853778147753,
+     0.0282093266551815
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 7450,
@@ -411,8 +537,20 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.01869214292254204,
+    "gap_ci": [
+     0.017340920004222035,
+     0.020043365840862047
+    ],
     "tts": 0.014173,
     "tts_n": 18859,
+    "tts_ci": [
+     0.014013,
+     0.014327
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": false,
     "solved": 18859,
@@ -442,8 +580,20 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.018720159056559382,
+    "gap_ci": [
+     0.0173689205999765,
+     0.020071397513142266
+    ],
     "tts": 0.0205365,
     "tts_n": 18846,
+    "tts_ci": [
+     0.020326,
+     0.020762
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 18846,
@@ -473,8 +623,17 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.04590751208468179,
+    "gap_ci": [
+     0.0439969977173722,
+     0.047818026451991374
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 16364,
@@ -504,8 +663,17 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.08545818414515624,
+    "gap_ci": [
+     0.08291435781201924,
+     0.08800201047829323
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 13185,
@@ -535,8 +703,20 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 2.305285994543664,
+    "gap_ci": [
+     2.240328747792771,
+     2.370243241294556
+    ],
     "tts": 0.03845065,
     "tts_n": 11928,
+    "tts_ci": [
+     0.0379629,
+     0.0388696
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "message passing",
     "in_table1": false,
     "solved": 11928,
@@ -566,8 +746,17 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.1436325049827877,
+    "gap_ci": [
+     0.14054361904819745,
+     0.14672139091737796
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 9417,
@@ -599,8 +788,20 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 1.2777435661937928e-06,
+    "gap_ci": [
+     -1.2265878247776577e-06,
+     3.7820749571652433e-06
+    ],
     "tts": 0.2009355,
     "tts_n": 7798,
+    "tts_ci": [
+     0.19027,
+     0.214004
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": false,
     "solved": 7798,
@@ -627,8 +828,20 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 0.00019796223657383974,
+    "gap_ci": [
+     0.00015888215024217203,
+     0.00023704232290550745
+    ],
     "tts": 0.22900399999999999,
     "tts_n": 7690,
+    "tts_ci": [
+     0.21472,
+     0.244787
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 7690,
@@ -655,8 +868,17 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 0.006807114527386026,
+    "gap_ci": [
+     0.006426863280850074,
+     0.007187365773921979
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 6342,
@@ -683,8 +905,20 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 1.4731440966726743,
+    "gap_ci": [
+     1.3930600358366227,
+     1.5532281575087261
+    ],
     "tts": 0.290204,
     "tts_n": 5970,
+    "tts_ci": [
+     0.283169,
+     0.298185
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "message passing",
     "in_table1": false,
     "solved": 5970,
@@ -711,8 +945,17 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 0.017434515721099678,
+    "gap_ci": [
+     0.016833389487353762,
+     0.018035641954845597
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 4679,
@@ -739,8 +982,17 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 0.06568987751251282,
+    "gap_ci": [
+     0.06447461006988693,
+     0.0669051449551387
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 1194,
@@ -762,15 +1014,29 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 17,
     "with_target": 17,
     "attempted": 17,
     "total": 17,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 6.2e-05,
     "tts_n": 17,
+    "tts_ci": [
+     1.3e-05,
+     0.000276
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.000374
+    },
     "kind": "exact",
     "in_table1": null,
     "solved": 17,
@@ -812,8 +1078,17 @@
     "attempted": 17,
     "total": 17,
     "gap": 0.2350494565027437,
+    "gap_ci": [
+     0.0,
+     0.49456502743699976
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of all shots",
+    "n_runs": 1,
+    "timing": {},
     "kind": "QAOA (hardware)",
     "in_table1": null,
     "solved": 14,
@@ -855,8 +1130,17 @@
     "attempted": 15,
     "total": 17,
     "gap": 0.428625296272355,
+    "gap_ci": [
+     0.09803921568627451,
+     0.8159340659340659
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of all shots",
+    "n_runs": 1,
+    "timing": {},
     "kind": "QAOA (hardware)",
     "in_table1": null,
     "solved": 11,
@@ -896,8 +1180,17 @@
     "attempted": 6,
     "total": 17,
     "gap": 0.3787878787878788,
+    "gap_ci": [
+     0.0,
+     1.1363636363636362
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of all shots",
+    "n_runs": 1,
+    "timing": {},
     "kind": "QAOA (hardware)",
     "in_table1": null,
     "solved": 5,
@@ -928,8 +1221,17 @@
     "attempted": 15,
     "total": 17,
     "gap": 2.389670679337862,
+    "gap_ci": [
+     1.3791582872465225,
+     3.44661183186725
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of all shots",
+    "n_runs": 1,
+    "timing": {},
     "kind": "QAOA (hardware)",
     "in_table1": null,
     "solved": 5,
@@ -964,15 +1266,29 @@
     "hardware": "Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 1000,
     "with_target": 1000,
     "attempted": 1000,
     "total": 1000,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.007878,
     "tts_n": 1000,
+    "tts_ci": [
+     0.007134,
+     0.0086075
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.022247000000000003
+    },
     "kind": "exact",
     "in_table1": null,
     "solved": 1000,
@@ -1485,6 +1801,72 @@
       "0.0",
       "0.0",
       "0.0",
+      "\u2013",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated in the paper for published rows: \"not stated\" when the paper does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.",
+    "head": [
+     "Method",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA on IonQ Aria 1",
+      "IonQ Aria 1",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "QAOA on IonQ Forte",
+      "IonQ Forte",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "QAOA on IonQ Harmony",
+      "IonQ Harmony",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "QAOA on Quantinuum H1-1",
+      "Quantinuum H1-1",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
       "\u2013",
       "\u2013"
      ]

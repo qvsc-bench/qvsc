@@ -4,15 +4,17 @@
     python -m qvsc.labs.leaderboard           # validate, update records, write LEADERBOARD.md + docs/data/labs.json
 
 A submission is a folder problems/labs/submissions/<YYYY-MM-DD>_<method>_<team>/ with submission.toml,
-solutions/<instance>.sol (the best sequence found for that instance) and, optionally, results.csv with
-one row per independent run (instance, seed, energy, reached, time_to_target_s, evals_to_target, ...).
-Energies are always recomputed from the solution files; the run table is self-reported.
+solutions/<instance>.sol (the best sequence found for that instance) or solutions/<instance>/run-<k>.sol
+(one per run), and results.csv with one row per independent run (instance, seed, energy, reached,
+time_to_target_s, evals_to_target, ...). Energies are always recomputed from the solution files; the
+other runs of results.csv are taken as logged (QvsC's own LABS runs keep only the best sequence).
 
 Metrics, per track
     main table    common to every problem, see qvsc/table.py; gap = (E - E_best) / E_best
     merit ratio   mean over attempted instances of F / F_best = E_best / E (LABS-specific table)
-    time          median over the hit instances of the per-instance median time to target over runs
-                  (defined when at least half of the runs reached the target)
+    at target     the best of the R runs (the verified best sequence) reaches the target energy
+    time          median over the hit instances of the per-instance median time to target over the runs
+                  that reached it (the robustness table shows how many did)
 Scaling (family labs, from results.csv)
     TTS(N)        median over runs of the time (or evaluations) to reach the best-known energy
     b             fit of log TTS(N) = a + N log b over a window of N; 95% interval from a bootstrap
@@ -34,13 +36,12 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import table
+from .. import protocol, table
 from .registry import INDEX, PROBLEM_DIR, REFERENCES, ROOT, load_index, load_references, save_index
 from .sequence import energy, parse, read_solution
 from .verify import verify
 
-REQUIRED = ["method", "authors", "paradigm", "date", "hardware", "time_limit_s"]
-PARADIGMS = {"classical", "quantum", "hybrid"}
+PARADIGMS = protocol.PARADIGMS
 TRACKS = [
     ("all", "All lengths (N = 3–128)"),
     ("optimum-known", "Proven optimum (N = 3–66)"),
@@ -61,6 +62,8 @@ class Submission:
     energies: dict[str, int] = field(default_factory=dict)
     runs: dict[str, list[dict]] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    source: str = "verified"
 
 
 def check_references(idx: dict) -> list[str]:
@@ -91,32 +94,31 @@ def load_submission(folder: Path, idx: dict) -> Submission:
     except tomllib.TOMLDecodeError as e:
         s.errors.append(f"submission.toml: {e}")
         return s
-    for k in REQUIRED:
-        if k not in s.meta:
-            s.errors.append(f"submission.toml: missing field '{k}'")
-    if s.meta.get("paradigm") not in PARADIGMS:
-        s.errors.append(f"submission.toml: paradigm must be one of {sorted(PARADIGMS)}")
-    sols = sorted((folder / "solutions").glob("*.sol"))
-    if not sols:
+    err, warn = protocol.check_meta(s.meta)
+    s.errors += err
+    s.warnings += warn
+    s.source = protocol.source(s.meta)
+    files = protocol.solution_files(folder)
+    if not files:
         s.errors.append("no solutions/*.sol files")
-    for p in sols:
-        name = p.stem
+    for name, by_seed in files.items():
         if name not in idx:
-            s.errors.append(f"{p.name}: unknown instance '{name}'")
+            s.errors.append(f"solutions/{name}: unknown instance '{name}'")
             continue
-        try:
-            v = verify(name, read_solution(p))
-        except ValueError as e:
-            s.errors.append(f"{p.name}: {e}")
-            continue
-        if not v.valid:
-            s.errors.append(f"{p.name}: " + "; ".join(v.errors[:3]))
-            continue
-        r = idx[name]
-        if r["status"] == "optimal" and v.energy < r["best_known"]:
-            s.errors.append(f"{p.name}: E={v.energy} is below the proven optimum {r['best_known']} (please report!)")
-            continue
-        s.energies[name] = v.energy
+        for p in by_seed.values():
+            try:
+                v = verify(name, read_solution(p))
+            except ValueError as e:
+                s.errors.append(f"{p.relative_to(folder)}: {e}")
+                continue
+            if not v.valid:
+                s.errors.append(f"{p.relative_to(folder)}: " + "; ".join(v.errors[:3]))
+                continue
+            r = idx[name]
+            if r["status"] == "optimal" and v.energy < r["best_known"]:
+                s.errors.append(f"{p.relative_to(folder)}: E={v.energy} is below the proven optimum {r['best_known']} (please report!)")
+                continue
+            s.energies[name] = min(v.energy, s.energies.get(name, v.energy))
     res = folder / "results.csv"
     if res.exists():
         for row in csv.DictReader(open(res, encoding="utf-8")):
@@ -225,7 +227,9 @@ def summarize(subs, idx, track):
             continue
         hit = [n for n in att if s.energies[n] <= idx[n]["best_known"]]
         gaps = [max(0, s.energies[n] - idx[n]["best_known"]) / idx[n]["best_known"] for n in att]
-        times = [m for m in (median_cost(s.runs.get(n, []), "time_to_target_s") for n in hit) if m is not None]
+        runs = {n: [(x.get("reached") == "1", None if math.isinf(c := run_cost(x, "time_to_target_s")) else c)
+                    for x in s.runs[n]] for n in att if s.runs.get(n)}
+        times = [statistics.median(ts) for n in hit if (ts := [t for ok, t in runs.get(n, []) if ok and t is not None])]
         extra = dict(ratio=100 * sum(idx[n]["best_known"] / s.energies[n] for n in att) / len(att))
         if track in SCALING_TRACKS:
             col, unit = headline_unit(s)
@@ -233,7 +237,9 @@ def summarize(subs, idx, track):
                 sc = scaling(s, idx, lo, hi, col)
                 extra[f"b_{lo}_{hi}"] = None if sc is None else {**sc, "unit": unit}
         rows.append(table.row(id=s.id, meta=s.meta, attempted=att, total=len(names), with_target=len(names),
-                              hit=hit, gaps=gaps, times=times, **extra))
+                              hit=hit, gaps=gaps, times=times, source=s.source, runs=runs or None,
+                              runs_label=protocol.runs_label(s.meta, (len(v) for v in runs.values())),
+                              **extra))
     return table.rank(rows)
 
 
@@ -242,6 +248,8 @@ def specific(subs, idx, track) -> list[dict]:
     rows = summarize(subs, idx, track)
     if not rows:
         return []
+    common = table.common_specific(rows) + protocol.quantum_protocol_table(
+        (s.meta.get("method", s.id), s.meta) for s in subs)
     scal = track in SCALING_TRACKS
     head = ["Method", "Merit ratio"] + (["b, N 28–40", "b, N 28–66"] if scal else [])
     return [{"title": "Specific to LABS",
@@ -250,7 +258,7 @@ def specific(subs, idx, track) -> list[dict]:
                         " N range covered and unit (all fits: section 'Scaling of the time to target' of LEADERBOARD.md)." if scal else ""),
              "head": head,
              "rows": [[r["method"], f"{r['ratio']:.2f}%"]
-                      + ([_fmt_b(r.get("b_28_40")), _fmt_b(r.get("b_28_66"))] if scal else []) for r in rows]}]
+                      + ([_fmt_b(r.get("b_28_40")), _fmt_b(r.get("b_28_66"))] if scal else []) for r in rows]}] + common
 
 
 def _fmt_b(sc):
@@ -266,7 +274,7 @@ def write_markdown(subs, idx, path: Path):
          "> Auto-generated by `python -m qvsc.labs.leaderboard` — do not edit by hand.",
          "> **Target** = the best-known energy (proven optimal for N ≤ 66, and for skew-symmetric N ≤ 119).",
          "> Gap of an instance = (E − E_target) / E_target. Time to target of an instance = median over its runs",
-         "> (results.csv), counted when at least half of the runs reached the target.",
+         "> that reached the target (results.csv); the robustness table shows how many runs did.",
          ">", *table.LEGEND,
          ">",
          "> Below each main table, specific to LABS: **merit ratio** = mean F / F_best, and **b** = base of the",
@@ -340,6 +348,8 @@ def main(argv=None) -> int:
               f"{sum(len(v) for v in s.runs.values())} runs")
         for err in s.errors:
             print("    -", err)
+        for w in s.warnings:
+            print("    warning:", w)
     if errs or any(s.errors for s in subs):
         return 1
     for c in update_records(subs, idx):

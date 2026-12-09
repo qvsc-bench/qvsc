@@ -35,14 +35,13 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import table
+from .. import protocol, table
 from .cnf import parse_assignment, read_cnf
 from .registry import (INDEX, PROBLEM_DIR, REFERENCE_DIR, ROOT, TRACKS, instance_file, load_index,
                        refresh_status, save_index, target_known, target_unsat)
 from .verify import unsat_clauses
 
-REQUIRED = ["method", "authors", "paradigm", "date", "hardware", "time_limit_s"]
-PARADIGMS = {"classical", "quantum", "hybrid"}
+PARADIGMS = protocol.PARADIGMS
 DEFAULT_INSTANCES = ROOT / "data" / "ksat"
 
 
@@ -54,7 +53,9 @@ class Entry:
     source: str = ""
     unsat: dict[str, int] = field(default_factory=dict)       # instance -> unsatisfied clauses
     tts: dict[str, float] = field(default_factory=dict)       # instance -> time to solution (s)
+    total: dict[str, float] = field(default_factory=dict)     # instance -> total run time (s)
     errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------- reference results of the paper
@@ -68,7 +69,8 @@ def load_reference(idx: dict) -> list[Entry]:
     for key, m in algos.items():
         e = Entry(f"paper:{key}", {**m, "paradigm": "classical", "authors": ["Skenderi et al. 2026"],
                                     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
-                                    "time_limit_s": m.get("budget", "")}, verified=False,
+                                    "time_limit_s": m.get("budget", ""),
+                                    "runs_label": "best reported"}, verified=False,
                   source="reported (paper)")
         for k in (3, 4):
             p = REFERENCE_DIR / "randcspbench" / f"{k}SAT_{key}.csv.gz"
@@ -103,7 +105,8 @@ def load_pelofske(idx: dict) -> list[Entry]:
                 by_dev[dev] = Entry(f"pelofske2023:{dev}", {
                     "method": f"QAOA on {dev}", "kind": "QAOA (hardware)", "paradigm": "quantum",
                     "authors": ["Pelofske, Bärtschi, Golden & Eidenbenz 2023"], "hardware": dev,
-                    "time_limit_s": "best of all measured shots, all depths p"}, verified=False,
+                    "time_limit_s": "best of all measured shots, all depths p",
+                    "runs_label": "best of all shots"}, verified=False,
                     source="published samples, rechecked")
             by_dev[dev].unsat[r["name"]] = int(r["unsat"])
     return list(by_dev.values())
@@ -133,11 +136,10 @@ def load_submission(folder: Path, idx: dict, instances: Path, cache: dict) -> En
     except tomllib.TOMLDecodeError as err:
         e.errors.append(f"submission.toml: {err}")
         return e
-    for k in REQUIRED:
-        if k not in e.meta:
-            e.errors.append(f"submission.toml: missing field '{k}'")
-    if e.meta.get("paradigm") not in PARADIGMS:
-        e.errors.append(f"submission.toml: paradigm must be one of {sorted(PARADIGMS)}")
+    err, warn = protocol.check_meta(e.meta)
+    e.errors += err
+    e.warnings += warn
+    e.source = protocol.source(e.meta)
     items: list[tuple[str, str]] = []
     if (folder / "solutions.txt.gz").exists():
         try:
@@ -168,6 +170,8 @@ def load_submission(folder: Path, idx: dict, instances: Path, cache: dict) -> En
             n, t = r.get("instance"), r.get("time_to_solution_s")
             if n in e.unsat and e.unsat[n] <= target_unsat(idx[n]) and t not in (None, ""):
                 e.tts[n] = float(t)
+            if n in e.unsat and r.get("total_time_s") not in (None, ""):
+                e.total[n] = float(r["total_time_s"])
     return e
 
 
@@ -222,14 +226,19 @@ def summarize(entries: list[Entry], idx: dict, track: str, ks: set[str], by_n: b
                 extra["by_n"][N] = 100 * len(sv) / len(kn) if kn else None
         rows.append(table.row(id=e.id, meta=e.meta, attempted=att, total=len(names), with_target=with_target,
                               hit=solved, gaps=gaps, times=times, source=e.source or "verified",
-                              verified=e.verified, **extra))
+                              verified=e.verified,
+                              runs_label=e.meta.get("runs_label") or protocol.runs_label(e.meta, [1]),
+                              timing={"total": [t for n in att if (t := e.total.get(n)) is not None]}, **extra))
     return table.rank(rows)
 
 
-def specific(rows: list[dict]) -> list[dict]:
-    """K-SAT-specific table of a track: the metrics of Skenderi et al. (2026), Sec. 2.3."""
+def specific(rows: list[dict], entries=()) -> list[dict]:
+    """K-SAT-specific table of a track: the metrics of Skenderi et al. (2026), Sec. 2.3, then the
+    tables common to every problem (robustness, time breakdown, protocol of the quantum rows)."""
     if not rows:
         return []
+    common = table.common_specific(rows) + protocol.quantum_protocol_table(
+        (e.meta.get("method", e.id), e.meta) for e in entries if any(r["id"] == e.id for r in rows))
     Ns = sorted({N for r in rows for N in r.get("by_n", {})})
     return [{"title": "Specific to K-SAT (metrics of the RandCSPBench paper)",
              "note": "Score S = solved / known satisfiable among the attempted instances; residual energy = mean "
@@ -239,7 +248,7 @@ def specific(rows: list[dict]) -> list[dict]:
              "align": [":--", ":--"] + ["--:"] * (2 + len(Ns)),
              "rows": [[r["method"], r["kind"] or r["paradigm"], f"{_f(r['score'], '.2f')}%",
                        _f(r["residual"], ".4f")] + [_f(r.get("by_n", {}).get(N), ".1f") for N in Ns]
-                      for r in rows]}]
+                      for r in rows]}] + common
 
 
 def _f(x, fmt):
@@ -272,7 +281,7 @@ def write_markdown(entries, idx, ks, path: Path):
         L += [f"## {title}", "", f"{len(names)} instances, {nk} {what}.", ""]
         L += table.markdown(rows, lambda r: f"[{r['id']}](submissions/{r['id']})" if r["verified"]
                             else "Pelofske et al." if r["id"].startswith("pelofske") else "RandCSPBench") + [""]
-        for spec in specific(rows):
+        for spec in specific(rows, entries):
             L += table.specific_markdown(spec) + [""]
     L += pelofske_detail(idx)
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -323,7 +332,7 @@ def write_site(entries, idx, ks, folder: Path):
             "source": "RandCSPBench, Skenderi et al. (2026), arXiv:2602.18419",
             "track_titles": dict(TRACKS), "track_counts": counts,
             "tracks": {t: summarize(entries, idx, t, ks, by_n=True) for t, _ in TRACKS}}
-    data["specific"] = {t: specific(rows) for t, rows in data["tracks"].items()}
+    data["specific"] = {t: specific(rows, entries) for t, rows in data["tracks"].items()}
     (folder / "ksat.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
 
 

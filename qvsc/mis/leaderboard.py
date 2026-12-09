@@ -4,8 +4,10 @@
     python -m qvsc.mis.leaderboard              # validate, update records, write LEADERBOARD.md + docs/data/mis.json
 
 A submission is a folder problems/mis/submissions/<YYYY-MM-DD>_<method>_<team>/ containing
-submission.toml, solutions/<instance>.sol and optionally results.csv (timings).
-Sizes are always recomputed from the solution files: reported numbers are never trusted.
+submission.toml, solutions/<instance>.sol (one run) or solutions/<instance>/run-<k>.sol (one file per
+run, R > 1), and results.csv (one row per run: seed, reported size, times). Sizes are always recomputed from
+the solution files: reported numbers are never trusted. The protocol (fields of submission.toml, runs,
+Source labels) is in qvsc/protocol.py and METRICS.md.
 
 Published results (problems/mis/reference/<collection>/<id>/: meta.toml + results.csv[.gz]) are shown
 next to the submissions. A row of results.csv with a `solution` (1-based vertices, space-separated) is
@@ -27,13 +29,12 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import table
+from .. import protocol, table
 from .graph import read_dimacs, read_solution
 from .registry import INDEX, PROBLEM_DIR, ROOT, instance_path, load_index, save_index
 from .verify import verify
 
-REQUIRED = ["method", "authors", "paradigm", "date", "hardware", "time_limit_s"]
-PARADIGMS = {"classical", "quantum", "hybrid"}
+PARADIGMS = protocol.PARADIGMS
 TRACKS = [
     ("all", "All instances"),
     ("quantum-scale", "Quantum-scale (n ≤ 128)"),
@@ -54,6 +55,8 @@ class Submission:
     source: str = "verified"
     reported: dict[str, int | None] = field(default_factory=dict)  # reported size, no solution (None: unknown)
     extra: dict[str, dict] = field(default_factory=dict)            # per-instance numbers of published results
+    runs: dict[str, list[dict]] = field(default_factory=dict)       # per instance: {seed, size, time} of every run
+    warnings: list[str] = field(default_factory=list)
 
     @property
     def is_reference(self) -> bool:
@@ -77,38 +80,59 @@ def load_submission(folder: Path, idx: dict, graphs: dict) -> Submission:
     except tomllib.TOMLDecodeError as e:
         s.errors.append(f"submission.toml: {e}")
         return s
-    for k in REQUIRED:
-        if k not in s.meta:
-            s.errors.append(f"submission.toml: missing field '{k}'")
-    if s.meta.get("paradigm") not in PARADIGMS:
-        s.errors.append(f"submission.toml: paradigm must be one of {sorted(PARADIGMS)}")
-    sols = sorted((folder / "solutions").glob("*.sol"))
-    if not sols:
-        s.errors.append("no solutions/*.sol files")
-    for p in sols:
-        name = p.stem
-        if name not in idx:
-            s.errors.append(f"{p.name}: unknown instance '{name}'")
-            continue
-        if name not in graphs:
-            graphs[name] = read_dimacs(instance_path(idx[name]))
-        try:
-            v = verify(graphs[name], read_solution(p))
-        except ValueError as e:
-            s.errors.append(str(e))
-            continue
-        if not v.valid:
-            s.errors.append(f"{p.name}: " + "; ".join(v.errors[:3]))
-            continue
-        ub = idx[name]["upper_bound"]
-        if ub is not None and v.size > ub:
-            s.errors.append(f"{p.name}: size {v.size} exceeds the proven upper bound {ub} (please report!)")
-            continue
-        s.sizes[name] = v.size
+    err, warn = protocol.check_meta(s.meta)
+    s.errors += err
+    s.warnings += warn
+    s.source = protocol.source(s.meta)
+    rows: dict[tuple[str, int | None], dict] = {}
     res = folder / "results.csv"
     if res.exists():
         for r in csv.DictReader(open(res, encoding="utf-8")):
-            s.times[r["instance"]] = r
+            seed = int(r["seed"]) if (r.get("seed") or "").strip() else None
+            rows[(r["instance"], seed)] = r
+    files = protocol.solution_files(folder)
+    if not files:
+        s.errors.append("no solutions/*.sol files")
+    for name, by_seed in files.items():
+        if name not in idx:
+            s.errors.append(f"solutions/{name}: unknown instance '{name}'")
+            continue
+        if name not in graphs:
+            graphs[name] = read_dimacs(instance_path(idx[name]))
+        for seed, p in by_seed.items():
+            try:
+                v = verify(graphs[name], read_solution(p))
+            except ValueError as e:
+                s.errors.append(str(e))
+                continue
+            if not v.valid:
+                s.errors.append(f"{p.relative_to(folder)}: " + "; ".join(v.errors[:3]))
+                continue
+            ub = idx[name]["upper_bound"]
+            if ub is not None and v.size > ub:
+                s.errors.append(f"{p.relative_to(folder)}: size {v.size} exceeds the proven upper bound {ub} (please report!)")
+                continue
+            r = rows.get((name, seed))
+            if r is None and seed is None:   # flat file: the single row of this instance, whatever its seed
+                r = next((x for (n, _), x in rows.items() if n == name), None)
+            t = None
+            if r and r.get("time_to_best_s") not in (None, "") and _num(r.get("reported_size")) == v.size:
+                t = _num(r["time_to_best_s"])  # the time refers to the solution that was verified
+            s.runs.setdefault(name, []).append(dict(seed=seed if seed is not None else _num((r or {}).get("seed")),
+                                                    size=v.size, time=t, row=r or {}))
+    # a run listed in results.csv without a solution file (killed, crashed) is a failed run: it counts in R
+    for (name, seed), r in rows.items():
+        if name in idx and seed is not None and name in s.runs and all(x["seed"] != seed for x in s.runs[name]):
+            s.runs[name].append(dict(seed=seed, size=None, time=None, row=r))
+    for name in list(s.runs):
+        if s.runs.get(name):
+            best = max((x for x in s.runs[name] if x["size"] is not None),
+                       key=lambda x: (x["size"], -(x["time"] if x["time"] is not None else 1e18)))
+            s.sizes[name] = best["size"]
+            s.times[name] = dict(best["row"])
+            R = s.meta.get("runs_per_instance")
+            if isinstance(R, int) and len(s.runs[name]) > R:
+                s.errors.append(f"{name}: {len(s.runs[name])} runs, runs_per_instance = {R}")
     return s
 
 
@@ -161,6 +185,37 @@ def load_reference(folder: Path, idx: dict, graphs: dict) -> Submission:
             if t is not None:
                 s.times[name] = {"reported_size": s.size(name), "time_to_best_s": t}
     return s
+
+
+def reference_runs_label(s: Submission) -> str:
+    """Runs column of a published row: the shots or runs the best value was taken from."""
+    if s.meta.get("runs_label"):
+        return s.meta["runs_label"]
+    shots = [_num(r.get("shots")) for r in s.extra.values() if _num(r.get("shots"))]
+    if shots:
+        lo, hi = min(shots), max(shots)
+        return f"best of {lo:,.0f} shots" if lo == hi else f"best of {lo:,.0f}–{hi:,.0f} shots"
+    runs = [_num(r.get("runs")) for r in s.extra.values() if _num(r.get("runs"))]
+    if runs:
+        lo, hi = min(runs), max(runs)
+        if hi == 1:
+            return "1 run"
+        return f"best of {lo:g} runs" if lo == hi else f"best of {lo:g}–{hi:g} runs"
+    return "best reported"
+
+
+def timing(s: Submission, att: list[str]) -> dict[str, list[float]]:
+    """Per-instance times by kind for the time breakdown table (results.csv columns qpu_time_s,
+    pre_time_s, post_time_s, total_time_s; QOBLIB summaries: qpu_s, time_s)."""
+    out: dict[str, list[float]] = {}
+    for n in att:
+        r = s.extra.get(n) or s.times.get(n) or {}
+        for k, cols in (("qpu", ("qpu_time_s", "qpu_s")), ("pre", ("pre_time_s",)), ("post", ("post_time_s",)),
+                        ("total", ("total_time_s", "time_s"))):
+            v = next((_num(r.get(c)) for c in cols if _num(r.get(c)) is not None), None)
+            if v is not None and not (k == "qpu" and v == 0 and s.meta.get("paradigm") == "classical"):
+                out.setdefault(k, []).append(v)
+    return out
 
 
 def load_references(idx: dict, graphs: dict) -> list[Submission]:
@@ -219,9 +274,13 @@ def certification_summary(idx: dict) -> dict:
     return {"instances": len(idx), "optimal": len(opt), "open": len(idx) - len(opt), "by_source": by_kind}
 
 
-def time_to_target(s: Submission, name: str) -> float | None:
-    """time_to_best_s of results.csv, used only when the reported size is the verified one (the time
-    then refers to the solution that reached the target)."""
+def time_to_target(s: Submission, name: str, target: int) -> float | None:
+    """Time to target of an instance. Submissions: median of time_to_best_s over the runs that reached the
+    target (each time is used only when the run's reported size is its verified one). Published rows:
+    time_to_target_s of results.csv, when the size is at target."""
+    if s.runs.get(name):
+        ts = [r["time"] for r in s.runs[name] if r["time"] is not None and (r["size"] or 0) >= target]
+        return statistics.median(ts) if ts else None
     t = s.times.get(name) or {}
     try:
         if int(t.get("reported_size") or -1) != s.size(name) or t.get("time_to_best_s") in (None, ""):
@@ -232,7 +291,8 @@ def time_to_target(s: Submission, name: str) -> float | None:
 
 
 def summarize(subs, idx, track):
-    """Main table of a track (definitions in qvsc/table.py): target = best-known size, gap scale = target."""
+    """Main table of a track (definitions in qvsc/table.py): target = best-known size, gap scale = target.
+    Several runs per instance: the best run counts (best of R); the runs feed the robustness table."""
     names = [n for n, r in idx.items() if track in r["tracks"]]
     rows = []
     for s in subs:
@@ -242,9 +302,13 @@ def summarize(subs, idx, track):
         hit = [n for n in att if (s.size(n) or 0) >= idx[n]["best_known"]]
         known = all(s.size(n) is not None for n in att)  # a reported failure without a size: gap unknown
         gaps = [(idx[n]["best_known"] - s.size(n)) / idx[n]["best_known"] for n in att] if known else []
-        times = [t for t in (time_to_target(s, n) for n in hit) if t is not None]
+        times = [t for t in (time_to_target(s, n, idx[n]["best_known"]) for n in hit) if t is not None]
+        runs = {n: [((r["size"] or 0) >= idx[n]["best_known"], r["time"]) for r in s.runs[n]] for n in att if s.runs.get(n)}
+        label = (protocol.runs_label(s.meta, (len(v) for v in runs.values()))
+                 if not s.is_reference else reference_runs_label(s))
         rows.append(table.row(id=s.id, meta=s.meta, attempted=att, total=len(names), with_target=len(names),
-                              hit=hit, gaps=gaps, times=times, source=s.source, verified=s.source == "verified",
+                              hit=hit, gaps=gaps, times=times, source=s.source, verified=s.source.startswith("verified"),
+                              runs=runs or None, runs_label=label, timing=timing(s, att),
                               link=s.meta.get("link", ""), where=s.meta.get("where", ""),
                               platform=s.meta.get("platform", ""), note=s.meta.get("note", "")))
     return table.rank(rows)
@@ -259,8 +323,11 @@ def specific(idx, track, subs=()) -> list[dict]:
     out = [{"title": "Targets of this track", "head": ["Target", "Instances"],
             "rows": [["proven optimum (best known = proven upper bound)", opt],
                      ["best known, optimality open", len(names) - opt]]}]
+    out += table.common_specific(summarize(subs, idx, track))
     out += head_to_head(subs, idx, names)
     out += sample_statistics(subs, idx, names)
+    out += protocol.quantum_protocol_table(
+        (s.meta.get("method", s.id), s.meta) for s in subs if any(n in s.attempted() for n in names))
     return [t for t in out if t["rows"]]
 
 
@@ -285,7 +352,7 @@ def head_to_head(subs, idx, names) -> list[dict]:
                 cells.append("–")
                 continue
             hit = [n for n in att if (c.size(n) or 0) >= idx[n]["best_known"]]
-            ts = [t for t in (time_to_target(c, n) for n in hit) if t is not None]
+            ts = [t for t in (time_to_target(c, n, idx[n]["best_known"]) for n in hit) if t is not None]
             med = table.fmt_time(statistics.median(ts)) if ts else "–"
             cells.append(f"{len(hit)} (median {med} s)")
         rows.append(cells)
@@ -419,9 +486,12 @@ def main(argv=None) -> int:
     bad = [s for s in subs if s.errors]
     for s in subs:
         status = "INVALID" if s.errors else "ok"
-        print(f"[{status}] {s.id}: {len(s.sizes)} verified solutions")
+        nruns = sum(len(v) for v in s.runs.values())
+        print(f"[{status}] {s.id}: {len(s.sizes)} instances, {nruns or len(s.sizes)} verified solutions")
         for err in s.errors:
             print("    -", err)
+        for w in s.warnings:
+            print("    warning:", w)
     if bad:
         return 1
     changes = update_records(subs, idx)
