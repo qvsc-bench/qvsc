@@ -227,7 +227,7 @@ when they have not been transcribed yet. QvsC never fills them with its own esti
   enumeration, solvediophant, Schroeppel–Shamir.
 * Nine more runs (seeds 2–10) were added to the cheap stochastic baselines: MIS ARW ILS and KaMIS ReduMIS,
   Max-Cut simulated annealing, tabu search and Burer–Monteiro, LABS steepest descent (seeds 5–10; seeds 1–4
-  existed). Workflow: [`.github/workflows/protocol-runs.yml`](.github/workflows/protocol-runs.yml).
+  existed). Workflow: [`.github/workflows/protocol-runs.yml`](https://github.com/qvsc-bench/qvsc/blob/protocol-runs/.github/workflows/protocol-runs.yml) on the service branch `protocol-runs`; raw outputs on `protocol-results`.
 * LABS memetic tabu search keeps its 4–16 runs per length. QvsC's LABS runs keep only the best sequence of each
   length: the other runs' energies and times are as logged in `results.csv`.
 * KaMIS OnlineMIS and the Market Split SA-QUBO and CP-SAT baselines keep one run (see Runs per instance).
