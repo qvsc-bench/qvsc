@@ -42,6 +42,17 @@ class TestMeta(unittest.TestCase):
         q = {k: "x" for k in protocol.QUANTUM} | {"parameter_training": "none"}
         self.assertEqual(protocol.check_meta({**META, "paradigm": "hybrid", "quantum": q})[0], [])
 
+    def test_environment_cpu_or_gpu(self):
+        gpu_only = {**META, "environment": {"gpu": "NVIDIA H100", "threads": 1}}
+        self.assertEqual(protocol.check_meta(gpu_only)[0], [])
+        err, _ = protocol.check_meta({**META, "environment": {"threads": 1}})
+        self.assertTrue(any("'cpu' or 'gpu'" in e for e in err))
+
+    def test_sampler_run_s(self):
+        self.assertEqual(protocol.check_meta({**META, "sampler_run_s": 0.5})[0], [])
+        self.assertTrue(protocol.check_meta({**META, "sampler_run_s": 0})[0])
+        self.assertTrue(protocol.check_meta({**META, "sampler_run_s": "1 s"})[0])
+
     def test_rerun_only_for_maintainers(self):
         self.assertTrue(protocol.check_meta({**META, "rerun_by_qvsc": True})[0])
         ok = {**META, "rerun_by_qvsc": True, "authors": ["QvsC maintainers"]}
@@ -132,6 +143,29 @@ class TestIntervals(unittest.TestCase):
     def test_tts99(self):
         self.assertAlmostEqual(table.tts99(1.0, 0.5), 6.6439, places=3)
         self.assertIsNone(table.tts99(1.0, 0.0))
+        self.assertEqual(table.tts99(2.0, 1.0), 2.0)
+
+    def test_tts99_only_for_samplers(self):
+        runs = {"x": [(True, 0.1), (False, None)], "y": [(True, 0.1), (True, 0.2)], "z": [(False, None)] * 2}
+        kw = dict(id="r", attempted=["x", "y", "z"], total=3, with_target=3, hit=["x", "y"], gaps=[0, 0, 0.1],
+                  times=[0.1, 0.15], runs=runs)
+        plain = table.row(meta={"method": "M", "time_limit_s": 10}, **kw)
+        self.assertIsNone(plain["robust"]["tts99"])
+        self.assertEqual(len(table.common_specific([plain])[0]["head"]), 7)   # no TTS99 column
+        s = table.row(meta={"method": "S", "time_limit_s": 10, "sampler_run_s": 1.0}, **kw)
+        # per instance: x p = 1/2 -> 6.64 s, y p = 1 -> 1 s, z p = 0 -> infinite; median 6.64 s
+        self.assertAlmostEqual(s["robust"]["tts99"], table.tts99(1.0, 0.5))
+        spec = table.common_specific([plain, s])[0]
+        self.assertEqual(spec["head"][-1], "TTS99, median (s)")
+        self.assertEqual([c[-1] for c in spec["rows"]], ["–", "6.64"])
+
+    def test_iqr_stays_within_the_observed_times(self):
+        runs = {"x": [(True, 0.001), (True, 0.01)]}
+        r = table.row(id="r", meta={"method": "M"}, attempted=["x"], total=1, with_target=1, hit=["x"],
+                      gaps=[0], times=[0.0055], runs=runs)
+        lo, hi = r["robust"]["time_iqr"]
+        self.assertGreaterEqual(lo, 0.001)
+        self.assertLessEqual(hi, 0.01)
 
 
 class QuantumProtocolFile(unittest.TestCase):

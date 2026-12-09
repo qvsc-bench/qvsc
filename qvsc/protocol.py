@@ -22,7 +22,8 @@ from pathlib import Path
 PARADIGMS = {"classical", "quantum", "hybrid"}
 REQUIRED = ["method", "authors", "paradigm", "date", "hardware", "time_limit_s", "runs_per_instance",
             "deterministic", "code"]
-ENVIRONMENT = ["cpu", "threads"]                     # [submission.environment]; gpu, ram_gb, os, compiler optional
+ENVIRONMENT = ["threads"]                            # [submission.environment], plus cpu or gpu (at least one);
+                                                     # ram_gb, os, compiler optional
 QUANTUM = ["device", "shots_per_run", "schedule", "error_mitigation", "parameter_training",
            "classical_preprocessing", "classical_postprocessing"]   # [submission.quantum], quantum and hybrid
 PARAMETER_TRAINING = {"per-instance", "transferred", "none"}
@@ -55,6 +56,8 @@ def check_meta(meta: dict) -> tuple[list[str], list[str]]:
         for k in ENVIRONMENT:
             if k not in env:
                 err.append(f"submission.toml: [submission.environment] missing field '{k}'")
+        if "cpu" not in env and "gpu" not in env:
+            err.append("submission.toml: [submission.environment] needs 'cpu' or 'gpu' (the processor that ran it)")
     if meta.get("paradigm") in ("quantum", "hybrid"):
         q = meta.get("quantum")
         if not isinstance(q, dict):
@@ -65,6 +68,10 @@ def check_meta(meta: dict) -> tuple[list[str], list[str]]:
                     err.append(f"submission.toml: [submission.quantum] missing field '{k}'")
             if "parameter_training" in q and q["parameter_training"] not in PARAMETER_TRAINING:
                 err.append(f"submission.toml: parameter_training must be one of {sorted(PARAMETER_TRAINING)}")
+    t_run = meta.get("sampler_run_s")
+    if t_run is not None and (isinstance(t_run, bool) or not isinstance(t_run, (int, float)) or t_run <= 0):
+        err.append("submission.toml: sampler_run_s (duration of one run of a fixed-length sampler) must be a "
+                   "number > 0")
     if meta.get("rerun_by_qvsc") and not (isinstance(meta.get("authors"), list) and len(meta["authors"]) == 1
                                           and meta["authors"][0] in MAINTAINERS):
         err.append("submission.toml: rerun_by_qvsc is set by the maintainers, only on their own runs")

@@ -98,7 +98,7 @@ not discriminate between methods (on Max-Cut simulated annealing reaches 99% of 
 
 | Table | Shown when | Content |
 |:--|:--|:--|
-| Robustness over the runs | a row has more than one run per instance | instances at target for the best run, the median run (at least half of the runs) and every run, with Wilson 95% intervals; mean over the instances of p = runs at target / R; interquartile range of the times to target of the successful runs |
+| Robustness over the runs | a row has more than one run per instance | instances at target for the best run, the median run (at least half of the runs) and every run, with Wilson 95% intervals; mean over the attempted instances of p = runs at target / R; TTS99 for samplers ([below](#tts99-samplers-only)); interquartile range of the times to target of the successful runs |
 | Time breakdown | a row reports device time or classical pre/post-processing separately | medians of QPU time, pre-processing, post-processing and total time, as declared |
 | Protocol of the quantum and hybrid rows | the track has quantum or hybrid rows | device, shots per run, schedule (annealing time or circuit depth), error mitigation, parameter training, classical pre- and post-processing |
 
@@ -139,7 +139,8 @@ so: it lowers the cost and changes none of the metrics.
 Over the R runs of an instance:
 
 * **reached**: some run reaches the target (*best of R*);
-* **p** = runs that reach the target / R;
+* **p** = runs that reach the target / R, where R counts the runs of that instance listed in `results.csv`
+  (every run is listed, failed ones included: see Failures and time-outs);
 * **time to target** = median of the times to target of the runs that reach it.
 
 The main table uses the best of the R runs: an instance is at target when some run reaches it, and its gap
@@ -152,6 +153,20 @@ comparing two rows: the robustness table below the main one shows the same rows 
 A run that does not reach the target within its budget is a failure: it is neither dropped nor repeated. It
 counts in R and lowers p; its time is not a time to target. A crash or an out-of-memory run is a failure too.
 An instance on which no run produced a solution counts as attempted and not at target, with unknown gap.
+A row with an attempted instance of unknown gap shows no mean gap at all (–): a mean over the other instances
+would favour the row. Such rows today: Ebadi et al. Fig. 4 (MIS) and the QvsC reruns of solvediophant and
+Schroeppel–Shamir (Market Split), which give no solution on the instances they do not finish.
+
+## TTS99 (samplers only)
+
+A *sampler* is a method whose runs all last the same time t, declared as `sampler_run_s` (an annealing job,
+a fixed number of sweeps or of circuit executions). For such a row the robustness table adds TTS99, the time
+to reach the target with probability 0.99 by repeating independent runs: per instance
+t · ln(0.01) / ln(1 − p), t itself when p ≥ 0.99, ∞ when p = 0, and the median over the attempted instances.
+It is not shown for methods that record a time to target inside each run (local searches, exact solvers):
+their time is the median time to target of the main table. No row declares `sampler_run_s` today: QvsC's
+stochastic baselines record the time to target inside each run, and the published quantum rows are imported
+without a time per run, so the column appears only once a submission declares it.
 
 ## Confidence intervals
 
@@ -161,6 +176,8 @@ An instance on which no run produced a solution counts as attempted and not at t
   Above 2,000 instances (only the K-SAT rows of the RandCSPBench paper) the bootstrap is replaced by its
   large-sample limit: mean ± 1.96 sd / √k, and the order-statistic interval of the median.
 * Fractions of instances at target (robustness table): Wilson score interval at 95%.
+* Interquartile range of the times to target: inclusive quartiles (linear interpolation between the observed
+  times, as in numpy), so it never extends beyond the fastest and slowest successful run.
 * An interval needs at least two values: a row with one instance at target has none.
 
 ## Budget
@@ -210,8 +227,9 @@ Rows of levels 3 and 4 never move a best-known value or a target.
 * **Optimality claims** (upper bounds): as before, `exact = true` and a review by a maintainer.
 * **`submission.toml`**, checked by CI ([`qvsc/protocol.py`](qvsc/protocol.py)):
   * `[submission]`: `method`, `authors`, `paradigm`, `date`, `hardware`, `time_limit_s`,
-    `runs_per_instance`, `deterministic`, `code` (URL, with commit or version);
-  * `[submission.environment]`: `cpu` (or the GPU in `gpu`), `threads`; optional `ram_gb`, `os`, `compiler`;
+    `runs_per_instance`, `deterministic`, `code` (URL, with commit or version); optional `sampler_run_s`
+    (samplers only, see TTS99);
+  * `[submission.environment]`: `cpu` or `gpu` (at least one), `threads`; optional `ram_gb`, `os`, `compiler`;
   * `[submission.quantum]`, for quantum and hybrid methods: `device`, `shots_per_run`, `schedule`,
     `error_mitigation`, `parameter_training` (`per-instance`, `transferred` or `none`),
     `classical_preprocessing`, `classical_postprocessing`; optional `calibration_date`, `qubits_used`, `embedding`.

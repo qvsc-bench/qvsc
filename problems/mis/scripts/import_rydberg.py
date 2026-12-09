@@ -371,7 +371,7 @@ META = {
         method="Quantum annealing + the paper's classical post-processing (Harvard/QuEra)", paradigm="hybrid",
         authors=["S. Ebadi et al. (Harvard, MIT, QuEra)"], hardware="289-atom ⁸⁷Rb Rydberg array (Harvard/QuEra), 2021",
         budget="all shots of all sweeps of the graph", source="published samples, rechecked",
-        link="https://arxiv.org/pdf/2202.09372v1#page=14", where="Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14–15 (arXiv v1)",
+        link="https://arxiv.org/pdf/2202.09372v1#page=14", where="Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 13–14 (arXiv v1)",
         platform="neutral atoms (Rydberg)",
         note="The same shots after the paper's post-processing (array rydberg_populations_added: vertices in "
              "conflict removed, then free vertices added greedily). QvsC rechecks every corrected set."),
@@ -407,11 +407,12 @@ META = {
         link="https://arxiv.org/pdf/2503.12551v3#page=5", where="Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
         platform="neutral atoms (Rydberg)",
         note="Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target "
-             "when the reported P_MIS is above 0."),
+             "when the reported P_MIS is above 0. On 30 of the 39 graphs of the larger testbed the reductions "
+             "alone solve the graph and the device is never called (quantum_calls = 0; Fig. 6, p. 13)."),
 }
 META["pelofske26-aquila"] = dict(
     method="Linear-ramp quantum annealing on QuEra Aquila, raw samples", paradigm="quantum",
-    authors=["E. Pelofske (Los Alamos National Laboratory)"], hardware="QuEra Aquila (Amazon Braket)",
+    authors=["E. Pelofske (Los Alamos National Laboratory)"], hardware="QuEra Aquila",
     budget="40,000 shots per graph (4 annealing times × 10 × 1,000)", source="published samples, rechecked",
     link="https://arxiv.org/pdf/2611.40254v1#page=5", where="Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila_JSON_results",
     reference="https://arxiv.org/abs/2611.40254", platform="neutral atoms (Rydberg)",

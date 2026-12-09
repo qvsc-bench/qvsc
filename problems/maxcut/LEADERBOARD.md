@@ -29,13 +29,13 @@
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Simulated annealing | 10 | 322/401 [76%, 84%] | 258/401 [60%, 69%] | 228/401 | 65% | 0.00102 – 0.0828 |
-| Tabu search (1-flip) | 10 | 276/401 [64%, 73%] | 231/401 [53%, 62%] | 215/401 | 58% | 8.6e-05 – 0.00165 |
-| Burer-Monteiro SDP + rounding | 10 | 247/401 [57%, 66%] | 240/401 [55%, 65%] | 232/401 | 60% | 0.000603 – 0.011 |
+| Simulated annealing | 10 | 322/401 [76%, 84%] | 258/401 [60%, 69%] | 228/401 | 65% | 0.00102 – 0.0827 |
+| Tabu search (1-flip) | 10 | 276/401 [64%, 73%] | 231/401 [53%, 62%] | 215/401 | 58% | 8.6e-05 – 0.00164 |
+| Burer-Monteiro SDP + rounding | 10 | 247/401 [57%, 66%] | 240/401 [55%, 65%] | 232/401 | 60% | 0.000603 – 0.0109 |
 
 ## Literature (G-set, Biq Mac, MQLib)
 
@@ -49,13 +49,13 @@ Rows with more than one run per instance. The main table counts an instance at t
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Simulated annealing | 10 | 215/283 [71%, 81%] | 179/283 [57%, 69%] | 159/283 | 64% | 0.00125 – 0.0589 |
-| Tabu search (1-flip) | 10 | 200/283 [65%, 76%] | 163/283 [52%, 63%] | 152/283 | 58% | 0.000104 – 0.000979 |
-| Burer-Monteiro SDP + rounding | 10 | 175/283 [56%, 67%] | 171/283 [55%, 66%] | 166/283 | 60% | 0.00104 – 0.0134 |
+| Simulated annealing | 10 | 215/283 [71%, 81%] | 179/283 [57%, 69%] | 159/283 | 64% | 0.00125 – 0.0588 |
+| Tabu search (1-flip) | 10 | 200/283 [65%, 76%] | 163/283 [52%, 63%] | 152/283 | 58% | 0.000104 – 0.000978 |
+| Burer-Monteiro SDP + rounding | 10 | 175/283 [56%, 67%] | 171/283 [55%, 66%] | 166/283 | 60% | 0.00105 – 0.0134 |
 
 ## Hardware-native graphs (Pegasus, Zephyr, heavy-hex)
 
@@ -70,13 +70,13 @@ Rows with more than one run per instance. The main table counts an instance at t
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Simulated annealing | 10 | 50/51 [90%, 100%] | 37/51 [59%, 83%] | 32/51 | 74% | 0.0015 – 0.118 |
-| Tabu search (1-flip) | 10 | 36/51 [57%, 81%] | 31/51 [47%, 73%] | 28/51 | 61% | 8.8e-05 – 0.00868 |
-| Burer-Monteiro SDP + rounding | 10 | 33/51 [51%, 76%] | 32/51 [49%, 75%] | 31/51 | 62% | 0.000359 – 0.00475 |
+| Simulated annealing | 10 | 50/51 [90%, 100%] | 37/51 [59%, 83%] | 32/51 | 74% | 0.00151 – 0.118 |
+| Tabu search (1-flip) | 10 | 36/51 [57%, 81%] | 31/51 [47%, 73%] | 28/51 | 61% | 8.85e-05 – 0.00859 |
+| Burer-Monteiro SDP + rounding | 10 | 33/51 [51%, 76%] | 32/51 [49%, 75%] | 31/51 | 62% | 0.000364 – 0.00468 |
 
 ## QAOA families (3-regular, SK)
 
@@ -91,13 +91,13 @@ Rows with more than one run per instance. The main table counts an instance at t
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Simulated annealing | 10 | 50/50 [93%, 100%] | 37/50 [60%, 84%] | 32/50 | 75% | 0.000129 – 0.14 |
-| Burer-Monteiro SDP + rounding | 10 | 34/50 [54%, 79%] | 33/50 [52%, 78%] | 31/50 | 66% | 6.83e-05 – 0.00195 |
-| Tabu search (1-flip) | 10 | 34/50 [54%, 79%] | 31/50 [48%, 74%] | 30/50 | 62% | 1.05e-05 – 0.00264 |
+| Simulated annealing | 10 | 50/50 [93%, 100%] | 37/50 [60%, 84%] | 32/50 | 75% | 0.000133 – 0.133 |
+| Burer-Monteiro SDP + rounding | 10 | 34/50 [54%, 79%] | 33/50 [52%, 78%] | 31/50 | 66% | 6.87e-05 – 0.00192 |
+| Tabu search (1-flip) | 10 | 34/50 [54%, 79%] | 31/50 [48%, 74%] | 30/50 | 62% | 1.1e-05 – 0.00258 |
 
 ## Planted (optimum known by construction)
 
@@ -112,13 +112,13 @@ Rows with more than one run per instance. The main table counts an instance at t
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Simulated annealing | 10 | 17/28 [42%, 76%] | 12/28 [27%, 61%] | 11/28 | 46% | 0.00487 – 0.384 |
-| Burer-Monteiro SDP + rounding | 10 | 14/28 [33%, 67%] | 12/28 [27%, 61%] | 12/28 | 44% | 0.00103 – 0.00808 |
-| Tabu search (1-flip) | 10 | 10/28 [21%, 54%] | 9/28 [18%, 51%] | 7/28 | 31% | 0.000422 – 0.269 |
+| Simulated annealing | 10 | 17/28 [42%, 76%] | 12/28 [27%, 61%] | 11/28 | 46% | 0.00541 – 0.321 |
+| Burer-Monteiro SDP + rounding | 10 | 14/28 [33%, 67%] | 12/28 [27%, 61%] | 12/28 | 44% | 0.00109 – 0.0078 |
+| Tabu search (1-flip) | 10 | 10/28 [21%, 54%] | 9/28 [18%, 51%] | 7/28 | 31% | 0.000427 – 0.261 |
 
 ## Gate-scale (n ≤ 156)
 
@@ -133,13 +133,13 @@ Rows with more than one run per instance. The main table counts an instance at t
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Burer-Monteiro SDP + rounding | 10 | 204/210 [94%, 99%] | 203/210 [93%, 98%] | 203/210 | 97% | 0.000494 – 0.00708 |
-| Tabu search (1-flip) | 10 | 202/210 [93%, 98%] | 196/210 [89%, 96%] | 194/210 | 93% | 7.1e-05 – 0.000536 |
-| Simulated annealing | 10 | 200/210 [91%, 97%] | 191/210 [86%, 94%] | 191/210 | 92% | 0.000634 – 0.00987 |
+| Burer-Monteiro SDP + rounding | 10 | 204/210 [94%, 99%] | 203/210 [93%, 98%] | 203/210 | 97% | 0.000494 – 0.00707 |
+| Tabu search (1-flip) | 10 | 202/210 [93%, 98%] | 196/210 [89%, 96%] | 194/210 | 93% | 7.1e-05 – 0.000535 |
+| Simulated annealing | 10 | 200/210 [91%, 97%] | 191/210 [86%, 94%] | 191/210 | 92% | 0.000635 – 0.00985 |
 
 ## Per-instance results
 

@@ -48,11 +48,12 @@ time_limit_s = 60                           # required: wall-clock budget per ru
 runs_per_instance = 10                      # required: independent runs (seeds) per instance; 1 if deterministic
 deterministic = false                       # required: true only if one run always gives the same result
 code = "https://github.com/you/your-code/tree/v1.2"   # required: code, with a commit or version
+sampler_run_s = 2.5                         # optional, samplers only: every run lasts this long (enables TTS99)
 reference = "https://arxiv.org/abs/..."     # paper or preprint, if any
 description = "One paragraph on the method."
 
 [submission.environment]                    # required
-cpu = "AMD EPYC 7763"                       # required (or the GPU model in gpu = "...")
+cpu = "AMD EPYC 7763"                       # cpu or gpu = "..." required (at least one)
 threads = 8                                 # required: threads per run
 ram_gb = 64                                 # optional; also os, compiler
 

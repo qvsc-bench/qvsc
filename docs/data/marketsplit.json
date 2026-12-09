@@ -52,7 +52,8 @@
       0.799953985445837
      ],
      "all_runs_hits": 115,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 2.0
@@ -180,7 +181,8 @@
       0.6880831528292772
      ],
      "all_runs_hits": 96,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.37
@@ -308,7 +310,8 @@
       0.46285998324637895
      ],
      "all_runs_hits": 60,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.0
@@ -382,7 +385,8 @@
       0.34376328903597597
      ],
      "all_runs_hits": 42,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 26.2162
@@ -570,7 +574,8 @@
       0.1373484591873971
      ],
      "all_runs_hits": 10,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "qpu": 70.32,
@@ -645,7 +650,8 @@
       0.06406705904462413
      ],
      "all_runs_hits": 4,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 1.15
@@ -719,7 +725,8 @@
       0.05500872040070938
      ],
      "all_runs_hits": 3,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "qpu": 29.0,
@@ -796,7 +803,8 @@
       1.0
      ],
      "all_runs_hits": 115,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 2.0
@@ -924,7 +932,8 @@
       0.8916018669623134
      ],
      "all_runs_hits": 96,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.37
@@ -1052,7 +1061,8 @@
       0.6108488769395557
      ],
      "all_runs_hits": 60,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.0
@@ -1126,7 +1136,8 @@
       0.4562506944000558
      ],
      "all_runs_hits": 42,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 26.2162
@@ -1314,7 +1325,8 @@
       0.18383902513859648
      ],
      "all_runs_hits": 10,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "qpu": 70.32,
@@ -1389,7 +1401,8 @@
       0.08603296441627376
      ],
      "all_runs_hits": 4,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 1.15
@@ -1463,7 +1476,8 @@
       0.07390061865453137
      ],
      "all_runs_hits": 3,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "qpu": 29.0,
@@ -1997,7 +2011,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -2102,7 +2116,7 @@
      [
       "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
       "ibm_boston (IBM QPU)",
-      "100,000",
+      "100,000 (README, Hardware Specifications; per run or in total not stated)",
       "QAOA p = 1 (Parity Twine Optimizer 0.1.8)",
       "not stated",
       "not stated whether per instance: \u03b2, \u03b3 optimised classically",
@@ -2253,7 +2267,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -2358,7 +2372,7 @@
      [
       "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
       "ibm_boston (IBM QPU)",
-      "100,000",
+      "100,000 (README, Hardware Specifications; per run or in total not stated)",
       "QAOA p = 1 (Parity Twine Optimizer 0.1.8)",
       "not stated",
       "not stated whether per instance: \u03b2, \u03b3 optimised classically",

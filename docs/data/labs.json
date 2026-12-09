@@ -53,9 +53,10 @@
      ],
      "all_runs_hits": 55,
      "time_iqr": [
-      0.000417,
-      9.590825
-     ]
+      0.00041799999999999997,
+      9.5802875
+     ],
+     "tts99": null
     },
     "ratio": 90.36867653794006,
     "b_28_40": {
@@ -133,9 +134,10 @@
      ],
      "all_runs_hits": 44,
      "time_iqr": [
-      5.925e-05,
-      1.05700275
-     ]
+      5.975e-05,
+      1.0230502499999998
+     ],
+     "tts99": null
     },
     "ratio": 98.04340592848195,
     "b_28_40": {
@@ -215,9 +217,10 @@
      ],
      "all_runs_hits": 55,
      "time_iqr": [
-      0.000399,
-      9.5244955
-     ]
+      0.000417,
+      9.479241
+     ],
+     "tts99": null
     },
     "ratio": 100.0,
     "b_28_40": {
@@ -295,9 +298,10 @@
      ],
      "all_runs_hits": 44,
      "time_iqr": [
-      5.925e-05,
-      1.05700275
-     ]
+      5.975e-05,
+      1.0230502499999998
+     ],
+     "tts99": null
     },
     "ratio": 98.04340592848195,
     "b_28_40": {
@@ -377,9 +381,10 @@
      ],
      "all_runs_hits": 0,
      "time_iqr": [
-      396.42510749999997,
-      438.52832250000006
-     ]
+      410.4595125000001,
+      424.49391749999995
+     ],
+     "tts99": null
     },
     "ratio": 80.42666522226531
    }
@@ -429,9 +434,10 @@
      ],
      "all_runs_hits": 46,
      "time_iqr": [
-      0.00038725,
-      3.1191252499999997
-     ]
+      0.00039625,
+      3.0602727499999998
+     ],
+     "tts99": null
     },
     "ratio": 99.0921593442133
    }
@@ -465,7 +471,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -492,7 +498,7 @@
       "60/126 [39%, 56%]",
       "55/126",
       "48%",
-      "0.000417 \u2013 9.59"
+      "0.000418 \u2013 9.58"
      ],
      [
       "Steepest descent with restarts",
@@ -501,7 +507,7 @@
       "49/126 [31%, 48%]",
       "44/126",
       "76%",
-      "5.92e-05 \u2013 1.06"
+      "5.98e-05 \u2013 1.02"
      ]
     ]
    }
@@ -533,7 +539,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -560,7 +566,7 @@
       "60/64 [85%, 98%]",
       "55/64",
       "94%",
-      "0.000399 \u2013 9.52"
+      "0.000417 \u2013 9.48"
      ],
      [
       "Steepest descent with restarts",
@@ -569,7 +575,7 @@
       "49/64 [65%, 85%]",
       "44/64",
       "76%",
-      "5.92e-05 \u2013 1.06"
+      "5.98e-05 \u2013 1.02"
      ]
     ]
    }
@@ -591,7 +597,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -618,7 +624,7 @@
       "0/62 [0%, 6%]",
       "0/62",
       "1%",
-      "396 \u2013 439"
+      "410 \u2013 424"
      ]
     ]
    }
@@ -640,7 +646,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -667,7 +673,7 @@
       "49/63 [66%, 86%]",
       "46/63",
       "79%",
-      "0.000387 \u2013 3.12"
+      "0.000396 \u2013 3.06"
      ]
     ]
    }
