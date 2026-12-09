@@ -1,0 +1,40 @@
+name: Phase A audit - fetch sources
+# Downloads the papers cited in problems/*/reference/quantum_protocol.toml for an independent re-read.
+# The PDFs are third-party works: the bundle is committed only encrypted (public key audit-pub.pem),
+# to the branch phaseA-audit-sources, so the papers are not redistributed.
+on:
+  push:
+    branches: [phaseA-audit-probe]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p out/pdf out/abs
+          while read id; do
+            [ -z "$id" ] && continue
+            curl -s -L --max-time 120 --retry 3 -A "Mozilla/5.0 (X11; Linux x86_64) qvsc-audit" -o "out/pdf/$id.pdf" -w "%{http_code} %{size_download} $id\n" "https://arxiv.org/pdf/$id" | tee -a out/log.txt
+            base=${id%v*}
+            [ -f "out/abs/$base.html" ] || curl -s -L --max-time 60 -A "Mozilla/5.0 (X11; Linux x86_64) qvsc-audit" -o "out/abs/$base.html" "https://arxiv.org/abs/$base"
+            sleep 4
+          done < papers.txt
+      - name: Encrypt and commit
+        run: |
+          tar czf src.tgz out
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.txt -in src.tgz -out src.tgz.enc
+          openssl pkeyutl -encrypt -pubin -inkey audit-pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
+          sha256sum src.tgz > src.sha256
+          cp out/log.txt log.txt
+          rm -f k.txt src.tgz
+          git config user.name "qvsc-bot"
+          git config user.email "qvsc-bot@users.noreply.github.com"
+          git checkout --orphan phaseA-audit-sources
+          git rm -rq --cached .
+          git add -f src.tgz.enc k.enc src.sha256 log.txt
+          git commit -qm "Phase A audit: encrypted source bundle"
+          git push -f origin phaseA-audit-sources
