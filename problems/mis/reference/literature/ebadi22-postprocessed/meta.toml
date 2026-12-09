@@ -11,9 +11,3 @@ link = "https://arxiv.org/pdf/2202.09372v1#page=14"
 where = "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14–15 (arXiv v1)"
 platform = "neutral atoms (Rydberg)"
 note = "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "289-atom Rb-87 Rydberg array (Harvard/QuEra)"
-classical_postprocessing = "greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC)"

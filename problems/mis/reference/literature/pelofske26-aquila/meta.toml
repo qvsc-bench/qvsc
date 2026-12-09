@@ -12,12 +12,3 @@ where = "Table I, p. 5 (arXiv v1); shots: Zenodo 10.5281/zenodo.24664711, Aquila
 reference = "https://arxiv.org/abs/2611.40254"
 platform = "neutral atoms (Rydberg)"
 note = "Every published shot. Shots with an atom missing at loading or with two excited neighbours are not independent sets of the graph and are discarded; QvsC reports the largest of the rest. The paper uses no classical post-processing. Recomputed valid counts and largest sets equal Table I."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "QuEra Aquila (Amazon Braket)"
-shots_per_run = "40,000 per graph (4 annealing times × 10 × 1,000)"
-schedule = "linear ramp, 4 annealing times"
-parameter_training = "none"
-classical_postprocessing = "none"

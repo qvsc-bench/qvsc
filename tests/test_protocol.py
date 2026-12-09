@@ -134,5 +134,54 @@ class TestIntervals(unittest.TestCase):
         self.assertIsNone(table.tts99(1.0, 0.0))
 
 
+class QuantumProtocolFile(unittest.TestCase):
+    FULL = dict(device="d", shots_per_run="1", schedule="s", error_mitigation="none",
+                parameter_training="none", classical_preprocessing="none", classical_postprocessing="none",
+                source="paper")
+
+    def load(self, text):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "quantum_protocol.toml"
+            f.write_text(text, encoding="utf-8")
+            return protocol.load_quantum_protocol(f)
+
+    def toml(self, key, **over):
+        q = {**self.FULL, **over}
+        return f'["{key}"]\n' + "".join(f'{k} = "{v}"\n' for k, v in q.items() if v is not None)
+
+    def test_complete_table_loads(self):
+        qp, err = self.load(self.toml("lit/a"))
+        self.assertEqual(err, [])
+        self.assertEqual(qp["lit/a"]["source"], "paper")
+
+    def test_missing_unknown_and_bad_training(self):
+        _, err = self.load(self.toml("lit/a", source=None, parameter_training="tuned", colour="red"))
+        text = " ".join(err)
+        self.assertIn("missing fields ['source']", text)
+        self.assertIn("unknown fields ['colour']", text)
+        self.assertIn("parameter_training must start", text)
+
+    def test_match(self):
+        rows = {"lit/a": {"paradigm": "quantum"}, "lit/b": {"paradigm": "classical"}}
+        self.assertEqual(protocol.match_quantum_protocol({"lit/a": {}}, rows), [])
+        self.assertIn("names no published row", protocol.match_quantum_protocol({"lit/a": {}, "x": {}}, rows)[0])
+        self.assertIn("has no protocol fields", protocol.match_quantum_protocol({}, rows)[0])
+
+    def test_rows_show_source(self):
+        meta = protocol.attach_quantum_protocol({"paradigm": "hybrid", "hardware": "h"}, dict(self.FULL))
+        row = protocol.quantum_protocol_rows([("m", meta)])[0]
+        self.assertEqual(row[1], "d")
+        self.assertEqual(row[-1], "paper")
+        sub = protocol.quantum_protocol_rows([("m", {"paradigm": "quantum", "quantum": {"device": "q"}})])[0]
+        self.assertEqual(sub[-1], "submission.toml")
+
+    def test_repository_files_are_complete(self):
+        root = Path(__file__).resolve().parents[1] / "problems"
+        for track in ("mis", "ksat", "marketsplit"):
+            qp, err = protocol.load_quantum_protocol(root / track / "reference" / "quantum_protocol.toml")
+            self.assertEqual(err, [], track)
+            self.assertTrue(qp, track)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 # Values typed in by hand from the paper (see `where`); checked against the arXiv v2 PDF on 2026-12-07.
 [submission]
-method = "Reductions + QAOA p = 1 + classical post-processing pipeline (IBM)"
+method = "Reductions + QAOA + classical post-processing pipeline (IBM)"
 paradigm = "hybrid"
 authors = ["P. P. Angara, L. F. Rivera, U. Stege, H. Müller (Univ. Victoria), I. Shehzad (IBM Quantum)"]
 hardware = "ibm_quebec (IBM Heron r2, 156 qubits) + CPU"
@@ -11,11 +11,3 @@ where = "Table II, p. 10 (rows with P = MAX IS)"
 reference = "https://arxiv.org/abs/2604.25162"
 platform = "superconducting (IBM)"
 note = "End-to-end pipeline: classical reductions, QAOA on the reduced graph (skipped when the reductions solve the instance: farm, football), classical post-processing to a feasible set; size of that set (column |Sol|). No solutions published, so not rechecked."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "ibm_quebec (IBM Heron r2, 156 qubits)"
-schedule = "QAOA p = 1"
-classical_preprocessing = "exact classical reductions (QAOA skipped when they solve the instance)"
-classical_postprocessing = "classical post-processing of the samples to a feasible set"

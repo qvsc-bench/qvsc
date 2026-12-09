@@ -109,7 +109,14 @@ def load_pelofske(idx: dict) -> list[Entry]:
                     "runs_label": "best of all shots"}, verified=False,
                     source="published samples, rechecked")
             by_dev[dev].unsat[r["name"]] = int(r["unsat"])
-    return list(by_dev.values())
+    out = list(by_dev.values())
+    qp, err = protocol.load_quantum_protocol(REFERENCE_DIR / "quantum_protocol.toml")
+    err += protocol.match_quantum_protocol(qp, {"pelofske2023/" + e.meta["hardware"]: e for e in out})
+    if err:
+        raise SystemExit("problems/ksat/reference/quantum_protocol.toml: " + "; ".join(err))
+    for e in out:
+        e.meta = protocol.attach_quantum_protocol(e.meta, qp.get("pelofske2023/" + e.meta["hardware"]))
+    return out
 
 
 # ---------------------------------------------------------------- submissions

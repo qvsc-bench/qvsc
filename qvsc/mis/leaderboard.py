@@ -219,7 +219,14 @@ def timing(s: Submission, att: list[str]) -> dict[str, list[float]]:
 
 
 def load_references(idx: dict, graphs: dict) -> list[Submission]:
-    return [load_reference(d, idx, graphs) for d in sorted(REFERENCE_DIR.glob("*/*/")) if (d / "meta.toml").exists()]
+    refs = [load_reference(d, idx, graphs) for d in sorted(REFERENCE_DIR.glob("*/*/")) if (d / "meta.toml").exists()]
+    qp, err = protocol.load_quantum_protocol(REFERENCE_DIR / "quantum_protocol.toml")
+    err += protocol.match_quantum_protocol(qp, {s.id.removeprefix("ref:"): s for s in refs})
+    if err:
+        raise SystemExit("problems/mis/reference/quantum_protocol.toml: " + "; ".join(err))
+    for s in refs:
+        s.meta = protocol.attach_quantum_protocol(s.meta, qp.get(s.id.removeprefix("ref:")))
+    return refs
 
 
 def update_records(subs: list[Submission], idx: dict) -> list[str]:

@@ -11,11 +11,3 @@ where = "Table I, p. 10"
 reference = "https://arxiv.org/abs/2604.25162"
 platform = "superconducting (IBM)"
 note = "Best sampled solution of QAOA (p = 1) on the max-profit-cover reformulation, mapped back to an independent set by classical post-processing; size of that set as in Table I (column Best). No solutions published, so not rechecked. aves-sparrow-social appears twice in Table I with the same values."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "ibm_quebec (IBM Heron r2, 156 qubits)"
-schedule = "QAOA p = 1"
-classical_preprocessing = "reformulation of MIS as max-profit cover; QAOA parameters trained on the QTensor simulator"
-classical_postprocessing = "best sampled max-profit cover mapped back to an independent set"

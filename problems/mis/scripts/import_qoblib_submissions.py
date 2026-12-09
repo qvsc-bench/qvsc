@@ -74,7 +74,7 @@ SUBMISSIONS = {
              "post-processing'). Runtimes reported in minutes, converted to seconds."),
     "20260630_Qunova_Lee": dict(
         method="Qunova variational solver (log-encoded circuit + classical acceptance)", paradigm="hybrid",
-        authors=["J. R. Lee (Qunova Computing)"], hardware="ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K",
+        authors=["J. R. Lee (Qunova Computing)"], hardware="ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron) + Intel i9-14900K",
         budget="5 runs", reference="QOBLIB submission 2026-06-30", time_field="Total Runtime",
         source="published solutions, rechecked", platform="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. A classical initial solution is improved by re-assignments proposed by "
@@ -110,7 +110,7 @@ SUBMISSIONS = {
     "20260907_QAOA_Vivek": dict(
         method="Reductions + QAOA marginals, greedy (IBM)", paradigm="hybrid",
         authors=["V. Dixit, V. Kumar, K. Ohno, A. Maldonado Romo (IBM Research), L. Bowden (Woodside Energy)"],
-        hardware="ibm_pittsburgh (IBM Heron r3) + 32-core VM", budget="10 runs",
+        hardware="IBM Heron r3, Heron r2 and Nighthawk r1 QPUs (one per instance) + 32-core VM", budget="10 runs",
         reference="https://arxiv.org/abs/2609.00881", time_field="Total Runtime",
         source="published solutions, rechecked", platform="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. Classical reductions fix vertices; QAOA marginals choose the next "
