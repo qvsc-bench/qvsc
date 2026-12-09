@@ -32,14 +32,13 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from .. import table
+from .. import protocol, table
 from .instance import Instance, read_instance, read_solution
 from .registry import (INDEX, PROBLEM_DIR, REFERENCE_DIR, ROOT, TRACKS, instance_path, load_hidden,
                        load_index)
 from .verify import Verdict, verify
 
-REQUIRED = ["method", "authors", "paradigm", "date", "hardware", "time_limit_s"]
-PARADIGMS = {"classical", "quantum", "hybrid"}
+PARADIGMS = protocol.PARADIGMS
 BANDS = [(3, 7), (8, 11), (12, 15)]
 
 
@@ -53,7 +52,9 @@ class Entry:
     tts: dict[str, float] = field(default_factory=dict)         # time to target (s), self-reported
     runs: dict[str, tuple[int, int]] = field(default_factory=dict)  # (runs at target, runs), reported
     qpu: dict[str, float] = field(default_factory=dict)
+    total: dict[str, float] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
     def attempted(self) -> set[str]:
         return set(self.verdicts) | set(self.reported)
@@ -104,6 +105,8 @@ def load_qoblib(idx: dict) -> list[Entry]:
                 t, q = _float(r["time_s"]), _float(r["qpu_s"])
                 if t is not None and e.at_target(name):
                     e.tts[name] = t
+                if t is not None:
+                    e.total[name] = t
                 if q is not None:
                     e.qpu[name] = q
         out.append(e)
@@ -123,16 +126,18 @@ def load_submission(folder: Path, idx: dict) -> Entry:
     except tomllib.TOMLDecodeError as err:
         e.errors.append(f"submission.toml: {err}")
         return e
-    for k in REQUIRED:
-        if k not in e.meta:
-            e.errors.append(f"submission.toml: missing field '{k}'")
-    if e.meta.get("paradigm") not in PARADIGMS:
-        e.errors.append(f"submission.toml: paradigm must be one of {sorted(PARADIGMS)}")
-    sols = sorted((folder / "solutions").glob("*.sol"))
-    if not sols:
+    err, warn = protocol.check_meta(e.meta)
+    e.errors += err
+    e.warnings += warn
+    e.source = protocol.source(e.meta)
+    files = protocol.solution_files(folder)
+    if not files:
         e.errors.append("no solutions/*.sol files")
-    for s in sols:
-        name = s.stem
+    for name, by_seed in files.items():
+        if len(by_seed) > 1:
+            e.errors.append(f"solutions/{name}: several runs per instance are not supported on Market Split yet")
+            continue
+        s = next(iter(by_seed.values()))
         if name not in idx:
             e.errors.append(f"{s.name}: unknown instance '{name}'")
             continue
@@ -162,6 +167,12 @@ def load_submission(folder: Path, idx: dict) -> Entry:
                                     "does not satisfy A x = b")
                     continue
                 e.tts[name] = t
+            tt = _float(r.get("total_time_s"))
+            if tt is not None:
+                e.total[name] = tt
+            q = _float(r.get("qpu_time_s"))
+            if q is not None:
+                e.qpu[name] = q
     return e
 
 
@@ -200,10 +211,23 @@ def summarize(entries: list[Entry], idx: dict, track: str) -> list[dict]:
                      qpu=statistics.median(e.qpu[n] for n in att if n in e.qpu) if any(n in e.qpu for n in att) else None,
                      note=e.meta.get("note", ""), reference=e.meta.get("reference", ""),
                      time_resolution=e.meta.get("time_resolution"))
+        runs = {n: [(True, None)] * e.runs[n][0] + [(False, None)] * (e.runs[n][1] - e.runs[n][0])
+                for n in att if n in e.runs and e.runs[n][1] > 0}
+        if e.id.startswith("qoblib:"):
+            label = e.meta.get("runs_label") or (
+                "best reported" if not rs else
+                (f"{min(b for _, b in rs)}" if min(b for _, b in rs) == max(b for _, b in rs) else
+                 f"{min(b for _, b in rs)}–{max(b for _, b in rs)}"))
+            if label[0].isdigit():
+                label = "1 run" if label == "1" else f"best of {label} runs"
+        else:
+            label = protocol.runs_label(e.meta, [1])
+        timing = {k: [d[n] for n in att if n in d] for k, d in (("qpu", e.qpu), ("total", e.total))}
         rows.append(table.row(id=e.id, meta=e.meta, attempted=att, total=len(names), with_target=len(names),
                               hit=hit, gaps=[] if unknown else gaps,
                               times=[e.tts[n] for n in hit if n in e.tts], source=e.source,
-                              verified=e.source == "verified", **extra))
+                              verified=e.source.startswith("verified"), runs=runs or None, runs_label=label,
+                              timing={k: v for k, v in timing.items() if v}, **extra))
     return table.rank(rows)
 
 
@@ -232,7 +256,9 @@ def specific(entries, idx, track) -> list[dict]:
                       ["–" if r["miss_rows"] is None else f"{r['miss_rows']:.2f}",
                        "–" if r["miss_l2"] is None else f"{r['miss_l2']:.1f}",
                        f"{r['runs_ok']}/{r['runs_all']}" if r["runs_all"] else "–",
-                       "–" if r["qpu"] is None else f"{r['qpu']:.3g}"] for r in rows]}]
+                       "–" if r["qpu"] is None else f"{r['qpu']:.3g}"] for r in rows]}] + \
+        table.common_specific(rows) + protocol.quantum_protocol_table(
+            (e.meta.get("method", e.id), e.meta) for e in entries if any(r["id"] == e.id for r in rows))
 
 
 def link(r) -> str:
@@ -336,6 +362,8 @@ def main(argv=None) -> int:
         print(f"[{'INVALID' if e.errors else 'ok'}] {e.id}: {len(e.attempted())} instances, {hits} with A x = b")
         for err in e.errors:
             print("    -", err)
+        for w in e.warnings:
+            print("    warning:", w)
     if errs or any(e.errors for e in entries):
         return 1
     if a.check:

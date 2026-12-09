@@ -1,9 +1,14 @@
-# How QvsC presents results
+# How QvsC evaluates and presents results
 
 Every track of every problem (MIS, Max-Cut, K-SAT, LABS, Market Split) opens with the **same main table**: same
-columns, same definitions, same order. What makes sense for one problem only is shown **below** the
-main table, in a table titled "Specific to ...". The code is in [`qvsc/table.py`](qvsc/table.py) and is
-shared by the four leaderboards (`LEADERBOARD.md` of each problem, the web page, `docs/data/*.json`).
+columns, same definitions, same order. Below it come the tables that are also the same for every problem
+(robustness over the runs, time breakdown, protocol of the quantum rows), then what makes sense for one
+problem only, in a table titled "Specific to ...". The code is in [`qvsc/table.py`](qvsc/table.py) (tables,
+statistics) and [`qvsc/protocol.py`](qvsc/protocol.py) (what a submission must declare), shared by the five
+leaderboards (`LEADERBOARD.md` of each problem, the web page, `docs/data/*.json`).
+
+The evaluation protocol (runs, statistics, times, sources, what a submission must contain) is in the
+second half of this page: [The evaluation protocol](#the-evaluation-protocol).
 
 ## The target of an instance
 
@@ -27,12 +32,13 @@ proven) has no known target: it may be unsatisfiable.
 | Column | Meaning |
 |:--|:--|
 | **Method**, **Paradigm** | as declared in `submission.toml` (paradigm: classical, quantum or hybrid) |
-| **Source** | `verified`: QvsC recomputed every value from the submitted solutions. Rows imported from a paper say how, for example `reported (paper)` (no solutions published, values taken as published) or `published samples, rechecked` |
-| **At target** | X / Y: X instances where the solution reaches the target, out of the Y instances of the track that have a known target (for MIS, Max-Cut and LABS, Y is the number of instances of the track) |
+| **Source** | one of four levels, see [Sources](#sources-four-levels) |
+| **At target** | X / Y: X instances where the best of the R runs reaches the target (verified solution), out of the Y instances of the track that have a known target (for MIS, Max-Cut and LABS, Y is the number of instances of the track) |
 | **Attempted** | instances with a solution from this method / instances of the track |
-| **Mean gap** | mean, over the attempted instances with a known target, of \|value − target\| / scale, in % |
-| **Median time to target (s)** | median, over the instances at target, of the time at which the run first reached the target |
-| **Budget** | time limit per instance, or the budget stated by the authors (steps, iterations, shots) |
+| **Runs** | R, the runs per instance (`1 (deterministic)` for a deterministic method). Published rows: the shots or runs their best value was taken from (`best of 4,000 shots`, `best of 10 runs`), or `best reported` when the paper gives one value without saying from how many |
+| **Mean gap [95% CI]** | mean, over the attempted instances with a known target, of \|value − target\| / scale of the best run, in %, with a 95% bootstrap interval |
+| **Median time to target (s) [95% CI]** | median, over the instances at target, of the per-instance time to target, with a 95% bootstrap interval. *Italics*: declared by the submitter or the paper; upright: measured by QvsC on its own runs |
+| **Budget** | time limit per run, or the budget stated by the authors (steps, iterations, shots) |
 | **Hardware** | as declared by the submitter |
 
 Rows are ranked by instances at target, then mean gap, then median time to target.
@@ -68,28 +74,37 @@ Two caveats:
 
 ### The median time to target
 
-For each instance at target, the time at which the run first reached it; then the median over those
-instances. Times are **reported by the submitter**, not measured by QvsC, and the hardware differs
+For each instance at target, the time at which each run that reached the target first reached it, and the
+median over those runs; then the median over the instances. Times of QvsC's own runs are measured by
+QvsC (upright); all other times are declared by the submitter or the paper (*italics*). The hardware differs
 between rows. The median is taken over the instances each method reaches, which differ between
 methods: compare times only together with "At target". `< 0.001` means a median of 0, below the
 resolution of the submitted times (QvsC baselines round times to 0.1 ms or 1 ms). `–` means no time
 was submitted. Where the times come from:
 
-| Problem | Source of the time to target |
+| Problem | Source of the time to target of one run |
 |:--|:--|
-| MIS | `time_to_best_s` of `results.csv`, when the final solution is the one at target |
-| Max-Cut | first point at or above the target in `trajectories/<instance>.traj`, else `time_to_best_s` |
+| MIS | `time_to_best_s` of `results.csv`, when the run's verified solution is the one at target |
+| Max-Cut | first point at or above the target in the run's trajectory (`trajectories/<instance>.traj` or `trajectories/<instance>/seed-<k>.traj`), else `time_to_best_s` |
 | K-SAT | run time to the first satisfying (or optimal) assignment, as reported |
-| LABS | median over the independent runs of `results.csv`, when at least half of them reached the target |
+| LABS | `time_to_target_s` of the run in `results.csv` |
 | Market Split | time to the first x with A x = b, as reported (`results.csv`, or the QOBLIB summary files) |
 
 QvsC does not use a looser threshold such as "time to 99% of the target": on these instances it does
 not discriminate between methods (on Max-Cut simulated annealing reaches 99% of the target on 368 of
 401 instances in about 0.01 s).
 
+## Tables below the main one, common to every problem
+
+| Table | Shown when | Content |
+|:--|:--|:--|
+| Robustness over the runs | a row has more than one run per instance | instances at target for the best run, the median run (at least half of the runs) and every run, with Wilson 95% intervals; mean over the instances of p = runs at target / R; interquartile range of the times to target of the successful runs |
+| Time breakdown | a row reports device time or classical pre/post-processing separately | medians of QPU time, pre-processing, post-processing and total time, as declared |
+| Protocol of the quantum and hybrid rows | the track has quantum or hybrid rows | device, shots per run, schedule (annealing time or circuit depth), error mitigation, parameter training, classical pre- and post-processing |
+
 ## What is specific to each problem
 
-Shown below the main table of each track:
+Shown below the common tables of each track:
 
 | Problem | Specific tables |
 |:--|:--|
@@ -98,3 +113,122 @@ Shown below the main table of each track:
 | K-SAT | the metrics of the RandCSPBench paper: score S (solved / known satisfiable among the attempted instances), residual energy (unsatisfied clauses / M on the instances *not* solved), score S by N; the shots of the QAOA hardware runs |
 | LABS | merit ratio F / F_best; scaling exponent b of the time to solution (fit TTS ∝ b^N) |
 | Market Split | instances at target per range of m; for the misses, violated rows and Σ r² (the QUBO objective); runs with A x = b out of all runs; QPU time |
+
+# The evaluation protocol
+
+Decided on 2026-12-09 (QvsC v0.3). It applies to every problem and to every new submission; how the rows
+already in the repository were brought under it is in [Rows that predate the protocol](#rows-that-predate-the-protocol).
+
+## Runs per instance
+
+A stochastic method is run R times per instance, with different declared seeds, and every run is kept:
+
+| Kind of method | R | Notes |
+|:--|--:|:--|
+| Exact or deterministic (`deterministic = true`) | 1 | a multi-threaded solver such as CP-SAT is not deterministic, even when it is exact |
+| Stochastic, new submission | at least 10 | fewer runs are accepted, with a warning, and the Runs column shows them |
+| QvsC's own cheap stochastic baselines | 10 | |
+| QvsC's own expensive stochastic baselines | 1 | KaMIS OnlineMIS (62 CPU-hours per pass), Market Split SA-QUBO and CP-SAT (about 200 each); shown as `1` |
+| Quantum samplers | number of independent jobs or batches | one job of 40,000 shots is 1 run; the shots go in the budget |
+
+A run may stop as soon as it reaches the target ("run to target or budget"), if `submission.toml` says
+so: it lowers the cost and changes none of the metrics.
+
+## Per instance, and in the main table
+
+Over the R runs of an instance:
+
+* **reached**: some run reaches the target (*best of R*);
+* **p** = runs that reach the target / R;
+* **time to target** = median of the times to target of the runs that reach it.
+
+The main table uses the best of the R runs: an instance is at target when some run reaches it, and its gap
+is the gap of the best run. This is the convention of the published quantum results (best of the shots), so
+classical and quantum rows are counted the same way. Best of R grows with R, so read the Runs column before
+comparing two rows: the robustness table below the main one shows the same rows with the median run (p ≥ 0.5).
+
+## Failures and time-outs
+
+A run that does not reach the target within its budget is a failure: it is neither dropped nor repeated. It
+counts in R and lowers p; its time is not a time to target. A crash or an out-of-memory run is a failure too.
+An instance on which no run produced a solution counts as attempted and not at target, with unknown gap.
+
+## Confidence intervals
+
+* Mean gap and median time to target: percentile bootstrap over the instances, 10,000 resamples, fixed seed
+  (20261209), so every rebuild gives the same intervals. The instances are resampled because the question is
+  how the method does on instances of this kind; the variability between runs of one instance is in p.
+  Above 2,000 instances (only the K-SAT rows of the RandCSPBench paper) the bootstrap is replaced by its
+  large-sample limit: mean ± 1.96 sd / √k, and the order-statistic interval of the median.
+* Fractions of instances at target (robustness table): Wilson score interval at 95%.
+* An interval needs at least two values: a row with one instance at target has none.
+
+## Budget
+
+`time_limit_s` is the wall-clock limit **per run**; with `runs_per_instance` it gives the total. Quantum and
+hybrid submissions also declare the shots per run and the schedule (annealing time or circuit depth).
+
+## Times
+
+`results.csv` has one row per run. The time columns are the same for every problem (the columns already in
+use stay valid):
+
+| Column | Meaning | Required |
+|:--|:--|:--|
+| `time_to_target_s` (MIS and Max-Cut: `time_to_best_s`) | wall-clock from the start on the instance to the first solution at the target; queue excluded, everything else included | when the target is reached |
+| `total_time_s` | wall-clock of the whole run | yes |
+| `qpu_time_s` | time on the device (annealing and readout, or circuit execution) | quantum |
+| `pre_time_s` | embedding, compilation or transpilation, parameter training on this instance | quantum and hybrid |
+| `post_time_s` | repair, local search, classical decoding of the samples | if any |
+| `queue_time_s` | waiting in the device queue: shown nowhere, excluded from every time | optional |
+
+Rules:
+
+* The main table shows only end-to-end times. A row that reports only device time has "–" there; its
+  device time is in the time breakdown table.
+* Parameters trained once on other instances and transferred: say so (`parameter_training = "transferred"`);
+  the training time is not in `pre_time_s` but is described in `submission.toml`.
+* Every time is either **measured by QvsC** (QvsC ran the code; upright) or **declared** (by the submitter or
+  the paper; italics). Times measured by QvsC still come from different machines (column `cpu` of
+  `results.csv` where there are several): they are not comparable between rows with different hardware.
+
+## Sources: four levels
+
+| Level | Source | Meaning |
+|--:|:--|:--|
+| 1 | `verified, re-run` | QvsC ran the code: values recomputed from the solutions, times measured by QvsC. Only on QvsC's own runs (`rerun_by_qvsc = true`) |
+| 2 | `verified` | values recomputed from the submitted solutions; times declared |
+| 3 | `published solutions, rechecked` / `published samples, rechecked` | solutions or shots published by the authors, rechecked by QvsC; times declared |
+| 4 | `reported (paper)` / `reported (QOBLIB)` | values taken as published, no solution to check |
+
+Rows of levels 3 and 4 never move a best-known value or a target.
+
+## What a submission must contain
+
+* **A certificate for every run.** `solutions/<instance>.sol` when R = 1, `solutions/<instance>/seed-<k>.sol`
+  when R > 1 (gzipped files `.sol.gz` are accepted). Values are always recomputed from these files.
+* **Optimality claims** (upper bounds): as before, `exact = true` and a review by a maintainer.
+* **`submission.toml`**, checked by CI ([`qvsc/protocol.py`](qvsc/protocol.py)):
+  * `[submission]`: `method`, `authors`, `paradigm`, `date`, `hardware`, `time_limit_s`,
+    `runs_per_instance`, `deterministic`, `code` (URL, with commit or version);
+  * `[submission.environment]`: `cpu` (or the GPU in `gpu`), `threads`; optional `ram_gb`, `os`, `compiler`;
+  * `[submission.quantum]`, for quantum and hybrid methods: `device`, `shots_per_run`, `schedule`,
+    `error_mitigation`, `parameter_training` (`per-instance`, `transferred` or `none`),
+    `classical_preprocessing`, `classical_postprocessing`; optional `calibration_date`, `qubits_used`, `embedding`.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has a complete example. Published rows (folders `reference/`) get the same
+quantum fields in their `meta.toml`, filled in from the paper: "not stated" when the paper does not say, "–"
+when they have not been transcribed yet. QvsC never fills them with its own estimates.
+
+## Rows that predate the protocol
+
+* No run was redone. Every run already in the repository is run 1 (seed 1) of its series.
+* Exact solvers were not rerun: KaMIS branch-and-reduce, the K-SAT exhaustive search, the Max-Cut exhaustive
+  enumeration, solvediophant, Schroeppel–Shamir.
+* Nine more runs (seeds 2–10) were added to the cheap stochastic baselines: MIS ARW ILS and KaMIS ReduMIS,
+  Max-Cut simulated annealing, tabu search and Burer–Monteiro, LABS steepest descent (seeds 5–10; seeds 1–4
+  existed). Workflow: [`.github/workflows/protocol-runs.yml`](.github/workflows/protocol-runs.yml).
+* LABS memetic tabu search keeps its 4–16 runs per length. QvsC's LABS runs keep only the best sequence of each
+  length: the other runs' energies and times are as logged in `results.csv`.
+* KaMIS OnlineMIS and the Market Split SA-QUBO and CP-SAT baselines keep one run (see Runs per instance).
+* Published rows keep their values; they get the Runs label and, where transcribed, the quantum fields.

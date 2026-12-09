@@ -17,36 +17,56 @@ below use MIS as the example; the others work the same way, with the differences
 
 ```
 problems/mis/submissions/<YYYY-MM-DD>_<method>_<team>/
-├── submission.toml        # required: who, what, on which hardware, with which budget
-├── results.csv            # optional but strongly encouraged: timings per instance
+├── submission.toml        # required: who, what, on which hardware, with which budget and how many runs
+├── results.csv            # required: one row per run (seed, value, times)
 └── solutions/
-    ├── karate.sol         # one file per instance you solved, named <instance>.sol
+    ├── karate.sol         # one run per instance: one file per instance, named <instance>.sol
+    ├── C125-9/            # several runs per instance: one file per run
+    │   ├── seed-1.sol
+    │   └── seed-2.sol
     └── ...
 ```
+
+A stochastic method needs at least 10 independent runs per instance (fewer are accepted, and shown in the
+Runs column); a deterministic one needs one.
 
 You do not need to solve every instance. The leaderboard shows how many you attempted.
 
 ## 2. `submission.toml`
 
+Every field below is checked by CI (`qvsc/protocol.py`); the rules behind them are in
+[METRICS.md, The evaluation protocol](METRICS.md#the-evaluation-protocol).
+
 ```toml
 [submission]
 method = "My QAOA variant"                 # required
 authors = ["Ada Lovelace", "Alan Turing"]   # required
-paradigm = "quantum"                        # required: classical | quantum | hybrid
+paradigm = "hybrid"                         # required: classical | quantum | hybrid
 date = "2026-12-01"                         # required
-hardware = "IBM Heron r2, 156 qubits"       # required: CPU/GPU/QPU model
-time_limit_s = 60                           # required: wall-clock budget per instance
-code = "https://github.com/you/your-code"   # strongly encouraged
+hardware = "IBM Heron r2 (ibm_fez) + AMD EPYC 7763"   # required: CPU/GPU/QPU model
+time_limit_s = 60                           # required: wall-clock budget per run
+runs_per_instance = 10                      # required: independent runs (seeds) per instance; 1 if deterministic
+deterministic = false                       # required: true only if one run always gives the same result
+code = "https://github.com/you/your-code/tree/v1.2"   # required: code, with a commit or version
 reference = "https://arxiv.org/abs/..."     # paper or preprint, if any
 description = "One paragraph on the method."
 
-# Quantum and hybrid submissions: please fill these in, they make comparisons fair.
+[submission.environment]                    # required
+cpu = "AMD EPYC 7763"                       # required (or the GPU model in gpu = "...")
+threads = 8                                 # required: threads per run
+ram_gb = 64                                 # optional; also os, compiler
+
+# Required for quantum and hybrid submissions.
 [submission.quantum]
-qpu = "ibm_fez"
-shots_per_instance = 4000
-qpu_time_s = "see results.csv"             # pure device time
-includes_classical_postprocessing = true   # e.g. greedy repair of infeasible samples
-includes_embedding_and_compilation_time = true
+device = "ibm_fez (IBM Heron r2, 156 qubits)"
+calibration_date = "2026-11-30"             # optional
+qubits_used = 120                           # optional
+shots_per_run = 4000
+schedule = "QAOA p = 3"                     # annealing time or circuit depth
+error_mitigation = "none"                   # or what was used (dynamical decoupling, ZNE, ...)
+parameter_training = "transferred"          # per-instance | transferred | none
+classical_preprocessing = "SWAP routing by the Qiskit transpiler, optimisation level 3"
+classical_postprocessing = "greedy repair of infeasible samples, then 1-flip local search"
 ```
 
 ## 3. `solutions/<instance>.sol`
@@ -66,15 +86,24 @@ Check it locally:
 python -m qvsc.mis.verify problems/mis/instances/qoblib/karate.gph.gz problems/mis/submissions/<yours>/solutions/karate.sol
 ```
 
-## 4. `results.csv` (optional)
+With several runs per instance, one file per run: `solutions/<instance>/seed-<k>.sol` (files may be gzipped,
+`.sol.gz`). The leaderboard counts the best run and shows the others in the robustness table.
+
+## 4. `results.csv`
+
+One row per run:
 
 ```
 instance,reported_size,time_to_best_s,total_time_s,seed,upper_bound
 karate,20,0.01,10.0,1,
+karate,20,0.03,10.0,2,
 ```
 
-`time_to_best_s` is the wall-clock time at which the returned solution was first found,
-`total_time_s` the full run. Quantum submissions may add a `qpu_time_s` column (pure device time).
+`time_to_best_s` is the wall-clock time at which the returned solution was first found (queue excluded,
+everything else included), `total_time_s` the full run. Quantum and hybrid submissions add `qpu_time_s`
+(device time only), `pre_time_s` (embedding, compilation, parameter training on this instance) and
+`post_time_s` (classical post-processing); `queue_time_s` is optional and excluded from every time. Device
+time alone is never used as a time to target.
 `upper_bound` is for exact solvers: a proven bound on the optimum. It is used only if
 `submission.toml` contains `exact = true` and a maintainer has reviewed the method.
 
@@ -98,9 +127,10 @@ Same folder layout, under `problems/maxcut/submissions/<YYYY-MM-DD>_<method>_<te
   python -m qvsc.maxcut.verify problems/maxcut/instances/gset/G1.mc.gz solutions/G1.sol
   ```
 
-* **`results.csv`** (optional): `instance,reported_cut,time_to_best_s,total_time_s,seed,upper_bound`,
-  plus `qpu_time_s` if you have it.
-* **`trajectories/<instance>.traj`** (optional, recommended): one line `time_s cut` each time your best
+* **`results.csv`**: `instance,reported_cut,time_to_best_s,total_time_s,seed,upper_bound`, one row per run,
+  plus `qpu_time_s`, `pre_time_s`, `post_time_s` for quantum and hybrid runs.
+* **`trajectories/<instance>.traj`**, or `trajectories/<instance>/seed-<k>.traj` with several runs (optional,
+  recommended): one line `time_s cut` each time your best
   cut improves. The leaderboard uses it to compute the time at which you first reached the target,
   against the *current* target, so it stays correct when someone later raises a best-known value.
   Without trajectories, `time_to_best_s` is used.
@@ -154,11 +184,12 @@ the RandCSPBench tracks, N = 16 to 128 fits current devices too.
 
 ## Rules of thumb for a fair comparison
 
-1. Report **wall-clock** time per instance: include compilation, embedding and post-processing, and
-   leave out time spent waiting in a cloud queue (report it separately if you like).
-2. Say whether a classical post-processing step (repair, local search) was applied to quantum samples.
+1. Report **wall-clock** time per run: include compilation, embedding and post-processing, and leave out
+   time spent waiting in a cloud queue (`queue_time_s`, if you like). Give device time separately (`qpu_time_s`).
+2. Say whether a classical post-processing step (repair, local search) was applied to quantum samples, and
+   whether the parameters were trained on the instance, transferred from others, or not trained.
 3. Use the same time budget across instances, and state it.
-4. Report all instances you tried, not just the good ones.
+4. Report all instances and all runs you tried, not just the good ones: failed runs count.
 5. One submission folder per method and configuration.
 
 ## Questions
@@ -172,7 +203,8 @@ An instance is a sequence length: `labs-N` (N = 3–128) or `labs-skew-N` (odd N
 sequences only). There is nothing to download.
 
 * **`solutions/<instance>.sol`**: the best sequence you found, as `+`/`-` characters, as `0`/`1`
-  (1 = +1), or as whitespace-separated `+1`/`-1`. The checker recomputes the energy E = Σ_k C_k²
+  (1 = +1), or as whitespace-separated `+1`/`-1`; better, one file per run in
+  `solutions/<instance>/seed-<k>.sol`, so that every run is checked. The checker recomputes the energy E = Σ_k C_k²
   (for `labs-skew-N` it also checks that the sequence is skew-symmetric).
 
   ```bash
@@ -208,8 +240,8 @@ Same folder layout, under `problems/marketsplit/submissions/<YYYY-MM-DD>_<method
   python -m qvsc.marketsplit.verify problems/marketsplit/instances/qoblib/ms_08_050_000.dat.gz solutions/ms_08_050_000.sol
   ```
 
-* **`results.csv`** (recommended): `instance,time_to_target_s,total_time_s`, one row per instance you
-  attempted; leave `time_to_target_s` empty if A x = b was not reached. An instance listed here without a
+* **`results.csv`** (recommended): `instance,time_to_target_s,total_time_s` (plus `qpu_time_s` for
+  quantum runs), one row per instance you attempted (one run per instance for now on this problem); leave `time_to_target_s` empty if A x = b was not reached. An instance listed here without a
   solution file counts as attempted and not solved (exact solvers that stop without an x).
 * The instance files of QOBLIB with m ≥ 8 end with a comment that contains the planted solution: strip
   comments before giving the instance to your solver, and say in `description` that you did. On the
