@@ -55,9 +55,10 @@
      ],
      "all_runs_hits": 228,
      "time_iqr": [
-      0.0010187500000000001,
-      0.08283950000000001
-     ]
+      0.0010202499999999999,
+      0.0827485
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000093
@@ -108,8 +109,9 @@
      "all_runs_hits": 215,
      "time_iqr": [
       8.6e-05,
-      0.00164525
-     ]
+      0.00163775
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000092
@@ -159,9 +161,10 @@
      ],
      "all_runs_hits": 232,
      "time_iqr": [
-      0.000603,
-      0.010957999999999999
-     ]
+      0.0006035,
+      0.01094125
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000034
@@ -207,7 +210,8 @@
       0.21207964195954443
      ],
      "all_runs_hits": 69,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 10.0145
@@ -257,9 +261,10 @@
      ],
      "all_runs_hits": 16,
      "time_iqr": [
-      0.00554425,
-      67.55494375
-     ]
+      0.00570875,
+      59.63567925
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 1.2472500000000002
@@ -309,9 +314,10 @@
      ],
      "all_runs_hits": 8,
      "time_iqr": [
-      0.000325,
-      0.00695
-     ]
+      0.000375,
+      0.00625
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0029
@@ -363,9 +369,10 @@
      ],
      "all_runs_hits": 159,
      "time_iqr": [
-      0.0012462500000000002,
-      0.058876250000000005
-     ]
+      0.0012492500000000001,
+      0.0588115
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000098
@@ -416,8 +423,9 @@
      "all_runs_hits": 152,
      "time_iqr": [
       0.000104,
-      0.000979
-     ]
+      0.0009780000000000001
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000092
@@ -467,9 +475,10 @@
      ],
      "all_runs_hits": 166,
      "time_iqr": [
-      0.0010445,
-      0.01341575
-     ]
+      0.001046,
+      0.013362500000000001
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000043
@@ -515,7 +524,8 @@
       0.14329468733120093
      ],
      "all_runs_hits": 29,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 10.015
@@ -565,9 +575,10 @@
      ],
      "all_runs_hits": 4,
      "time_iqr": [
-      0.0023,
-      0.008799999999999999
-     ]
+      0.0047,
+      0.0078
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.003
@@ -619,9 +630,10 @@
      ],
      "all_runs_hits": 32,
      "time_iqr": [
-      0.0015022500000000001,
-      0.11817549999999999
-     ]
+      0.001512,
+      0.11790024999999998
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000077
@@ -671,9 +683,10 @@
      ],
      "all_runs_hits": 28,
      "time_iqr": [
-      8.8e-05,
-      0.008678
-     ]
+      8.85e-05,
+      0.008589
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000074
@@ -723,9 +736,10 @@
      ],
      "all_runs_hits": 31,
      "time_iqr": [
-      0.00035875,
-      0.004749
-     ]
+      0.000364,
+      0.004678
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.00003
@@ -771,7 +785,8 @@
       0.5291484112240434
      ],
      "all_runs_hits": 20,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.034499999999999996
@@ -821,9 +836,10 @@
      ],
      "all_runs_hits": 2,
      "time_iqr": [
-      0.0010860000000000002,
-      0.0012059999999999998
-     ]
+      0.0011259999999999998,
+      0.001166
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.001147
@@ -869,7 +885,8 @@
       0.07004662092616488
      ],
      "all_runs_hits": 0,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.0014
@@ -921,9 +938,10 @@
      ],
      "all_runs_hits": 32,
      "time_iqr": [
-      0.000129,
-      0.139923
-     ]
+      0.00013299999999999998,
+      0.132875
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.0000415
@@ -973,9 +991,10 @@
      ],
      "all_runs_hits": 31,
      "time_iqr": [
-      6.825e-05,
-      0.0019464999999999999
-     ]
+      6.874999999999999e-05,
+      0.0019195
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.0000135
@@ -1025,9 +1044,10 @@
      ],
      "all_runs_hits": 30,
      "time_iqr": [
-      1.0500000000000001e-05,
-      0.0026385000000000002
-     ]
+      1.1e-05,
+      0.002581
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000097
@@ -1073,7 +1093,8 @@
       0.5184955317714105
      ],
      "all_runs_hits": 19,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 2.8729999999999998
@@ -1123,9 +1144,10 @@
      ],
      "all_runs_hits": 12,
      "time_iqr": [
-      0.01540875,
-      42.87031225
-     ]
+      0.03464425,
+      17.25884275
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 1.2472500000000002
@@ -1175,9 +1197,10 @@
      ],
      "all_runs_hits": 4,
      "time_iqr": [
-      0.00015000000000000001,
-      0.000475
-     ]
+      0.00025,
+      0.00042500000000000003
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0026
@@ -1229,9 +1252,10 @@
      ],
      "all_runs_hits": 11,
      "time_iqr": [
-      0.0048715,
-      0.38375875000000004
-     ]
+      0.0054125,
+      0.32074025
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.0001415
@@ -1281,9 +1305,10 @@
      ],
      "all_runs_hits": 12,
      "time_iqr": [
-      0.001034,
-      0.008084
-     ]
+      0.001091,
+      0.007797
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.0000275
@@ -1333,9 +1358,10 @@
      ],
      "all_runs_hits": 7,
      "time_iqr": [
-      0.000422,
-      0.268697
-     ]
+      0.0004265,
+      0.2606235
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000111
@@ -1381,7 +1407,8 @@
       0.2719585170913687
      ],
      "all_runs_hits": 3,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 10.0175
@@ -1431,9 +1458,10 @@
      ],
      "all_runs_hits": 2,
      "time_iqr": [
-      169.82149775,
-      213.29170925
-     ]
+      184.31156825,
+      198.80163875
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 191.55661
@@ -1479,7 +1507,8 @@
       0.12064330643947074
      ],
      "all_runs_hits": 0,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.0055
@@ -1531,9 +1560,10 @@
      ],
      "all_runs_hits": 203,
      "time_iqr": [
-      0.0004935,
-      0.00707975
-     ]
+      0.0004944999999999999,
+      0.00707125
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000011
@@ -1584,8 +1614,9 @@
      "all_runs_hits": 194,
      "time_iqr": [
       7.1e-05,
-      0.000536
-     ]
+      0.0005355
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000056
@@ -1635,9 +1666,10 @@
      ],
      "all_runs_hits": 191,
      "time_iqr": [
-      0.00063425,
-      0.009870249999999999
-     ]
+      0.00063475,
+      0.00984875
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 10.000039
@@ -1683,7 +1715,8 @@
       0.3452574577811546
      ],
      "all_runs_hits": 59,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 10.014
@@ -1733,9 +1766,10 @@
      ],
      "all_runs_hits": 16,
      "time_iqr": [
-      0.00554425,
-      67.55494375
-     ]
+      0.00570875,
+      59.63567925
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 1.2472500000000002
@@ -1785,9 +1819,10 @@
      ],
      "all_runs_hits": 5,
      "time_iqr": [
-      0.00019999999999999998,
-      0.0008
-     ]
+      0.0003,
+      0.0005
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0009
@@ -1799,7 +1834,7 @@
   "all": [
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -1826,7 +1861,7 @@
       "258/401 [60%, 69%]",
       "228/401",
       "65%",
-      "0.00102 \u2013 0.0828"
+      "0.00102 \u2013 0.0827"
      ],
      [
       "Tabu search (1-flip)",
@@ -1835,7 +1870,7 @@
       "231/401 [53%, 62%]",
       "215/401",
       "58%",
-      "8.6e-05 \u2013 0.00165"
+      "8.6e-05 \u2013 0.00164"
      ],
      [
       "Burer-Monteiro SDP + rounding",
@@ -1844,7 +1879,7 @@
       "240/401 [55%, 65%]",
       "232/401",
       "60%",
-      "0.000603 \u2013 0.011"
+      "0.000603 \u2013 0.0109"
      ]
     ]
    }
@@ -1852,7 +1887,7 @@
   "literature": [
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -1879,7 +1914,7 @@
       "179/283 [57%, 69%]",
       "159/283",
       "64%",
-      "0.00125 \u2013 0.0589"
+      "0.00125 \u2013 0.0588"
      ],
      [
       "Tabu search (1-flip)",
@@ -1888,7 +1923,7 @@
       "163/283 [52%, 63%]",
       "152/283",
       "58%",
-      "0.000104 \u2013 0.000979"
+      "0.000104 \u2013 0.000978"
      ],
      [
       "Burer-Monteiro SDP + rounding",
@@ -1897,7 +1932,7 @@
       "171/283 [55%, 66%]",
       "166/283",
       "60%",
-      "0.00104 \u2013 0.0134"
+      "0.00105 \u2013 0.0134"
      ]
     ]
    }
@@ -1905,7 +1940,7 @@
   "hardware-native": [
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -1932,7 +1967,7 @@
       "37/51 [59%, 83%]",
       "32/51",
       "74%",
-      "0.0015 \u2013 0.118"
+      "0.00151 \u2013 0.118"
      ],
      [
       "Tabu search (1-flip)",
@@ -1941,7 +1976,7 @@
       "31/51 [47%, 73%]",
       "28/51",
       "61%",
-      "8.8e-05 \u2013 0.00868"
+      "8.85e-05 \u2013 0.00859"
      ],
      [
       "Burer-Monteiro SDP + rounding",
@@ -1950,7 +1985,7 @@
       "32/51 [49%, 75%]",
       "31/51",
       "62%",
-      "0.000359 \u2013 0.00475"
+      "0.000364 \u2013 0.00468"
      ]
     ]
    }
@@ -1958,7 +1993,7 @@
   "qaoa": [
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -1985,7 +2020,7 @@
       "37/50 [60%, 84%]",
       "32/50",
       "75%",
-      "0.000129 \u2013 0.14"
+      "0.000133 \u2013 0.133"
      ],
      [
       "Burer-Monteiro SDP + rounding",
@@ -1994,7 +2029,7 @@
       "33/50 [52%, 78%]",
       "31/50",
       "66%",
-      "6.83e-05 \u2013 0.00195"
+      "6.87e-05 \u2013 0.00192"
      ],
      [
       "Tabu search (1-flip)",
@@ -2003,7 +2038,7 @@
       "31/50 [48%, 74%]",
       "30/50",
       "62%",
-      "1.05e-05 \u2013 0.00264"
+      "1.1e-05 \u2013 0.00258"
      ]
     ]
    }
@@ -2011,7 +2046,7 @@
   "planted": [
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -2038,7 +2073,7 @@
       "12/28 [27%, 61%]",
       "11/28",
       "46%",
-      "0.00487 \u2013 0.384"
+      "0.00541 \u2013 0.321"
      ],
      [
       "Burer-Monteiro SDP + rounding",
@@ -2047,7 +2082,7 @@
       "12/28 [27%, 61%]",
       "12/28",
       "44%",
-      "0.00103 \u2013 0.00808"
+      "0.00109 \u2013 0.0078"
      ],
      [
       "Tabu search (1-flip)",
@@ -2056,7 +2091,7 @@
       "9/28 [18%, 51%]",
       "7/28",
       "31%",
-      "0.000422 \u2013 0.269"
+      "0.000427 \u2013 0.261"
      ]
     ]
    }
@@ -2064,7 +2099,7 @@
   "gate-scale": [
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -2091,7 +2126,7 @@
       "203/210 [93%, 98%]",
       "203/210",
       "97%",
-      "0.000494 \u2013 0.00708"
+      "0.000494 \u2013 0.00707"
      ],
      [
       "Tabu search (1-flip)",
@@ -2100,7 +2135,7 @@
       "196/210 [89%, 96%]",
       "194/210",
       "93%",
-      "7.1e-05 \u2013 0.000536"
+      "7.1e-05 \u2013 0.000535"
      ],
      [
       "Simulated annealing",
@@ -2109,7 +2144,7 @@
       "191/210 [86%, 94%]",
       "191/210",
       "92%",
-      "0.000634 \u2013 0.00987"
+      "0.000635 \u2013 0.00985"
      ]
     ]
    }

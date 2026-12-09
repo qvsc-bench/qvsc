@@ -4,7 +4,7 @@
 method = "Qunova variational solver (log-encoded circuit + classical acceptance)"
 paradigm = "hybrid"
 authors = ["J. R. Lee (Qunova Computing)"]
-hardware = "ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron) + Intel i9-14900K"
+hardware = "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk) + Intel i9-14900K"
 budget = "5 runs"
 reference = "QOBLIB submission 2026-06-30"
 time_field = "Total Runtime"

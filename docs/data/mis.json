@@ -67,7 +67,8 @@
      "time_iqr": [
       0.0,
       0.0004
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0002
@@ -122,8 +123,9 @@
      "all_runs_hits": 388,
      "time_iqr": [
       0.036,
-      0.06175
-     ]
+      0.06125
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.037
@@ -179,7 +181,8 @@
      "time_iqr": [
       0.0,
       0.017
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 600.003
@@ -235,7 +238,8 @@
      "time_iqr": [
       0.0,
       0.0
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.002
@@ -285,7 +289,8 @@
       0.96532113104764
      ],
      "all_runs_hits": 378,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.01
@@ -340,8 +345,9 @@
      "all_runs_hits": 218,
      "time_iqr": [
       0.0001,
-      0.000525
-     ]
+      0.0005
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0005
@@ -377,7 +383,7 @@
     "runs": "best of 2,000\u20134,000 shots",
     "n_runs": 1,
     "link": "https://arxiv.org/pdf/2202.09372v1#page=14",
-    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
+    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 13\u201314 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
     "note": "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set."
    },
@@ -532,7 +538,7 @@
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0."
+    "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0. On 30 of the 39 graphs of the larger testbed the reductions alone solve the graph and the device is never called (quantum_calls = 0; Fig. 6, p. 13)."
    },
    {
     "id": "ref:qoblib/20250715_Abs2_Schicker",
@@ -1237,7 +1243,7 @@
    },
    {
     "id": "ref:qoblib/20260902_QAOA_TheStructure",
-    "method": "QAOA p \u2264 3, best sample (statevector simulator)",
+    "method": "QAOA p \u2264 3, best sample (Qiskit Aer simulator)",
     "paradigm": "quantum",
     "authors": "The Structure",
     "hardware": "Qiskit Aer on 4 vCPU (classical CPU)",
@@ -1273,7 +1279,7 @@
     "method": "Qunova variational solver (log-encoded circuit + classical acceptance)",
     "paradigm": "hybrid",
     "authors": "J. R. Lee (Qunova Computing)",
-    "hardware": "ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron) + Intel i9-14900K",
+    "hardware": "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk) + Intel i9-14900K",
     "time_limit": "5 runs",
     "budget": "5 runs",
     "source": "published solutions, rechecked",
@@ -1425,7 +1431,7 @@
     "method": "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
     "paradigm": "quantum",
     "authors": "E. Pelofske (Los Alamos National Laboratory)",
-    "hardware": "QuEra Aquila (Amazon Braket)",
+    "hardware": "QuEra Aquila",
     "time_limit": "40,000 shots per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
     "budget": "40,000 shots per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
     "source": "published samples, rechecked",
@@ -1528,7 +1534,8 @@
      "time_iqr": [
       0.0,
       0.0
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0001
@@ -1583,8 +1590,9 @@
      "all_runs_hits": 78,
      "time_iqr": [
       0.0,
-      0.05925
-     ]
+      0.05425
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.007
@@ -1639,8 +1647,9 @@
      "all_runs_hits": 78,
      "time_iqr": [
       0.038,
-      11.337499999999999
-     ]
+      11.3245
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.06
@@ -1690,7 +1699,8 @@
       1.0
      ],
      "all_runs_hits": 78,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.012
@@ -1745,8 +1755,9 @@
      "all_runs_hits": 76,
      "time_iqr": [
       0.0,
-      0.01225
-     ]
+      0.01075
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 600.002
@@ -1802,7 +1813,8 @@
      "time_iqr": [
       0.0001,
       0.0005
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.00025
@@ -2344,7 +2356,7 @@
    },
    {
     "id": "ref:qoblib/20260902_QAOA_TheStructure",
-    "method": "QAOA p \u2264 3, best sample (statevector simulator)",
+    "method": "QAOA p \u2264 3, best sample (Qiskit Aer simulator)",
     "paradigm": "quantum",
     "authors": "The Structure",
     "hardware": "Qiskit Aer on 4 vCPU (classical CPU)",
@@ -2410,7 +2422,7 @@
     "method": "Qunova variational solver (log-encoded circuit + classical acceptance)",
     "paradigm": "hybrid",
     "authors": "J. R. Lee (Qunova Computing)",
-    "hardware": "ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron) + Intel i9-14900K",
+    "hardware": "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk) + Intel i9-14900K",
     "time_limit": "5 runs",
     "budget": "5 runs",
     "source": "published solutions, rechecked",
@@ -2518,7 +2530,8 @@
      "time_iqr": [
       0.0,
       0.0
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0001
@@ -2573,8 +2586,9 @@
      "all_runs_hits": 61,
      "time_iqr": [
       0.0,
-      0.062
-     ]
+      0.052
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.007
@@ -2629,8 +2643,9 @@
      "all_runs_hits": 61,
      "time_iqr": [
       0.037,
-      10.8065
-     ]
+      10.79075
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.041
@@ -2680,7 +2695,8 @@
       1.0
      ],
      "all_runs_hits": 61,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.012
@@ -2735,8 +2751,9 @@
      "all_runs_hits": 60,
      "time_iqr": [
       0.0,
-      0.01375
-     ]
+      0.01325
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 600.002
@@ -2792,7 +2809,8 @@
      "time_iqr": [
       0.0001,
       0.0005
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0003
@@ -3276,7 +3294,8 @@
      "time_iqr": [
       0.0,
       0.0003
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0001
@@ -3332,7 +3351,8 @@
      "time_iqr": [
       0.0,
       0.03
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 600.003
@@ -3386,9 +3406,10 @@
      ],
      "all_runs_hits": 40,
      "time_iqr": [
-      10.6365,
-      28.04025
-     ]
+      10.6415,
+      28.00875
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 13.185
@@ -3442,9 +3463,10 @@
      ],
      "all_runs_hits": 38,
      "time_iqr": [
-      0.275,
-      145.475
-     ]
+      0.385,
+      28.424
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 3600.002
@@ -3494,7 +3516,8 @@
       0.9861793327384413
      ],
      "all_runs_hits": 38,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 5.6754999999999995
@@ -3548,9 +3571,10 @@
      ],
      "all_runs_hits": 25,
      "time_iqr": [
-      0.0007,
-      0.0044
-     ]
+      0.0008,
+      0.0041
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.00145
@@ -3608,7 +3632,8 @@
      "time_iqr": [
       0.0,
       0.0
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.002
@@ -3664,7 +3689,8 @@
      "time_iqr": [
       0.0,
       0.0005
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.001
@@ -3720,7 +3746,8 @@
      "time_iqr": [
       0.036,
       0.043
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.036
@@ -3770,7 +3797,8 @@
       1.0
      ],
      "all_runs_hits": 256,
-     "time_iqr": null
+     "time_iqr": null,
+     "tts99": null
     },
     "timing": {
      "total": 0.009
@@ -3826,7 +3854,8 @@
      "time_iqr": [
       0.012,
       0.017
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 600.003
@@ -3882,7 +3911,8 @@
      "time_iqr": [
       0.0001,
       0.0005
-     ]
+     ],
+     "tts99": null
     },
     "timing": {
      "total": 0.0004
@@ -3918,7 +3948,7 @@
     "runs": "best of 2,000\u20134,000 shots",
     "n_runs": 1,
     "link": "https://arxiv.org/pdf/2202.09372v1#page=14",
-    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
+    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 13\u201314 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
     "note": "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set."
    },
@@ -4007,7 +4037,7 @@
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0."
+    "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0. On 30 of the 39 graphs of the larger testbed the reductions alone solve the graph and the device is never called (quantum_calls = 0; Fig. 6, p. 13)."
    },
    {
     "id": "ref:literature/schuetz26-qaa-fixup",
@@ -4278,7 +4308,7 @@
     "method": "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
     "paradigm": "quantum",
     "authors": "E. Pelofske (Los Alamos National Laboratory)",
-    "hardware": "QuEra Aquila (Amazon Braket)",
+    "hardware": "QuEra Aquila",
     "time_limit": "40,000 shots per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
     "budget": "40,000 shots per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
     "source": "published samples, rechecked",
@@ -4326,7 +4356,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -4362,7 +4392,7 @@
       "389/399 [95%, 99%]",
       "388/399",
       "98%",
-      "0.036 \u2013 0.0617"
+      "0.036 \u2013 0.0612"
      ]
     ]
    },
@@ -4671,7 +4701,7 @@
       "11 (median < 0.001 s)"
      ],
      [
-      "QAOA p \u2264 3, best sample (statevector simulator)",
+      "QAOA p \u2264 3, best sample (Qiskit Aer simulator)",
       "quantum",
       "simulator",
       2,
@@ -4900,8 +4930,8 @@
       "ibm_quebec (IBM Heron r2, 156 qubits)",
       "not stated",
       "QAOA, depth not stated for these runs",
-      "not stated",
-      "per-instance: pre-trained on the QTensor simulator, then fixed before sampling (Sec. IV-B)",
+      "chosen per run among none, measurement twirling and dynamical decoupling (Sec. IV-B); the choice is not reported per instance in Table II",
+      "per-instance: pre-trained on a classical simulator (QTensor; MPS for small graphs), then fixed before sampling (Sec. IV-B)",
       "exact reductions (SR, PR, D2R, HDR, LPR) until no rule fires; QAOA skipped when they solve the instance (Sec. III-C, VI)",
       "redundant cover vertices removed, uncovered edges covered greedily, union with the vertices fixed by the reductions (Sec. IV-C)",
       "Angara et al., arXiv:2604.25162v2, Sec. III, IV, VI and Table II"
@@ -4909,7 +4939,7 @@
      [
       "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
       "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
-      "not stated per graph (each parameter set typically repeated 50 times, Sec. 3.1 of the Supplement)",
+      "not stated per graph",
       "optimised sweep (cubic spline), 7 durations",
       "post-selection on a perfectly rearranged array; runs with more than 10% blockade violations excluded (Sec. 2.3 of the Supplement)",
       "per-instance: sweep slow-down point scanned on the device for each graph (Sec. 5.3 of the Supplement)",
@@ -4921,8 +4951,8 @@
       "Quantum annealing + the paper's classical post-processing (Harvard/QuEra)",
       "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
       "not stated per graph; QvsC uses every published shot",
-      "quasi-adiabatic piecewise-linear detuning sweep, \u03a9 = 4 MHz, several durations",
-      "not stated",
+      "quasi-adiabatic piecewise-linear detuning sweep, \u03a9/2\u03c0 = 4 MHz, several durations",
+      "none: the post-selections of Supplement Sec. 2.3 (perfect rearrangement, at most 10% blockade violations) were applied only to the graphs of Figs. 4\u20135, not to these (pp. 14\u201315)",
       "transferred: sweep shape optimised in closed loop on the device, then applied to all graphs (Supplement Sec. 3 and 5.2)",
       "atoms placed at the vertices of a unit-disk graph on an 80%-filled square lattice",
       "greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC)",
@@ -4932,8 +4962,8 @@
       "Quantum annealing, raw shots (Harvard/QuEra Rydberg array)",
       "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
       "not stated per graph; QvsC uses every published shot",
-      "quasi-adiabatic piecewise-linear detuning sweep, \u03a9 = 4 MHz, several durations",
-      "not stated",
+      "quasi-adiabatic piecewise-linear detuning sweep, \u03a9/2\u03c0 = 4 MHz, several durations",
+      "none: the post-selections of Supplement Sec. 2.3 (perfect rearrangement, at most 10% blockade violations) were applied only to the graphs of Figs. 4\u20135, not to these (pp. 14\u201315)",
       "transferred: sweep shape optimised in closed loop on the device, then applied to all graphs (Supplement Sec. 3 and 5.2)",
       "atoms placed at the vertices of a unit-disk graph on an 80%-filled square lattice",
       "none (raw shots)",
@@ -4941,7 +4971,7 @@
      ],
      [
       "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
-      "QuEra Aquila (Amazon Braket)",
+      "QuEra Aquila, programs submitted with Bloqade.jl (Sec. II)",
       "40,000 per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
       "standard linear detuning ramp (\u2212125 to 125 rad/\u00b5s) at constant \u03a9 = 15.8 rad/\u00b5s, 1\u20134 \u00b5s",
       "none (shots with invalid starting configurations post-selected out)",
@@ -4955,7 +4985,7 @@
       "D-Wave Advantage2_system1 (Zephyr)",
       "90,000 per graph",
       "default linear ramp, 9 annealing times from 0.5 to 2,000 \u00b5s",
-      "none (no spin-reversal transforms; samples with broken chains discarded, no chain repair)",
+      "not stated (spin-reversal transforms not mentioned); samples with broken chains discarded, no chain repair (Sec. II)",
       "none: default schedule; relative chain strength 3, chosen on calibration runs (App. B)",
       "minor embedding (minorminer, 100 seeds, smallest mean chain length)",
       "none",
@@ -4988,9 +5018,9 @@
       "QuEra Aquila",
       "500 per graph size on each of 3 days",
       "QAA, \u03a9_max = 5.5 MHz, \u0394 from \u22125.5 to 5.5 MHz, 4 durations (4 \u00b5s for the main results)",
-      "not stated",
+      "post-selection of faulty bit strings with the shot-level diagnostics of Aquila (Sec. II E, p. 5); not stated whether the published samples are already filtered",
       "none: fixed schedule (Sec. II E)",
-      "none (hardware-native graphs: random dropout on a square grid, a = 4 \u00b5m)",
+      "none (hardware-native graphs: random dropout on a square grid, a = 6.79 \u00b5m, the 5 \u00b5m of Fresnel rescaled by C6 (Sec. II E, p. 4))",
       "none (raw samples; the authors' greedy post-processing is not applied)",
       "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
      ],
@@ -4999,9 +5029,9 @@
       "QuEra Aquila",
       "500 per graph size on each of 3 days",
       "QAOA p = 10, 2 \u00b5s, pulses applied simultaneously",
-      "not stated",
+      "post-selection of faulty bit strings with the shot-level diagnostics of Aquila (Sec. II E, p. 5); not stated whether the published samples are already filtered",
       "transferred: optimised in noiseless emulation (Nelder\u2013Mead) on 12 random graphs of 10\u201312 qubits, rescaled for Aquila (Sec. II D)",
-      "none (hardware-native graphs: random dropout on a square grid, a = 4 \u00b5m)",
+      "none (hardware-native graphs: random dropout on a square grid, a = 6.79 \u00b5m, the 5 \u00b5m of Fresnel rescaled by C6 (Sec. II E, p. 4))",
       "none (raw samples; the authors' greedy post-processing is not applied)",
       "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
      ],
@@ -5012,7 +5042,7 @@
       "QAA, \u03a9_max = 5.5 MHz, \u0394 from \u22125.5 to 5.5 MHz, 4 durations (4 \u00b5s for the main results)",
       "not stated",
       "none: fixed schedule (Sec. II E)",
-      "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m)",
+      "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m (Sec. II E, p. 4))",
       "none (raw samples; the authors' greedy post-processing is not applied)",
       "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
      ],
@@ -5023,7 +5053,7 @@
       "QAOA p = 10, 2 \u00b5s, pulses applied simultaneously",
       "not stated",
       "transferred: optimised in noiseless emulation (Nelder\u2013Mead) on 12 random graphs of 10\u201312 qubits (Sec. II D)",
-      "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m)",
+      "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m (Sec. II E, p. 4))",
       "none (raw samples; the authors' greedy post-processing is not applied)",
       "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
      ],
@@ -5031,7 +5061,7 @@
       "QAA on QuEra Aquila + greedy fixup",
       "QuEra Aquila (Amazon Braket)",
       "1,000 per graph",
-      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
       "post-selection on a correctly filled lattice (Sec. III)",
       "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
       "none (hardware-native graphs)",
@@ -5042,7 +5072,7 @@
       "QAA on QuEra Aquila, raw shots",
       "QuEra Aquila (Amazon Braket)",
       "1,000 per graph",
-      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
       "post-selection on a correctly filled lattice (Sec. III)",
       "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
       "none (hardware-native graphs)",
@@ -5052,12 +5082,12 @@
      [
       "qReduMIS (reductions + QAA on QuEra Aquila)",
       "QuEra Aquila (Amazon Braket) + CPU",
-      "1,000 per device call, about 3 calls per solve; 20 classical shots per instance",
-      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+      "1,000 per device call; 20 classical shots per instance. Device calls per solve: none on 30 of the 39 testbed graphs, 1.0\u20134.0 on average on the other 9 (published data; Fig. 6, p. 13)",
+      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
       "post-selection on a correctly filled lattice (Sec. III)",
       "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
       "exact classical reductions, interleaved with the device runs",
-      "repair of independence violations; classical reductions on the vertices fixed by the device runs",
+      "repair of independence violations; samples filtered to the largest and second-largest independent-set sizes (App. B, p. 12); classical reductions on the vertices fixed by the device runs",
       "Schuetz et al., arXiv:2503.12551v3, Sec. II\u2013III and App. A\u2013B"
      ],
      [
@@ -5088,7 +5118,7 @@
       "2,000 (1,000 for each of 2 (\u03b2, \u03b3) settings)",
       "linear-ramp QAOA p = 15",
       "none (noiseless simulation)",
-      "transferred: the 2 best linear-ramp settings of the ibm_boston run",
+      "transferred: the 2 best linear-ramp settings of the ibm_boston run (QUBO penalty 1.5 instead of 2)",
       "exact degree-0/1 reductions, degree-2 folding and a heuristic pruning",
       "samples unfolded to the original graph; only valid sets kept, no repair",
       "QOBLIB README; notebook maximum-independent-set-mps.ipynb of github.com/alejomonbar/qoblib-solutions"
@@ -5108,16 +5138,16 @@
       "Q-CTRL Fire Opal QAOA solver",
       "ibm_boston (IBM Heron)",
       "16 iterations \u00d7 8,192 shots",
-      "QAOA p = 1 (Fire Opal QAOA solver)",
+      "Fire Opal QAOA solver: QAOA with an Ry-parameterised initial state biased towards the best sample so far (Sachdeva et al., Sec. II, App. C); depth not stated for this run (p = 1 for every problem of the method paper, p. 5)",
       "Fire Opal error suppression: dynamical decoupling, optimised pulse-level gates, measurement error mitigation",
       "per-instance: optimised on the device (CMA-ES on CVaR)",
       "QUBO formulation",
       "greedy bit-flip pass on the measured bit strings",
-      "QOBLIB README; Sachdeva et al., arXiv:2406.01743, Sec. II\u2013III and App. A\u2013C"
+      "QOBLIB README; Sachdeva et al., arXiv:2406.01743v5, Sec. II\u2013III and App. A\u2013C"
      ],
      [
       "Qunova variational solver (log-encoded circuit + classical acceptance)",
-      "ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron), per instance",
+      "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk), per instance (README); processor families from IBM, not from the README",
       "not stated",
       "log-encoded variational circuit: H layer, RZZ+RXX+RYY entangling layer, Ry rotations",
       "not stated",
@@ -5151,7 +5181,7 @@
      [
       "Parity Twine Optimizer (QAOA p = 1 + post-processing)",
       "ibm_fez (IBM Heron)",
-      "100,000",
+      "100,000 (README, Hardware Specifications; per run or in total not stated)",
       "QAOA p = 1",
       "not stated",
       "not stated whether per instance: \u03b2, \u03b3 optimised classically",
@@ -5182,7 +5212,7 @@
       "QOBLIB README (Workflow, Modeling Approach, Remarks)"
      ],
      [
-      "QAOA p \u2264 3, best sample (statevector simulator)",
+      "QAOA p \u2264 3, best sample (Qiskit Aer simulator)",
       "Qiskit Aer on 4 vCPU (classical CPU)",
       "4,096 per circuit evaluation",
       "QAOA p = 1, 2 and 3",
@@ -5226,7 +5256,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -5464,7 +5494,7 @@
       "11 (median < 0.001 s)"
      ],
      [
-      "QAOA p \u2264 3, best sample (statevector simulator)",
+      "QAOA p \u2264 3, best sample (Qiskit Aer simulator)",
       "quantum",
       "simulator",
       2,
@@ -5547,8 +5577,8 @@
       "ibm_quebec (IBM Heron r2, 156 qubits)",
       "not stated",
       "QAOA, depth not stated for these runs",
-      "not stated",
-      "per-instance: pre-trained on the QTensor simulator, then fixed before sampling (Sec. IV-B)",
+      "chosen per run among none, measurement twirling and dynamical decoupling (Sec. IV-B); the choice is not reported per instance in Table II",
+      "per-instance: pre-trained on a classical simulator (QTensor; MPS for small graphs), then fixed before sampling (Sec. IV-B)",
       "exact reductions (SR, PR, D2R, HDR, LPR) until no rule fires; QAOA skipped when they solve the instance (Sec. III-C, VI)",
       "redundant cover vertices removed, uncovered edges covered greedily, union with the vertices fixed by the reductions (Sec. IV-C)",
       "Angara et al., arXiv:2604.25162v2, Sec. III, IV, VI and Table II"
@@ -5579,16 +5609,16 @@
       "Q-CTRL Fire Opal QAOA solver",
       "ibm_boston (IBM Heron)",
       "16 iterations \u00d7 8,192 shots",
-      "QAOA p = 1 (Fire Opal QAOA solver)",
+      "Fire Opal QAOA solver: QAOA with an Ry-parameterised initial state biased towards the best sample so far (Sachdeva et al., Sec. II, App. C); depth not stated for this run (p = 1 for every problem of the method paper, p. 5)",
       "Fire Opal error suppression: dynamical decoupling, optimised pulse-level gates, measurement error mitigation",
       "per-instance: optimised on the device (CMA-ES on CVaR)",
       "QUBO formulation",
       "greedy bit-flip pass on the measured bit strings",
-      "QOBLIB README; Sachdeva et al., arXiv:2406.01743, Sec. II\u2013III and App. A\u2013C"
+      "QOBLIB README; Sachdeva et al., arXiv:2406.01743v5, Sec. II\u2013III and App. A\u2013C"
      ],
      [
       "Qunova variational solver (log-encoded circuit + classical acceptance)",
-      "ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron), per instance",
+      "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk), per instance (README); processor families from IBM, not from the README",
       "not stated",
       "log-encoded variational circuit: H layer, RZZ+RXX+RYY entangling layer, Ry rotations",
       "not stated",
@@ -5622,7 +5652,7 @@
      [
       "Parity Twine Optimizer (QAOA p = 1 + post-processing)",
       "ibm_fez (IBM Heron)",
-      "100,000",
+      "100,000 (README, Hardware Specifications; per run or in total not stated)",
       "QAOA p = 1",
       "not stated",
       "not stated whether per instance: \u03b2, \u03b3 optimised classically",
@@ -5653,7 +5683,7 @@
       "QOBLIB README (Workflow, Modeling Approach, Remarks)"
      ],
      [
-      "QAOA p \u2264 3, best sample (statevector simulator)",
+      "QAOA p \u2264 3, best sample (Qiskit Aer simulator)",
       "Qiskit Aer on 4 vCPU (classical CPU)",
       "4,096 per circuit evaluation",
       "QAOA p = 1, 2 and 3",
@@ -5697,7 +5727,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -5929,12 +5959,12 @@
       "Q-CTRL Fire Opal QAOA solver",
       "ibm_boston (IBM Heron)",
       "16 iterations \u00d7 8,192 shots",
-      "QAOA p = 1 (Fire Opal QAOA solver)",
+      "Fire Opal QAOA solver: QAOA with an Ry-parameterised initial state biased towards the best sample so far (Sachdeva et al., Sec. II, App. C); depth not stated for this run (p = 1 for every problem of the method paper, p. 5)",
       "Fire Opal error suppression: dynamical decoupling, optimised pulse-level gates, measurement error mitigation",
       "per-instance: optimised on the device (CMA-ES on CVaR)",
       "QUBO formulation",
       "greedy bit-flip pass on the measured bit strings",
-      "QOBLIB README; Sachdeva et al., arXiv:2406.01743, Sec. II\u2013III and App. A\u2013C"
+      "QOBLIB README; Sachdeva et al., arXiv:2406.01743v5, Sec. II\u2013III and App. A\u2013C"
      ],
      [
       "JIJ SQOA solver (with pre- and post-processing)",
@@ -6014,7 +6044,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -6075,7 +6105,7 @@
    },
    {
     "title": "Robustness over the runs",
-    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
     "head": [
      "Method",
      "Runs",
@@ -6396,7 +6426,7 @@
      [
       "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
       "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
-      "not stated per graph (each parameter set typically repeated 50 times, Sec. 3.1 of the Supplement)",
+      "not stated per graph",
       "optimised sweep (cubic spline), 7 durations",
       "post-selection on a perfectly rearranged array; runs with more than 10% blockade violations excluded (Sec. 2.3 of the Supplement)",
       "per-instance: sweep slow-down point scanned on the device for each graph (Sec. 5.3 of the Supplement)",
@@ -6408,8 +6438,8 @@
       "Quantum annealing + the paper's classical post-processing (Harvard/QuEra)",
       "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
       "not stated per graph; QvsC uses every published shot",
-      "quasi-adiabatic piecewise-linear detuning sweep, \u03a9 = 4 MHz, several durations",
-      "not stated",
+      "quasi-adiabatic piecewise-linear detuning sweep, \u03a9/2\u03c0 = 4 MHz, several durations",
+      "none: the post-selections of Supplement Sec. 2.3 (perfect rearrangement, at most 10% blockade violations) were applied only to the graphs of Figs. 4\u20135, not to these (pp. 14\u201315)",
       "transferred: sweep shape optimised in closed loop on the device, then applied to all graphs (Supplement Sec. 3 and 5.2)",
       "atoms placed at the vertices of a unit-disk graph on an 80%-filled square lattice",
       "greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC)",
@@ -6419,8 +6449,8 @@
       "Quantum annealing, raw shots (Harvard/QuEra Rydberg array)",
       "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
       "not stated per graph; QvsC uses every published shot",
-      "quasi-adiabatic piecewise-linear detuning sweep, \u03a9 = 4 MHz, several durations",
-      "not stated",
+      "quasi-adiabatic piecewise-linear detuning sweep, \u03a9/2\u03c0 = 4 MHz, several durations",
+      "none: the post-selections of Supplement Sec. 2.3 (perfect rearrangement, at most 10% blockade violations) were applied only to the graphs of Figs. 4\u20135, not to these (pp. 14\u201315)",
       "transferred: sweep shape optimised in closed loop on the device, then applied to all graphs (Supplement Sec. 3 and 5.2)",
       "atoms placed at the vertices of a unit-disk graph on an 80%-filled square lattice",
       "none (raw shots)",
@@ -6428,7 +6458,7 @@
      ],
      [
       "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
-      "QuEra Aquila (Amazon Braket)",
+      "QuEra Aquila, programs submitted with Bloqade.jl (Sec. II)",
       "40,000 per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
       "standard linear detuning ramp (\u2212125 to 125 rad/\u00b5s) at constant \u03a9 = 15.8 rad/\u00b5s, 1\u20134 \u00b5s",
       "none (shots with invalid starting configurations post-selected out)",
@@ -6442,7 +6472,7 @@
       "D-Wave Advantage2_system1 (Zephyr)",
       "90,000 per graph",
       "default linear ramp, 9 annealing times from 0.5 to 2,000 \u00b5s",
-      "none (no spin-reversal transforms; samples with broken chains discarded, no chain repair)",
+      "not stated (spin-reversal transforms not mentioned); samples with broken chains discarded, no chain repair (Sec. II)",
       "none: default schedule; relative chain strength 3, chosen on calibration runs (App. B)",
       "minor embedding (minorminer, 100 seeds, smallest mean chain length)",
       "none",
@@ -6475,9 +6505,9 @@
       "QuEra Aquila",
       "500 per graph size on each of 3 days",
       "QAA, \u03a9_max = 5.5 MHz, \u0394 from \u22125.5 to 5.5 MHz, 4 durations (4 \u00b5s for the main results)",
-      "not stated",
+      "post-selection of faulty bit strings with the shot-level diagnostics of Aquila (Sec. II E, p. 5); not stated whether the published samples are already filtered",
       "none: fixed schedule (Sec. II E)",
-      "none (hardware-native graphs: random dropout on a square grid, a = 4 \u00b5m)",
+      "none (hardware-native graphs: random dropout on a square grid, a = 6.79 \u00b5m, the 5 \u00b5m of Fresnel rescaled by C6 (Sec. II E, p. 4))",
       "none (raw samples; the authors' greedy post-processing is not applied)",
       "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
      ],
@@ -6486,9 +6516,9 @@
       "QuEra Aquila",
       "500 per graph size on each of 3 days",
       "QAOA p = 10, 2 \u00b5s, pulses applied simultaneously",
-      "not stated",
+      "post-selection of faulty bit strings with the shot-level diagnostics of Aquila (Sec. II E, p. 5); not stated whether the published samples are already filtered",
       "transferred: optimised in noiseless emulation (Nelder\u2013Mead) on 12 random graphs of 10\u201312 qubits, rescaled for Aquila (Sec. II D)",
-      "none (hardware-native graphs: random dropout on a square grid, a = 4 \u00b5m)",
+      "none (hardware-native graphs: random dropout on a square grid, a = 6.79 \u00b5m, the 5 \u00b5m of Fresnel rescaled by C6 (Sec. II E, p. 4))",
       "none (raw samples; the authors' greedy post-processing is not applied)",
       "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
      ],
@@ -6499,7 +6529,7 @@
       "QAA, \u03a9_max = 5.5 MHz, \u0394 from \u22125.5 to 5.5 MHz, 4 durations (4 \u00b5s for the main results)",
       "not stated",
       "none: fixed schedule (Sec. II E)",
-      "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m)",
+      "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m (Sec. II E, p. 4))",
       "none (raw samples; the authors' greedy post-processing is not applied)",
       "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
      ],
@@ -6510,7 +6540,7 @@
       "QAOA p = 10, 2 \u00b5s, pulses applied simultaneously",
       "not stated",
       "transferred: optimised in noiseless emulation (Nelder\u2013Mead) on 12 random graphs of 10\u201312 qubits (Sec. II D)",
-      "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m)",
+      "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m (Sec. II E, p. 4))",
       "none (raw samples; the authors' greedy post-processing is not applied)",
       "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
      ],
@@ -6518,7 +6548,7 @@
       "QAA on QuEra Aquila + greedy fixup",
       "QuEra Aquila (Amazon Braket)",
       "1,000 per graph",
-      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
       "post-selection on a correctly filled lattice (Sec. III)",
       "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
       "none (hardware-native graphs)",
@@ -6529,7 +6559,7 @@
       "QAA on QuEra Aquila, raw shots",
       "QuEra Aquila (Amazon Braket)",
       "1,000 per graph",
-      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
       "post-selection on a correctly filled lattice (Sec. III)",
       "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
       "none (hardware-native graphs)",
@@ -6539,12 +6569,12 @@
      [
       "qReduMIS (reductions + QAA on QuEra Aquila)",
       "QuEra Aquila (Amazon Braket) + CPU",
-      "1,000 per device call, about 3 calls per solve; 20 classical shots per instance",
-      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+      "1,000 per device call; 20 classical shots per instance. Device calls per solve: none on 30 of the 39 testbed graphs, 1.0\u20134.0 on average on the other 9 (published data; Fig. 6, p. 13)",
+      "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
       "post-selection on a correctly filled lattice (Sec. III)",
       "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
       "exact classical reductions, interleaved with the device runs",
-      "repair of independence violations; classical reductions on the vertices fixed by the device runs",
+      "repair of independence violations; samples filtered to the largest and second-largest independent-set sizes (App. B, p. 12); classical reductions on the vertices fixed by the device runs",
       "Schuetz et al., arXiv:2503.12551v3, Sec. II\u2013III and App. A\u2013B"
      ]
     ]
@@ -17632,8 +17662,8 @@
      "device": "ibm_quebec (IBM Heron r2, 156 qubits)",
      "shots_per_run": "not stated",
      "schedule": "QAOA, depth not stated for these runs",
-     "error_mitigation": "not stated",
-     "parameter_training": "per-instance: pre-trained on the QTensor simulator, then fixed before sampling (Sec. IV-B)",
+     "error_mitigation": "chosen per run among none, measurement twirling and dynamical decoupling (Sec. IV-B); the choice is not reported per instance in Table II",
+     "parameter_training": "per-instance: pre-trained on a classical simulator (QTensor; MPS for small graphs), then fixed before sampling (Sec. IV-B)",
      "classical_preprocessing": "exact reductions (SR, PR, D2R, HDR, LPR) until no rule fires; QAOA skipped when they solve the instance (Sec. III-C, VI)",
      "classical_postprocessing": "redundant cover vertices removed, uncovered edges covered greedily, union with the vertices fixed by the reductions (Sec. IV-C)",
      "source": "Angara et al., arXiv:2604.25162v2, Sec. III, IV, VI and Table II"
@@ -17671,7 +17701,7 @@
     "time_limit_s": "7 sweep durations",
     "quantum": {
      "device": "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
-     "shots_per_run": "not stated per graph (each parameter set typically repeated 50 times, Sec. 3.1 of the Supplement)",
+     "shots_per_run": "not stated per graph",
      "schedule": "optimised sweep (cubic spline), 7 durations",
      "error_mitigation": "post-selection on a perfectly rearranged array; runs with more than 10% blockade violations excluded (Sec. 2.3 of the Supplement)",
      "parameter_training": "per-instance: sweep slow-down point scanned on the device for each graph (Sec. 5.3 of the Supplement)",
@@ -17768,15 +17798,15 @@
     "budget": "all shots of all sweeps of the graph",
     "source": "published samples, rechecked",
     "link": "https://arxiv.org/pdf/2202.09372v1#page=14",
-    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 14\u201315 (arXiv v1)",
+    "where": "Fig. 3, p. 4; post-processing: Supplementary, Fig. S2 and text, pp. 13\u201314 (arXiv v1)",
     "platform": "neutral atoms (Rydberg)",
     "note": "The same shots after the paper's post-processing (array rydberg_populations_added: vertices in conflict removed, then free vertices added greedily). QvsC rechecks every corrected set.",
     "time_limit_s": "all shots of all sweeps of the graph",
     "quantum": {
      "device": "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
      "shots_per_run": "not stated per graph; QvsC uses every published shot",
-     "schedule": "quasi-adiabatic piecewise-linear detuning sweep, \u03a9 = 4 MHz, several durations",
-     "error_mitigation": "not stated",
+     "schedule": "quasi-adiabatic piecewise-linear detuning sweep, \u03a9/2\u03c0 = 4 MHz, several durations",
+     "error_mitigation": "none: the post-selections of Supplement Sec. 2.3 (perfect rearrangement, at most 10% blockade violations) were applied only to the graphs of Figs. 4\u20135, not to these (pp. 14\u201315)",
      "parameter_training": "transferred: sweep shape optimised in closed loop on the device, then applied to all graphs (Supplement Sec. 3 and 5.2)",
      "classical_preprocessing": "atoms placed at the vertices of a unit-disk graph on an 80%-filled square lattice",
      "classical_postprocessing": "greedy: remove vertices in conflict, then add free vertices (rechecked by QvsC)",
@@ -17922,8 +17952,8 @@
     "quantum": {
      "device": "289-atom Rb-87 Rydberg array (Harvard/QuEra)",
      "shots_per_run": "not stated per graph; QvsC uses every published shot",
-     "schedule": "quasi-adiabatic piecewise-linear detuning sweep, \u03a9 = 4 MHz, several durations",
-     "error_mitigation": "not stated",
+     "schedule": "quasi-adiabatic piecewise-linear detuning sweep, \u03a9/2\u03c0 = 4 MHz, several durations",
+     "error_mitigation": "none: the post-selections of Supplement Sec. 2.3 (perfect rearrangement, at most 10% blockade violations) were applied only to the graphs of Figs. 4\u20135, not to these (pp. 14\u201315)",
      "parameter_training": "transferred: sweep shape optimised in closed loop on the device, then applied to all graphs (Supplement Sec. 3 and 5.2)",
      "classical_preprocessing": "atoms placed at the vertices of a unit-disk graph on an 80%-filled square lattice",
      "classical_postprocessing": "none (raw shots)",
@@ -18057,7 +18087,7 @@
     "authors": [
      "E. Pelofske (Los Alamos National Laboratory)"
     ],
-    "hardware": "QuEra Aquila (Amazon Braket)",
+    "hardware": "QuEra Aquila",
     "budget": "40,000 shots per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
     "source": "published samples, rechecked",
     "link": "https://arxiv.org/pdf/2611.40254v1#page=5",
@@ -18067,7 +18097,7 @@
     "note": "Every published shot. Shots with an atom missing at loading or with two excited neighbours are not independent sets of the graph and are discarded; QvsC reports the largest of the rest. The paper uses no classical post-processing. Recomputed valid counts and largest sets equal Table I.",
     "time_limit_s": "40,000 shots per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
     "quantum": {
-     "device": "QuEra Aquila (Amazon Braket)",
+     "device": "QuEra Aquila, programs submitted with Bloqade.jl (Sec. II)",
      "shots_per_run": "40,000 per graph (4 annealing times \u00d7 10 \u00d7 1,000)",
      "schedule": "standard linear detuning ramp (\u2212125 to 125 rad/\u00b5s) at constant \u03a9 = 15.8 rad/\u00b5s, 1\u20134 \u00b5s",
      "error_mitigation": "none (shots with invalid starting configurations post-selected out)",
@@ -18111,7 +18141,7 @@
      "device": "D-Wave Advantage2_system1 (Zephyr)",
      "shots_per_run": "90,000 per graph",
      "schedule": "default linear ramp, 9 annealing times from 0.5 to 2,000 \u00b5s",
-     "error_mitigation": "none (no spin-reversal transforms; samples with broken chains discarded, no chain repair)",
+     "error_mitigation": "not stated (spin-reversal transforms not mentioned); samples with broken chains discarded, no chain repair (Sec. II)",
      "parameter_training": "none: default schedule; relative chain strength 3, chosen on calibration runs (App. B)",
      "classical_preprocessing": "minor embedding (minorminer, 100 seeds, smallest mean chain length)",
      "classical_postprocessing": "none",
@@ -18223,9 +18253,9 @@
      "device": "QuEra Aquila",
      "shots_per_run": "500 per graph size on each of 3 days",
      "schedule": "QAA, \u03a9_max = 5.5 MHz, \u0394 from \u22125.5 to 5.5 MHz, 4 durations (4 \u00b5s for the main results)",
-     "error_mitigation": "not stated",
+     "error_mitigation": "post-selection of faulty bit strings with the shot-level diagnostics of Aquila (Sec. II E, p. 5); not stated whether the published samples are already filtered",
      "parameter_training": "none: fixed schedule (Sec. II E)",
-     "classical_preprocessing": "none (hardware-native graphs: random dropout on a square grid, a = 4 \u00b5m)",
+     "classical_preprocessing": "none (hardware-native graphs: random dropout on a square grid, a = 6.79 \u00b5m, the 5 \u00b5m of Fresnel rescaled by C6 (Sec. II E, p. 4))",
      "classical_postprocessing": "none (raw samples; the authors' greedy post-processing is not applied)",
      "source": "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
     }
@@ -18268,9 +18298,9 @@
      "device": "QuEra Aquila",
      "shots_per_run": "500 per graph size on each of 3 days",
      "schedule": "QAOA p = 10, 2 \u00b5s, pulses applied simultaneously",
-     "error_mitigation": "not stated",
+     "error_mitigation": "post-selection of faulty bit strings with the shot-level diagnostics of Aquila (Sec. II E, p. 5); not stated whether the published samples are already filtered",
      "parameter_training": "transferred: optimised in noiseless emulation (Nelder\u2013Mead) on 12 random graphs of 10\u201312 qubits, rescaled for Aquila (Sec. II D)",
-     "classical_preprocessing": "none (hardware-native graphs: random dropout on a square grid, a = 4 \u00b5m)",
+     "classical_preprocessing": "none (hardware-native graphs: random dropout on a square grid, a = 6.79 \u00b5m, the 5 \u00b5m of Fresnel rescaled by C6 (Sec. II E, p. 4))",
      "classical_postprocessing": "none (raw samples; the authors' greedy post-processing is not applied)",
      "source": "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
     }
@@ -18315,7 +18345,7 @@
      "schedule": "QAA, \u03a9_max = 5.5 MHz, \u0394 from \u22125.5 to 5.5 MHz, 4 durations (4 \u00b5s for the main results)",
      "error_mitigation": "not stated",
      "parameter_training": "none: fixed schedule (Sec. II E)",
-     "classical_preprocessing": "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m)",
+     "classical_preprocessing": "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m (Sec. II E, p. 4))",
      "classical_postprocessing": "none (raw samples; the authors' greedy post-processing is not applied)",
      "source": "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
     }
@@ -18361,7 +18391,7 @@
      "schedule": "QAOA p = 10, 2 \u00b5s, pulses applied simultaneously",
      "error_mitigation": "not stated",
      "parameter_training": "transferred: optimised in noiseless emulation (Nelder\u2013Mead) on 12 random graphs of 10\u201312 qubits (Sec. II D)",
-     "classical_preprocessing": "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m)",
+     "classical_preprocessing": "none (hardware-native graphs: random dropout on a square grid, a = 5 \u00b5m (Sec. II E, p. 4))",
      "classical_postprocessing": "none (raw samples; the authors' greedy post-processing is not applied)",
      "source": "Rava, Michielsen & Monta\u00f1ez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
     }
@@ -18404,7 +18434,7 @@
     "quantum": {
      "device": "QuEra Aquila (Amazon Braket)",
      "shots_per_run": "1,000 per graph",
-     "schedule": "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+     "schedule": "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
      "error_mitigation": "post-selection on a correctly filled lattice (Sec. III)",
      "parameter_training": "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
      "classical_preprocessing": "none (hardware-native graphs)",
@@ -18478,7 +18508,7 @@
     "quantum": {
      "device": "QuEra Aquila (Amazon Braket)",
      "shots_per_run": "1,000 per graph",
-     "schedule": "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+     "schedule": "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
      "error_mitigation": "post-selection on a correctly filled lattice (Sec. III)",
      "parameter_training": "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
      "classical_preprocessing": "none (hardware-native graphs)",
@@ -18548,16 +18578,16 @@
     "link": "https://arxiv.org/pdf/2503.12551v3#page=5",
     "where": "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json",
     "platform": "neutral atoms (Rydberg)",
-    "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0.",
+    "note": "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0. On 30 of the 39 graphs of the larger testbed the reductions alone solve the graph and the device is never called (quantum_calls = 0; Fig. 6, p. 13).",
     "time_limit_s": "20 classical shots",
     "quantum": {
      "device": "QuEra Aquila (Amazon Braket) + CPU",
-     "shots_per_run": "1,000 per device call, about 3 calls per solve; 20 classical shots per instance",
-     "schedule": "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max = 2.5 MHz, optimised schedule of the authors' Ref. 34",
+     "shots_per_run": "1,000 per device call; 20 classical shots per instance. Device calls per solve: none on 30 of the 39 testbed graphs, 1.0\u20134.0 on average on the other 9 (published data; Fig. 6, p. 13)",
+     "schedule": "QAA, \u03c4_f = 4 \u00b5s, \u03a9_max/2\u03c0 = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)",
      "error_mitigation": "post-selection on a correctly filled lattice (Sec. III)",
      "parameter_training": "transferred: optimised schedule of the authors' Ref. 34 (Sec. III, App. B)",
      "classical_preprocessing": "exact classical reductions, interleaved with the device runs",
-     "classical_postprocessing": "repair of independence violations; classical reductions on the vertices fixed by the device runs",
+     "classical_postprocessing": "repair of independence violations; samples filtered to the largest and second-largest independent-set sizes (App. B, p. 12); classical reductions on the vertices fixed by the device runs",
      "source": "Schuetz et al., arXiv:2503.12551v3, Sec. II\u2013III and App. A\u2013B"
     }
    },
@@ -18869,7 +18899,7 @@
      "shots_per_run": "2,000 (1,000 for each of 2 (\u03b2, \u03b3) settings)",
      "schedule": "linear-ramp QAOA p = 15",
      "error_mitigation": "none (noiseless simulation)",
-     "parameter_training": "transferred: the 2 best linear-ramp settings of the ibm_boston run",
+     "parameter_training": "transferred: the 2 best linear-ramp settings of the ibm_boston run (QUBO penalty 1.5 instead of 2)",
      "classical_preprocessing": "exact degree-0/1 reductions, degree-2 folding and a heuristic pruning",
      "classical_postprocessing": "samples unfolded to the original graph; only valid sets kept, no repair",
      "source": "QOBLIB README; notebook maximum-independent-set-mps.ipynb of github.com/alejomonbar/qoblib-solutions"
@@ -18933,12 +18963,12 @@
     "quantum": {
      "device": "ibm_boston (IBM Heron)",
      "shots_per_run": "16 iterations \u00d7 8,192 shots",
-     "schedule": "QAOA p = 1 (Fire Opal QAOA solver)",
+     "schedule": "Fire Opal QAOA solver: QAOA with an Ry-parameterised initial state biased towards the best sample so far (Sachdeva et al., Sec. II, App. C); depth not stated for this run (p = 1 for every problem of the method paper, p. 5)",
      "error_mitigation": "Fire Opal error suppression: dynamical decoupling, optimised pulse-level gates, measurement error mitigation",
      "parameter_training": "per-instance: optimised on the device (CMA-ES on CVaR)",
      "classical_preprocessing": "QUBO formulation",
      "classical_postprocessing": "greedy bit-flip pass on the measured bit strings",
-     "source": "QOBLIB README; Sachdeva et al., arXiv:2406.01743, Sec. II\u2013III and App. A\u2013C"
+     "source": "QOBLIB README; Sachdeva et al., arXiv:2406.01743v5, Sec. II\u2013III and App. A\u2013C"
     }
    },
    "sizes": {
@@ -18955,7 +18985,7 @@
     "authors": [
      "J. R. Lee (Qunova Computing)"
     ],
-    "hardware": "ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron) + Intel i9-14900K",
+    "hardware": "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk) + Intel i9-14900K",
     "budget": "5 runs",
     "reference": "QOBLIB submission 2026-06-30",
     "time_field": "Total Runtime",
@@ -18965,7 +18995,7 @@
     "link": "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee",
     "time_limit_s": "5 runs",
     "quantum": {
-     "device": "ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron), per instance",
+     "device": "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk), per instance (README); processor families from IBM, not from the README",
      "shots_per_run": "not stated",
      "schedule": "log-encoded variational circuit: H layer, RZZ+RXX+RYY entangling layer, Ry rotations",
      "error_mitigation": "not stated",
@@ -19123,7 +19153,7 @@
     "time_limit_s": "5 runs",
     "quantum": {
      "device": "ibm_fez (IBM Heron)",
-     "shots_per_run": "100,000",
+     "shots_per_run": "100,000 (README, Hardware Specifications; per run or in total not stated)",
      "schedule": "QAOA p = 1",
      "error_mitigation": "not stated",
      "parameter_training": "not stated whether per instance: \u03b2, \u03b3 optimised classically",
@@ -19365,7 +19395,7 @@
   },
   "ref:qoblib/20260902_QAOA_TheStructure": {
    "meta": {
-    "method": "QAOA p \u2264 3, best sample (statevector simulator)",
+    "method": "QAOA p \u2264 3, best sample (Qiskit Aer simulator)",
     "paradigm": "quantum",
     "authors": [
      "The Structure"

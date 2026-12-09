@@ -74,7 +74,7 @@ SUBMISSIONS = {
              "post-processing'). Runtimes reported in minutes, converted to seconds."),
     "20260630_Qunova_Lee": dict(
         method="Qunova variational solver (log-encoded circuit + classical acceptance)", paradigm="hybrid",
-        authors=["J. R. Lee (Qunova Computing)"], hardware="ibm_marrakesh, ibm_fez and ibm_miami (IBM Heron) + Intel i9-14900K",
+        authors=["J. R. Lee (Qunova Computing)"], hardware="ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk) + Intel i9-14900K",
         budget="5 runs", reference="QOBLIB submission 2026-06-30", time_field="Total Runtime",
         source="published solutions, rechecked", platform="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. A classical initial solution is improved by re-assignments proposed by "
@@ -130,7 +130,7 @@ SUBMISSIONS = {
         source="published solutions, rechecked", platform="simulator",
         note="QOBLIB: Quantum Simulator. Samples are repaired greedily and improved by local search."),
     "20260902_QAOA_TheStructure": dict(
-        method="QAOA p ≤ 3, best sample (statevector simulator)", paradigm="quantum",
+        method="QAOA p ≤ 3, best sample (Qiskit Aer simulator)", paradigm="quantum",
         authors=["The Structure"], hardware="Qiskit Aer on 4 vCPU (classical CPU)",
         budget="10 restarts × 3 depths × 4,096 shots", reference="https://arxiv.org/abs/1411.4028",
         time_field="Total Runtime", source="published solutions, rechecked", platform="simulator",

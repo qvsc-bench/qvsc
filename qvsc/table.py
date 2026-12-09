@@ -35,6 +35,13 @@ Rows are ranked by instances at target, then mean gap, then median time to targe
 Intervals. Percentile bootstrap over the instances (the population of interest), 10,000 resamples, fixed
 seed, so every rebuild gives the same numbers. The variability between runs of one instance is summarised
 by p, in the robustness table, where the fraction at target also gets a Wilson 95% interval.
+
+TTS99 (robustness table, samplers only). A sampler is a method whose runs all last the same time, declared
+as sampler_run_s (an annealing job, a fixed number of sweeps). Per instance TTS99 = sampler_run_s *
+ln(0.01) / ln(1 - p), the time to reach the target with probability 0.99 by repeating independent runs;
+sampler_run_s itself when p >= 0.99, infinite when p = 0. The table shows its median over the instances.
+Methods that record a time to target inside each run (QvsC's local searches, exact solvers) are not
+samplers: their time is the median time to target.
 """
 
 from __future__ import annotations
@@ -111,7 +118,7 @@ def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float] | None:
 
 
 def tts99(t_run: float, p: float) -> float | None:
-    """Time to solution with 99% confidence for a sampler: t_run * ln(0.01) / ln(1 - p)."""
+    """Time to solution with 99% confidence for a sampler: t_run * ln(0.01) / ln(1 - p) (None when p = 0)."""
     if p <= 0:
         return None
     if p >= 0.99:
@@ -158,13 +165,19 @@ def row(*, id: str, meta: dict, attempted: list[str], total: int, with_target: i
         ps = [x["p"] for x in inst.values()]
         median_hits = sum(x["p"] >= 0.5 for x in inst.values())
         run_times = sorted(t for v in runs.values() for ok, t in v if ok and t is not None)
+        # inclusive quartiles (linear interpolation between order statistics): with few runs the default
+        # "exclusive" method extrapolates beyond the observed times, below 0 with two values
+        q = statistics.quantiles(run_times, n=4, method="inclusive") if len(run_times) >= 2 else None
+        t_run = meta.get("sampler_run_s")
+        sampler = isinstance(t_run, (int, float)) and not isinstance(t_run, bool) and t_run > 0
         r["robust"] = dict(
             instances=len(inst), mean_p=statistics.fmean(ps) if ps else None,
             median_run_hits=median_hits, best_hits=len(hit), with_target=with_target,
             wilson_best=wilson(len(hit), with_target), wilson_median=wilson(median_hits, with_target),
             all_runs_hits=sum(x["p"] == 1 for x in inst.values()),
-            time_iqr=(statistics.quantiles(run_times, n=4)[0], statistics.quantiles(run_times, n=4)[2])
-            if len(run_times) >= 2 else None)
+            time_iqr=(q[0], q[2]) if q else None,
+            tts99=statistics.median([t if (t := tts99(t_run, x["p"])) is not None else math.inf
+                                     for x in inst.values()]) if sampler and inst else None)
     if timing:
         r["timing"] = {k: statistics.median(v) for k, v in timing.items() if v}
     r.update(extra)
@@ -230,22 +243,29 @@ def _pct(x) -> str:
     return "–" if x is None else f"{100 * x:.0f}%"
 
 
+def _tts(x) -> str:
+    return "–" if x is None else ("∞" if math.isinf(x) else fmt_time(x))
+
+
 def common_specific(rows: list[dict]) -> list[dict]:
     """The tables below the main one that are the same for every problem: robustness over the runs
     (rows with R > 1) and time breakdown (rows that report device or pre/post-processing time)."""
     out = []
     rb = [r for r in rows if r.get("robust") and r["n_runs"] > 1]
     if rb:
+        with_tts = any(r["robust"].get("tts99") is not None for r in rb)
         out.append({
             "title": "Robustness over the runs",
             "note": "Rows with more than one run per instance. The main table counts an instance at target when the "
                     "best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), "
-                    "when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% "
-                    "intervals of the fraction of instances, and the interquartile range of the times to target of "
-                    "all successful runs.",
+                    "when every run does, the mean over the attempted instances of p (runs at target / runs of the "
+                    "instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range "
+                    "of the times to target of all successful runs."
+                    + (" TTS99, for samplers only (runs of fixed length t): median over the instances of "
+                       "t ln(0.01) / ln(1 − p), ∞ when p = 0." if with_tts else ""),
             "head": ["Method", "Runs", "At target, best run", "At target, median run", "At target, every run",
-                     "Mean p", "Times to target, IQR (s)"],
-            "align": [":--", "--:", "--:", "--:", "--:", "--:", "--:"],
+                     "Mean p", "Times to target, IQR (s)"] + (["TTS99, median (s)"] if with_tts else []),
+            "align": [":--", "--:", "--:", "--:", "--:", "--:", "--:"] + (["--:"] if with_tts else []),
             "rows": [[r["method"], r["runs"],
                       f"{x['best_hits']}/{x['with_target']} [{_pct(x['wilson_best'][0])}, {_pct(x['wilson_best'][1])}]"
                       if x["wilson_best"] else f"{x['best_hits']}/{x['with_target']}",
@@ -253,6 +273,7 @@ def common_specific(rows: list[dict]) -> list[dict]:
                       if x["wilson_median"] else f"{x['median_run_hits']}/{x['with_target']}",
                       f"{x['all_runs_hits']}/{x['with_target']}", _pct(x["mean_p"]),
                       f"{fmt_time(x['time_iqr'][0])} – {fmt_time(x['time_iqr'][1])}" if x["time_iqr"] else "–"]
+                     + ([_tts(x.get("tts99"))] if with_tts else [])
                      for r in rb for x in [r["robust"]]]})
     tb = [r for r in rows if r.get("timing") and set(r["timing"]) - {"total"}]
     if tb:

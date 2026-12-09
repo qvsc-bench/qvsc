@@ -6,7 +6,7 @@
 
 ["qoblib/20260728_Parity_Twine_Optimizer"]
 device = "ibm_boston (IBM QPU)"
-shots_per_run = "100,000"
+shots_per_run = "100,000 (README, Hardware Specifications; per run or in total not stated)"
 schedule = "QAOA p = 1 (Parity Twine Optimizer 0.1.8)"
 error_mitigation = "not stated"
 parameter_training = "not stated whether per instance: β, γ optimised classically"

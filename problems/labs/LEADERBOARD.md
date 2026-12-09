@@ -38,12 +38,12 @@ Merit ratio = mean over the attempted lengths of F / F_best = E_best / E (higher
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Memetic tabu search | 4–16 | 66/126 [44%, 61%] | 60/126 [39%, 56%] | 55/126 | 48% | 0.000417 – 9.59 |
-| Steepest descent with restarts | 10 | 53/126 [34%, 51%] | 49/126 [31%, 48%] | 44/126 | 76% | 5.92e-05 – 1.06 |
+| Memetic tabu search | 4–16 | 66/126 [44%, 61%] | 60/126 [39%, 56%] | 55/126 | 48% | 0.000418 – 9.58 |
+| Steepest descent with restarts | 10 | 53/126 [34%, 51%] | 49/126 [31%, 48%] | 44/126 | 76% | 5.98e-05 – 1.02 |
 
 ## Proven optimum (N = 3–66)
 
@@ -63,12 +63,12 @@ Merit ratio = mean over the attempted lengths of F / F_best = E_best / E (higher
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Memetic tabu search | 16 | 64/64 [94%, 100%] | 60/64 [85%, 98%] | 55/64 | 94% | 0.000399 – 9.52 |
-| Steepest descent with restarts | 10 | 53/64 [72%, 90%] | 49/64 [65%, 85%] | 44/64 | 76% | 5.92e-05 – 1.06 |
+| Memetic tabu search | 16 | 64/64 [94%, 100%] | 60/64 [85%, 98%] | 55/64 | 94% | 0.000417 – 9.48 |
+| Steepest descent with restarts | 10 | 53/64 [72%, 90%] | 49/64 [65%, 85%] | 44/64 | 76% | 5.98e-05 – 1.02 |
 
 ## Best known (N = 67–128)
 
@@ -86,11 +86,11 @@ Merit ratio = mean over the attempted lengths of F / F_best = E_best / E (higher
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Memetic tabu search | 4 | 2/62 [1%, 11%] | 0/62 [0%, 6%] | 0/62 | 1% | 396 – 439 |
+| Memetic tabu search | 4 | 2/62 [1%, 11%] | 0/62 [0%, 6%] | 0/62 | 1% | 410 – 424 |
 
 ## Skew-symmetric (odd N = 3–127)
 
@@ -108,11 +108,11 @@ Merit ratio = mean over the attempted lengths of F / F_best = E_best / E (higher
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Memetic tabu search (skew-symmetric subspace) | 4 | 56/63 [79%, 95%] | 49/63 [66%, 86%] | 46/63 | 79% | 0.000387 – 3.12 |
+| Memetic tabu search (skew-symmetric subspace) | 4 | 56/63 [79%, 95%] | 49/63 [66%, 86%] | 46/63 | 79% | 0.000396 – 3.06 |
 
 ## Scaling of the time to target
 

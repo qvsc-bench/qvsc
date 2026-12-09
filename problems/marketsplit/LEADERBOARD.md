@@ -52,7 +52,7 @@ At target per range of m (instances at target / instances of the range). For the
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
@@ -75,7 +75,7 @@ As declared in submission.toml, or as stated by the authors for published rows (
 
 | Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
 |:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | ibm_boston (IBM QPU) | 100,000 | QAOA p = 1 (Parity Twine Optimizer 0.1.8) | not stated | not stated whether per instance: β, γ optimised classically | QUBO formulation | classical post-processing of the samples (not described) | QOBLIB README (Workflow, Modeling Approach, Hardware Specifications) |
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | ibm_boston (IBM QPU) | 100,000 (README, Hardware Specifications; per run or in total not stated) | QAOA p = 1 (Parity Twine Optimizer 0.1.8) | not stated | not stated whether per instance: β, γ optimised classically | QUBO formulation | classical post-processing of the samples (not described) | QOBLIB README (Workflow, Modeling Approach, Hardware Specifications) |
 | Lattice pre-conditioning + variational quantum sampling (IBM) | ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode | 16,384 or 65,536 for the read-out that gave the submitted solution, per instance | variational quantum sampling circuit (not further described) | not stated | not stated (hyperparameter and basis-search time excluded from the runtimes) | lattice-based pre-conditioning | stated, not described | QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs |
 
 Notes:
@@ -122,7 +122,7 @@ At target per range of m (instances at target / instances of the range). For the
 
 **Robustness over the runs**
 
-Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the instances of p (runs at target / R), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
@@ -145,7 +145,7 @@ As declared in submission.toml, or as stated by the authors for published rows (
 
 | Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
 |:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | ibm_boston (IBM QPU) | 100,000 | QAOA p = 1 (Parity Twine Optimizer 0.1.8) | not stated | not stated whether per instance: β, γ optimised classically | QUBO formulation | classical post-processing of the samples (not described) | QOBLIB README (Workflow, Modeling Approach, Hardware Specifications) |
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | ibm_boston (IBM QPU) | 100,000 (README, Hardware Specifications; per run or in total not stated) | QAOA p = 1 (Parity Twine Optimizer 0.1.8) | not stated | not stated whether per instance: β, γ optimised classically | QUBO formulation | classical post-processing of the samples (not described) | QOBLIB README (Workflow, Modeling Approach, Hardware Specifications) |
 | Lattice pre-conditioning + variational quantum sampling (IBM) | ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode | 16,384 or 65,536 for the read-out that gave the submitted solution, per instance | variational quantum sampling circuit (not further described) | not stated | not stated (hyperparameter and basis-search time excluded from the runtimes) | lattice-based pre-conditioning | stated, not described | QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs |
 
 Notes:
