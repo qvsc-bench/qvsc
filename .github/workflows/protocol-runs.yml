@@ -1,0 +1,139 @@
+name: Protocol v1 extra runs
+# Extra independent runs (seeds 2-10) of the cheap stochastic baselines, for the evaluation protocol of
+# METRICS.md ("Runs per instance"): every QvsC stochastic baseline whose single pass costs a few CPU-hours
+# gets R = 10 runs per instance. The run already in the repository is seed 1 and is kept as it is.
+# MIS: ARW ILS (10 s) and KaMIS ReduMIS (600 s); Max-Cut: SA, tabu, Burer-Monteiro (10 s); LABS: steepest
+# descent with restarts (60 s, seeds 5-10, seeds 1-4 exist). Each run stops early at a proven optimum, as
+# the original runs did. Triggered by a push to `protocol-runs`; the last job commits the raw outputs to
+# the branch `protocol-results`, merged into the submission folders by scripts/merge_seed_runs.py.
+on:
+  push:
+    branches: [protocol-runs]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: mis-arw-s2, kind: mis-arw, seed: 2, shard: "" }
+          - { name: mis-arw-s3, kind: mis-arw, seed: 3, shard: "" }
+          - { name: mis-arw-s4, kind: mis-arw, seed: 4, shard: "" }
+          - { name: mis-arw-s5, kind: mis-arw, seed: 5, shard: "" }
+          - { name: mis-arw-s6, kind: mis-arw, seed: 6, shard: "" }
+          - { name: mis-arw-s7, kind: mis-arw, seed: 7, shard: "" }
+          - { name: mis-arw-s8, kind: mis-arw, seed: 8, shard: "" }
+          - { name: mis-arw-s9, kind: mis-arw, seed: 9, shard: "" }
+          - { name: mis-arw-s10, kind: mis-arw, seed: 10, shard: "" }
+          - { name: mis-redumis-s2-1, kind: mis-redumis, seed: 2, shard: "1/2" }
+          - { name: mis-redumis-s2-2, kind: mis-redumis, seed: 2, shard: "2/2" }
+          - { name: mis-redumis-s3-1, kind: mis-redumis, seed: 3, shard: "1/2" }
+          - { name: mis-redumis-s3-2, kind: mis-redumis, seed: 3, shard: "2/2" }
+          - { name: mis-redumis-s4-1, kind: mis-redumis, seed: 4, shard: "1/2" }
+          - { name: mis-redumis-s4-2, kind: mis-redumis, seed: 4, shard: "2/2" }
+          - { name: mis-redumis-s5-1, kind: mis-redumis, seed: 5, shard: "1/2" }
+          - { name: mis-redumis-s5-2, kind: mis-redumis, seed: 5, shard: "2/2" }
+          - { name: mis-redumis-s6-1, kind: mis-redumis, seed: 6, shard: "1/2" }
+          - { name: mis-redumis-s6-2, kind: mis-redumis, seed: 6, shard: "2/2" }
+          - { name: mis-redumis-s7-1, kind: mis-redumis, seed: 7, shard: "1/2" }
+          - { name: mis-redumis-s7-2, kind: mis-redumis, seed: 7, shard: "2/2" }
+          - { name: mis-redumis-s8-1, kind: mis-redumis, seed: 8, shard: "1/2" }
+          - { name: mis-redumis-s8-2, kind: mis-redumis, seed: 8, shard: "2/2" }
+          - { name: mis-redumis-s9-1, kind: mis-redumis, seed: 9, shard: "1/2" }
+          - { name: mis-redumis-s9-2, kind: mis-redumis, seed: 9, shard: "2/2" }
+          - { name: mis-redumis-s10-1, kind: mis-redumis, seed: 10, shard: "1/2" }
+          - { name: mis-redumis-s10-2, kind: mis-redumis, seed: 10, shard: "2/2" }
+          - { name: maxcut-sa-s2, kind: maxcut-sa, seed: 2, shard: "" }
+          - { name: maxcut-sa-s3, kind: maxcut-sa, seed: 3, shard: "" }
+          - { name: maxcut-sa-s4, kind: maxcut-sa, seed: 4, shard: "" }
+          - { name: maxcut-sa-s5, kind: maxcut-sa, seed: 5, shard: "" }
+          - { name: maxcut-sa-s6, kind: maxcut-sa, seed: 6, shard: "" }
+          - { name: maxcut-sa-s7, kind: maxcut-sa, seed: 7, shard: "" }
+          - { name: maxcut-sa-s8, kind: maxcut-sa, seed: 8, shard: "" }
+          - { name: maxcut-sa-s9, kind: maxcut-sa, seed: 9, shard: "" }
+          - { name: maxcut-sa-s10, kind: maxcut-sa, seed: 10, shard: "" }
+          - { name: maxcut-tabu-s2, kind: maxcut-tabu, seed: 2, shard: "" }
+          - { name: maxcut-tabu-s3, kind: maxcut-tabu, seed: 3, shard: "" }
+          - { name: maxcut-tabu-s4, kind: maxcut-tabu, seed: 4, shard: "" }
+          - { name: maxcut-tabu-s5, kind: maxcut-tabu, seed: 5, shard: "" }
+          - { name: maxcut-tabu-s6, kind: maxcut-tabu, seed: 6, shard: "" }
+          - { name: maxcut-tabu-s7, kind: maxcut-tabu, seed: 7, shard: "" }
+          - { name: maxcut-tabu-s8, kind: maxcut-tabu, seed: 8, shard: "" }
+          - { name: maxcut-tabu-s9, kind: maxcut-tabu, seed: 9, shard: "" }
+          - { name: maxcut-tabu-s10, kind: maxcut-tabu, seed: 10, shard: "" }
+          - { name: maxcut-bm-s2, kind: maxcut-bm, seed: 2, shard: "" }
+          - { name: maxcut-bm-s3, kind: maxcut-bm, seed: 3, shard: "" }
+          - { name: maxcut-bm-s4, kind: maxcut-bm, seed: 4, shard: "" }
+          - { name: maxcut-bm-s5, kind: maxcut-bm, seed: 5, shard: "" }
+          - { name: maxcut-bm-s6, kind: maxcut-bm, seed: 6, shard: "" }
+          - { name: maxcut-bm-s7, kind: maxcut-bm, seed: 7, shard: "" }
+          - { name: maxcut-bm-s8, kind: maxcut-bm, seed: 8, shard: "" }
+          - { name: maxcut-bm-s9, kind: maxcut-bm, seed: 9, shard: "" }
+          - { name: maxcut-bm-s10, kind: maxcut-bm, seed: 10, shard: "" }
+          - { name: labs-ls-s5-10, kind: labs-ls, seed: 5, shard: "" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          case "${{ matrix.kind }}" in
+            mis-arw) g++ -O3 -std=c++17 -o problems/mis/baselines/arw_ils problems/mis/baselines/arw_ils.cpp ;;
+            mis-redumis) problems/mis/kamis/build.sh ;;
+            maxcut-*) g++ -O3 -std=c++17 -o problems/maxcut/baselines/maxcut_heur problems/maxcut/baselines/maxcut_heur.cpp ;;
+            labs-ls) g++ -O3 -march=native -std=c++17 -o problems/labs/baselines/labs_heur problems/labs/baselines/labs_heur.cpp ;;
+          esac
+      - name: Run
+        env:
+          K: ${{ matrix.seed }}
+          SHARD: ${{ matrix.shard }}
+          NAME: ${{ matrix.name }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          mkdir -p runs
+          case "${{ matrix.kind }}" in
+            mis-arw)
+              python problems/mis/scripts/run_baselines.py arw_ils --time 10 --seed $K --jobs $(nproc) --name run-$NAME
+              mv problems/mis/submissions/run-$NAME runs/$NAME ;;
+            mis-redumis)
+              python problems/mis/kamis/run_kamis.py redumis --time 600 --seed $K --shard $SHARD --jobs 2 --out runs/$NAME ;;
+            maxcut-*)
+              python problems/maxcut/scripts/run_baselines.py ${KIND#maxcut-} --time 10 --seed $K --jobs $(nproc) --name run-$NAME
+              mv problems/maxcut/submissions/run-$NAME runs/$NAME ;;
+            labs-ls)
+              python problems/labs/scripts/run_baselines.py --algo ls --family labs --nmin 3 --nmax 66 --runs 6 --seed0 5 --time 60 --date 2026-11-30 --team qvsc-baselines --out runs/$NAME --jobs $(nproc) ;;
+          esac
+          grep -m1 "model name" /proc/cpuinfo | cut -d: -f2 > runs/$NAME/cpu.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: protocol-${{ matrix.name }}
+          path: runs/
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: protocol-*
+          path: runs
+          merge-multiple: true
+      - name: Commit the raw runs to protocol-results
+        run: |
+          git config user.name "qvsc-bot"
+          git config user.email "qvsc-bot@users.noreply.github.com"
+          git checkout -b protocol-results
+          mkdir -p problems/_runs && mv runs problems/_runs/protocol-v1
+          git add problems/_runs
+          git commit -m "Raw outputs of the protocol v1 extra runs (workflow run $GITHUB_RUN_ID)"
+          git push -f origin protocol-results
