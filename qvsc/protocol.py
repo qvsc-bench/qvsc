@@ -30,9 +30,12 @@ PARAMETER_TRAINING = {"per-instance", "transferred", "none"}
 MIN_RUNS = 10                                        # stochastic methods: below this the row says so
 MAINTAINERS = ("QvsC maintainers", "QvsC baselines")   # author names of QvsC's own runs
 
-def check_meta(meta: dict) -> tuple[list[str], list[str]]:
-    """Errors and warnings of the [submission] table of a submission.toml."""
+def check_meta(meta: dict, folder: Path | None = None) -> tuple[list[str], list[str]]:
+    """Errors and warnings of the [submission] table of a submission.toml (and, given the submission
+    folder, of its optional environment/*.json files: check_environment)."""
     err, warn = [], []
+    if folder is not None:
+        err += check_environment(folder)
     for k in REQUIRED:
         if k not in meta:
             err.append(f"submission.toml: missing field '{k}'")
@@ -76,6 +79,36 @@ def check_meta(meta: dict) -> tuple[list[str], list[str]]:
                                           and meta["authors"][0] in MAINTAINERS):
         err.append("submission.toml: rerun_by_qvsc is set by the maintainers, only on their own runs")
     return err, warn
+
+
+def check_environment(folder: Path) -> list[str]:
+    """Errors of the environment/*.json files of a submission (optional; QvsC's own runs from Phase B
+    on have one per job, written by `python -m qvsc.env`). A results.csv column `env` names, for each
+    run, the file of the job that ran it."""
+    import csv
+    import json
+    from qvsc import env as _env
+    d = Path(folder) / "environment"
+    names = set()
+    if d.is_dir():
+        for f in sorted(d.glob("*.json")):
+            names.add(f.name)
+            try:
+                data = json.loads(f.read_text())
+            except (OSError, ValueError) as e:
+                return [f"environment/{f.name}: not valid JSON ({e})"]
+            err = [e.replace("environment.json", f"environment/{f.name}") for e in _env.check(data)]
+            if err:
+                return err
+    res = Path(folder) / "results.csv"
+    if res.exists():
+        with open(res, newline="") as fh:
+            rows = csv.DictReader(fh)
+            if rows.fieldnames and "env" in rows.fieldnames:
+                missing = sorted({r["env"] for r in rows if r["env"] and r["env"] not in names})
+                if missing:
+                    return [f"results.csv: column env names files not in environment/: {', '.join(missing[:5])}"]
+    return []
 
 
 def source(meta: dict) -> str:

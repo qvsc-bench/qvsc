@@ -158,6 +158,7 @@ Open a pull request that adds one folder under `problems/<problem>/submissions/`
 CI verifies every solution; on merge the leaderboard and best-known values update automatically.
 Quantum and hybrid submissions report device, shots, device time and any classical post-processing,
 so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
+To rerun QvsC's own baselines in the same software environment, see [REPRODUCE.md](REPRODUCE.md).
 
 ## Repository layout
 
@@ -173,6 +174,8 @@ docs/                landing page and leaderboard (GitHub Pages); docs/data/*.js
 notebooks/           notebooks that rebuild the analyses from the submission folders
 third_party/         external solvers copied at a fixed commit (KaMIS, solvediophant, MarketShareGpu), so that every result can be rerun
 tests/               unit tests
+Dockerfile, docker/  the container image of QvsC's own runs (pinned toolchain and Python packages); REPRODUCE.md explains it
+scripts/build_all.sh compile every baseline and third-party solver
 ```
 
 ## Citing

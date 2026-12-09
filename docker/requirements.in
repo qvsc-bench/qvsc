@@ -1,0 +1,12 @@
+# Python packages of the QvsC container image (Dockerfile). The exact versions and hashes are in
+# docker/requirements.lock, generated from this file with:
+#   uv pip compile docker/requirements.in --generate-hashes --python-version 3.12 \
+#       --python-platform x86_64-manylinux_2_28 -o docker/requirements.lock
+# The qvsc package itself needs no third-party package; these are for the baselines and notebooks.
+ortools          # CP-SAT baselines (MIS, Max-Cut, Market Split)
+python-sat       # RC2 MaxSAT (K-SAT baselines, Phase B)
+numpy
+pandas
+matplotlib       # notebooks/
+nbconvert        # run the notebooks headless: jupyter nbconvert --execute
+ipykernel
