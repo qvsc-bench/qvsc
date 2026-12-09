@@ -216,9 +216,13 @@ Rows of levels 3 and 4 never move a best-known value or a target.
     `error_mitigation`, `parameter_training` (`per-instance`, `transferred` or `none`),
     `classical_preprocessing`, `classical_postprocessing`; optional `calibration_date`, `qubits_used`, `embedding`.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has a complete example. Published rows (folders `reference/`) get the same
-quantum fields in their `meta.toml`, filled in from the paper: "not stated" when the paper does not say, "–"
-when they have not been transcribed yet. QvsC never fills them with its own estimates.
+[CONTRIBUTING.md](CONTRIBUTING.md) has a complete example. Published quantum and hybrid rows (folders
+`reference/`) get the same quantum fields, transcribed by hand from the paper or the QOBLIB submission README
+into one file per track, `problems/<track>/reference/quantum_protocol.toml` (MIS, K-SAT, Market Split), with
+the `source` of each row (paper, section, README); the table "Protocol of the quantum and hybrid rows" shows it
+in its last column. "not stated" means the source was read and does not say. The fields are kept apart from
+the `meta.toml` files because some of those are written by import scripts. The leaderboard refuses a
+published quantum or hybrid row without these fields. QvsC never fills them with its own estimates.
 
 ## Rows that predate the protocol
 
@@ -231,4 +235,5 @@ when they have not been transcribed yet. QvsC never fills them with its own esti
 * LABS memetic tabu search keeps its 4–16 runs per length. QvsC's LABS runs keep only the best sequence of each
   length: the other runs' energies and times are as logged in `results.csv`.
 * KaMIS OnlineMIS and the Market Split SA-QUBO and CP-SAT baselines keep one run (see Runs per instance).
-* Published rows keep their values; they get the Runs label and, where transcribed, the quantum fields.
+* Published rows keep their values; they get the Runs label and, for quantum and hybrid rows, the quantum fields
+  (all transcribed on 2026-12-09).

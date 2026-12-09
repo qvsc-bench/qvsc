@@ -12,9 +12,3 @@ where = "Fig. 3, p. 4 (arXiv v1); shots: Zenodo 10.5281/zenodo.6462687, Figure3_
 platform = "neutral atoms (Rydberg)"
 reference = "https://doi.org/10.1126/science.abo6587"
 note = "Every measured configuration of the experiment of Fig. 3, as published, without the paper's post-processing: QvsC keeps the shots that are independent sets and reports the largest. A graph measured with several sweeps pools all of them."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "289-atom Rb-87 Rydberg array (Harvard/QuEra)"
-classical_postprocessing = "none (raw shots)"

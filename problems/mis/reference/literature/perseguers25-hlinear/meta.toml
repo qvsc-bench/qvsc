@@ -11,11 +11,3 @@ where = "Sec. III B, pp. 6–7, and Fig. 10, p. 8 (arXiv v3)"
 reference = "https://doi.org/10.1103/PhysRevApplied.23.064023"
 platform = "neutral atoms (Rydberg)"
 note = "Shots are post-processed with the greedy rule of Ebadi et al. (remove one of two neighbouring vertices until independent, then add free vertices until maximal; pp. 6–7), so the row is hybrid. The paper states that the H-linear protocol finds the MIS on every graph except the hardest (HP 1435); the size reached there is only shown as a histogram, so it is left blank. Same four graphs as the qReduMIS aquila137-* instances (checked: identical King-graph edge counts and independence numbers to the graphs in github.com/Gradiom/quantum, data/MIS_4_large_graphs.json). No shots published, so not rechecked."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "QuEra Aquila"
-shots_per_run = "720 per graph (about 380 with a correctly filled lattice)"
-schedule = "hardness-adapted piecewise-linear (H-linear), t_f = 4 µs"
-classical_postprocessing = "greedy fixup of Ebadi et al."

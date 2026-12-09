@@ -110,6 +110,12 @@ def load_qoblib(idx: dict) -> list[Entry]:
                 if q is not None:
                     e.qpu[name] = q
         out.append(e)
+    qp, err = protocol.load_quantum_protocol(REFERENCE_DIR / "quantum_protocol.toml")
+    err += protocol.match_quantum_protocol(qp, {e.id.replace("qoblib:", "qoblib/"): e for e in out})
+    if err:
+        raise SystemExit("problems/marketsplit/reference/quantum_protocol.toml: " + "; ".join(err))
+    for e in out:
+        e.meta = protocol.attach_quantum_protocol(e.meta, qp.get(e.id.replace("qoblib:", "qoblib/")))
     return out
 
 

@@ -11,11 +11,3 @@ link = "https://arxiv.org/pdf/2503.12551v3#page=5"
 where = "Table I (QAA column), p. 5 (arXiv v3); fixup rule remove_with_check_and_add of the authors' code"
 platform = "neutral atoms (Rydberg)"
 note = "QvsC applies the authors' own fixup (remove one end of each conflicting edge, then add free vertices by increasing degree) to the published shots. On the four graphs of Table I this reproduces the published QAA P_MIS exactly (35.2%, 0.8%, 0.7%, 0%)."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "QuEra Aquila (Amazon Braket)"
-shots_per_run = "1,000 per graph"
-schedule = "QAA"
-classical_postprocessing = "the authors' greedy fixup, applied by QvsC to the published shots"

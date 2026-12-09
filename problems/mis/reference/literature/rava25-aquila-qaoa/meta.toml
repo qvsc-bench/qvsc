@@ -11,10 +11,3 @@ link = "https://arxiv.org/pdf/2511.22967v2#page=5"
 where = "Table II, p. 5, and Figs. 4–5, p. 6 (arXiv v2); samples: github.com/alejomonbar/Benchmarking-neutral-atom-QPUs, Data/"
 platform = "neutral atoms (Rydberg)"
 note = "Every published sample, without the authors' greedy post-processing: QvsC keeps the samples that are independent sets and reports the largest."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "QuEra Aquila"
-schedule = "QAOA"
-classical_postprocessing = "none (raw samples; the authors' greedy post-processing is not applied)"

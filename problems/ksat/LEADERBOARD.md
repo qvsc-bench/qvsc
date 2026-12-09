@@ -153,14 +153,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 **Protocol of the quantum and hybrid rows**
 
-As declared in submission.toml, or as stated in the paper for published rows: "not stated" when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
 
-| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing |
-|:--|:--|:--|:--|:--|:--|:--|:--|
-| QAOA on IonQ Aria 1 | IonQ Aria 1 | – | – | – | – | – | – |
-| QAOA on IonQ Forte | IonQ Forte | – | – | – | – | – | – |
-| QAOA on IonQ Harmony | IonQ Harmony | – | – | – | – | – | – |
-| QAOA on Quantinuum H1-1 | Quantinuum H1-1 | – | – | – | – | – | – |
+| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA on IonQ Aria 1 | IonQ Aria 1 (25 qubits), via Amazon Braket | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | none stated | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on IonQ Forte | IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files | 2,500 per circuit; QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | none stated | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on IonQ Harmony | IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | none stated | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on Quantinuum H1-1 | Quantinuum H1-1 (20 qubits) | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | none stated (default backend settings; pytket optimisation level 2 applied server side) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set rzz, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
 
 ## SATLIB uf20-91 (n = 20, satisfiable)
 

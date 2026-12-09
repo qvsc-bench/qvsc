@@ -4,7 +4,7 @@
 method = "Reductions + QAOA marginals, greedy (IBM)"
 paradigm = "hybrid"
 authors = ["V. Dixit, V. Kumar, K. Ohno, A. Maldonado Romo (IBM Research), L. Bowden (Woodside Energy)"]
-hardware = "ibm_pittsburgh (IBM Heron r3) + 32-core VM"
+hardware = "IBM Heron r3, Heron r2 and Nighthawk r1 QPUs (one per instance) + 32-core VM"
 budget = "10 runs"
 reference = "https://arxiv.org/abs/2609.00881"
 time_field = "Total Runtime"

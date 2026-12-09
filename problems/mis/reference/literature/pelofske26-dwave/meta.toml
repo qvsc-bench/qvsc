@@ -12,13 +12,3 @@ where = "Table I, p. 5 (arXiv v1)"
 reference = "https://arxiv.org/abs/2611.40254"
 platform = "quantum annealer (D-Wave)"
 note = "Largest valid independent set sampled, as in Table I; samples with broken chains are discarded, with no other post-processing (p. 1 and p. 5). The samples are published (Zenodo 10.5281/zenodo.24664711, DWave_results, 10.9 GB) but QvsC has not rechecked them yet, so the row is reported."
-
-# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
-# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
-[submission.quantum]
-device = "D-Wave Advantage2_system1 (Zephyr)"
-shots_per_run = "90,000 per graph"
-schedule = "linear ramp"
-parameter_training = "none"
-classical_preprocessing = "minor embedding"
-classical_postprocessing = "none (samples with broken chains discarded)"

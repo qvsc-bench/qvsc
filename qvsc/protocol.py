@@ -15,6 +15,7 @@ whose fields are shown as they are; a protocol field not transcribed from the pa
 
 from __future__ import annotations
 
+import tomllib
 import re
 from pathlib import Path
 
@@ -103,16 +104,66 @@ def runs_label(meta: dict, counts) -> str:
     return str(hi) if lo == hi else f"{lo}–{hi}"
 
 
+def load_quantum_protocol(path) -> tuple[dict[str, dict], list[str]]:
+    """The protocol fields of a track's published quantum and hybrid rows, kept by hand in
+    problems/<track>/reference/quantum_protocol.toml (one table per row key, with a `source`), so that
+    re-running an import script cannot erase them. Returns ({key: fields}, errors)."""
+    path = Path(path)
+    if not path.exists():
+        return {}, []
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as e:
+        return {}, [f"{path.name}: {e}"]
+    out, err = {}, []
+    for key, q in data.items():
+        if not isinstance(q, dict):
+            err.append(f"{path.name}: [{key}] must be a table")
+            continue
+        unknown = sorted(set(q) - set(QUANTUM) - {"source"})
+        missing = [k for k in QUANTUM + ["source"] if not str(q.get(k, "")).strip()]
+        if unknown:
+            err.append(f"{path.name}: [{key}] unknown fields {unknown}")
+        if missing:
+            err.append(f"{path.name}: [{key}] missing fields {missing}")
+        pt = str(q.get("parameter_training", ""))
+        if pt and not pt.startswith(tuple(PARAMETER_TRAINING) + ("not stated",)):
+            err.append(f"{path.name}: [{key}] parameter_training must start with one of "
+                       f"{sorted(PARAMETER_TRAINING) + ['not stated']}")
+        out[key] = dict(q)
+    return out, err
+
+
+def match_quantum_protocol(fields: dict, rows: dict) -> list[str]:
+    """Errors: a key of quantum_protocol.toml that names no published row, or a published quantum or
+    hybrid row (key -> object with .meta, or meta dict) that has no protocol fields."""
+    meta = {k: getattr(v, "meta", v) for k, v in rows.items()}
+    err = [f"[{k}] names no published row" for k in fields if k not in meta]
+    err += [f"published {m.get('paradigm')} row {k} has no protocol fields" for k, m in meta.items()
+            if m.get("paradigm") in ("quantum", "hybrid") and k not in fields]
+    return err
+
+
+def attach_quantum_protocol(meta: dict, fields: dict | None) -> dict:
+    """meta with the hand-kept protocol fields of a published row (they win over a [submission.quantum]
+    table left in its meta.toml)."""
+    if not fields:
+        return meta
+    return {**meta, "quantum": {**(meta.get("quantum") or {}), **fields}}
+
+
 def quantum_protocol_rows(entries) -> list[list[str]]:
     """Rows of the 'Protocol of the quantum and hybrid rows' table from (method, meta) pairs: the fields of
-    [submission.quantum] (submissions) or of the [submission.quantum] table of a reference's meta.toml."""
+    [submission.quantum] (submissions, source "submission.toml") or of the track's
+    reference/quantum_protocol.toml (published rows, with the source they were transcribed from)."""
     rows = []
     for method, meta in entries:
         if meta.get("paradigm") not in ("quantum", "hybrid"):
             continue
         q = meta.get("quantum") or {}
+        src = q.get("source") or ("submission.toml" if q else "–")
         rows.append([method, q.get("device") or meta.get("hardware", "–")] +
-                    [str(q.get(k, "–")) for k in QUANTUM[1:]])
+                    [str(q.get(k, "–")) for k in QUANTUM[1:]] + [src])
     return rows
 
 
@@ -121,10 +172,11 @@ def quantum_protocol_table(entries) -> list[dict]:
     if not rows:
         return []
     return [{"title": "Protocol of the quantum and hybrid rows",
-             "note": "As declared in submission.toml, or as stated in the paper for published rows: \"not stated\" "
-                     "when the paper does not say, – when it has not been transcribed yet. Schedule = annealing time "
-                     "or circuit depth; parameter training = per-instance, transferred from other instances, or none.",
+             "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or "
+                     "QOBLIB README, column Source): \"not stated\" when the source was read and does not say, "
+                     "– when it has not been transcribed yet. Schedule = annealing time or circuit depth; "
+                     "parameter training = per-instance, transferred from other instances, or none.",
              "head": ["Method", "Device", "Shots per run", "Schedule", "Error mitigation", "Parameter training",
-                      "Classical pre-processing", "Classical post-processing"],
-             "align": [":--"] * 8,
+                      "Classical pre-processing", "Classical post-processing", "Source"],
+             "align": [":--"] * 9,
              "rows": rows}]
