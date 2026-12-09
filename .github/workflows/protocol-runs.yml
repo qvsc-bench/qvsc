@@ -81,6 +81,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Download the MIS instances that are not redistributed
+        if: startsWith(matrix.kind, 'mis-')
+        run: python -m qvsc.mis.fetch
       - name: Build
         run: |
           case "${{ matrix.kind }}" in
