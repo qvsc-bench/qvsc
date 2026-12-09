@@ -11,3 +11,11 @@ link = "https://arxiv.org/pdf/2503.12551v3#page=5"
 where = "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); shots: github.com/jpmorganchase/qredumis, raw_results/QAA/QAA_hardware"
 platform = "neutral atoms (Rydberg)"
 note = "Shots with an atom-loading error are discarded by the authors; QvsC keeps the remaining shots that are independent sets and reports the largest."
+
+# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
+# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
+[submission.quantum]
+device = "QuEra Aquila (Amazon Braket)"
+shots_per_run = "1,000 per graph"
+schedule = "QAA"
+classical_postprocessing = "none (shots with loading errors discarded by the authors)"

@@ -11,3 +11,11 @@ link = "https://arxiv.org/pdf/2503.12551v3#page=5"
 where = "Table I, p. 5, and Fig. 3, p. 6 (arXiv v3); values: main_results_extensive/extensive_benchmark_hardware.json"
 platform = "neutral atoms (Rydberg)"
 note = "Exact classical reductions interleaved with Aquila runs that choose which vertices to fix. At target when the reported P_MIS is above 0."
+
+# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
+# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
+[submission.quantum]
+device = "QuEra Aquila (Amazon Braket) + CPU"
+schedule = "QAA"
+classical_preprocessing = "exact classical reductions, interleaved with the device runs"
+classical_postprocessing = "classical reductions on the vertices fixed by the device runs"

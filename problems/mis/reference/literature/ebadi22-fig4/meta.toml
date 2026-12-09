@@ -11,3 +11,10 @@ link = "https://arxiv.org/pdf/2202.09372v1#page=6"
 where = "Fig. 4, p. 6 (arXiv v1); P_MIS: Zenodo 10.5281/zenodo.6462687, exp_hard_graphs/*_opt_added_loss_rearrangement"
 platform = "neutral atoms (Rydberg)"
 note = "No shots published for these graphs: at target when the published P_MIS (post-processed, best sweep duration) is above 0; otherwise the size reached is not known, so the row has no mean gap."
+
+# Protocol fields transcribed from the notes above (checked against the paper when the row was added);
+# a field the notes do not cover is left out and shows as "–" (not transcribed yet).
+[submission.quantum]
+device = "289-atom Rb-87 Rydberg array (Harvard/QuEra)"
+schedule = "optimised sweep, 7 durations"
+classical_postprocessing = "greedy: remove vertices in conflict, then add free vertices"
