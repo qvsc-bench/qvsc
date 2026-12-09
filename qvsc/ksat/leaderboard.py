@@ -70,7 +70,7 @@ def load_reference(idx: dict) -> list[Entry]:
         e = Entry(f"paper:{key}", {**m, "paradigm": "classical", "authors": ["Skenderi et al. 2026"],
                                     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
                                     "time_limit_s": m.get("budget", ""),
-                                    "runs_label": "1 run (paper)"}, verified=False,
+                                    "runs_label": "best reported"}, verified=False,
                   source="reported (paper)")
         for k in (3, 4):
             p = REFERENCE_DIR / "randcspbench" / f"{k}SAT_{key}.csv.gz"
