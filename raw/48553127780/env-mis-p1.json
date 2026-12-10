@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-10T13:09:31+00:00",
+  "job": null,
+  "cpu": {
+    "model": "AMD EPYC 7763 64-Core Processor",
+    "vendor": "AuthenticAMD",
+    "logical_cpus": 4,
+    "physical_cores": 2,
+    "sockets": 1,
+    "threads_per_core": 2,
+    "mhz_max": null,
+    "cache": {
+      "L1d": "64 KiB (2 instances)",
+      "L1i": "64 KiB (2 instances)",
+      "L2": "1 MiB (2 instances)",
+      "L3": "32 MiB (1 instance)"
+    },
+    "flags_avx": [
+      "avx",
+      "avx2"
+    ],
+    "hypervisor": "Microsoft"
+  },
+  "memory_gb": 15.6,
+  "os": {
+    "kernel": "7.0.0-1020-azure",
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "libc": "glibc 2.43"
+  },
+  "toolchain": {
+    "gcc": "15.2.0",
+    "cmake": "4.5.1",
+    "python": "3.12.16",
+    "compilers": null
+  },
+  "python_packages": {
+    "numpy": "2.5.5"
+  },
+  "repository": {
+    "commit": "ea491987c7997cc129023e5a853d97e8a606e552",
+    "dirty": false
+  },
+  "container": null,
+  "github_actions": {
+    "run_id": "48553127780",
+    "run_attempt": "1",
+    "workflow": "Quantum simulator runs",
+    "job": "run",
+    "runner_name": "GitHub Actions 1000000633",
+    "runner_os": "Linux",
+    "runner_arch": "X64"
+  }
+}
