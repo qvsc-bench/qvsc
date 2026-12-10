@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 env:
-  LIMIT: "2"
+  LIMIT: "0"
   OMP_NUM_THREADS: "1"          # one thread per job: the hardware field says so
   OPENBLAS_NUM_THREADS: "1"
   MKL_NUM_THREADS: "1"
