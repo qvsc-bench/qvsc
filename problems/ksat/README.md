@@ -167,6 +167,19 @@ QAOA helps on an instance when its fraction of optimal shots is higher than rand
 calibration: on these sizes (N ≤ 22) a plain exhaustive search, included as a verified submission,
 proves the optimum of each instance in less than 0.08 s on one CPU core.
 
+Under the main table of the track, two tables put each hardware run next to the noiseless simulation of
+the same circuit, per device and depth p: the approximation ratio (mean satisfied clauses / maximum) and
+the fraction of optimal shots. The hardware numbers are recomputed from the published shots; the noiseless
+ones come from QvsC's exact state-vector simulation of the published angles
+([`scripts/import_pelofske_ideal.py`](scripts/import_pelofske_ideal.py)), which reproduces the ideal ratios
+the authors publish to their 4 decimals for n ≤ 20. For n = 21 and 22 (depths 1–4) the published ratios
+differ from the simulation by 0.0004 to 0.009 although the formulas and their optima match; the paper does
+not say how those were obtained, and `reference/pelofske2023/ideal.csv` keeps both values. The noiseless
+rows are a simulation, not a device. What the tables show: the approximation ratio of IonQ Harmony and Aria 1
+stays within 0.03 of a uniformly random assignment at every depth, IonQ Forte is 0.01–0.03 above it,
+Quantinuum H1-1 0.03–0.05 above it up to p = 8 and 0.00–0.02 above it from p = 9 to 20, while the noiseless
+circuits are 0.06–0.12 above it and improve with p.
+
 ## Quick start
 
 From the repository root (Python ≥ 3.11, no dependencies):
@@ -213,9 +226,11 @@ assignments that do not satisfy the formula: they count toward the residual ener
 instances/index.csv.gz   one row per instance: source, path, K, N, M, alpha, hash, paper_solved, optimum, status
 instances/SOURCES.md     where the instances come from, licences, how the optimum is known
 reference/randcspbench/  per-instance results of the paper (FMS, SA, SP, NeuroSAT, QuerySAT) + algorithms.toml
-reference/pelofske2023/  best measured assignment per device and instance; optimal assignments per instance
+reference/pelofske2023/  best measured assignment per device and instance; optimal assignments per instance;
+                         runs.csv.gz (each hardware run) and ideal.csv (noiseless ratio, published and recomputed)
 baselines/exhaustive.cpp exhaustive search (Gray code), certifies optima for N <= 30
-scripts/                 import_randcspbench.py, import_extra.py: how the index and the references were built
+scripts/                 import_randcspbench.py, import_extra.py, import_pelofske_ideal.py: how the index
+                         and the references were built
 submissions/             one folder per submitted method
 LEADERBOARD.md           generated, do not edit
 ```

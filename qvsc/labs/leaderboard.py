@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import math
 import random
@@ -254,6 +255,7 @@ def specific(subs, idx, track) -> list[dict]:
     pub, _ = load_published_scaling()
     fam = "labs" if track in SCALING_TRACKS else "labs-skew" if track == "skew" else None
     common += published_scaling_table(pub, fam) if fam else []
+    common += qokit_table(idx) if track == "optimum-known" else []
     scal = track in SCALING_TRACKS
     head = ["Method", "Merit ratio"] + (["b, N 28–40", "b, N 28–66"] if scal else [])
     return [{"title": "Specific to LABS",
@@ -308,6 +310,63 @@ def published_scaling_table(pub: dict[str, dict], family: str) -> list[dict]:
              "rows": rows}]
 
 
+QOKIT_DIR = PROBLEM_DIR / "reference" / "qokit"
+QOKIT_P = (1, 12)          # depths shown: p = 1 and the p = 12 of the paper's scaling study
+QOKIT_WINDOWS = [(28, 40), (10, 26)]
+
+
+def load_qokit(folder: Path | None = None) -> dict[tuple[int, int], float]:
+    """Published noiseless QAOA results for LABS (reference/qokit, written by scripts/import_qokit.py from
+    QOKit, Shaydulin et al. 2024): {(N, p): probability that one shot with the fixed parameters is optimal}."""
+    f = Path(folder or QOKIT_DIR) / "fixed_parameters.csv.gz"
+    if not f.exists():
+        return {}
+    with gzip.open(f, "rt", encoding="utf-8") as fh:
+        return {(int(r["N"]), int(r["p"])): float(r["p_opt_fixed"]) for r in csv.DictReader(fh)}
+
+
+def shots_to_99(p_opt: float) -> float:
+    """Shots needed to see an optimal sequence at least once with probability 0.99."""
+    return 1.0 if p_opt >= 0.99 else math.log(0.01) / math.log1p(-p_opt)
+
+
+def qokit_scaling(q: dict, p: int, lo: int, hi: int) -> dict | None:
+    """Base b of the fit 1 / P(optimal) = a * b^N at depth p over N in [lo, hi] (Shaydulin et al.'s TTS)."""
+    pts = [(n, 1 / q[(n, p)]) for n in range(lo, hi + 1) if q.get((n, p))]
+    if len(pts) < MIN_POINTS:
+        return None
+    return dict(b=_fit(pts), n_min=pts[0][0], n_max=pts[-1][0], points=len(pts))
+
+
+def qokit_table(idx: dict, q: dict | None = None) -> list[dict]:
+    """Specific table: the published noiseless probability of an optimal shot, N = 10-40."""
+    q = load_qokit() if q is None else q
+    if not q:
+        return []
+    ns = sorted({n for n, _ in q})
+    rows = []
+    for n in ns:
+        cells = [n, idx.get(f"labs-{n}", {}).get("best_known", "–")]
+        cells += [f"{q[(n, p)]:.3g}" if (n, p) in q else "–" for p in QOKIT_P]
+        cells.append(f"{shots_to_99(q[(n, 12)]):,.0f}" if (n, 12) in q else "–")
+        rows.append(cells)
+    fits = {w: qokit_scaling(q, 12, *w) for w in QOKIT_WINDOWS}
+    fit_txt = "; ".join(f"N {sc['n_min']}–{sc['n_max']}: b = {sc['b']:.3f}" for sc in fits.values() if sc)
+    return [{"title": "Noiseless QAOA with fixed parameters: published simulation (reported, not a quantum device)",
+             "note": "Shaydulin et al., Sci. Adv. 10, eadm6761 (2024), data published in QOKit (Apache-2.0, "
+                     "reference/qokit/): probability that one shot of the noiseless QAOA state with the paper's fixed "
+                     "parameters is an optimal sequence, at depth p = 1 and p = 12. A state-vector simulation, not a "
+                     "quantum device: there is no time, and the cost is counted in shots. Shots to 99% = "
+                     "ln(0.01) / ln(1 − P), to see an optimal sequence at least once with probability 0.99. QvsC's "
+                     "simulator reproduces these probabilities (every p for N ≤ 18, and p = 12 for N = 20, 22, 24, 26; "
+                     "relative difference < 1e-7: python -m qvsc.quantum.published --qokit). Fit 1 / P ∝ b^N at p = 12, recomputed here from the published values: "
+                     f"{fit_txt} (paper, N 28–40: 1.46). The window moves b by about 0.1, so compare exponents only "
+                     "on the same N; and one shot is not the same cost as one energy evaluation of a classical solver.",
+             "head": ["N", "Target E", "P(optimal), p = 1", "P(optimal), p = 12", "Shots to 99%, p = 12"],
+             "align": ["--:"] * 5,
+             "rows": rows}]
+
+
 def _fmt_b(sc):
     if not sc:
         return "–"
@@ -351,6 +410,13 @@ def write_markdown(subs, idx, path: Path):
                     ci = f"[{sc['ci'][0]:.3f}, {sc['ci'][1]:.3f}]" if sc["ci"] else "–"
                     L.append(f"| {s.meta.get('method', s.id)} | {lo}–{hi} | {unit} | {sc['b']:.3f} | {ci} | "
                              f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | {sc['runs']} | {sc['censored_at'] or '–'} |")
+    q = load_qokit()
+    for lo, hi in QOKIT_WINDOWS:
+        sc = qokit_scaling(q, 12, lo, hi)
+        if sc:
+            L.append(f"| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; "
+                     f"quantum (simulator), reported) | {lo}–{hi} | shots (1 / P(optimal)) | {sc['b']:.3f} | – | "
+                     f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | exact | – |")
     L += ["", "## Per-instance results", "",
           "Energy of the best verified sequence of each submission (bold: at the target). Lower is better.", "",
           "| Instance | N | Target E | F | Status | " + " | ".join(s.meta.get("method", s.id) for s in subs) + " |",

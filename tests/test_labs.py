@@ -92,6 +92,41 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class QOKitTest(unittest.TestCase):
+    """The published noiseless QAOA data of Shaydulin et al. (2024), copied from QOKit (reference/qokit)."""
+
+    def test_file_and_exponent(self):
+        from qvsc.labs.leaderboard import load_qokit, qokit_scaling, qokit_table, shots_to_99
+        q = load_qokit()
+        self.assertEqual(len(q), 1012)                       # N 10-40, p 1-33 (N = 40 up to p = 22)
+        self.assertEqual(sorted({n for n, _ in q}), list(range(10, 41)))
+        self.assertAlmostEqual(qokit_scaling(q, 12, 28, 40)["b"], 1.461, places=3)   # paper: 1.46
+        self.assertAlmostEqual(shots_to_99(0.5), math.log(0.01) / math.log(0.5))
+        self.assertEqual(shots_to_99(0.995), 1.0)
+        t = qokit_table(load_index())[0]
+        self.assertEqual(len(t["rows"]), 31)
+        self.assertTrue(all(len(r) == len(t["head"]) for r in t["rows"]))
+
+    def test_parameters_reproduce_the_published_probability(self):
+        try:
+            import numpy  # noqa: F401
+        except ImportError:
+            self.skipTest("numpy not installed")
+        import csv
+        import gzip
+        from qvsc.labs.leaderboard import QOKIT_DIR
+        from qvsc.quantum.problems import labs_diagonal
+        from qvsc.quantum.statevector import probabilities, qaoa_state
+        with gzip.open(QOKIT_DIR / "fixed_parameters.csv.gz", "rt", encoding="utf-8") as fh:
+            rows = [r for r in csv.DictReader(fh) if int(r["N"]) <= 12 and int(r["p"]) in (1, 4)]
+        self.assertEqual(len(rows), 6)
+        for r in rows:
+            e = labs_diagonal(int(r["N"])).astype(float)
+            g = [float(x) / 2 for x in r["gamma"].split()]       # QOKit's phase layer is exp(-i gamma E / 2)
+            pr = probabilities(qaoa_state(e, g, [float(x) for x in r["beta"].split()]))
+            self.assertAlmostEqual(pr[e == e.min()].sum() / float(r["p_opt_fixed"]), 1.0, places=6)
+
+
 class PublishedScalingTest(unittest.TestCase):
     def test_repository_file_is_valid(self):
         from qvsc.labs.leaderboard import load_published_scaling

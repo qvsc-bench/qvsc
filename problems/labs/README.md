@@ -31,6 +31,14 @@ Why LABS?
   This is why this track reports the **scaling exponent** of the time to solution, not just which
   method finds the best sequence: it is the quantity quantum claims on LABS are about.
 
+  The paper's noiseless data are published in [QOKit](https://github.com/jpmorganchase/QOKit) (Apache-2.0)
+  and copied in [`reference/qokit/`](reference/qokit) (converted to CSV by
+  [`scripts/import_qokit.py`](scripts/import_qokit.py)). Under the track "Proven optimum", the table
+  "Noiseless QAOA with fixed parameters" gives, for N = 10–40, the probability that one shot is optimal at
+  p = 1 and p = 12 and the shots needed to see the optimum with probability 0.99. Fitting 1 / P(optimal) at
+  p = 12 on N = 28–40 gives b = 1.461, the 1.46 of the paper; the same data on N = 10–26 give 1.361. These
+  rows are a simulation (`quantum (simulator)` in QvsC's terms): no device was involved and there is no time.
+
 ## Instances
 
 An instance is a length N. There is nothing to download: [`instances/index.csv`](instances/index.csv)
@@ -211,9 +219,10 @@ skew-symmetric track.
 problems/labs/
 ├── README.md, LEADERBOARD.md
 ├── instances/      index.csv (targets), references.csv (sequences), SOURCES.md
-├── reference/      tables transcribed from the papers, used by build_references.py
+├── reference/      tables transcribed from the papers, used by build_references.py; qokit/ (noiseless
+│                   QAOA data of Shaydulin et al. 2024, Apache-2.0)
 ├── baselines/      labs_heur.cpp
-├── scripts/        build_references.py, run_baselines.py
+├── scripts/        build_references.py, run_baselines.py, import_qokit.py
 └── submissions/    one folder per submission
 qvsc/labs/          sequence.py (energy, parsing), verify.py, registry.py, leaderboard.py
 ```

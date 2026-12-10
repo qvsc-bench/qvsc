@@ -32,6 +32,7 @@ this page only summarises it. When in doubt, follow the original source.
 | `ksat/reference/randcspbench/` | per-instance results of RandCSPBench, Skenderi et al., arXiv:2602.18419 ([repository](https://github.com/ArtLabBocconi/RandCSPBench)) | MIT |
 | `ksat/reference/pelofske2023/` | derived from the dataset of Pelofske et al., IEEE QCE 2023 ([Zenodo 10.5281/zenodo.8201693](https://doi.org/10.5281/zenodo.8201693)) | as stated on the Zenodo record |
 | `marketsplit/reference/qoblib/` | solutions and self-reported results of the QOBLIB Market Split submissions (Wassermann; Kempke & Koch; Schicker; Q-Bridge; ParityQC; Verma et al., IBM) | CC-BY-4.0 (QOBLIB `LICENSE.data`) |
+| `labs/reference/qokit/` | fixed QAOA parameters and noiseless probabilities of Shaydulin et al., Sci. Adv. 10, eadm6761 (2024), from [QOKit](https://github.com/jpmorganchase/QOKit) (copyright JP Morgan Chase & Co), converted from JSON to CSV | Apache-2.0 (`LICENSE` in the folder) |
 | `labs/reference/`, `labs/instances/references.csv` | sequences from published tables (Packebusch & Mertens 2016; Zhang et al. 2025; records archived in borkob/git_labs, whose GPL-2.0 files are not copied) | see `labs/instances/SOURCES.md` |
 
 ## Not in this dataset

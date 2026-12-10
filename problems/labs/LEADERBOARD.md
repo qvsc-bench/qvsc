@@ -89,6 +89,44 @@ From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. 
 | lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), odd N | 1.3421 | 1.3421 | odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6) |
 | lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), even N | 1.3464 | 1.3464 | even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6) |
 
+**Noiseless QAOA with fixed parameters: published simulation (reported, not a quantum device)**
+
+Shaydulin et al., Sci. Adv. 10, eadm6761 (2024), data published in QOKit (Apache-2.0, reference/qokit/): probability that one shot of the noiseless QAOA state with the paper's fixed parameters is an optimal sequence, at depth p = 1 and p = 12. A state-vector simulation, not a quantum device: there is no time, and the cost is counted in shots. Shots to 99% = ln(0.01) / ln(1 − P), to see an optimal sequence at least once with probability 0.99. QvsC's simulator reproduces these probabilities (every p for N ≤ 18, and p = 12 for N = 20, 22, 24, 26; relative difference < 1e-7: python -m qvsc.quantum.published --qokit). Fit 1 / P ∝ b^N at p = 12, recomputed here from the published values: N 28–40: b = 1.461; N 10–26: b = 1.361 (paper, N 28–40: 1.46). The window moves b by about 0.1, so compare exponents only on the same N; and one shot is not the same cost as one energy evaluation of a classical solver.
+
+| N | Target E | P(optimal), p = 1 | P(optimal), p = 12 | Shots to 99%, p = 12 |
+|--:|--:|--:|--:|--:|
+| 10 | 13 | 0.108 | 0.229 | 18 |
+| 11 | 5 | 0.0103 | 0.192 | 22 |
+| 12 | 10 | 0.0232 | 0.174 | 24 |
+| 13 | 6 | 0.00346 | 0.0482 | 93 |
+| 14 | 19 | 0.0261 | 0.205 | 20 |
+| 15 | 15 | 0.00247 | 0.0646 | 69 |
+| 16 | 24 | 0.00524 | 0.0432 | 104 |
+| 17 | 32 | 0.00372 | 0.0258 | 176 |
+| 18 | 25 | 0.000854 | 0.0388 | 116 |
+| 19 | 29 | 0.000345 | 0.0133 | 344 |
+| 20 | 26 | 0.000254 | 0.00678 | 677 |
+| 21 | 26 | 5.97e-05 | 0.00405 | 1,136 |
+| 22 | 39 | 0.000174 | 0.00892 | 514 |
+| 23 | 47 | 0.000106 | 0.00258 | 1,782 |
+| 24 | 36 | 2.85e-05 | 0.00319 | 1,443 |
+| 25 | 36 | 1.75e-05 | 0.00223 | 2,059 |
+| 26 | 45 | 2.63e-05 | 0.00498 | 923 |
+| 27 | 37 | 2.76e-06 | 0.00051 | 9,030 |
+| 28 | 50 | 3.31e-06 | 0.000741 | 6,214 |
+| 29 | 62 | 1.83e-06 | 0.0005 | 9,209 |
+| 30 | 59 | 2.04e-06 | 0.000564 | 8,168 |
+| 31 | 67 | 5.27e-07 | 0.000252 | 18,269 |
+| 32 | 64 | 3.95e-07 | 0.000218 | 21,141 |
+| 33 | 64 | 3.07e-07 | 0.000124 | 37,094 |
+| 34 | 65 | 1.83e-07 | 6.94e-05 | 66,333 |
+| 35 | 73 | 1.16e-07 | 5.54e-05 | 83,145 |
+| 36 | 82 | 5.98e-08 | 3.99e-05 | 115,286 |
+| 37 | 86 | 3.41e-08 | 3.27e-05 | 140,935 |
+| 38 | 87 | 2.01e-08 | 1.8e-05 | 256,362 |
+| 39 | 99 | 1.14e-08 | 1.16e-05 | 398,169 |
+| 40 | 108 | 6.7e-09 | 9.57e-06 | 481,146 |
+
 ## Best known (N = 67–128)
 
 | # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
@@ -160,6 +198,8 @@ limit (column *Stopped at*): the median time to solution there is only known to 
 | Memetic tabu search | 28–40 | evals | 1.546 | [1.445, 1.642] | 28–40 | 13 | 16 | – |
 | Memetic tabu search | 28–66 | s | 1.416 | [1.380, 1.436] | 28–60 | 33 | 16 | 61 |
 | Memetic tabu search | 28–66 | evals | 1.399 | [1.365, 1.420] | 28–60 | 33 | 16 | 61 |
+| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; quantum (simulator), reported) | 28–40 | shots (1 / P(optimal)) | 1.461 | – | 28–40 | 13 | exact | – |
+| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; quantum (simulator), reported) | 10–26 | shots (1 / P(optimal)) | 1.361 | – | 10–26 | 17 | exact | – |
 
 ## Per-instance results
 
