@@ -1,0 +1,5 @@
+github.com/jpmorganchase/QOKit, commit a00cc72adc29ef72d04e7f72272431e641f7d1eb
+qokit/assets/QAOA_with_fixed_parameters_p_opt.json -> fixed_parameters.csv.gz
+qokit/assets/best_LABS_QAOA_parameters_wrt_overlap.json (N < 10) -> small_n_parameters.csv
+Converted from JSON to CSV by problems/labs/scripts/import_qokit.py; values unchanged.
+Copyright : JP Morgan Chase & Co. Licensed under the Apache License 2.0 (LICENSE in this folder).

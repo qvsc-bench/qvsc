@@ -72,6 +72,37 @@ probs[(3,4)] = {'variables' : variables}
         self.assertEqual(p[4]["max_obj"], 2)
 
 
+class PelofskeIdealTest(unittest.TestCase):
+    """reference/pelofske2023/runs.csv.gz and ideal.csv (scripts/import_pelofske_ideal.py)."""
+
+    def test_files_agree_with_each_other(self):
+        import csv
+        from collections import defaultdict
+        from qvsc.ksat.leaderboard import pelofske_vs_ideal
+        from qvsc.ksat.registry import REFERENCE_DIR
+        base = REFERENCE_DIR / "pelofske2023"
+        with gzip.open(base / "runs.csv.gz", "rt", encoding="utf-8") as fh:
+            runs = list(csv.DictReader(fh))
+        self.assertEqual(len(runs), 308)
+        tot = defaultdict(lambda: [0, 0, 0])
+        for r in runs:
+            t = tot[(r["device"], r["name"])]
+            t[0] += int(r["shots"])
+            t[1] += int(r["optimal_shots"])
+            t[2] += 1
+            self.assertTrue(0.5 < float(r["mean_ratio"]) <= 1)
+        with gzip.open(base / "devices.csv.gz", "rt", encoding="utf-8") as fh:
+            dev = {(r["device"], r["name"]): [int(r["shots"]), int(r["optimal_shots"]), int(r["runs"])]
+                   for r in csv.DictReader(fh)}
+        self.assertEqual(dict(tot), dev)            # the same shots as the main-table rows
+        ideal = list(csv.DictReader(open(base / "ideal.csv", encoding="utf-8")))
+        self.assertEqual(len(ideal), 267)
+        off = {int(r["n"]) for r in ideal if abs(float(r["ratio_published"]) - float(r["ratio_qvsc"])) > 5e-5}
+        self.assertEqual(off, {21, 22})              # documented in the README and in the table note
+        tabs = pelofske_vs_ideal()
+        self.assertEqual([len(t["rows"]) for t in tabs], [20, 20])
+
+
 class IndexTest(unittest.TestCase):
     """The committed index and reference results reproduce the paper's Table 1."""
 

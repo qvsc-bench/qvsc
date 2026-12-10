@@ -21,6 +21,18 @@ changing between releases as submissions are merged.
   match: the paper does not say how those were computed.
 * `python -m qvsc.quantum.export` writes instances as the Hamiltonian a quantum device would minimise (JSON:
   binary and spin forms, target value, atom positions for the Rydberg graphs).
+* Published noiseless QAOA results, in the problems' own tables (no main-table row, no run):
+  * LABS: the data of Shaydulin et al. (2024) published in QOKit (Apache-2.0), copied to
+    `problems/labs/reference/qokit/` (fixed parameters and probability of an optimal shot, N = 10–40,
+    p = 1–33). New table under the proven-optimum track (P(optimal) at p = 1 and 12, shots to 99%) and two
+    rows in "Scaling of the time to target": 1 / P(optimal) at p = 12 fits b = 1.461 on N = 28–40 (the
+    paper's 1.46) and 1.361 on N = 10–26.
+  * K-SAT: every hardware run of Pelofske et al. (2023) next to the noiseless simulation of the same circuit
+    (`reference/pelofske2023/runs.csv.gz`, `ideal.csv`): approximation ratio and optimal shots per device and
+    depth p. Measured from the published shots, the approximation ratio of IonQ Harmony and Aria 1 stays within
+    0.03 of a uniformly random assignment at every depth, IonQ Forte is 0.01–0.03 above it, Quantinuum H1-1
+    0.03–0.05 above it up to p = 8 and 0.00–0.02 above it from p = 9 to 20; the noiseless circuits are
+    0.06–0.12 above it.
 
 ### Reproducibility (Phase B)
 

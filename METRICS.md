@@ -110,8 +110,8 @@ Shown below the common tables of each track:
 |:--|:--|
 | MIS | how many targets of the track are proven optima; the sources of the proofs |
 | Max-Cut | none: the mean gap already contains the usual cut / target ratio |
-| K-SAT | the metrics of the RandCSPBench paper: score S (solved / known satisfiable among the attempted instances), residual energy (unsatisfied clauses / M on the instances *not* solved), score S by N; the shots of the QAOA hardware runs |
-| LABS | merit ratio F / F_best; scaling exponent b of the time to solution (fit TTS ∝ b^N) |
+| K-SAT | the metrics of the RandCSPBench paper: score S (solved / known satisfiable among the attempted instances), residual energy (unsatisfied clauses / M on the instances *not* solved), score S by N; the shots of the QAOA hardware runs; on the QAOA hardware track, each hardware run against the noiseless simulation of the same circuit (approximation ratio and optimal shots, per device and depth p) |
+| LABS | merit ratio F / F_best; scaling exponent b of the time to solution (fit TTS ∝ b^N); published scaling exponents; on the proven-optimum track, the published noiseless QAOA probabilities of an optimal shot (Shaydulin et al. 2024, N = 10–40) |
 | Market Split | instances at target per range of m; for the misses, violated rows and Σ r² (the QUBO objective); runs with A x = b out of all runs; QPU time |
 
 # The evaluation protocol

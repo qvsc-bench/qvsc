@@ -288,7 +288,7 @@ def write_markdown(entries, idx, ks, path: Path):
         L += [f"## {title}", "", f"{len(names)} instances, {nk} {what}.", ""]
         L += table.markdown(rows, lambda r: f"[{r['id']}](submissions/{r['id']})" if r["verified"]
                             else "Pelofske et al." if r["id"].startswith("pelofske") else "RandCSPBench") + [""]
-        for spec in specific(rows, entries):
+        for spec in specific(rows, entries) + (pelofske_vs_ideal() if track == "qaoa-hardware" else []):
             L += table.specific_markdown(spec) + [""]
     L += pelofske_detail(idx)
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -329,6 +329,65 @@ def pelofske_detail(idx: dict) -> list[str]:
     return L
 
 
+def pelofske_vs_ideal() -> list[dict]:
+    """Specific tables of the QAOA hardware track: each published hardware run of Pelofske et al. (2023)
+    against the noiseless simulation of the same circuit (reference/pelofske2023/runs.csv.gz and ideal.csv,
+    written by problems/ksat/scripts/import_pelofske_ideal.py). Per device and depth p, means over the
+    instances run at that depth (each instance counts once; its files are pooled shot by shot)."""
+    base = REFERENCE_DIR / "pelofske2023"
+    if not ((base / "runs.csv.gz").exists() and (base / "ideal.csv").exists() and (base / "instances.csv").exists()):
+        return []
+    inst = {r["name"]: r for r in csv.DictReader(open(base / "instances.csv", encoding="utf-8"))}
+    ideal = {(r["name"], int(r["p"])): r for r in csv.DictReader(open(base / "ideal.csv", encoding="utf-8"))}
+    pool: dict[tuple[str, int, str], list[float]] = {}
+    with gzip.open(base / "runs.csv.gz", "rt", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            g = pool.setdefault((r["device"], int(r["p"]), r["name"]), [0, 0.0, 0])
+            shots = int(r["shots"])
+            g[0] += shots
+            g[1] += shots * float(r["mean_ratio"])
+            g[2] += int(r["optimal_shots"])
+    rnd = {n: 7 * int(r["m"]) / (8 * (int(r["m"]) - int(r["optimum_unsat"]))) for n, r in inst.items()}
+    devices = sorted({d for d, _, _ in pool})
+    depths = sorted({p for _, p, _ in pool})
+    cell_r, cell_o = {}, {}
+    for d in devices:
+        for p in depths:
+            names = [n for dd, pp, n in pool if dd == d and pp == p and (n, p) in ideal]
+            if not names:
+                continue
+            g = [pool[(d, p, n)] for n in names]
+            hw = statistics.fmean(x[1] / x[0] for x in g)
+            hw_opt = statistics.fmean(x[2] / x[0] for x in g)
+            idl = statistics.fmean(float(ideal[(n, p)]["ratio_qvsc"]) for n in names)
+            idl_opt = statistics.fmean(float(ideal[(n, p)]["p_optimal_qvsc"]) for n in names)
+            rn = statistics.fmean(rnd[n] for n in names)
+            cell_r[(d, p)] = f"{hw:.3f} / {idl:.3f} / {rn:.3f} ({len(names)})"
+            cell_o[(d, p)] = f"{hw_opt:.3f} / {idl_opt:.3f} ({len(names)})"
+    off = sorted({int(r["n"]) for r in ideal.values() if abs(float(r["ratio_published"]) - float(r["ratio_qvsc"])) > 5e-5})
+    src = ("Hardware: every published shot of Pelofske, Bärtschi, Golden & Eidenbenz, IEEE QCE 2023, arXiv:2306.03238 "
+           "(Zenodo 10.5281/zenodo.8201693), recomputed by QvsC from the bit strings. Noiseless: exact state-vector "
+           "simulation by QvsC (qvsc.quantum) of the same circuits, with the published angles; it reproduces the "
+           "ideal ratios published by the authors to their 4 decimals")
+    src += (f", except n = {', '.join(map(str, off))}, where the published values differ by up to 0.009 "
+            "(reference/pelofske2023/ideal.csv keeps both)." if off else ".")
+    head = ["p"] + devices
+    return [{"title": "QAOA hardware against the noiseless simulation of the same circuits: approximation ratio",
+             "note": "Mean over the instances run at depth p on each device of the approximation ratio (mean satisfied "
+                     "clauses / maximum satisfiable clauses): hardware / noiseless / uniformly random assignment "
+                     "(instances). The random value is exact: 7/8 of the clauses (3 distinct variables each) over the "
+                     "maximum. " + src,
+             "head": head, "align": ["--:"] * len(head),
+             "rows": [[p] + [cell_r.get((d, p), "") for d in devices] for p in depths]},
+            {"title": "QAOA hardware against the noiseless simulation of the same circuits: optimal shots",
+             "note": "Mean over the instances run at depth p on each device of the fraction of shots that are optimal "
+                     "assignments: hardware / noiseless probability (instances). The noiseless probability is computed "
+                     "by QvsC; the authors publish the ratio only. Uniform random guessing: column Random of the "
+                     "table 'QAOA hardware runs in detail' of LEADERBOARD.md.",
+             "head": head, "align": ["--:"] * len(head),
+             "rows": [[p] + [cell_o.get((d, p), "") for d in devices] for p in depths]}]
+
+
 def write_site(entries, idx, ks, folder: Path):
     folder.mkdir(parents=True, exist_ok=True)
     counts = {}
@@ -339,7 +398,8 @@ def write_site(entries, idx, ks, folder: Path):
             "source": "RandCSPBench, Skenderi et al. (2026), arXiv:2602.18419",
             "track_titles": dict(TRACKS), "track_counts": counts,
             "tracks": {t: summarize(entries, idx, t, ks, by_n=True) for t, _ in TRACKS}}
-    data["specific"] = {t: specific(rows, entries) for t, rows in data["tracks"].items()}
+    data["specific"] = {t: specific(rows, entries) + (pelofske_vs_ideal() if t == "qaoa-hardware" else [])
+                        for t, rows in data["tracks"].items()}
     (folder / "ksat.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
 
 
