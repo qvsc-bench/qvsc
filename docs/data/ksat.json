@@ -3085,5 +3085,2368 @@
     ]
    }
   ]
- }
+ },
+ "curves": [
+  {
+   "id": "pelofske2023:IonQ Aria 1:p1",
+   "method": "QAOA p = 1 on IonQ Aria 1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 1,
+   "device": "IonQ Aria 1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 12.205779484238558,
+     "q1": 12.205779484238558,
+     "q3": 12.205779484238558,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 320.0538060631653,
+     "q1": 320.0538060631653,
+     "q3": 320.0538060631653,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 4.824476283741101,
+     "ci": [
+      2.7808958150645395,
+      14.86310239607217
+     ],
+     "n_min": 6,
+     "n_max": 20,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 503,
+     "unstable": true
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Aria 1:p2",
+   "method": "QAOA p = 2 on IonQ Aria 1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 2,
+   "device": "IonQ Aria 1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 18.399003745721,
+     "q1": 18.399003745721,
+     "q3": 18.399003745721,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 43.70869065356566,
+     "q1": 43.70869065356566,
+     "q3": 43.70869065356566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 642.4184899381927,
+     "q1": 642.4184899381927,
+     "q3": 642.4184899381927,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 5.044414081551797,
+     "ci": [
+      3.3391188427505165,
+      12.570041344269315
+     ],
+     "n_min": 6,
+     "n_max": 20,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 63,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Aria 1:p10",
+   "method": "QAOA p = 10 on IonQ Aria 1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 10,
+   "device": "IonQ Aria 1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 6.186082488748191,
+     "q1": 6.186082488748191,
+     "q3": 6.186082488748191,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 43.70869065356566,
+     "q1": 43.70869065356566,
+     "q3": 43.70869065356566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 6.467466477990251,
+     "ci": [
+      3.5689967833531653,
+      21.503924019009936
+     ],
+     "n_min": 6,
+     "n_max": 10,
+     "sizes": 5,
+     "instances": 5,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 17,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Forte:p1",
+   "method": "QAOA p = 1 on IonQ Forte",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 1,
+   "device": "IonQ Forte",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 9.416291003189437,
+     "q1": 9.416291003189437,
+     "q3": 9.416291003189437,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 24.09059431433547,
+     "q1": 24.09059431433547,
+     "q3": 24.09059431433547,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": 84.89573094447584,
+     "q1": 84.89573094447584,
+     "q3": 84.89573094447584,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 9,
+     "median": 110.55324769716918,
+     "q1": 110.55324769716918,
+     "q3": 110.55324769716918,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 10,
+     "median": 147.20392184493633,
+     "q1": 147.20392184493633,
+     "q3": 147.20392184493633,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 11,
+     "median": 300.6632596899364,
+     "q1": 300.6632596899364,
+     "q3": 300.6632596899364,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 12,
+     "median": 336.307614767006,
+     "q1": 336.307614767006,
+     "q3": 336.307614767006,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 637.3016120882581,
+     "q1": 637.3016120882581,
+     "q3": 637.3016120882581,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 14,
+     "median": 3835.3387757702094,
+     "q1": 3835.3387757702094,
+     "q3": 3835.3387757702094,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 637.3016120882581,
+     "q1": 637.3016120882581,
+     "q3": 637.3016120882581,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 16,
+     "median": 2875.9281666351544,
+     "q1": 2875.9281666351544,
+     "q3": 2875.9281666351544,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": 11510.622726340851,
+     "q1": 11510.622726340851,
+     "q3": 11510.622726340851,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 21,
+     "median": 3835.3387757702094,
+     "q1": 3835.3387757702094,
+     "q3": 3835.3387757702094,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 22,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.7449434200274572,
+     "a": -0.5958273831238845,
+     "k": 5.154193825428227,
+     "ci": [
+      1.6765042149751384,
+      1.8465631015490416
+     ],
+     "k_ci": [
+      4.814830039798075,
+      5.63021464698255
+     ],
+     "n_min": 6,
+     "n_max": 13,
+     "points": 8,
+     "instances": 8,
+     "runs": 2500,
+     "window": "0-1000000",
+     "closed_at": 14,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 14,
+   "fit_sizes": 8,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 2.020878267615535,
+     "ci": [
+      1.93988436741349,
+      2.112524427022456
+     ],
+     "n_min": 6,
+     "n_max": 22,
+     "sizes": 17,
+     "instances": 17,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": 1.5468049155262182
+  },
+  {
+   "id": "pelofske2023:IonQ Forte:p2",
+   "method": "QAOA p = 2 on IonQ Forte",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 2,
+   "device": "IonQ Forte",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 7.437848903610247,
+     "q1": 7.437848903610247,
+     "q3": 7.437848903610247,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 18.65014617597566,
+     "q1": 18.65014617597566,
+     "q3": 18.65014617597566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": 84.2397859219999,
+     "q1": 84.2397859219999,
+     "q3": 84.2397859219999,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 9,
+     "median": 82.95704158153362,
+     "q1": 82.95704158153362,
+     "q3": 82.95704158153362,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 10,
+     "median": 138.086146677181,
+     "q1": 138.086146677181,
+     "q3": 138.086146677181,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 11,
+     "median": 292.89459807332116,
+     "q1": 292.89459807332116,
+     "q3": 292.89459807332116,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 12,
+     "median": 424.09789456918924,
+     "q1": 424.09789456918924,
+     "q3": 424.09789456918924,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 765.2234697191443,
+     "q1": 765.2234697191443,
+     "q3": 765.2234697191443,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 2300.281739604185,
+     "q1": 2300.281739604185,
+     "q3": 2300.281739604185,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 16,
+     "median": 11510.622726340851,
+     "q1": 11510.622726340851,
+     "q3": 11510.622726340851,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": 11510.622726340851,
+     "q1": 11510.622726340851,
+     "q3": 11510.622726340851,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": 5754.159840257907,
+     "q1": 5754.159840257907,
+     "q3": 5754.159840257907,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 21,
+     "median": 5754.159840257907,
+     "q1": 5754.159840257907,
+     "q3": 5754.159840257907,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 22,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.8638839553444915,
+     "a": -1.2800122734077233,
+     "k": 5.734082532458092,
+     "ci": [
+      1.7832400241742676,
+      1.9813170154236153
+     ],
+     "k_ci": [
+      5.360366736730372,
+      6.249204887625283
+     ],
+     "n_min": 6,
+     "n_max": 13,
+     "points": 8,
+     "instances": 8,
+     "runs": 2500,
+     "window": "0-1000000",
+     "closed_at": 14,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 14,
+   "fit_sizes": 8,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 2.264970389050783,
+     "ci": [
+      2.1706911421338098,
+      2.3728627540465297
+     ],
+     "n_min": 6,
+     "n_max": 22,
+     "sizes": 17,
+     "instances": 17,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": 1.4450954375290073
+  },
+  {
+   "id": "pelofske2023:IonQ Harmony:p1",
+   "method": "QAOA p = 1 on IonQ Harmony",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 1,
+   "device": "IonQ Harmony",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 22.41569850655732,
+     "q1": 22.41569850655732,
+     "q3": 22.41569850655732,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 642.4184899381927,
+     "q1": 642.4184899381927,
+     "q3": 642.4184899381927,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 642.4184899381927,
+     "q1": 642.4184899381927,
+     "q3": 642.4184899381927,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 3.6705210818734444,
+     "ci": [
+      2.27807391734448,
+      12.938998574898445
+     ],
+     "n_min": 6,
+     "n_max": 11,
+     "sizes": 6,
+     "instances": 6,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 173,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Harmony:p2",
+   "method": "QAOA p = 2 on IonQ Harmony",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 2,
+   "device": "IonQ Harmony",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 24.48878244721123,
+     "q1": 24.48878244721123,
+     "q3": 24.48878244721123,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 320.0538060631653,
+     "q1": 320.0538060631653,
+     "q3": 320.0538060631653,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 3.32794475095657,
+     "ci": [
+      1.961203146234273,
+      5.83763353884812
+     ],
+     "n_min": 6,
+     "n_max": 11,
+     "sizes": 6,
+     "instances": 6,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 1353,
+     "unstable": true
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Harmony:p10",
+   "method": "QAOA p = 10 on IonQ Harmony",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 10,
+   "device": "IonQ Harmony",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 23.9388931647494,
+     "q1": 23.9388931647494,
+     "q3": 23.9388931647494,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 28.336207974167966,
+     "q1": 28.336207974167966,
+     "q3": 28.336207974167966,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 8,
+   "fit_sizes": 2,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 2.7048694972490366,
+     "ci": [
+      1.8341737533018156,
+      5.325773806649628
+     ],
+     "n_min": 6,
+     "n_max": 11,
+     "sizes": 6,
+     "instances": 6,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 4,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:Quantinuum H1-1:p1",
+   "method": "QAOA p = 1 on Quantinuum H1-1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 1,
+   "device": "Quantinuum H1-1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 9.228961349768579,
+     "q1": 9.228961349768579,
+     "q3": 9.228961349768579,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 20.637702317032335,
+     "q1": 20.637702317032335,
+     "q3": 20.637702317032335,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": 158.86724719399757,
+     "q1": 158.86724719399757,
+     "q3": 158.86724719399757,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 158.86724719399757,
+     "q1": 158.86724719399757,
+     "q3": 158.86724719399757,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 8,
+   "fit_sizes": 2,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 2.0398253424828017,
+     "ci": [
+      1.6308316147795858,
+      2.990072587367012
+     ],
+     "n_min": 6,
+     "n_max": 20,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:Quantinuum H1-1:p2",
+   "method": "QAOA p = 2 on Quantinuum H1-1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 2,
+   "device": "Quantinuum H1-1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 6.508744035111577,
+     "q1": 6.508744035111577,
+     "q3": 6.508744035111577,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 23.9388931647494,
+     "q1": 23.9388931647494,
+     "q3": 23.9388931647494,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": 78.26531358831413,
+     "q1": 78.26531358831413,
+     "q3": 78.26531358831413,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 9,
+     "median": 43.70869065356566,
+     "q1": 43.70869065356566,
+     "q3": 43.70869065356566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 62.14136012837599,
+     "q1": 62.14136012837599,
+     "q3": 62.14136012837599,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 11,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 59.069768236653,
+     "q1": 59.069768236653,
+     "q3": 59.069768236653,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 9,
+   "fit_sizes": 3,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.629693536424634,
+     "ci": [
+      1.4202091260914425,
+      2.0319089257613117
+     ],
+     "n_min": 6,
+     "n_max": 20,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:Quantinuum H1-1:p10",
+   "method": "QAOA p = 10 on Quantinuum H1-1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 10,
+   "device": "Quantinuum H1-1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 16.007845559302186,
+     "q1": 16.007845559302186,
+     "q3": 16.007845559302186,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 43.70869065356566,
+     "q1": 43.70869065356566,
+     "q3": 43.70869065356566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.4948588347281744,
+     "ci": [
+      1.2436954573577972,
+      2.354860727031117
+     ],
+     "n_min": 6,
+     "n_max": 19,
+     "sizes": 14,
+     "instances": 14,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:ideal-p1",
+   "method": "QAOA p = 1, published angles, noiseless (exact probabilities computed by QvsC)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "published angles, p fixed",
+   "p": 1,
+   "device": "",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 6,
+     "median": 7.501207063666425,
+     "q1": 7.501207063666425,
+     "q3": 7.501207063666425,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 20.34107424378196,
+     "q1": 20.34107424378196,
+     "q3": 20.34107424378196,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 63.446243863803836,
+     "q1": 63.446243863803836,
+     "q3": 63.446243863803836,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 84.08479685794521,
+     "q1": 84.08479685794521,
+     "q3": 84.08479685794521,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 105.23809925305075,
+     "q1": 105.23809925305075,
+     "q3": 105.23809925305075,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 195.92649494324817,
+     "q1": 195.92649494324817,
+     "q3": 195.92649494324817,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 158.9007015257459,
+     "q1": 158.9007015257459,
+     "q3": 158.9007015257459,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 193.59295295841466,
+     "q1": 193.59295295841466,
+     "q3": 193.59295295841466,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 730.204520238983,
+     "q1": 730.204520238983,
+     "q3": 730.204520238983,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 109.16334307839186,
+     "q1": 109.16334307839186,
+     "q3": 109.16334307839186,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 318.29239617366215,
+     "q1": 318.29239617366215,
+     "q3": 318.29239617366215,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 5782.759745183094,
+     "q1": 5782.759745183094,
+     "q3": 5782.759745183094,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 1081.4029307242706,
+     "q1": 1081.4029307242706,
+     "q3": 1081.4029307242706,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 688.742649661337,
+     "q1": 688.742649661337,
+     "q3": 688.742649661337,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 532.4980591191097,
+     "q1": 532.4980591191097,
+     "q3": 532.4980591191097,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 231.4049341621154,
+     "q1": 231.4049341621154,
+     "q3": 231.4049341621154,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 4198.1532223197,
+     "q1": 4198.1532223197,
+     "q3": 4198.1532223197,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.3583160303757296,
+     "a": 1.3113366662455235,
+     "k": 3.7798182560963944,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 6,
+     "n_max": 20,
+     "points": 15,
+     "instances": 15,
+     "runs": 1,
+     "window": "0-20",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 15,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": 20
+  },
+  {
+   "id": "pelofske2023:ideal-p2",
+   "method": "QAOA p = 2, published angles, noiseless (exact probabilities computed by QvsC)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "published angles, p fixed",
+   "p": 2,
+   "device": "",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 6,
+     "median": 4.074821952065776,
+     "q1": 4.074821952065776,
+     "q3": 4.074821952065776,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 11.802769982126495,
+     "q1": 11.802769982126495,
+     "q3": 11.802769982126495,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 35.525688528279744,
+     "q1": 35.525688528279744,
+     "q3": 35.525688528279744,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 32.92457543707351,
+     "q1": 32.92457543707351,
+     "q3": 32.92457543707351,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 48.34583179505477,
+     "q1": 48.34583179505477,
+     "q3": 48.34583179505477,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 83.19401836094517,
+     "q1": 83.19401836094517,
+     "q3": 83.19401836094517,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 64.03209106012935,
+     "q1": 64.03209106012935,
+     "q3": 64.03209106012935,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 66.38550006526137,
+     "q1": 66.38550006526137,
+     "q3": 66.38550006526137,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 209.72804196796758,
+     "q1": 209.72804196796758,
+     "q3": 209.72804196796758,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 33.08721699130214,
+     "q1": 33.08721699130214,
+     "q3": 33.08721699130214,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 106.97986961524654,
+     "q1": 106.97986961524654,
+     "q3": 106.97986961524654,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 942.5318944963143,
+     "q1": 942.5318944963143,
+     "q3": 942.5318944963143,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 209.5602434440218,
+     "q1": 209.5602434440218,
+     "q3": 209.5602434440218,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 178.71050119081656,
+     "q1": 178.71050119081656,
+     "q3": 178.71050119081656,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 121.01719435628294,
+     "q1": 121.01719435628294,
+     "q3": 121.01719435628294,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 43.65896244342756,
+     "q1": 43.65896244342756,
+     "q3": 43.65896244342756,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 828.5679973145006,
+     "q1": 828.5679973145006,
+     "q3": 828.5679973145006,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.2570666518185272,
+     "a": 1.2448433077697132,
+     "k": 2.8683134231659486,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 6,
+     "n_max": 20,
+     "points": 15,
+     "instances": 15,
+     "runs": 1,
+     "window": "0-20",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 15,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": 20
+  },
+  {
+   "id": "pelofske2023:ideal-p10",
+   "method": "QAOA p = 10, published angles, noiseless (exact probabilities computed by QvsC)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "published angles, p fixed",
+   "p": 10,
+   "device": "",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 6,
+     "median": 1.0540006752258073,
+     "q1": 1.0540006752258073,
+     "q3": 1.0540006752258073,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 1.4817123593334054,
+     "q1": 1.4817123593334054,
+     "q3": 1.4817123593334054,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 3.1740161797868143,
+     "q1": 3.1740161797868143,
+     "q3": 3.1740161797868143,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 1.940103020698138,
+     "q1": 1.940103020698138,
+     "q3": 1.940103020698138,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 3.0899943510830608,
+     "q1": 3.0899943510830608,
+     "q3": 3.0899943510830608,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 7.261846592148989,
+     "q1": 7.261846592148989,
+     "q3": 7.261846592148989,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 6.46745631500489,
+     "q1": 6.46745631500489,
+     "q3": 6.46745631500489,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 3.9617479157122886,
+     "q1": 3.9617479157122886,
+     "q3": 3.9617479157122886,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 28.06276068106331,
+     "q1": 28.06276068106331,
+     "q3": 28.06276068106331,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 2.2618470074791674,
+     "q1": 2.2618470074791674,
+     "q3": 2.2618470074791674,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 5.883286896641069,
+     "q1": 5.883286896641069,
+     "q3": 5.883286896641069,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 42.66132466873001,
+     "q1": 42.66132466873001,
+     "q3": 42.66132466873001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 6.863302406493129,
+     "q1": 6.863302406493129,
+     "q3": 6.863302406493129,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 9.00586351659776,
+     "q1": 9.00586351659776,
+     "q3": 9.00586351659776,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.186757385558685,
+     "a": -0.5390301958171113,
+     "k": 2.045557524922633,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 6,
+     "n_max": 19,
+     "points": 14,
+     "instances": 14,
+     "runs": 1,
+     "window": "0-1000000",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 14,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null
+  },
+  {
+   "id": "2026-11-27_exhaustive_qvsc-baselines",
+   "method": "Exhaustive search (Gray code)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "p": null,
+   "device": "",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 6,
+     "median": 4e-06,
+     "q1": 4e-06,
+     "q3": 4e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 5e-06,
+     "q1": 5e-06,
+     "q3": 5e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 1e-05,
+     "q1": 1e-05,
+     "q3": 1e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 1.9e-05,
+     "q1": 1.9e-05,
+     "q3": 1.9e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 2.9e-05,
+     "q1": 2.9e-05,
+     "q3": 2.9e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 0.000115,
+     "q1": 0.000115,
+     "q3": 0.000115,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 0.000111,
+     "q1": 0.000111,
+     "q3": 0.000111,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 0.00025,
+     "q1": 0.00025,
+     "q3": 0.00025,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 0.000374,
+     "q1": 0.000374,
+     "q3": 0.000374,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 0.000717,
+     "q1": 0.000717,
+     "q3": 0.000717,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 0.001465,
+     "q1": 0.001465,
+     "q3": 0.001465,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 0.003175,
+     "q1": 0.003175,
+     "q3": 0.003175,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 0.004553,
+     "q1": 0.004553,
+     "q3": 0.004553,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 0.010696,
+     "q1": 0.010696,
+     "q3": 0.010696,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 0.014777,
+     "q1": 0.014777,
+     "q3": 0.014777,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.049451,
+     "q1": 0.049451,
+     "q3": 0.049451,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 0.076521,
+     "q1": 0.076521,
+     "q3": 0.076521,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 4,
+   "floor": 0.01,
+   "fit_from": 19,
+   "fit_to": null
+  }
+ ]
 }

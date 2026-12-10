@@ -36,8 +36,8 @@ from .. import protocol
 from .. import scaling as scal
 from .registry import PROBLEM_DIR
 
-FLOOR_S = 0.01            # seconds: below this a classical time is overhead, not search
-OVERHEAD_FACTOR = 10      # and a fitted time is at least 10 x the row's smallest median (its start-up cost)
+FLOOR_S = scal.FLOOR_S                    # seconds: below this a classical time is overhead, not search
+OVERHEAD_FACTOR = scal.OVERHEAD_FACTOR    # a fitted time is at least 10 x the row's smallest median
 SHOTS = "shots (S99)"
 SECONDS = "s (time to the optimum)"
 PROOF = "s (time to prove the optimum)"
@@ -138,23 +138,11 @@ def proof_times(s, idx: dict) -> dict[str, list]:
 
 
 def floor_window(insts: list, floor: float = FLOOR_S) -> tuple[int, int] | None:
-    """Fit window of a curve in seconds: from the first N after which every median, up to where the window
-    closes, is at least `floor`. None if no N qualifies."""
-    kind, groups = scal.by_size(insts)
-    pts, _ = scal.window(kind, groups, *ALL)
-    lo = None
-    for n, c in pts:
-        if c < floor:
-            lo = None
-        elif lo is None:
-            lo = n
-    return (lo, ALL[1]) if lo is not None else None
+    return scal.floor_window(insts, floor, *ALL)
 
 
 def overhead(insts: list) -> float:
-    """Smallest finite cost of a row over all its graphs: its start-up cost (0 when below timer resolution)."""
-    costs = [c for i in insts if math.isfinite(c := scal.cost(i))]
-    return min(costs) if costs else 0.0
+    return scal.overhead(insts)
 
 
 def _curve(base: dict, fam: str, unit: str, insts: list, floor: float | None = None) -> dict:

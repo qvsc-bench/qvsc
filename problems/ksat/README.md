@@ -181,6 +181,31 @@ stays within 0.03 of a uniformly random assignment at every depth, IonQ Forte is
 Quantinuum H1-1 0.03–0.05 above it up to p = 8 and 0.00–0.02 above it from p = 9 to 20, while the noiseless
 circuits are 0.06–0.12 above it and improve with p.
 
+### Scaling with n
+
+The section "Scaling of the cost to target" of [LEADERBOARD.md](LEADERBOARD.md) fits the cost to the optimum
+against the number of variables n on the instances of Pelofske et al., the only K-SAT instances with quantum
+shots (method: [METRICS.md](../../METRICS.md#scaling-with-n); code:
+[`qvsc/ksat/curves.py`](../../qvsc/ksat/curves.py); figure:
+[`docs/figures/ksat-scaling.svg`](../../docs/figures/ksat-scaling.svg); step by step: part 3 of
+[`notebooks/scaling.ipynb`](../../notebooks/scaling.ipynb)). There is one instance per n, so an interval is
+the noise of the shots only, and one easy or hard formula moves a point. There is no curve on RandCSPBench,
+where QvsC runs nothing.
+
+* **Hardware**, one curve per device and depth p, in shots (S99, from the share of optimal shots, the files of
+  an instance pooled): only IonQ Forte, with 2,500 shots per circuit, has 5 sizes before an instance with fewer
+  than 5 optimal shots. b = 1.745 [1.677, 1.847] per variable at p = 1 and 1.864 [1.783, 1.981] at p = 2, on
+  n = 6–13; the noiseless circuits of the same depth on the same n give 1.547 and 1.445, so the device makes
+  the curve steeper. Aria 1, Harmony and H1-1 ran 40 shots per circuit (140 on a few): their window closes at
+  n = 7–9, and only the binomial check, with wide intervals, uses the larger n.
+* **Noiseless circuits** with the published angles (exact probabilities): b = 1.358 at p = 1 and 1.257 at
+  p = 2 on n = 6–20, 1.187 at p = 10 on n = 6–19. The fit stops at n = 20 because at n = 21 and 22 QvsC does
+  not reproduce the published ratios (above).
+* **Exhaustive search** enumerates all 2ⁿ assignments: it stays under 10 ms up to n = 18 and takes 76.5 ms at
+  n = 22, so only 4 sizes are above the floor of classical times and there is no fit.
+* The angles of every instance were optimised in noiseless simulation and the depth p does not grow with n:
+  each curve describes that protocol, not the best QAOA can do (Rønnow et al., Science 345, 420, 2014).
+
 ## Quick start
 
 From the repository root (Python ≥ 3.11, no dependencies):

@@ -118,8 +118,9 @@ Shown below the common tables of each track:
 ## Scaling with N
 
 How the cost of reaching the target grows with the size N of the instances. One computation serves every
-track: [`qvsc/scaling.py`](qvsc/scaling.py). The LABS leaderboard uses it; the other tracks use it as their
-curves are added.
+track: [`qvsc/scaling.py`](qvsc/scaling.py). LABS, MIS, K-SAT (the instances of Pelofske et al. 2023, the only
+ones with quantum shots) and Market Split use it; for Market Split the size is the number of rows m. Max-Cut
+has no curve yet.
 
 **One curve = one family, one unit.** N grows at fixed structure: the LABS lengths, the King's graphs of
 Ebadi et al., one gadget of the MIS `evil` family. Different families are never pooled in one curve, and
@@ -141,7 +142,10 @@ samplers, where half of the instances or more have fewer than 5 shots at target 
 keeps drawing zero hits there). Skipping that N and fitting the larger ones would bias the exponent
 downwards, so the fit stops and the table reports where (*Stopped at*). For times of classical solvers, a track can
 also start the window at the first N after which every median is above a floor, because below it the clock
-measures start-up and timer resolution, not search (MIS: 10 ms and 10 times the solver's smallest median).
+measures start-up and timer resolution, not search: `classical_floor` in `qvsc/scaling.py`, 10 ms and 10 times
+the solver's smallest median (MIS, K-SAT, Market Split), and in Market Split also 10 times the timer resolution
+that a row states (`time_resolution`: 1 s for times reported in whole seconds, 50 ms for a runner that checks
+the solver every 50 ms).
 
 **Fit.** Least squares on the points of the window, at least 5 of them:
 
@@ -172,7 +176,8 @@ or a step, which weighs at small N.
 row per curve and window); the same curves are in `docs/data/<track>.json` (key `curves`), from which
 [`scripts/make_scaling_figures.py`](scripts/make_scaling_figures.py) draws `docs/figures/<track>-scaling.svg`
 (one panel per family and unit; colour = paradigm). [`notebooks/scaling.ipynb`](notebooks/scaling.ipynb)
-redoes the computation by hand and checks it against `qvsc/scaling.py`. Today: LABS and MIS.
+redoes the computation by hand and checks it against `qvsc/scaling.py`. Today: LABS, MIS, K-SAT and Market
+Split.
 
 # The evaluation protocol
 
