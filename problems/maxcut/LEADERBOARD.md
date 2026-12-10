@@ -20,12 +20,16 @@
 
 | # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Simulated annealing | classical | verified, re-run | 322/401 | 401/401 | 10 | 0.13% [0.08, 0.19] | 0.0128 [0.00787, 0.0233] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
-| 2 | Tabu search (1-flip) | classical | verified, re-run | 276/401 | 401/401 | 10 | 0.33% [0.24, 0.42] | 0.000389 [0.000267, 0.000571] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
-| 3 | Burer-Monteiro SDP + rounding | classical | verified, re-run | 247/401 | 401/401 | 10 | 0.78% [0.64, 0.92] | 0.00249 [0.00197, 0.00334] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
-| 4 | OR-Tools CP-SAT | classical | verified, re-run | 69/401 | 250/401 | 1 | 5.61% [4.59, 6.74] | – | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-27_cpsat_qvsc-baselines](submissions/2026-11-27_cpsat_qvsc-baselines) |
-| 5 | Exhaustive enumeration | classical | verified, re-run | 16/401 | 16/401 | 1 (deterministic) | 0% | 1.25 [0.00579, 55.7] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_exact_qvsc-baselines](submissions/2026-11-27_exact_qvsc-baselines) |
-| 6 | Greedy + 1-flip local search | classical | verified, re-run | 8/401 | 401/401 | 1 (deterministic) | 10.66% [9.91, 11.41] | 0.0008 [0.0003, 0.0073] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
+| 1 | Simulated annealing | classical | verified, re-run | 312/401 | 401/401 | 10 | 0.14% [0.09, 0.20] | 0.0112 [0.00701, 0.0185] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
+| 2 | Tabu search (1-flip) | classical | verified, re-run | 267/401 | 401/401 | 10 | 0.34% [0.25, 0.43] | 0.000333 [0.000248, 0.000503] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
+| 3 | Burer-Monteiro SDP + rounding | classical | verified, re-run | 247/401 | 401/401 | 10 | 0.78% [0.64, 0.93] | 0.00249 [0.00197, 0.00334] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
+| 4 | MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz) | classical | reported (MQLib) | 172/401 | 283/401 | best of 185 runs | 0.29% [0.23, 0.35] | – | per-instance limit (median 0.27 s, at most 491 s) × 5 seeds × 37 heuristics | Amazon EC2 m3.medium (Intel Xeon E5-2670) | [literature/mqlib-best](reference/literature/mqlib-best) ([source](https://github.com/MQLib/MQLib/tree/master/data)) |
+| 5 | MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic) | classical | reported (MQLib) | 153/401 | 283/401 | best of 5 runs | 0.38% [0.31, 0.45] | – | per-instance limit (median 0.27 s, at most 491 s) × 5 seeds | Amazon EC2 m3.medium (Intel Xeon E5-2670) | [literature/mqlib-burer2002](reference/literature/mqlib-burer2002) ([source](https://github.com/MQLib/MQLib/tree/master/data)) |
+| 6 | MOH, multiple search operator heuristic (Ma & Hao) | classical | reported (paper) | 77/401 | 91/401 | best of 20 runs | 0.02% [0.0055, 0.03] | *113 [43.7, 223]* | 20 runs per instance; 30 min per run (n < 5000), 120 min (5000 ≤ n < 10000), 240 min (n ≥ 10000) | Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core | [literature/ma-hao-moh](reference/literature/ma-hao-moh) ([source](https://arxiv.org/pdf/1510.09156v1)) |
+| 7 | OR-Tools CP-SAT | classical | verified, re-run | 69/401 | 250/401 | 1 | 5.61% [4.59, 6.74] | – | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-27_cpsat_qvsc-baselines](submissions/2026-11-27_cpsat_qvsc-baselines) |
+| 8 | BLS, breakout local search (Benlic & Hao) | classical | reported (paper) | 48/401 | 71/401 | best of 20 runs | 0.04% [0.02, 0.06] | *96.5 [70, 131]* | 20 runs per instance, 200,000 n iterations per run | Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core | [literature/benlic-hao-bls](reference/literature/benlic-hao-bls) ([source](https://leria-info.univ-angers.fr/~jinkao.hao/papers/BenlicHaoMaxCut2012.pdf)) |
+| 9 | Exhaustive enumeration | classical | verified, re-run | 16/401 | 16/401 | 1 (deterministic) | 0% | 1.25 [0.00579, 55.7] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_exact_qvsc-baselines](submissions/2026-11-27_exact_qvsc-baselines) |
+| 10 | Greedy + 1-flip local search | classical | verified, re-run | 8/401 | 401/401 | 1 (deterministic) | 10.66% [9.92, 11.42] | 0.0008 [0.0003, 0.0073] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
 
 **Robustness over the runs**
 
@@ -33,19 +37,34 @@ Rows with more than one run per instance. The main table counts an instance at t
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Simulated annealing | 10 | 322/401 [76%, 84%] | 258/401 [60%, 69%] | 228/401 | 65% | 0.00102 – 0.0827 |
-| Tabu search (1-flip) | 10 | 276/401 [64%, 73%] | 231/401 [53%, 62%] | 215/401 | 58% | 8.6e-05 – 0.00164 |
+| Simulated annealing | 10 | 312/401 [73%, 82%] | 257/401 [59%, 69%] | 228/401 | 65% | 0.00101 – 0.0744 |
+| Tabu search (1-flip) | 10 | 267/401 [62%, 71%] | 230/401 [52%, 62%] | 215/401 | 58% | 8.5e-05 – 0.00152 |
 | Burer-Monteiro SDP + rounding | 10 | 247/401 [57%, 66%] | 240/401 [55%, 65%] | 232/401 | 60% | 0.000603 – 0.0109 |
+
+**Published methods against QvsC's own runs, on the instances each publication reports**
+
+QvsC = the best run of all QvsC submissions on that instance (mostly 10 s per run). The budgets of the published methods differ, from fractions of a second (MQLib) to hours (MOH, BLS): see the Budget column. Published values are taken as printed, not rechecked.
+
+| Published method | Instances | Published at target | QvsC at target | Published higher | QvsC higher |
+|:--|--:|--:|--:|--:|--:|
+| BLS, breakout local search (Benlic & Hao) | 71 | 48/71 | 34/71 | 34 | 1 |
+| MOH, multiple search operator heuristic (Ma & Hao) | 91 | 77/91 | 42/91 | 48 | 1 |
+| MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz) | 283 | 172/283 | 225/283 | 0 | 111 |
+| MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic) | 283 | 153/283 | 225/283 | 0 | 130 |
 
 ## Literature (G-set, Biq Mac, MQLib)
 
 | # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Simulated annealing | classical | verified, re-run | 215/283 | 283/283 | 10 | 0.08% [0.06, 0.11] | 0.00876 [0.00631, 0.0143] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
-| 2 | Tabu search (1-flip) | classical | verified, re-run | 200/283 | 283/283 | 10 | 0.18% [0.12, 0.24] | 0.000345 [0.000247, 0.000503] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
-| 3 | Burer-Monteiro SDP + rounding | classical | verified, re-run | 175/283 | 283/283 | 10 | 0.81% [0.64, 0.99] | 0.00334 [0.00242, 0.00483] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
-| 4 | OR-Tools CP-SAT | classical | verified, re-run | 29/283 | 182/283 | 1 | 5.17% [4.21, 6.16] | – | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-27_cpsat_qvsc-baselines](submissions/2026-11-27_cpsat_qvsc-baselines) |
-| 5 | Greedy + 1-flip local search | classical | verified, re-run | 4/283 | 283/283 | 1 (deterministic) | 9.38% [8.60, 10.13] | 0.0066 [0.0011, 0.0093] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
+| 1 | Simulated annealing | classical | verified, re-run | 205/283 | 283/283 | 10 | 0.10% [0.07, 0.12] | 0.00774 [0.00527, 0.0117] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
+| 2 | Tabu search (1-flip) | classical | verified, re-run | 191/283 | 283/283 | 10 | 0.19% [0.13, 0.25] | 0.000304 [0.000238, 0.00046] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
+| 3 | Burer-Monteiro SDP + rounding | classical | verified, re-run | 175/283 | 283/283 | 10 | 0.82% [0.65, 1.00] | 0.00334 [0.00242, 0.00483] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
+| 4 | MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz) | classical | reported (MQLib) | 172/283 | 283/283 | best of 185 runs | 0.29% [0.23, 0.35] | – | per-instance limit (median 0.27 s, at most 491 s) × 5 seeds × 37 heuristics | Amazon EC2 m3.medium (Intel Xeon E5-2670) | [literature/mqlib-best](reference/literature/mqlib-best) ([source](https://github.com/MQLib/MQLib/tree/master/data)) |
+| 5 | MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic) | classical | reported (MQLib) | 153/283 | 283/283 | best of 5 runs | 0.38% [0.31, 0.45] | – | per-instance limit (median 0.27 s, at most 491 s) × 5 seeds | Amazon EC2 m3.medium (Intel Xeon E5-2670) | [literature/mqlib-burer2002](reference/literature/mqlib-burer2002) ([source](https://github.com/MQLib/MQLib/tree/master/data)) |
+| 6 | MOH, multiple search operator heuristic (Ma & Hao) | classical | reported (paper) | 77/283 | 91/283 | best of 20 runs | 0.02% [0.0055, 0.03] | *113 [43.7, 223]* | 20 runs per instance; 30 min per run (n < 5000), 120 min (5000 ≤ n < 10000), 240 min (n ≥ 10000) | Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core | [literature/ma-hao-moh](reference/literature/ma-hao-moh) ([source](https://arxiv.org/pdf/1510.09156v1)) |
+| 7 | BLS, breakout local search (Benlic & Hao) | classical | reported (paper) | 48/283 | 71/283 | best of 20 runs | 0.04% [0.02, 0.06] | *96.5 [70, 131]* | 20 runs per instance, 200,000 n iterations per run | Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core | [literature/benlic-hao-bls](reference/literature/benlic-hao-bls) ([source](https://leria-info.univ-angers.fr/~jinkao.hao/papers/BenlicHaoMaxCut2012.pdf)) |
+| 8 | OR-Tools CP-SAT | classical | verified, re-run | 29/283 | 182/283 | 1 | 5.17% [4.21, 6.16] | – | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-27_cpsat_qvsc-baselines](submissions/2026-11-27_cpsat_qvsc-baselines) |
+| 9 | Greedy + 1-flip local search | classical | verified, re-run | 4/283 | 283/283 | 1 (deterministic) | 9.38% [8.61, 10.14] | 0.0066 [0.0011, 0.0093] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
 
 **Robustness over the runs**
 
@@ -53,9 +72,20 @@ Rows with more than one run per instance. The main table counts an instance at t
 
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
-| Simulated annealing | 10 | 215/283 [71%, 81%] | 179/283 [57%, 69%] | 159/283 | 64% | 0.00125 – 0.0588 |
-| Tabu search (1-flip) | 10 | 200/283 [65%, 76%] | 163/283 [52%, 63%] | 152/283 | 58% | 0.000104 – 0.000978 |
+| Simulated annealing | 10 | 205/283 [67%, 77%] | 178/283 [57%, 68%] | 159/283 | 63% | 0.00122 – 0.0494 |
+| Tabu search (1-flip) | 10 | 191/283 [62%, 73%] | 162/283 [51%, 63%] | 152/283 | 58% | 0.000102 – 0.000914 |
 | Burer-Monteiro SDP + rounding | 10 | 175/283 [56%, 67%] | 171/283 [55%, 66%] | 166/283 | 60% | 0.00105 – 0.0134 |
+
+**Published methods against QvsC's own runs, on the instances each publication reports**
+
+QvsC = the best run of all QvsC submissions on that instance (mostly 10 s per run). The budgets of the published methods differ, from fractions of a second (MQLib) to hours (MOH, BLS): see the Budget column. Published values are taken as printed, not rechecked.
+
+| Published method | Instances | Published at target | QvsC at target | Published higher | QvsC higher |
+|:--|--:|--:|--:|--:|--:|
+| BLS, breakout local search (Benlic & Hao) | 71 | 48/71 | 34/71 | 34 | 1 |
+| MOH, multiple search operator heuristic (Ma & Hao) | 91 | 77/91 | 42/91 | 48 | 1 |
+| MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz) | 283 | 172/283 | 225/283 | 0 | 111 |
+| MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic) | 283 | 153/283 | 225/283 | 0 | 130 |
 
 ## Hardware-native graphs (Pegasus, Zephyr, heavy-hex)
 
@@ -127,9 +157,11 @@ Rows with more than one run per instance. The main table counts an instance at t
 | 1 | Burer-Monteiro SDP + rounding | classical | verified, re-run | 204/210 | 210/210 | 10 | 0.08% [0.01, 0.16] | 0.00195 [0.00145, 0.00248] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_bm_qvsc-baselines](submissions/2026-11-27_bm_qvsc-baselines) |
 | 2 | Tabu search (1-flip) | classical | verified, re-run | 202/210 | 210/210 | 10 | 0.06% [0.0069, 0.13] | 0.000186 [0.00015, 0.00024] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_tabu_qvsc-baselines](submissions/2026-11-27_tabu_qvsc-baselines) |
 | 3 | Simulated annealing | classical | verified, re-run | 200/210 | 210/210 | 10 | 0.08% [0.01, 0.16] | 0.00304 [0.00203, 0.00436] | 10 s per run | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; seeds 2–10: GitHub-hosted runners, CPU per run in column cpu of results.csv | [2026-11-27_sa_qvsc-baselines](submissions/2026-11-27_sa_qvsc-baselines) |
-| 4 | OR-Tools CP-SAT | classical | verified, re-run | 59/210 | 210/210 | 1 | 5.46% [4.53, 6.43] | – | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-27_cpsat_qvsc-baselines](submissions/2026-11-27_cpsat_qvsc-baselines) |
-| 5 | Exhaustive enumeration | classical | verified, re-run | 16/210 | 16/210 | 1 (deterministic) | 0% | 1.25 [0.00579, 55.7] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_exact_qvsc-baselines](submissions/2026-11-27_exact_qvsc-baselines) |
-| 6 | Greedy + 1-flip local search | classical | verified, re-run | 5/210 | 210/210 | 1 (deterministic) | 9.16% [8.13, 10.24] | 0.0004 [0.0001, 0.0011] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
+| 4 | MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz) | classical | reported (MQLib) | 152/210 | 158/210 | best of 185 runs | 0.0037% [< 0.001, 0.0074] | – | per-instance limit (median 0.27 s, at most 491 s) × 5 seeds × 37 heuristics | Amazon EC2 m3.medium (Intel Xeon E5-2670) | [literature/mqlib-best](reference/literature/mqlib-best) ([source](https://github.com/MQLib/MQLib/tree/master/data)) |
+| 5 | MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic) | classical | reported (MQLib) | 146/210 | 158/210 | best of 5 runs | 0.02% [0.0093, 0.04] | – | per-instance limit (median 0.27 s, at most 491 s) × 5 seeds | Amazon EC2 m3.medium (Intel Xeon E5-2670) | [literature/mqlib-burer2002](reference/literature/mqlib-burer2002) ([source](https://github.com/MQLib/MQLib/tree/master/data)) |
+| 6 | OR-Tools CP-SAT | classical | verified, re-run | 59/210 | 210/210 | 1 | 5.46% [4.53, 6.43] | – | 10 s | Intel(R) Xeon(R) Processor @ 2.10GHz, 4 CP-SAT threads | [2026-11-27_cpsat_qvsc-baselines](submissions/2026-11-27_cpsat_qvsc-baselines) |
+| 7 | Exhaustive enumeration | classical | verified, re-run | 16/210 | 16/210 | 1 (deterministic) | 0% | 1.25 [0.00579, 55.7] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_exact_qvsc-baselines](submissions/2026-11-27_exact_qvsc-baselines) |
+| 8 | Greedy + 1-flip local search | classical | verified, re-run | 5/210 | 210/210 | 1 (deterministic) | 9.16% [8.13, 10.24] | 0.0004 [0.0001, 0.0011] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread | [2026-11-27_greedy-ls_qvsc-baselines](submissions/2026-11-27_greedy-ls_qvsc-baselines) |
 
 **Robustness over the runs**
 
@@ -140,6 +172,15 @@ Rows with more than one run per instance. The main table counts an instance at t
 | Burer-Monteiro SDP + rounding | 10 | 204/210 [94%, 99%] | 203/210 [93%, 98%] | 203/210 | 97% | 0.000494 – 0.00707 |
 | Tabu search (1-flip) | 10 | 202/210 [93%, 98%] | 196/210 [89%, 96%] | 194/210 | 93% | 7.1e-05 – 0.000535 |
 | Simulated annealing | 10 | 200/210 [91%, 97%] | 191/210 [86%, 94%] | 191/210 | 92% | 0.000635 – 0.00985 |
+
+**Published methods against QvsC's own runs, on the instances each publication reports**
+
+QvsC = the best run of all QvsC submissions on that instance (mostly 10 s per run). The budgets of the published methods differ, from fractions of a second (MQLib) to hours (MOH, BLS): see the Budget column. Published values are taken as printed, not rechecked.
+
+| Published method | Instances | Published at target | QvsC at target | Published higher | QvsC higher |
+|:--|--:|--:|--:|--:|--:|
+| MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz) | 158 | 152/158 | 158/158 | 0 | 6 |
+| MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic) | 158 | 146/158 | 158/158 | 0 | 12 |
 
 ## Per-instance results
 
@@ -427,7 +468,7 @@ Bold: the cut reaches the target. Status: *optimal* (best known = proven bound),
 | sg3dl059000 | mqlib | 125 | 375 | pm1 | 110 | 110 | 111 | best-known | **110** | 104 |  | 102 | **110** | **110** |
 | Torus_3_8_50 | mqlib | 512 | 1536 | pm1 | 458 | 458 |  | best-known | 450 |  |  | 408 | **458** | **458** |
 | Torusg_3_8 | mqlib | 512 | 1536 | integer | 41684814 | 41684814 |  | best-known | 41471593 |  |  | 34281414 | 41679408 | **41684814** |
-| sg3dl101000 | mqlib | 1000 | 3000 | pm1 | 894 | 894 |  | best-known | 864 |  |  | 746 | **894** | **894** |
+| sg3dl101000 | mqlib | 1000 | 3000 | pm1 | 896 | 894 |  | below-reference | 864 |  |  | 746 | 894 | 894 |
 | sg3dl1010000 | mqlib | 1000 | 3000 | pm1 | 894 | 894 |  | best-known | 872 |  |  | 732 | **894** | **894** |
 | sg3dl102000 | mqlib | 1000 | 3000 | pm1 | 900 | 900 |  | best-known | 876 |  |  | 728 | **900** | **900** |
 | sg3dl103000 | mqlib | 1000 | 3000 | pm1 | 892 | 892 |  | best-known | 864 |  |  | 772 | **892** | 890 |
@@ -435,18 +476,18 @@ Bold: the cut reaches the target. Status: *optimal* (best known = proven bound),
 | sg3dl105000 | mqlib | 1000 | 3000 | pm1 | 886 | 886 |  | best-known | 864 |  |  | 714 | 884 | **886** |
 | sg3dl106000 | mqlib | 1000 | 3000 | pm1 | 888 | 888 |  | best-known | 860 |  |  | 724 | **888** | **888** |
 | sg3dl107000 | mqlib | 1000 | 3000 | pm1 | 900 | 900 |  | best-known | 874 |  |  | 750 | **900** | 898 |
-| sg3dl108000 | mqlib | 1000 | 3000 | pm1 | 880 | 880 |  | best-known | 864 |  |  | 774 | **880** | **880** |
+| sg3dl108000 | mqlib | 1000 | 3000 | pm1 | 882 | 880 |  | below-reference | 864 |  |  | 774 | 880 | 880 |
 | sg3dl109000 | mqlib | 1000 | 3000 | pm1 | 902 | 902 |  | best-known | 870 |  |  | 766 | **902** | **902** |
-| sg3dl141000 | mqlib | 2744 | 8232 | pm1 | 2438 | 2438 |  | best-known | 2330 |  |  | 2068 | **2438** | **2438** |
-| sg3dl1410000 | mqlib | 2744 | 8232 | pm1 | 2452 | 2452 |  | best-known | 2340 |  |  | 2096 | 2448 | **2452** |
-| sg3dl142000 | mqlib | 2744 | 8232 | pm1 | 2454 | 2454 |  | best-known | 2342 |  |  | 2020 | **2454** | **2454** |
-| sg3dl143000 | mqlib | 2744 | 8232 | pm1 | 2434 | 2434 |  | best-known | 2330 |  |  | 2058 | **2434** | **2434** |
-| sg3dl144000 | mqlib | 2744 | 8232 | pm1 | 2444 | 2444 |  | best-known | 2344 |  |  | 2066 | **2444** | **2444** |
-| sg3dl145000 | mqlib | 2744 | 8232 | pm1 | 2442 | 2442 |  | best-known | 2326 |  |  | 2000 | **2442** | **2442** |
-| sg3dl146000 | mqlib | 2744 | 8232 | pm1 | 2446 | 2446 |  | best-known | 2334 |  |  | 2060 | **2446** | 2444 |
-| sg3dl147000 | mqlib | 2744 | 8232 | pm1 | 2436 | 2436 |  | best-known | 2328 |  |  | 2106 | **2436** | 2432 |
-| sg3dl148000 | mqlib | 2744 | 8232 | pm1 | 2442 | 2442 |  | best-known | 2348 |  |  | 2076 | 2440 | **2442** |
-| sg3dl149000 | mqlib | 2744 | 8232 | pm1 | 2420 | 2420 |  | best-known | 2302 |  |  | 2058 | **2420** | 2416 |
+| sg3dl141000 | mqlib | 2744 | 8232 | pm1 | 2446 | 2438 |  | below-reference | 2330 |  |  | 2068 | 2438 | 2438 |
+| sg3dl1410000 | mqlib | 2744 | 8232 | pm1 | 2458 | 2452 |  | below-reference | 2340 |  |  | 2096 | 2448 | 2452 |
+| sg3dl142000 | mqlib | 2744 | 8232 | pm1 | 2458 | 2454 |  | below-reference | 2342 |  |  | 2020 | 2454 | 2454 |
+| sg3dl143000 | mqlib | 2744 | 8232 | pm1 | 2444 | 2434 |  | below-reference | 2330 |  |  | 2058 | 2434 | 2434 |
+| sg3dl144000 | mqlib | 2744 | 8232 | pm1 | 2450 | 2444 |  | below-reference | 2344 |  |  | 2066 | 2444 | 2444 |
+| sg3dl145000 | mqlib | 2744 | 8232 | pm1 | 2446 | 2442 |  | below-reference | 2326 |  |  | 2000 | 2442 | 2442 |
+| sg3dl146000 | mqlib | 2744 | 8232 | pm1 | 2452 | 2446 |  | below-reference | 2334 |  |  | 2060 | 2446 | 2444 |
+| sg3dl147000 | mqlib | 2744 | 8232 | pm1 | 2444 | 2436 |  | below-reference | 2328 |  |  | 2106 | 2436 | 2432 |
+| sg3dl148000 | mqlib | 2744 | 8232 | pm1 | 2448 | 2442 |  | below-reference | 2348 |  |  | 2076 | 2440 | 2442 |
+| sg3dl149000 | mqlib | 2744 | 8232 | pm1 | 2428 | 2420 |  | below-reference | 2302 |  |  | 2058 | 2420 | 2416 |
 | Torus_3_15_50 | mqlib | 3375 | 10125 | pm1 | 3006 | 3006 |  | best-known | 2866 |  |  | 2564 | **3006** | **3006** |
 | Torusg_3_15 | mqlib | 3375 | 10125 | integer | 283807744 | 283807744 |  | best-known | 278923324 |  |  | 242274421 | **283807744** | 274391046 |
 | pegasus-P2-pm1-s1 | pegasus | 40 | 164 | pm1 | 41 | 41 | 41 | optimal | **41** | **41** |  | 36 | **41** | **41** |
@@ -549,3 +590,293 @@ Bold: the cut reaches the target. Status: *optimal* (best known = proven bound),
 | zephyr-Z6-pm1-s2 | zephyr | 1248 | 11400 | pm1 | 2059 | 2059 |  | best-known | 1997 |  |  | 1741 | **2059** | 2058 |
 | zephyr-Z12-pm1-s1 | zephyr | 4800 | 45864 | pm1 | 7744 | 7744 |  | best-known | 7317 |  |  | 6373 | **7744** | 7683 |
 | zephyr-Z12-pm1-s2 | zephyr | 4800 | 45864 | pm1 | 7597 | 7597 |  | best-known | 7193 |  |  | 6156 | **7597** | 7538 |
+
+## Per-instance results of published methods
+
+Cut as printed in the publication (no solution published, not rechecked); **bold** = at target.
+
+| Instance | n | Target | BLS, breakout local search (Benlic & Hao) | MOH, multiple search operator heuristic (Ma & Hao) | MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz) | MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic) |
+|:--|--:|--:|--:|--:|--:|--:|
+| g05_60.0 | 60 | 536 |  |  | **536** | **536** |
+| g05_60.1 | 60 | 532 |  |  | **532** | **532** |
+| g05_60.2 | 60 | 529 |  |  | **529** | **529** |
+| g05_60.3 | 60 | 538 |  |  | **538** | **538** |
+| g05_60.4 | 60 | 527 |  |  | **527** | **527** |
+| g05_60.5 | 60 | 533 |  |  | **533** | **533** |
+| g05_60.6 | 60 | 531 |  |  | **531** | **531** |
+| g05_60.7 | 60 | 535 |  |  | **535** | **535** |
+| g05_60.8 | 60 | 530 |  |  | **530** | **530** |
+| g05_60.9 | 60 | 533 |  |  | **533** | **533** |
+| g05_80.0 | 80 | 929 |  |  | **929** | **929** |
+| g05_80.1 | 80 | 941 |  |  | **941** | **941** |
+| g05_80.2 | 80 | 934 |  |  | **934** | **934** |
+| g05_80.3 | 80 | 923 |  |  | **923** | **923** |
+| g05_80.4 | 80 | 932 |  |  | **932** | **932** |
+| g05_80.5 | 80 | 926 |  |  | **926** | **926** |
+| g05_80.6 | 80 | 929 |  |  | **929** | **929** |
+| g05_80.7 | 80 | 929 |  |  | **929** | **929** |
+| g05_80.8 | 80 | 925 |  |  | **925** | **925** |
+| g05_80.9 | 80 | 923 |  |  | **923** | **923** |
+| pm1d_80.0 | 80 | 227 |  |  | **227** | **227** |
+| pm1d_80.1 | 80 | 245 |  |  | **245** | **245** |
+| pm1d_80.2 | 80 | 284 |  |  | **284** | **284** |
+| pm1d_80.3 | 80 | 291 |  |  | **291** | **291** |
+| pm1d_80.4 | 80 | 251 |  |  | **251** | **251** |
+| pm1d_80.5 | 80 | 242 |  |  | **242** | **242** |
+| pm1d_80.6 | 80 | 205 |  |  | **205** | **205** |
+| pm1d_80.7 | 80 | 249 |  |  | **249** | **249** |
+| pm1d_80.8 | 80 | 293 |  |  | **293** | **293** |
+| pm1d_80.9 | 80 | 258 |  |  | **258** | **258** |
+| pm1s_80.0 | 80 | 79 |  |  | **79** | **79** |
+| pm1s_80.1 | 80 | 85 |  |  | **85** | **85** |
+| pm1s_80.2 | 80 | 82 |  |  | **82** | **82** |
+| pm1s_80.3 | 80 | 81 |  |  | **81** | **81** |
+| pm1s_80.4 | 80 | 70 |  |  | **70** | **70** |
+| pm1s_80.5 | 80 | 87 |  |  | **87** | **87** |
+| pm1s_80.6 | 80 | 73 |  |  | **73** | **73** |
+| pm1s_80.7 | 80 | 83 |  |  | **83** | **83** |
+| pm1s_80.8 | 80 | 81 |  |  | **81** | **81** |
+| pm1s_80.9 | 80 | 70 |  |  | **70** | **70** |
+| g05_100.0 | 100 | 1430 |  |  | **1430** | **1430** |
+| g05_100.1 | 100 | 1425 |  |  | **1425** | **1425** |
+| g05_100.2 | 100 | 1432 |  |  | **1432** | **1432** |
+| g05_100.3 | 100 | 1424 |  |  | **1424** | **1424** |
+| g05_100.4 | 100 | 1440 |  |  | **1440** | **1440** |
+| g05_100.5 | 100 | 1436 |  |  | **1436** | **1436** |
+| g05_100.6 | 100 | 1434 |  |  | **1434** | **1434** |
+| g05_100.7 | 100 | 1431 |  |  | **1431** | **1431** |
+| g05_100.8 | 100 | 1432 |  |  | **1432** | **1432** |
+| g05_100.9 | 100 | 1430 |  |  | **1430** | **1430** |
+| ising2.5-100_5555 | 100 | 2460049 |  |  | **2460049** | 2457741 |
+| ising2.5-100_6666 | 100 | 2031217 |  |  | **2031217** | **2031217** |
+| ising2.5-100_7777 | 100 | 3363230 |  |  | **3363230** | 3348093 |
+| ising3.0-100_5555 | 100 | 2448189 |  |  | **2448189** | 2443228 |
+| ising3.0-100_6666 | 100 | 1984099 |  |  | **1984099** | 1980555 |
+| ising3.0-100_7777 | 100 | 3335814 |  |  | **3335814** | 3323398 |
+| pm1d_100.0 | 100 | 340 |  |  | **340** | **340** |
+| pm1d_100.1 | 100 | 324 |  |  | **324** | **324** |
+| pm1d_100.2 | 100 | 389 |  |  | **389** | **389** |
+| pm1d_100.3 | 100 | 400 |  |  | **400** | **400** |
+| pm1d_100.4 | 100 | 363 |  |  | **363** | **363** |
+| pm1d_100.5 | 100 | 441 |  |  | **441** | **441** |
+| pm1d_100.6 | 100 | 367 |  |  | **367** | **367** |
+| pm1d_100.7 | 100 | 361 |  |  | **361** | **361** |
+| pm1d_100.8 | 100 | 385 |  |  | **385** | **385** |
+| pm1d_100.9 | 100 | 405 |  |  | **405** | **405** |
+| pm1s_100.0 | 100 | 127 |  |  | **127** | **127** |
+| pm1s_100.1 | 100 | 126 |  |  | **126** | **126** |
+| pm1s_100.2 | 100 | 125 |  |  | **125** | **125** |
+| pm1s_100.3 | 100 | 111 |  |  | **111** | **111** |
+| pm1s_100.4 | 100 | 128 |  |  | **128** | **128** |
+| pm1s_100.5 | 100 | 128 |  |  | **128** | **128** |
+| pm1s_100.6 | 100 | 122 |  |  | **122** | **122** |
+| pm1s_100.7 | 100 | 112 |  |  | **112** | **112** |
+| pm1s_100.8 | 100 | 120 |  |  | **120** | **120** |
+| pm1s_100.9 | 100 | 127 |  |  | **127** | **127** |
+| pw01_100.0 | 100 | 2019 |  |  | **2019** | 2013 |
+| pw01_100.1 | 100 | 2060 |  |  | **2060** | **2060** |
+| pw01_100.2 | 100 | 2032 |  |  | **2032** | **2032** |
+| pw01_100.3 | 100 | 2067 |  |  | **2067** | **2067** |
+| pw01_100.4 | 100 | 2039 |  |  | **2039** | **2039** |
+| pw01_100.5 | 100 | 2108 |  |  | **2108** | **2108** |
+| pw01_100.6 | 100 | 2032 |  |  | **2032** | **2032** |
+| pw01_100.7 | 100 | 2074 |  |  | **2074** | **2074** |
+| pw01_100.8 | 100 | 2022 |  |  | **2022** | **2022** |
+| pw01_100.9 | 100 | 2005 |  |  | **2005** | **2005** |
+| pw05_100.0 | 100 | 8190 |  |  | **8190** | **8190** |
+| pw05_100.1 | 100 | 8045 |  |  | **8045** | **8045** |
+| pw05_100.2 | 100 | 8039 |  |  | **8039** | **8039** |
+| pw05_100.3 | 100 | 8139 |  |  | **8139** | **8139** |
+| pw05_100.4 | 100 | 8125 |  |  | **8125** | **8125** |
+| pw05_100.5 | 100 | 8169 |  |  | **8169** | **8169** |
+| pw05_100.6 | 100 | 8217 |  |  | **8217** | **8217** |
+| pw05_100.7 | 100 | 8249 |  |  | **8249** | **8249** |
+| pw05_100.8 | 100 | 8199 |  |  | **8199** | **8199** |
+| pw05_100.9 | 100 | 8099 |  |  | **8099** | **8099** |
+| pw09_100.0 | 100 | 13585 |  |  | **13585** | **13585** |
+| pw09_100.1 | 100 | 13417 |  |  | **13417** | **13417** |
+| pw09_100.2 | 100 | 13461 |  |  | **13461** | **13461** |
+| pw09_100.3 | 100 | 13656 |  |  | **13656** | **13656** |
+| pw09_100.4 | 100 | 13514 |  |  | **13514** | **13514** |
+| pw09_100.5 | 100 | 13574 |  |  | **13574** | **13574** |
+| pw09_100.6 | 100 | 13640 |  |  | **13640** | **13640** |
+| pw09_100.7 | 100 | 13501 |  |  | **13501** | **13501** |
+| pw09_100.8 | 100 | 13593 |  |  | **13593** | **13593** |
+| pw09_100.9 | 100 | 13658 |  |  | **13658** | **13658** |
+| t2g10_5555 | 100 | 6049461 |  |  | **6049461** | **6049461** |
+| t2g10_6666 | 100 | 5757868 |  |  | **5757868** | **5757868** |
+| t2g10_7777 | 100 | 6509837 |  |  | **6509837** | **6509837** |
+| w01_100.0 | 100 | 651 |  |  | **651** | **651** |
+| w01_100.1 | 100 | 719 |  |  | **719** | **719** |
+| w01_100.2 | 100 | 676 |  |  | **676** | **676** |
+| w01_100.3 | 100 | 813 |  |  | **813** | **813** |
+| w01_100.4 | 100 | 668 |  |  | **668** | **668** |
+| w01_100.5 | 100 | 643 |  |  | **643** | **643** |
+| w01_100.6 | 100 | 654 |  |  | **654** | **654** |
+| w01_100.7 | 100 | 725 |  |  | **725** | **725** |
+| w01_100.8 | 100 | 721 |  |  | **721** | **721** |
+| w01_100.9 | 100 | 729 |  |  | **729** | **729** |
+| w05_100.0 | 100 | 1646 |  |  | **1646** | **1646** |
+| w05_100.1 | 100 | 1606 |  |  | **1606** | **1606** |
+| w05_100.2 | 100 | 1902 |  |  | **1902** | **1902** |
+| w05_100.3 | 100 | 1627 |  |  | **1627** | **1627** |
+| w05_100.4 | 100 | 1546 |  |  | **1546** | **1546** |
+| w05_100.5 | 100 | 1581 |  |  | **1581** | **1581** |
+| w05_100.6 | 100 | 1479 |  |  | **1479** | **1479** |
+| w05_100.7 | 100 | 1987 |  |  | **1987** | **1987** |
+| w05_100.8 | 100 | 1311 |  |  | **1311** | **1311** |
+| w05_100.9 | 100 | 1752 |  |  | **1752** | **1752** |
+| w09_100.0 | 100 | 2121 |  |  | **2121** | **2121** |
+| w09_100.1 | 100 | 2096 |  |  | **2096** | **2096** |
+| w09_100.2 | 100 | 2738 |  |  | **2738** | **2738** |
+| w09_100.3 | 100 | 1990 |  |  | **1990** | **1990** |
+| w09_100.4 | 100 | 2033 |  |  | **2033** | **2033** |
+| w09_100.5 | 100 | 2433 |  |  | **2433** | **2433** |
+| w09_100.6 | 100 | 2220 |  |  | **2220** | **2220** |
+| w09_100.7 | 100 | 2252 |  |  | **2252** | **2252** |
+| w09_100.8 | 100 | 1843 |  |  | **1843** | **1843** |
+| w09_100.9 | 100 | 2043 |  |  | **2043** | **2043** |
+| t3g5_5555 | 125 | 10933215 |  |  | **10933215** | **10933215** |
+| t3g5_6666 | 125 | 11582216 |  |  | **11582216** | **11582216** |
+| t3g5_7777 | 125 | 11552046 |  |  | **11552046** | **11552046** |
+| ising2.5-150_5555 | 150 | 4363532 |  |  | 4359245 | 4346579 |
+| ising2.5-150_6666 | 150 | 4057153 |  |  | 4050542 | 4023438 |
+| ising2.5-150_7777 | 150 | 4243269 |  |  | 4242853 | 4242853 |
+| ising3.0-150_5555 | 150 | 4279261 |  |  | 4275237 | 4272644 |
+| ising3.0-150_6666 | 150 | 3949317 |  |  | 3947394 | 3930587 |
+| ising3.0-150_7777 | 150 | 4211158 |  |  | 4204271 | 4202595 |
+| ising2.5-200_5555 | 200 | 6294701 |  |  | 6285225 | 6257808 |
+| ising2.5-200_6666 | 200 | 6795365 |  |  | 6781441 | 6772529 |
+| ising2.5-200_7777 | 200 | 5568272 |  |  | 5562539 | 5516862 |
+| ising3.0-200_5555 | 200 | 6215531 |  |  | 6201911 | 6201336 |
+| ising3.0-200_6666 | 200 | 6756263 |  |  | **6756263** | 6726882 |
+| ising3.0-200_7777 | 200 | 5560824 |  |  | 5558932 | 5538451 |
+| t3g6_5555 | 216 | 17434469 |  |  | **17434469** | **17434469** |
+| t3g6_6666 | 216 | 20217380 |  |  | **20217380** | **20217380** |
+| t3g6_7777 | 216 | 19475011 |  |  | **19475011** | 19407953 |
+| t2g15_5555 | 225 | 15051133 |  |  | **15051133** | **15051133** |
+| t2g15_6666 | 225 | 15763716 |  |  | **15763716** | **15763716** |
+| t2g15_7777 | 225 | 15269399 |  |  | 15249886 | 15232515 |
+| ising2.5-250_5555 | 250 | 7919449 |  |  | 7910058 | 7815830 |
+| ising2.5-250_6666 | 250 | 6925717 |  |  | 6915337 | 6875333 |
+| ising2.5-250_7777 | 250 | 6596797 |  |  | 6591062 | 6537272 |
+| ising3.0-250_5555 | 250 | 7823791 |  |  | 7812107 | 7786038 |
+| ising3.0-250_6666 | 250 | 6903351 |  |  | 6893641 | 6868923 |
+| ising3.0-250_7777 | 250 | 6418276 |  |  | 6404854 | 6365356 |
+| ising2.5-300_5555 | 300 | 8579363 |  |  | 8549875 | 8502853 |
+| ising2.5-300_6666 | 300 | 9102033 |  |  | 9079972 | 9061357 |
+| ising2.5-300_7777 | 300 | 8323804 |  |  | 8309186 | 8257551 |
+| ising3.0-300_5555 | 300 | 8493173 |  |  | 8483948 | 8449872 |
+| ising3.0-300_6666 | 300 | 8915110 |  |  | 8904290 | 8836533 |
+| ising3.0-300_7777 | 300 | 8242904 |  |  | 8233706 | 8201600 |
+| t3g7_5555 | 343 | 28302918 |  |  | 28110893 | 28023174 |
+| t3g7_6666 | 343 | 33611981 |  |  | 33587997 | 33587997 |
+| t3g7_7777 | 343 | 29118445 |  |  | 29031662 | 29015632 |
+| t2g20_5555 | 400 | 24838942 |  |  | 24722559 | 24722559 |
+| t2g20_6666 | 400 | 29290570 |  |  | 29126258 | 29065053 |
+| t2g20_7777 | 400 | 28349398 |  |  | 28169770 | 28138790 |
+| G1 | 800 | 11624 | **11624** | **11624** | **11624** | 11611 |
+| G10 | 800 | 2000 | **2000** | **2000** | **2000** | 1994 |
+| G11 | 800 | 564 | **564** | **564** | 560 | 554 |
+| G12 | 800 | 556 | **556** | **556** | 554 | 552 |
+| G13 | 800 | 582 | **582** | **582** | 578 | 574 |
+| G14 | 800 | 3064 | **3064** | **3064** | 3055 | 3055 |
+| G15 | 800 | 3050 | **3050** | **3050** | 3038 | 3034 |
+| G16 | 800 | 3052 | **3052** | **3052** | 3042 | 3039 |
+| G17 | 800 | 3047 | **3047** | **3047** | 3032 | 3032 |
+| G18 | 800 | 992 | **992** | **992** | 987 | 983 |
+| G19 | 800 | 906 | **906** | **906** | 903 | 903 |
+| G2 | 800 | 11620 | **11620** | **11620** | **11620** | 11597 |
+| G20 | 800 | 941 | **941** | **941** | **941** | **941** |
+| G21 | 800 | 931 | **931** | **931** | 928 | 928 |
+| G3 | 800 | 11622 | **11622** | **11622** | **11622** | 11617 |
+| G4 | 800 | 11646 | **11646** | **11646** | **11646** | 11639 |
+| G5 | 800 | 11631 | **11631** | **11631** | **11631** | 11620 |
+| G6 | 800 | 2178 | **2178** | **2178** | **2178** | 2172 |
+| G7 | 800 | 2006 | **2006** | **2006** | **2006** | 1997 |
+| G8 | 800 | 2005 | **2005** | **2005** | **2005** | 1997 |
+| G9 | 800 | 2054 | **2054** | **2054** | **2054** | 2044 |
+| G43 | 1000 | 6660 | **6660** | **6660** | 6654 | 6654 |
+| G44 | 1000 | 6650 | **6650** | **6650** | 6642 | 6641 |
+| G45 | 1000 | 6654 | **6654** | **6654** | 6646 | 6645 |
+| G46 | 1000 | 6649 | **6649** | **6649** | 6639 | 6639 |
+| G47 | 1000 | 6657 | **6657** | **6657** | 6656 | 6656 |
+| G51 | 1000 | 3848 | **3848** | **3848** | 3832 | 3832 |
+| G52 | 1000 | 3851 | **3851** | **3851** | 3831 | 3828 |
+| G53 | 1000 | 3850 | **3850** | **3850** | 3835 | 3830 |
+| G54 | 1000 | 3852 | **3852** | **3852** | 3837 | 3833 |
+| G22 | 2000 | 13359 | **13359** | **13359** | 13333 | 13333 |
+| G23 | 2000 | 13344 | **13344** | **13344** | 13330 | 13330 |
+| G24 | 2000 | 13337 | **13337** | **13337** | 13311 | 13311 |
+| G25 | 2000 | 13340 | **13340** | **13340** | 13316 | 13316 |
+| G26 | 2000 | 13328 | **13328** | **13328** | 13296 | 13296 |
+| G27 | 2000 | 3341 | **3341** | **3341** | 3319 | 3319 |
+| G28 | 2000 | 3298 | **3298** | **3298** | 3279 | 3279 |
+| G29 | 2000 | 3405 | **3405** | **3405** | 3378 | 3378 |
+| G30 | 2000 | 3413 | 3412 | **3413** | 3393 | 3393 |
+| G31 | 2000 | 3310 | 3309 | **3310** | 3287 | 3287 |
+| G32 | 2000 | 1410 | **1410** | **1410** | 1388 | 1382 |
+| G33 | 2000 | 1382 | **1382** | **1382** | 1362 | 1360 |
+| G34 | 2000 | 1384 | **1384** | **1384** | 1366 | 1366 |
+| G35 | 2000 | 7687 | 7684 | **7687** | 7645 | 7645 |
+| G36 | 2000 | 7680 | 7678 | **7680** | 7630 | 7627 |
+| G37 | 2000 | 7691 | 7689 | **7691** | 7645 | 7645 |
+| G38 | 2000 | 7688 | 7687 | **7688** | 7646 | 7632 |
+| G39 | 2000 | 2408 | **2408** | **2408** | 2378 | 2378 |
+| G40 | 2000 | 2400 | **2400** | **2400** | 2359 | 2354 |
+| G41 | 2000 | 2405 | **2405** | **2405** | 2381 | 2354 |
+| G42 | 2000 | 2481 | **2481** | **2481** | 2458 | 2452 |
+| G48 | 3000 | 6000 | **6000** | **6000** | **6000** | **6000** |
+| G49 | 3000 | 6000 | **6000** | **6000** | **6000** | **6000** |
+| G50 | 3000 | 5880 | **5880** | **5880** | **5880** | 5876 |
+| G55 | 5000 | 10299 | 10294 | **10299** | 10249 | 10249 |
+| G56 | 5000 | 4017 | 4012 | 4016 | 3982 | 3982 |
+| G57 | 5000 | 3494 | 3492 | **3494** | 3424 | 3424 |
+| G58 | 5000 | 19294 | 19263 | 19288 | 19139 | 19092 |
+| G59 | 5000 | 6088 | 6078 | 6087 | 5959 | 5915 |
+| G60 | 7000 | 14190 | 14176 | **14190** | 14130 | 14130 |
+| G61 | 7000 | 5799 | 5789 | 5798 | 5744 | 5744 |
+| G62 | 7000 | 4872 | 4868 | 4868 | 4772 | 4772 |
+| G63 | 7000 | 27045 | 26997 | 27033 | 26835 | 26756 |
+| G64 | 7000 | 8752 | 8735 | 8747 | 8567 | 8494 |
+| G65 | 8000 | 5562 | 5558 | 5560 | 5458 | 5452 |
+| G66 | 9000 | 6364 | 6360 | 6360 | 6234 | 6226 |
+| G67 | 10000 | 6950 | 6940 | 6942 | 6818 | 6818 |
+| G70 | 10000 | 9595 | 9541 | 9544 | 9515 | 9515 |
+| G72 | 10000 | 7008 | 6998 | 6998 | 6866 | 6866 |
+| G77 | 14000 | 9940 | 9926 | 9928 | 9738 | 9738 |
+| G81 | 20000 | 14060 | 14030 | 14036 | 13772 | 13772 |
+| sg3dl051000 | 125 | 110 |  |  | **110** | **110** |
+| sg3dl0510000 | 125 | 112 |  |  | **112** | **112** |
+| sg3dl052000 | 125 | 112 |  |  | **112** | **112** |
+| sg3dl053000 | 125 | 106 |  |  | **106** | **106** |
+| sg3dl054000 | 125 | 114 |  |  | **114** | **114** |
+| sg3dl055000 | 125 | 112 |  |  | **112** | **112** |
+| sg3dl056000 | 125 | 110 |  |  | **110** | **110** |
+| sg3dl057000 | 125 | 112 |  |  | **112** | **112** |
+| sg3dl058000 | 125 | 108 |  |  | **108** | **108** |
+| sg3dl059000 | 125 | 110 |  |  | **110** | **110** |
+| Torus_3_8_50 | 512 | 458 |  |  | 456 | 454 |
+| Torusg_3_8 | 512 | 41684814 |  |  | 41528502 | 41528502 |
+| sg3dl101000 | 1000 | 896 |  | **896** | 882 | 880 |
+| sg3dl1010000 | 1000 | 894 |  | **894** | 886 | 886 |
+| sg3dl102000 | 1000 | 900 |  | **900** | 894 | 894 |
+| sg3dl103000 | 1000 | 892 |  | **892** | 880 | 876 |
+| sg3dl104000 | 1000 | 898 |  | **898** | 892 | 892 |
+| sg3dl105000 | 1000 | 886 |  | **886** | 882 | 882 |
+| sg3dl106000 | 1000 | 888 |  | **888** | 880 | 880 |
+| sg3dl107000 | 1000 | 900 |  | **900** | 890 | 890 |
+| sg3dl108000 | 1000 | 882 |  | **882** | 878 | 870 |
+| sg3dl109000 | 1000 | 902 |  | **902** | 890 | 890 |
+| sg3dl141000 | 2744 | 2446 |  | **2446** | 2406 | 2406 |
+| sg3dl1410000 | 2744 | 2458 |  | **2458** | 2412 | 2412 |
+| sg3dl142000 | 2744 | 2458 |  | **2458** | 2430 | 2430 |
+| sg3dl143000 | 2744 | 2444 |  | **2444** | 2410 | 2410 |
+| sg3dl144000 | 2744 | 2450 |  | **2450** | 2412 | 2412 |
+| sg3dl145000 | 2744 | 2446 |  | **2446** | 2404 | 2404 |
+| sg3dl146000 | 2744 | 2452 |  | **2452** | 2416 | 2416 |
+| sg3dl147000 | 2744 | 2444 |  | **2444** | 2408 | 2408 |
+| sg3dl148000 | 2744 | 2448 |  | **2448** | 2406 | 2406 |
+| sg3dl149000 | 2744 | 2428 |  | **2428** | 2388 | 2388 |
+| Torus_3_15_50 | 3375 | 3006 |  |  | 2968 | 2968 |
+| Torusg_3_15 | 3375 | 283807744 |  |  | 282534518 | 282534518 |

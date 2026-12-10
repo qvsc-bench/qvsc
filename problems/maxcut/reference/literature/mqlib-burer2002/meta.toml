@@ -1,0 +1,13 @@
+# Built from data/results.zip of the MQLib repository by problems/maxcut/scripts/import_mqlib.py.
+[submission]
+method = "MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic)"
+paradigm = "classical"
+authors = ["I. Dunning, S. Gupta, J. Silberholz (implementation of Burer, Monteiro & Zhang 2002)"]
+hardware = "Amazon EC2 m3.medium (Intel Xeon E5-2670)"
+budget = "per-instance limit (median 0.27 s, at most 491 s) × 5 seeds"
+runs_label = "best of 5 runs"
+source = "reported (MQLib)"
+link = "https://github.com/MQLib/MQLib/tree/master/data"
+where = "data/results.zip, heuristic BURER2002"
+reference = "https://doi.org/10.1287/ijoc.2017.0798"
+note = "Best final objective of BURER2002 over 5 seeds with MQLib's per-instance limit; results.csv also gives the mean. No time to target."

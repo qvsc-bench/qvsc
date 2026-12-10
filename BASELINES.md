@@ -41,16 +41,21 @@ needs it today.
 | OR-Tools CP-SAT | anytime exact | re-run | 10 s | none (defaults) |
 | Gray-code enumeration | exact, n ≤ 32 | re-run | to completion | none |
 | Greedy + 1-flip local search | floor | re-run | single pass | none |
-| MOH (Ma & Hao 2017), BLS (Benlic & Hao 2013) | state of the art on G-set | absent; reported rows planned | long runs, as published | as published |
-| 37 MQLib heuristics, BURER2002 included (Dunning, Gupta & Silberholz 2018) | standard heuristics | absent; reported rows planned | short limits (median 0.27 s) | as published |
+| MOH (Ma & Hao 2017) | state of the art on G-set and 3D spin glasses | reported, 71 G-set + 20 sg3dl | 30–240 min × 20 runs | as published |
+| BLS (Benlic & Hao 2013) | state of the art on G-set | reported, 71 G-set | 200,000 n iterations × 20 runs | as published (tuned on 15 of G1–G54) |
+| 37 MQLib heuristics, best of all (Dunning, Gupta & Silberholz 2018) | standard heuristics | reported, 283 literature instances | short limits (median 0.27 s) × 5 seeds | as published |
+| MQLib BURER2002 | rank-2 relaxation heuristic | reported, 283 literature instances | short limits (median 0.27 s) × 5 seeds | as published |
 | Biq Mac library optima (Wiegele 2007) | proven optima | used as targets; "reported optimal" label planned | – | – |
 | Exact SDP-based branch and bound (BiqCrunch, MADAM, BiqBin) | exact | absent | – | – |
 
-This is the most exposed track. QvsC's baselines miss 57 targets: 37 of 71 G-set graphs, 11 of 28 planted
-instances and 9 of 178 Biq Mac instances. The G-set targets come from long runs of the methods above, so the
-missing G-set rows will be the published results of MOH (Table 1) and BLS (Table 2), with their machine (Xeon
-E5440, 2.83 GHz). The MQLib rows document the standard heuristics at short budgets; they reach the reference
-on 14 of 71 G-set graphs only and never beat the best QvsC run, so they do not close the gap. Of the 178 Biq
+This is the most exposed track. QvsC's own runs miss 69 targets: 37 of 71 G-set graphs, 12 of the 20 3D spin
+glasses (sg3dl, whose targets were raised to the MOH values in December 2026), 11 of 28 planted instances and
+9 of 178 Biq Mac instances. The G-set targets come from long runs of the methods above, so the G-set is now
+covered by the published results of MOH (arXiv:1510.09156v1, Table 1: 57 of 71 at target) and BLS (Table 2:
+48 of 71), with their machine (Xeon E5440, 2.83 GHz); the remaining G-set targets come from later papers
+(problems/maxcut/instances/references.csv). The MQLib rows document the standard heuristics at short
+budgets; they reach the target on 14 of 71 G-set graphs only and never beat the best QvsC run, so they do not
+close the gap. The leaderboard compares each published row with QvsC's runs on exactly its instances. Of the 178 Biq
 Mac optima, 48 (Ising chains and the t2g/t3g tori) come from the branch-and-cut of Liers et al., the rest
 from the library's tables. Exact SDP solvers are absent: BiqBin and McSparse run only as web services
 (McSparse inside Gurobi), MADAM has no licence file, and BiqCrunch's licence is not verified. Gurobi is out
