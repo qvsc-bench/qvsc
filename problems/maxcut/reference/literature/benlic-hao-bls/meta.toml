@@ -1,0 +1,13 @@
+# Values typed from the PDF by script (pdftotext) and checked by hand; see `where`. Read on 2026-12-10.
+[submission]
+method = "BLS, breakout local search (Benlic & Hao)"
+paradigm = "classical"
+authors = ["U. Benlic, J.-K. Hao"]
+hardware = "Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core"
+budget = "20 runs per instance, 200,000 n iterations per run"
+runs_label = "best of 20 runs"
+source = "reported (paper)"
+link = "https://leria-info.univ-angers.fr/~jinkao.hao/papers/BenlicHaoMaxCut2012.pdf"
+where = "Table 2 (71 G-set graphs), pp. 13–14 of the authors' manuscript; settings Sec. 3.1"
+reference = "Benlic & Hao, Breakout local search for the max-cut problem, Eng. Appl. Artif. Intell. (2013); authors manuscript linked"
+note = "Best cut over 20 runs (f_best; runs_at_value = how many of the 20 reached it); results.csv also gives f_avg, sigma, f_prev and the average time to reach f_best, used as time to target only when f_best reaches the target. As printed: G72 has the same f_avg and sigma as G67, and G64 has f_avg = f_best with sigma 9.6 (probably typos in the paper; transcribed unchanged). Parameters chosen on 15 of G1–G54 (Sec. 3.1). No solutions published, so not rechecked."

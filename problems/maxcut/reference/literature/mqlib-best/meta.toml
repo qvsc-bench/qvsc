@@ -1,0 +1,14 @@
+# Built from data/results.zip of the MQLib repository (results.csv, 609,760 rows) by
+# problems/maxcut/scripts/import_mqlib.py; instance names through mqlib_key of instances/references.csv.
+[submission]
+method = "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)"
+paradigm = "classical"
+authors = ["I. Dunning, S. Gupta, J. Silberholz"]
+hardware = "Amazon EC2 m3.medium (Intel Xeon E5-2670)"
+budget = "per-instance limit (median 0.27 s, at most 491 s) × 5 seeds × 37 heuristics"
+runs_label = "best of 185 runs"
+source = "reported (MQLib)"
+link = "https://github.com/MQLib/MQLib/tree/master/data"
+where = "data/results.zip (results.csv: graphname, heuristic, seed, limit, objective)"
+reference = "https://doi.org/10.1287/ijoc.2017.0798"
+note = "Per instance, the best final objective over the 37 heuristics and 5 seeds of MQLib's study, with its short per-instance time limit. MQLib records no time to target. A record of the standard heuristics at short budgets, not of the state of the art: see BASELINES.md."
