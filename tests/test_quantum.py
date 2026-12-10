@@ -167,6 +167,21 @@ class StatevectorTest(unittest.TestCase):
         gs, bs = [0.3, -0.7, 1.1], [0.4, 0.2, -0.9]
         self.assertTrue(np.allclose(qaoa_state(cost, gs, bs), dense_qaoa(cost, gs, bs), atol=1e-12))
 
+    def test_grouped_mixer_equals_one_qubit_at_a_time(self):
+        def one_by_one(psi, n, beta):
+            c, s = np.cos(beta), -1j * np.sin(beta)
+            for q in range(n):
+                v = psi.reshape(1 << (n - q - 1), 2, 1 << q)
+                a, b = v[:, 0, :].copy(), v[:, 1, :].copy()
+                v[:, 0, :], v[:, 1, :] = c * a + s * b, s * a + c * b
+            return psi
+        rng = np.random.default_rng(7)
+        for n in (1, 4, 5, 7, 13):            # fewer qubits than a group, one group, groups of 5 and a remainder
+            psi = rng.normal(size=1 << n) + 1j * rng.normal(size=1 << n)
+            for group in (1, 3, 5):
+                self.assertTrue(np.allclose(apply_mixer(psi.copy(), n, 0.37, group), one_by_one(psi.copy(), n, 0.37),
+                                            atol=1e-12), msg=f"n = {n}, group = {group}")
+
     def test_mixer_on_single_qubit(self):
         psi = np.array([1, 0], dtype=complex)                 # |0>
         apply_mixer(psi, 1, np.pi / 2)                        # exp(-i pi/2 X)|0> = -i|1>
@@ -196,8 +211,8 @@ class StatevectorTest(unittest.TestCase):
         self.assertEqual(len(g), 4)
         self.assertAlmostEqual(g[0], 0.2)
         self.assertAlmostEqual(g[-1], 0.8)
-        self.assertAlmostEqual(b[0], 0.8)
-        self.assertAlmostEqual(b[-1], 0.2)
+        self.assertAlmostEqual(b[0], -0.8)      # exp(+i beta X) in the authors' code: see schedules.py
+        self.assertAlmostEqual(b[-1], -0.2)
 
 
 @unittest.skipIf(np is None, "numpy not installed")

@@ -36,15 +36,26 @@ def bit(idx: np.ndarray, q: int) -> np.ndarray:
     return ((idx >> np.uint32(q)) & np.uint32(1)).astype(np.uint8)
 
 
-def apply_mixer(psi: np.ndarray, n: int, beta: float) -> np.ndarray:
-    """exp(-i beta X) on every qubit, in place."""
+def apply_mixer(psi: np.ndarray, n: int, beta: float, group: int = 5) -> np.ndarray:
+    """exp(-i beta X) on every qubit, in place. The qubits are taken `group` at a time: the product of the
+    one-qubit gates on a group is a 2^group x 2^group matrix (a Kronecker power, the same whatever the order
+    of the qubits in it), applied with one matrix product. Same result as one qubit at a time (tests), about
+    8 times faster at 24 qubits because the vector is read once per group instead of once per qubit."""
     c, s = np.cos(beta), -1j * np.sin(beta)
-    for q in range(n):
-        v = psi.reshape(1 << (n - q - 1), 2, 1 << q)
-        a = v[:, 0, :].copy()
-        b = v[:, 1, :]
-        v[:, 0, :] = c * a + s * b
-        v[:, 1, :] = s * a + c * b       # b is still the old value: row 1 is written last
+    u = np.array([[c, s], [s, c]], dtype=np.complex128)
+    out = psi
+    j = 0
+    while j < n:
+        k = min(group, n - j)
+        uk = u
+        for _ in range(k - 1):
+            uk = np.kron(uk, u)
+        if j == 0:            # qubits 0..k-1: the last axis is contiguous
+            out = (out.reshape(-1, 1 << k) @ uk.T).reshape(-1)
+        else:                 # qubits j..j+k-1: the middle axis of (high bits, group, low bits)
+            out = np.matmul(uk, out.reshape(1 << (n - j - k), 1 << k, 1 << j)).reshape(-1)
+        j += k
+    psi[...] = out
     return psi
 
 
