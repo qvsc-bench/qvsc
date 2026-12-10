@@ -203,7 +203,8 @@ the RandCSPBench tracks, N = 16 to 128 fits current devices too.
 
 ## Questions
 
-Open an issue. If you are preparing a quantum run and want an instance subset or format that is not here yet, ask first: we would rather adapt the benchmark than lose a submission.
+Open an issue. Quantum results can also come through the issue form "Quantum results", without a pull request
+([QUANTUM.md](QUANTUM.md)). If you are preparing a quantum run and want an instance subset or format that is not here yet, ask first: we would rather adapt the benchmark than lose a submission.
 
 ## LABS submissions
 

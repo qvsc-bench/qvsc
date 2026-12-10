@@ -47,6 +47,15 @@ changing between releases as submissions are merged.
     0.03–0.05 above it up to p = 8 and 0.00–0.02 above it from p = 9 to 20; the noiseless circuits are
     0.06–0.12 above it.
 
+### Quantum hardware teams (Phase C)
+
+* [`QUANTUM.md`](QUANTUM.md): a guide for teams with quantum devices: which instances fit each kind of device
+  (neutral atoms, superconducting gate-based, trapped ions, annealers), how to get them as Hamiltonians, what
+  to send (bit strings of at least 10 runs, raw and post-processed results as separate rows, protocol fields,
+  times), and how a row is checked and shown.
+* Issue form "Quantum results" (`.github/ISSUE_TEMPLATE/quantum-results.yml`), for results the maintainers
+  import from a link to the data, without a pull request. README and CONTRIBUTING.md point to both.
+
 ### Reproducibility (Phase B)
 
 * Container image ([`Dockerfile`](Dockerfile), published as `ghcr.io/qvsc-bench/qvsc`): Ubuntu 24.04 by digest,
