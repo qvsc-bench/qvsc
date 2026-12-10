@@ -7,6 +7,27 @@ changing between releases as submissions are merged.
 
 ## Unreleased
 
+### MIS scaling curves (Phase D, third part)
+
+* LEADERBOARD.md of MIS has a new section, "Scaling of the cost to target": 51 curves, one per row and family
+  of graphs, never pooled across families. Rydberg graphs by set (King's lattice with 80% filling, from
+  Ebadi et al. and from Schuetz et al.; dugg graphs of Rava et al.; unit-disk graphs of Pelofske), in shots
+  (S99) for the hardware, hybrid and simulated rows and in seconds for the classical solvers; EVIL graphs by
+  gadget (chv12, myc5, myc11, myc23, s3m25), in seconds. Code: [`qvsc/mis/curves.py`](qvsc/mis/curves.py).
+* Hardware, per vertex: Schuetz et al. raw QAA 1.0491 [1.0401, 1.0581] on N 7–97; Rava et al. QAA on Aquila
+  1.0800 on N 11–30 (binomial check over N 11–102: 1.1338); Ebadi et al. raw: window closes after 4 sizes,
+  binomial check 1.0323 on N 80–289; Pelofske: no optimal shot in 40,000 per graph, S99 > 61,400.
+* Classical times enter a fit only from 10 ms and 10 times the solver's start-up cost: on the Rydberg graphs
+  no classical curve qualifies (branch-and-reduce proves every optimum in at most 8 ms). On the EVIL graphs
+  branch-and-reduce grows as 1.076–1.112 per vertex up to its 3,600 s limit, while ARW stays under 10 ms on
+  four gadgets of five.
+* Published exponents of Andrist et al. 2023 (branch and bound 2^(0.0045 N), simulated annealing
+  2^(0.0128 N), random King's-lattice graphs, hardest 2%) in `problems/mis/reference/published_scaling.toml`.
+* Figure [`docs/figures/mis-scaling.svg`](docs/figures/mis-scaling.svg) (six panels: shots on top, seconds
+  below); part 2 of [`notebooks/scaling.ipynb`](notebooks/scaling.ipynb); README of MIS, "Scaling with N".
+* METRICS.md: the sampler window rule now says what the code does (it closes when half of the instances or
+  more have fewer than 5 shots at target), and the floor for classical times is described.
+
 ### LABS scaling curves and the published exponents (Phase D, second part)
 
 * LEADERBOARD.md of LABS has a new section, "Scaling of the cost to target": one curve per row, family and
