@@ -8,6 +8,9 @@ time_limit_s = 3600
 runs_per_instance = 1   # one run only: a single pass costs too much (METRICS.md, Runs per instance)
 deterministic = false
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "OR-Tools CP-SAT defaults, 2 workers, seed 0, slack-minimisation model (cpsat.py); 3600 s"
 code = "problems/marketsplit/baselines/cpsat.py"
 notes = "a_i.x + p_i - q_i = b_i, minimise sum(p_i + q_i); 2 search workers per instance; stops when the residual is 0."
 

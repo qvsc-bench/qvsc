@@ -8,6 +8,9 @@ time_limit_s = 600   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 10   # independent runs (seeds) per instance
 deterministic = false
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "KaMIS v3.2 defaults (redumis, default configuration); 600 s per run"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis"
 solver = "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS"
 description = "Evolutionary algorithm that alternates exact reductions with a memetic search on the reduced graph (KaMIS v3.2, program redumis, default configuration). Heuristic: no optimality proof."

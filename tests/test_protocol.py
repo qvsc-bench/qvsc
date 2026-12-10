@@ -55,10 +55,26 @@ class TestMeta(unittest.TestCase):
 
     def test_rerun_only_for_maintainers(self):
         self.assertTrue(protocol.check_meta({**META, "rerun_by_qvsc": True})[0])
-        ok = {**META, "rerun_by_qvsc": True, "authors": ["QvsC maintainers"]}
+        ok = {**META, "rerun_by_qvsc": True, "authors": ["QvsC maintainers"], "tuning": "none",
+              "tuning_budget": "none", "parameters": "defaults"}
         self.assertEqual(protocol.check_meta(ok)[0], [])
         self.assertEqual(protocol.source(ok), "verified, re-run")
         self.assertEqual(protocol.source(META), "verified")
+
+    def test_tuning_fields(self):
+        tun = {"tuning": "literature", "tuning_budget": "none", "parameters": "population 100"}
+        self.assertEqual(protocol.check_meta({**META, **tun})[0], [])
+        mine = {**META, "authors": ["QvsC maintainers"]}
+        err = protocol.check_meta(mine)[0]
+        self.assertEqual(sum("BASELINES.md" in e for e in err), 3)        # required on QvsC's own runs
+        self.assertEqual(protocol.check_meta({**mine, **tun})[0], [])
+        self.assertTrue(protocol.check_meta({**META, "tuning": "none"})[0])  # partial: the others are missing
+        self.assertTrue(protocol.check_meta({**META, **tun, "tuning": "grid"})[0])
+        self.assertTrue(protocol.check_meta({**META, **tun, "parameters": ""})[0])
+        self.assertTrue(protocol.check_meta({**META, **tun, "tuning": "tuned"})[0])       # budget 'none'
+        self.assertTrue(protocol.check_meta({**META, **tun, "tuning_budget": "2 CPU h"})[0])  # not tuned
+        ok = {**META, **tun, "tuning": "tuned", "tuning_budget": "grid of 12 settings on 6 instances, 2 CPU h"}
+        self.assertEqual(protocol.check_meta(ok)[0], [])
 
     def test_every_submission_in_the_repository_is_valid(self):
         for p in sorted(ROOT.glob("problems/*/submissions/*/submission.toml")):

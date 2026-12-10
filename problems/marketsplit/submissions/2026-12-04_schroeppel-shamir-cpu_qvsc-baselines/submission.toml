@@ -8,6 +8,9 @@ time_limit_s = 3600
 runs_per_instance = 1   # deterministic: one run
 deterministic = true
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "authors' code (MarketShareGpu) with its defaults, CPU build, OMP_NUM_THREADS=2; QvsC adds a 6 GB memory cap per process; 3600 s"
 code = "third_party/MarketShareGpu; problems/marketsplit/scripts/run_baselines.py"
 notes = "The algorithm of arXiv:2507.05045 compiled without CUDA (the authors report the CPU-only variant to be about 10x slower than CPU+GPU); 2 OpenMP threads per instance, memory capped at 6 GB per process. From m = 10 the program aborts within about a minute (SIGABRT, status 'exit -6' in results.csv), as the C++ runtime does when an allocation beyond the cap fails (on ms_09_050_003 it aborted the same way after 3,265 s). An instance without a solution has no x, so its gap is unknown."
 

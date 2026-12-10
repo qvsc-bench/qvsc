@@ -261,7 +261,9 @@ Rows of levels 3 and 4 never move a best-known value or a target.
 * **`submission.toml`**, checked by CI ([`qvsc/protocol.py`](qvsc/protocol.py)):
   * `[submission]`: `method`, `authors`, `paradigm`, `date`, `hardware`, `time_limit_s`,
     `runs_per_instance`, `deterministic`, `code` (URL, with commit or version); optional `sampler_run_s`
-    (samplers only, see TTS99);
+    (samplers only, see TTS99); `tuning` (`none`, `literature` or `tuned`), `tuning_budget` and `parameters`,
+    required on QvsC's own submissions and checked on external ones when present
+    ([BASELINES.md, Tuning fields](BASELINES.md#tuning-fields));
   * `[submission.environment]`: `cpu` or `gpu` (at least one), `threads`; optional `ram_gb`, `os`, `compiler`,
     `container` (image reference with digest);
   * optional `environment/*.json` (one per job, `python -m qvsc.env`) and a column `env` in `results.csv`

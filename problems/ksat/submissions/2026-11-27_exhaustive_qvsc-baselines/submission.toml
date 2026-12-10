@@ -9,6 +9,9 @@ time_limit_s = 0   # runs to completion: all 2^n assignments
 runs_per_instance = 1   # deterministic: one run
 deterministic = true
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "no parameters: enumerates all 2^n assignments"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/ksat/baselines/exhaustive.cpp"
 description = "Enumerates all 2^n assignments in Gray-code order (n <= 22 here). Proves the optimum; time_to_solution_s is when the enumeration first met an optimal assignment, total_time_s the full enumeration."
 

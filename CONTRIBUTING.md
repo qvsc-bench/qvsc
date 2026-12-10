@@ -49,6 +49,9 @@ runs_per_instance = 10                      # required: independent runs (seeds)
 deterministic = false                       # required: true only if one run always gives the same result
 code = "https://github.com/you/your-code/tree/v1.2"   # required: code, with a commit or version
 sampler_run_s = 2.5                         # optional, samplers only: every run lasts this long (enables TTS99)
+tuning = "tuned"                            # optional: none | literature | tuned (BASELINES.md, Tuning fields)
+tuning_budget = "grid of 12 settings on 6 instances outside the benchmark, 2 CPU h"   # "none" unless tuned
+parameters = "p = 3, COBYLA, 200 iterations"   # the settings of the runs
 reference = "https://arxiv.org/abs/..."     # paper or preprint, if any
 description = "One paragraph on the method."
 

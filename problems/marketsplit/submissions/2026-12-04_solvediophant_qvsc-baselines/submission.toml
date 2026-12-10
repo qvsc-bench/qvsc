@@ -8,6 +8,9 @@ time_limit_s = 3600
 runs_per_instance = 1   # deterministic: one run
 deterministic = true
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "literature"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "BKZ block size 40 (-bkz -beta40), as in Wassermann's QOBLIB submission; QvsC runs two processes per instance, plain enumeration and limited discrepancy search (-lds20), one thread each, and keeps the first solution; 3600 s"
 code = "third_party/solvediophant; problems/marketsplit/scripts/run_baselines.py"
 notes = "A. Wassermann's lattice solver, run with the options of his QOBLIB runs: BKZ block size 40, then depth-first and limited-discrepancy (20) enumeration in parallel, first solution wins (2 processes per instance). An instance without a solution has no x, so its gap is unknown."
 

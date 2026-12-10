@@ -8,6 +8,9 @@ time_limit_s = 3600   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 1   # one run (anytime exact solver with several threads, not deterministic)
 deterministic = false
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "KaMIS v3.2 defaults; two runs per instance, --reduction_style=normal and dense; 3600 s each"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/kamis"
 solver = "KaMIS 2e4b3861b8063f05e8520434b97ce59e21ca49e7 (https://github.com/KarlsruheMIS/KaMIS), vendored in third_party/KaMIS"
 description = "Exact branch-and-reduce for maximum weight independent set (KaMIS v3.2, program weighted_branch_reduce), run with all weights equal to 1, twice per instance: with the reductions for sparse graphs (normal) and for dense graphs (dense), each with the time limit below. An instance is solved when either run finishes: the result is then optimal and results.csv gives its size as upper_bound (column config says which run). Otherwise the larger of the two sets found so far is reported, with no bound."

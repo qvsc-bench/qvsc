@@ -8,6 +8,9 @@ time_limit_s = 0   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 1   # deterministic: one run
 deterministic = true
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "no parameters: Gray-code enumeration of all 2^(n-1) cuts"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines"
 description = "Gray-code enumeration of all 2^(n-1) cuts: certifies the optimum of instances with n <= 30."
 exact = true   # results.csv upper_bound column holds proven bounds

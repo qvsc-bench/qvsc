@@ -8,6 +8,9 @@ time_limit_s = 3600
 runs_per_instance = 1   # one run only: a single pass costs too much (METRICS.md, Runs per instance)
 deterministic = false
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "set by hand, without trial runs: 20000 sweeps per anneal, geometric temperature schedule from T_hot = 2 m mean(a)^2 to T_cold = 0.05, random restarts until 3600 s, seed 1 (sa_qubo.cpp, run_baselines.py)"
 code = "problems/marketsplit/baselines/sa_qubo.cpp"
 notes = "E(x) = sum_i (b_i - a_i.x)^2, single-bit flips, geometric schedule, 20,000 sweeps per restart, restarts until the time limit; 1 thread per instance. The same penalty model as the QUBO-based quantum methods."
 

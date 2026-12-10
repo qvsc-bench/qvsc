@@ -16,6 +16,14 @@ changing between releases as submissions are merged.
 * `python -m qvsc.env` writes `environment.json` (CPU, memory, OS, toolchain, packages, commit, image, Actions
   run); submissions may carry them in `environment/`, checked by CI. Existing runs are unchanged.
 
+### Classical baselines (Phase B)
+
+* [`BASELINES.md`](BASELINES.md): for every track, the classical state of the art, whether QvsC re-runs it,
+  reports it or lacks it, the budget per run, how the parameters were chosen, and the known gaps.
+* New `submission.toml` fields `tuning`, `tuning_budget`, `parameters`, filled for all 20 QvsC baselines from
+  their code (nothing re-run) and required on QvsC's own submissions. One baseline is tuned (Max-Cut tabu
+  search, on a few G-set graphs, budget not recorded).
+
 ## v0.2.0 (2026-12-07)
 
 Five problems are live, up from two. All main tables now share the same columns.
