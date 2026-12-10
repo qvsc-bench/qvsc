@@ -78,6 +78,15 @@ changing between releases as submissions are merged.
   48552463455 and full campaign 48553127780 (11 jobs, about 25 CPU-minutes of simulation); raw output on the
   branch `quantum-sim-results`. Analysis: [`notebooks/quantum-sim.ipynb`](notebooks/quantum-sim.ipynb).
 
+### Quantum hardware teams (Phase C)
+
+* [`QUANTUM.md`](QUANTUM.md): a guide for teams with quantum devices: which instances fit each kind of device
+  (neutral atoms, superconducting gate-based, trapped ions, annealers), how to get them as Hamiltonians, what
+  to send (bit strings of at least 10 runs, raw and post-processed results as separate rows, protocol fields,
+  times), and how a row is checked and shown.
+* Issue form "Quantum results" (`.github/ISSUE_TEMPLATE/quantum-results.yml`), for results the maintainers
+  import from a link to the data, without a pull request. README and CONTRIBUTING.md point to both.
+
 ### Reproducibility (Phase B)
 
 * Container image ([`Dockerfile`](Dockerfile), published as `ghcr.io/qvsc-bench/qvsc`): Ubuntu 24.04 by digest,

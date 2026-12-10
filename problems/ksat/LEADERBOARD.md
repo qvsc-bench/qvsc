@@ -15,8 +15,9 @@
 > **Median time to target** = median, over the instances at target, of the per-instance time to target
 > (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).
 > [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*
-> when QvsC recomputed the values from the submitted solutions. Budgets and hardware differ between rows:
-> read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
+> when QvsC recomputed the values from the submitted solutions. **quantum (simulator)** = a quantum algorithm
+> simulated on a classical computer, no quantum device: no time to target. Budgets and hardware differ between
+> rows: read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
 >
 > Below each main table, specific to K-SAT (definitions of the paper): **score S** = solved / known
 > satisfiable among the attempted instances, **residual energy** = mean unsatisfied clauses / M over the
@@ -153,14 +154,68 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 **Protocol of the quantum and hybrid rows**
 
-As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
 
-| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| QAOA on IonQ Aria 1 | IonQ Aria 1 (25 qubits), via Amazon Braket | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
-| QAOA on IonQ Forte | IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files | 2,500 per circuit; QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
-| QAOA on IonQ Harmony | IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
-| QAOA on Quantinuum H1-1 | Quantinuum H1-1 (20 qubits) | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (default backend settings; pytket optimisation level 2 applied server side, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set rzz, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA on IonQ Aria 1 | hardware | IonQ Aria 1 (25 qubits), via Amazon Braket | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on IonQ Forte | hardware | IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files | 2,500 per circuit; QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on IonQ Harmony | hardware | IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on Quantinuum H1-1 | hardware | Quantinuum H1-1 (20 qubits) | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (default backend settings; pytket optimisation level 2 applied server side, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set rzz, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+
+**QAOA hardware against the noiseless simulation of the same circuits: approximation ratio**
+
+Mean over the instances run at depth p on each device of the approximation ratio (mean satisfied clauses / maximum satisfiable clauses): hardware / noiseless / uniformly random assignment (instances). The random value is exact: 7/8 of the clauses (3 distinct variables each) over the maximum. Hardware: every published shot of Pelofske, Bärtschi, Golden & Eidenbenz, IEEE QCE 2023, arXiv:2306.03238 (Zenodo 10.5281/zenodo.8201693), recomputed by QvsC from the bit strings. Noiseless: exact state-vector simulation by QvsC (qvsc.quantum) of the same circuits, with the published angles; it reproduces the ideal ratios published by the authors to their 4 decimals, except n = 21, 22, where the published values differ by up to 0.009 (reference/pelofske2023/ideal.csv keeps both).
+
+| p | IonQ Aria 1 | IonQ Forte | IonQ Harmony | Quantinuum H1-1 |
+|--:|--:|--:|--:|--:|
+| 1 | 0.883 / 0.938 / 0.879 (15) | 0.907 / 0.938 / 0.879 (17) | 0.885 / 0.940 / 0.881 (6) | 0.928 / 0.938 / 0.879 (15) |
+| 2 | 0.881 / 0.956 / 0.879 (15) | 0.901 / 0.957 / 0.879 (17) | 0.883 / 0.958 / 0.881 (6) | 0.931 / 0.956 / 0.879 (15) |
+| 3 | 0.899 / 0.971 / 0.888 (3) | 0.907 / 0.963 / 0.875 (1) | 0.886 / 0.971 / 0.888 (3) | 0.937 / 0.971 / 0.888 (3) |
+| 4 | 0.892 / 0.977 / 0.888 (3) | 0.897 / 0.970 / 0.875 (1) | 0.889 / 0.977 / 0.888 (3) | 0.942 / 0.977 / 0.888 (3) |
+| 5 | 0.911 / 0.981 / 0.888 (3) | 0.893 / 0.976 / 0.875 (1) | 0.890 / 0.981 / 0.888 (3) | 0.935 / 0.981 / 0.888 (3) |
+| 6 | 0.897 / 0.984 / 0.888 (3) | 0.887 / 0.980 / 0.875 (1) | 0.886 / 0.984 / 0.888 (3) | 0.921 / 0.984 / 0.888 (3) |
+| 7 | 0.886 / 0.987 / 0.888 (3) |  | 0.886 / 0.987 / 0.888 (3) | 0.922 / 0.987 / 0.888 (3) |
+| 8 | 0.892 / 0.990 / 0.888 (3) |  | 0.882 / 0.990 / 0.888 (3) | 0.920 / 0.990 / 0.888 (3) |
+| 9 | 0.897 / 0.991 / 0.888 (3) |  | 0.892 / 0.991 / 0.888 (3) | 0.905 / 0.991 / 0.888 (3) |
+| 10 | 0.899 / 0.995 / 0.883 (5) |  | 0.881 / 0.993 / 0.881 (6) | 0.902 / 0.990 / 0.879 (14) |
+| 11 | 0.887 / 0.995 / 0.888 (3) |  | 0.882 / 0.995 / 0.888 (3) | 0.911 / 0.995 / 0.888 (3) |
+| 12 | 0.923 / 0.996 / 0.894 (2) |  | 0.888 / 0.996 / 0.888 (3) | 0.902 / 0.996 / 0.888 (3) |
+| 13 |  |  | 0.877 / 0.996 / 0.875 (2) | 0.888 / 0.996 / 0.875 (2) |
+| 14 |  |  | 0.889 / 0.997 / 0.888 (3) | 0.903 / 0.997 / 0.888 (3) |
+| 15 |  |  | 0.863 / 0.997 / 0.875 (2) | 0.875 / 0.997 / 0.875 (2) |
+| 16 |  |  | 0.882 / 0.998 / 0.888 (3) | 0.897 / 0.998 / 0.888 (3) |
+| 17 |  |  | 0.878 / 0.998 / 0.875 (2) | 0.886 / 0.998 / 0.875 (2) |
+| 18 |  |  | 0.887 / 0.999 / 0.888 (3) | 0.906 / 0.999 / 0.888 (3) |
+| 19 |  |  | 0.868 / 0.999 / 0.875 (2) | 0.890 / 0.999 / 0.875 (2) |
+| 20 |  |  | 0.879 / 0.999 / 0.888 (3) | 0.908 / 0.999 / 0.888 (3) |
+
+**QAOA hardware against the noiseless simulation of the same circuits: optimal shots**
+
+Mean over the instances run at depth p on each device of the fraction of shots that are optimal assignments: hardware / noiseless probability (instances). The noiseless probability is computed by QvsC; the authors publish the ratio only. Uniform random guessing: column Random of the table 'QAOA hardware runs in detail' of LEADERBOARD.md.
+
+| p | IonQ Aria 1 | IonQ Forte | IonQ Harmony | Quantinuum H1-1 |
+|--:|--:|--:|--:|--:|
+| 1 | 0.024 / 0.066 (15) | 0.043 / 0.059 (17) | 0.042 / 0.142 (6) | 0.052 / 0.066 (15) |
+| 2 | 0.022 / 0.121 (15) | 0.050 / 0.113 (17) | 0.031 / 0.233 (6) | 0.076 / 0.121 (15) |
+| 3 | 0.088 / 0.382 (3) | 0.050 / 0.193 (1) | 0.057 / 0.382 (3) | 0.221 / 0.382 (3) |
+| 4 | 0.060 / 0.472 (3) | 0.038 / 0.303 (1) | 0.067 / 0.472 (3) | 0.286 / 0.472 (3) |
+| 5 | 0.074 / 0.551 (3) | 0.035 / 0.414 (1) | 0.057 / 0.551 (3) | 0.224 / 0.551 (3) |
+| 6 | 0.130 / 0.630 (3) | 0.027 / 0.501 (1) | 0.036 / 0.630 (3) | 0.226 / 0.630 (3) |
+| 7 | 0.067 / 0.694 (3) |  | 0.046 / 0.694 (3) | 0.190 / 0.694 (3) |
+| 8 | 0.058 / 0.746 (3) |  | 0.050 / 0.746 (3) | 0.171 / 0.746 (3) |
+| 9 | 0.092 / 0.789 (3) |  | 0.067 / 0.789 (3) | 0.158 / 0.789 (3) |
+| 10 | 0.135 / 0.878 (5) |  | 0.058 / 0.810 (6) | 0.037 / 0.615 (14) |
+| 11 | 0.075 / 0.883 (3) |  | 0.033 / 0.883 (3) | 0.117 / 0.883 (3) |
+| 12 | 0.250 / 0.923 (2) |  | 0.042 / 0.913 (3) | 0.142 / 0.913 (3) |
+| 13 |  |  | 0.013 / 0.893 (2) | 0.038 / 0.893 (2) |
+| 14 |  |  | 0.050 / 0.936 (3) | 0.125 / 0.936 (3) |
+| 15 |  |  | 0.000 / 0.928 (2) | 0.013 / 0.928 (2) |
+| 16 |  |  | 0.033 / 0.959 (3) | 0.167 / 0.959 (3) |
+| 17 |  |  | 0.013 / 0.956 (2) | 0.013 / 0.956 (2) |
+| 18 |  |  | 0.058 / 0.972 (3) | 0.200 / 0.972 (3) |
+| 19 |  |  | 0.000 / 0.969 (2) | 0.037 / 0.969 (2) |
+| 20 |  |  | 0.025 / 0.977 (3) | 0.158 / 0.977 (3) |
 
 ## SATLIB uf20-91 (n = 20, satisfiable)
 

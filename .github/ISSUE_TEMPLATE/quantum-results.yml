@@ -1,0 +1,87 @@
+name: Quantum results
+description: Results from a quantum device (or a hybrid method) on QvsC instances, for the maintainers to import. QUANTUM.md explains what is needed.
+title: "[Quantum results] "
+labels: ["quantum results"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sending results. QvsC recomputes every value from the bit strings, so a link to the measured
+        bit strings matters most. See [QUANTUM.md](https://github.com/qvsc-bench/qvsc/blob/main/QUANTUM.md) for the
+        instances and the rules; if you prefer to open a pull request, see CONTRIBUTING.md instead.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Problem
+      options:
+        - Maximum Independent Set
+        - Max-Cut
+        - K-SAT
+        - LABS
+        - Market Split
+      multiple: true
+    validations:
+      required: true
+  - type: textarea
+    id: instances
+    attributes:
+      label: Instances
+      description: Names as in the instance index, or the track (for example "MIS rydberg-udg, the 40 graphs with n ≤ 100").
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Link to the data
+      description: Zenodo, GitHub, or supplementary material with the measured bit strings (best of each run, or all shots).
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper or preprint
+      description: Optional. A row enters QvsC when this issue is public; there is no embargo.
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Name, generation, qubits used, calibration date if known (for example "ibm_fez, IBM Heron r2, 120 qubits").
+    validations:
+      required: true
+  - type: dropdown
+    id: paradigm
+    attributes:
+      label: Kind of result
+      options:
+        - quantum (shots as measured)
+        - hybrid (shots after a classical step such as repair or local search)
+        - both (two rows)
+    validations:
+      required: true
+  - type: textarea
+    id: protocol
+    attributes:
+      label: Protocol
+      description: The fields of [submission.quantum] (METRICS.md, The evaluation protocol).
+      value: |
+        runs per instance:
+        shots per run:
+        schedule (circuit depth or annealing time):
+        error mitigation:
+        parameter training (per-instance / transferred / none):
+        classical pre-processing (embedding, compilation, routing):
+        classical post-processing (repair, local search, decoding):
+    validations:
+      required: true
+  - type: textarea
+    id: times
+    attributes:
+      label: Times per run
+      description: Wall-clock time without the cloud queue, device time, pre- and post-processing time, in seconds; say if a value is not known.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Publication
+      options:
+        - label: The data can be published in QvsC and its Hugging Face copy, with a citation of the source.
+          required: true

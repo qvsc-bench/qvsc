@@ -117,7 +117,9 @@ experiment, the twins reach the optimum on 49, the hardware on 35. These rows bo
 can do on a device, and they have no times: [notebooks/quantum-sim.ipynb](notebooks/quantum-sim.ipynb).
 
 No quantum hardware submission yet on Max-Cut and LABS, and none on MIS, K-SAT and Market Split beyond the published runs on quantum hardware.
-**Be the first:** see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Teams with quantum hardware:** [QUANTUM.md](QUANTUM.md) lists the instances that fit each kind of device, what to
+send and how it is checked. Results can come as a pull request ([CONTRIBUTING.md](CONTRIBUTING.md)) or through the
+[Quantum results](https://github.com/qvsc-bench/qvsc/issues/new?template=quantum-results.yml) issue form.
 
 ## Quick start
 
@@ -167,7 +169,8 @@ built: [hf/SETUP.md](hf/SETUP.md).
 Open a pull request that adds one folder under `problems/<problem>/submissions/`.
 CI verifies every solution; on merge the leaderboard and best-known values update automatically.
 Quantum and hybrid submissions report device, shots, device time and any classical post-processing,
-so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
+so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md); for teams with quantum hardware,
+[QUANTUM.md](QUANTUM.md).
 To rerun QvsC's own baselines in the pinned container used from Phase B on, see [REPRODUCE.md](REPRODUCE.md).
 [BASELINES.md](BASELINES.md) states, for every track, the classical state of the art, whether QvsC has it, and how
 the parameters of each baseline were chosen.
