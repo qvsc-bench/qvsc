@@ -5,7 +5,17 @@ paradigm = "classical"   # classical | quantum | hybrid
 date = "2026-11-25"
 hardware = "Intel(R) Xeon(R) Processor @ 2.10GHz, 1 thread; added instances: AMD EPYC 7763 64-Core Processor, 1 thread; added instances: AMD EPYC 9V45 96-Core Processor, 1 thread"
 time_limit_s = 0   # wall-clock budget per instance (0 = run to completion)
+runs_per_instance = 1   # deterministic: one run
+deterministic = true
+rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "no parameters: minimum-degree greedy"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/baselines"
 description = "Adds a minimum-degree vertex, deletes its neighbourhood, repeats. Deterministic, single pass."
 # rydberg-udg instances added from GitHub Actions run 47785054932 (2026-12-07), same settings
 # Pelofske 2026 instances added from GitHub Actions run 47801894359 (2026-12-07), same settings
+
+[submission.environment]
+cpu = "Intel(R) Xeon(R) Processor @ 2.10GHz; added instances on GitHub-hosted runners"
+threads = 1   # per run

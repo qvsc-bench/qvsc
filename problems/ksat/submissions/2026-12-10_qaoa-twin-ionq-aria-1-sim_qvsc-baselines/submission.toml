@@ -1,0 +1,33 @@
+[submission]
+method = "QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator)"
+authors = ["QvsC maintainers"]
+paradigm = "quantum"   # classical | quantum | hybrid
+date = "2026-12-10"
+hardware = "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread"
+time_limit_s = "the shots of every published hardware run, all depths p"   # no time budget: each circuit is simulated exactly, then sampled
+runs_per_instance = 20
+technology = "simulator (noiseless state vector, classical CPU)"
+deterministic = false
+rerun_by_qvsc = true   # QvsC ran the code (the times are those of the simulator and are not shown)
+tuning = "literature"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "the published angles and the published number of shots of every hardware run of this device; one run per published run"
+code = "https://github.com/qvsc-bench/qvsc/blob/main/qvsc/quantum/campaign.py"
+description = "The noiseless twin of a hardware row: for every QAOA run that Pelofske et al. (2023) published for this device (instance, depth p, number of shots), the same circuit simulated without noise and sampled with the same number of shots. The row is the best shot of all its runs, like the hardware row it mirrors."
+reference = "https://arxiv.org/abs/2306.03238"
+runs_label = "best of all shots"   # like the hardware row it mirrors
+# GitHub Actions run 48553127780 (workflow quantum-sim.yml), raw output on branch quantum-sim-results
+
+[submission.quantum]
+platform = "simulator"
+device = "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution"
+shots_per_run = "as many as the hardware run it mirrors"
+schedule = "the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses"
+error_mitigation = "none"
+parameter_training = "per-instance"
+classical_preprocessing = "none"
+classical_postprocessing = "none: the best measured shot of all runs (as in the hardware row)"
+
+[submission.environment]
+cpu = "AMD EPYC 7763 64-Core Processor"
+threads = 1

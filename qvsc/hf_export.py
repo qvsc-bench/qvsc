@@ -125,7 +125,7 @@ def copy_tree(src: Path, dst: Path, keep=None) -> list[Path]:
 
 def merge_results(problem: str, out: Path) -> int:
     """Concatenate the submissions' results.csv into <problem>/results.csv, one row per result."""
-    rows, fields = [], ["submission", "method", "paradigm", "date"]
+    rows, fields = [], ["submission", "method", "paradigm", "platform", "date"]
     for sub in sorted((PROBLEMS / problem / "submissions").iterdir()):
         res = sub / "results.csv"
         if not res.exists():
@@ -139,7 +139,9 @@ def merge_results(problem: str, out: Path) -> int:
                 if k not in fields:
                     fields.append(k)
             rows.append({"submission": sub.name, "method": meta.get("method", ""),
-                         "paradigm": meta.get("paradigm", ""), "date": str(meta.get("date", "")), **r})
+                         "paradigm": meta.get("paradigm", ""),
+                         "platform": (meta.get("quantum") or {}).get("platform", ""),   # hardware | simulator
+                         "date": str(meta.get("date", "")), **r})
     with open(out / problem / "results.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n", restval="")
         w.writeheader()

@@ -4,11 +4,11 @@
 method = "Qunova variational solver (log-encoded circuit + classical acceptance)"
 paradigm = "hybrid"
 authors = ["J. R. Lee (Qunova Computing)"]
-hardware = "ibm_fez / ibm_miami (IBM Heron) + Intel i9-14900K"
+hardware = "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk) + Intel i9-14900K"
 budget = "5 runs"
 reference = "QOBLIB submission 2026-06-30"
 time_field = "Total Runtime"
 source = "published solutions, rechecked"
-platform = "superconducting (IBM)"
+technology = "superconducting (IBM)"
 note = "QOBLIB: Quantum Hardware. A classical initial solution is improved by re-assignments proposed by the circuit and accepted classically (QOBLIB workflow), hence hybrid."
 link = "https://github.com/ZIB-AOPT/QOBLIB/tree/main/07-independentset/submissions/20260630_Qunova_Lee"

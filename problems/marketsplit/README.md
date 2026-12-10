@@ -52,6 +52,7 @@ instances, and nothing here should be read as a statement about one.
 All instances are in [`instances/`](instances) (gzipped QOBLIB `.dat` format), indexed in
 [`instances/index.csv`](instances/index.csv). Sources and licences:
 [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#market-split).
 
 | Family | m | n = 10(m − 1) | Coefficient range D | # | How they were made |
 |:--|:--|:--|:--|--:|:--|
@@ -208,6 +209,32 @@ job and is recorded per instance in each `results.csv`). Every x was rechecked b
 
 These results do not show that no quantum method can do better: they set the classical bar that a
 quantum or hybrid submission should be compared with, on the same instances.
+
+## Scaling with m
+
+The section "Scaling of the time to a solution with m" of [LEADERBOARD.md](LEADERBOARD.md) gives, for every
+row and family, the median time to a solution over the 12 instances of each number of rows m, and the fit
+time ∝ b^m where there is one (b per row; n = 10 (m − 1) variables, so b^(1/10) per variable; method:
+[METRICS.md](../../METRICS.md#scaling-with-n); code: [`qvsc/marketsplit/curves.py`](../../qvsc/marketsplit/curves.py);
+figure: [`docs/figures/marketsplit-scaling.svg`](../../docs/figures/marketsplit-scaling.svg); step by step:
+part 4 of [`notebooks/scaling.ipynb`](../../notebooks/scaling.ipynb)).
+
+* **Families are not pooled**: QOBLIB random (m = 3–7), QOBLIB planted (m = 8–15) and hidden (m = 10–15)
+  come from three generators (QOBLIB's two, and QvsC's own for the hidden instances). An unsolved instance counts as an infinite time, so a curve stops at the first m
+  where half of the instances or more are unsolved; a published QOBLIB row counts only up to the first m
+  where it does not report every instance with its time.
+* **One fit.** Each family has 5 to 8 values of m, and a fit needs 5 consecutive ones above the row's floor.
+  Only the CPU build of Schroeppel–Shamir, run by QvsC on QOBLIB random, has them: b = 3.09 [2.23, 4.20] per
+  row on m = 3–7, 1.12 per variable. Every other row either stops after 1 to 4 values of m (CP-SAT and SA at
+  m = 5, solvediophant at m = 11 on the planted and hidden instances) or has fewer than 5 values above its
+  floor (Gurobi reports under 1 s up to m = 5; every median of the GPU Schroeppel–Shamir of Kempke and Koch on
+  QOBLIB random is under its 1.6 s floor).
+* **Timer resolution.** QvsC's solvediophant runs are timed by a loop that checks the two solver processes
+  every 50 ms, so their times up to m = 5 (about 51 ms) are start-up and polling; their submission now states
+  `time_resolution = 0.05` and their floor is 0.5 s. Wassermann's QOBLIB times, like Gurobi's, are whole
+  seconds (`time_resolution = 1`).
+* **Hybrid rows** ran 1 to 4 of the 12 instances per m (IBM: 4 per m on m = 7–10; Parity: 3 at m = 3 and 4,
+  one at m = 5–8): no median, so no curve. The simulated QAOA rows (m = 3) solve no instance.
 
 ## Layout
 

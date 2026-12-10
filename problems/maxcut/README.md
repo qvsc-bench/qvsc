@@ -16,6 +16,7 @@ Ising energy H(s) = Σ w_ij s_i s_j.
 ## Instances
 
 401 instances in four groups. Sources, licences and how optima are known: [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#max-cut).
 
 | Group | Families | # | n (vertices) | What they are |
 |:--|:--|--:|--:|:--|
@@ -156,16 +157,38 @@ A quantum sampler usually returns spins or bits. To write a solution file from a
 
 These are deliberately simple, readable reference implementations (a few hundred lines in total),
 not the state of the art: a quantum method that beats them has cleared the first bar, not the last.
-Stronger classical solvers (BLS, MQLib heuristics, Biq Mac/BiqBin, McSparse, Gurobi, simulated
-bifurcation, parallel tempering) are welcome as ordinary submissions, and raise the bar for everyone.
+Stronger classical solvers (Biq Mac/BiqBin, McSparse, simulated bifurcation, parallel tempering) are
+welcome as ordinary submissions, and raise the bar for everyone.
+
+### Published results (reported rows)
+
+The state of the art on the literature instances is shown with its published results, not re-run
+([BASELINES.md](../../BASELINES.md)). Each row is a folder of `reference/literature/` with `meta.toml`
+(source, page, machine, budget) and `results.csv`; values are taken as printed, never set a best-known value,
+and are shown in italics where they give a time.
+
+| Row | Instances | What it is |
+|:--|--:|:--|
+| MOH (Ma & Hao) | 71 G-set + 20 sg3dl | best of 20 runs of up to 30–240 min, Xeon E5440; arXiv:1510.09156v1, Table 1 |
+| BLS (Benlic & Hao) | 71 G-set | best of 20 runs of 200,000 n iterations, Xeon E5440; Table 2 |
+| MQLib, best of 37 heuristics | 283 | best final value of 37 heuristics × 5 seeds at MQLib's short per-instance limits (median 0.27 s) |
+| MQLib, BURER2002 | 283 | the same, Burer–Monteiro–Zhang heuristic only |
+
+The table "Published methods against QvsC's own runs" under each main table compares every published row
+with QvsC's runs on exactly the instances it reports. The MQLib rows are rebuilt by
+`scripts/import_mqlib.py` from `data/results.zip` of the [MQLib repository](https://github.com/MQLib/MQLib).
+
+On 12 of the 20 3D spin glasses (sg3dl, n = 1000 and 2744) MOH reports a larger cut than any found here,
+so since December 2026 their target is the MOH value (instances `3dl*` of the paper, same names and sizes).
 
 ## Layout
 
 ```
 instances/      graphs (*.mc.gz) by family, index.csv, references.csv, planted.csv, topologies/, SOURCES.md
 baselines/      maxcut_heur.cpp (sa, tabu, bm, exact), greedy_ls.py, cpsat.py
-scripts/        import_sources.py (rebuild instances), run_baselines.py
+scripts/        import_sources.py (rebuild instances), run_baselines.py, import_mqlib.py (MQLib rows)
 submissions/    one folder per submitted method
+reference/      published results (reported rows), one folder per publication
 LEADERBOARD.md  generated, do not edit
 ```
 

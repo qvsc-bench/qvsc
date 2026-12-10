@@ -1,0 +1,3 @@
+instance,n,p,p_target,p_target_uniform,shots_99,p_ok,expected_cost,training,gammas,betas
+heavyhex-d3-pm1-s1,19,1,0.0143734,3.05176e-05,318.086,,-5.6774918,per-instance,0.7469286399,-0.3926990817
+heavyhex-d3-pm1-s2,19,1,0.00355747,3.8147e-06,1292.2,,-1.6774918,per-instance,0.7469286399,1.178097245

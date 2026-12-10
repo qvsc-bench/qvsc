@@ -17,6 +17,8 @@ Because E is invariant under a global sign flip, the 0/1 convention does not mat
 
 from __future__ import annotations
 
+import gzip
+
 from pathlib import Path
 
 
@@ -53,7 +55,10 @@ def parse(text: str) -> list[int]:
 
 
 def read_solution(path: str | Path) -> list[int]:
-    return parse(Path(path).read_text(encoding="utf-8"))
+    p = Path(path)
+    if p.suffix == ".gz":
+        return parse(gzip.decompress(p.read_bytes()).decode("utf-8"))
+    return parse(p.read_text(encoding="utf-8"))
 
 
 def from_run_lengths(rl: str) -> list[int]:

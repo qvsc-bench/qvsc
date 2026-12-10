@@ -94,7 +94,7 @@ footer a{color:var(--muted)}
   <div class="versus" id="versus">
     <div class="side c"><div class="lab">Best classical</div><div class="big" id="vs-c">…</div><div class="sub" id="vs-c-sub"></div></div>
     <div class="vs-mid">vs</div>
-    <div class="side q"><div class="lab">Best quantum or hybrid</div><div class="big" id="vs-q">…</div><div class="sub" id="vs-q-sub"></div></div>
+    <div class="side q"><div class="lab">Best quantum or hybrid, on hardware</div><div class="big" id="vs-q">…</div><div class="sub" id="vs-q-sub"></div></div>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="tablewrap"><table>
@@ -121,7 +121,7 @@ footer a{color:var(--muted)}
   <p>Results enter through a GitHub pull request. Quantum and hybrid entries are especially welcome; so are stronger classical solvers, which raise the bar for everyone.</p>
   <ol class="steps">
     <li>Fork <a href="https://github.com/qvsc-bench/qvsc">qvsc-bench/qvsc</a> and add a folder under <code>problems/mis/submissions/</code>, <code>problems/maxcut/submissions/</code>, <code>problems/ksat/submissions/</code>, <code>problems/labs/submissions/</code> or <code>problems/marketsplit/submissions/</code>.</li>
-    <li>Put in it a <code>submission.toml</code> (method, paradigm, hardware, time budget) and one <code>.sol</code> file per instance you solved.</li>
+    <li>Put in it a <code>submission.toml</code> (method, paradigm, hardware and environment, time budget, runs per instance; for quantum and hybrid methods the device, shots and pre/post-processing) and one <code>.sol</code> file per instance and run.</li>
     <li>Run <code>python -m qvsc.mis.leaderboard --check</code> (or <code>qvsc.maxcut</code>, <code>qvsc.ksat</code>, <code>qvsc.labs</code>, <code>qvsc.marketsplit</code>) and open the pull request. On merge, the leaderboard updates itself.</li>
   </ol>
   <a class="btn primary" href="https://github.com/qvsc-bench/qvsc/blob/main/CONTRIBUTING.md">Submission guide</a>
@@ -141,14 +141,19 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const CACHE = {};
 let PROBLEM = "mis", TRACK = "all";
 
-const COMMON = `Same columns for every problem. <b>At target</b>: instances where the verified solution reaches the target,
-      out of the instances of the track with a known target. <b>Mean gap</b>: mean of |value − target| / scale over the attempted instances,
-      in %; 0 means always at target, lower is better. <b>Median time to target</b>: median, over the instances at target, of the time at
-      which the run first reached the target (self-reported; "&lt; 0.001" = below the resolution of the submitted times).
-      <b>Source</b>: "verified" when QvsC recomputed the values from the submitted solutions; "published samples, rechecked" when
-      QvsC recomputed them from the shots or solutions the authors published; "reported" when taken from the paper (the link opens the
-      paper at the page of the table or figure).
-      Budgets and hardware differ between rows: read them before comparing.`;
+const COMMON = `Same columns for every problem. <b>At target</b>: instances where the best of the R runs reaches the target
+      (verified solution), out of the instances of the track with a known target. <b>Runs</b>: R, runs per instance; published rows
+      give the shots or runs their best value was taken from. <b>Mean gap</b>: mean of |value − target| / scale of the best run over the
+      attempted instances, in %; 0 means always at target, lower is better. <b>Median time to target</b>: median, over the instances at
+      target, of the per-instance time to target (end-to-end wall-clock; <i>italics</i> = declared by the submitter or the paper, upright
+      = measured by QvsC on its own runs; "&lt; 0.001" = below the resolution of the submitted times). [95% CI] = bootstrap over the instances.
+      <b>quantum (simulator)</b>: a quantum algorithm simulated on a classical computer, not run on a quantum device; it has no time to
+      target (the simulation time measures the classical computer) and never counts as the best quantum entry.
+      <b>Source</b>: "verified, re-run" when QvsC ran the code; "verified" when QvsC recomputed the values from the submitted solutions;
+      "published solutions/samples, rechecked" when QvsC recomputed them from what the authors published; "reported" when taken from
+      the paper (the link opens the paper at the page of the table or figure). Budgets, hardware and runs differ between rows: read them
+      before comparing. Below the table: how often the median run reaches the target, the time breakdown (QPU, pre/post-processing) and
+      the protocol of the quantum rows. Full protocol: <a href="https://github.com/qvsc-bench/qvsc/blob/main/METRICS.md">METRICS.md</a>.`;
 const gh = p => `https://github.com/qvsc-bench/qvsc/blob/main/problems/${p}`;
 const links = p => `<a href="${gh(p)}/README.md#how-the-leaderboard-works">How to read these numbers</a> ·
       per-instance results: <a href="${gh(p)}/LEADERBOARD.md">LEADERBOARD.md</a> · raw data: <a href="data/${p}.json">${p}.json</a>.`;
@@ -158,7 +163,8 @@ const NOTES = {
       quantum and hybrid rows from the literature are explained in the
       <a href="https://github.com/qvsc-bench/qvsc/blob/main/problems/mis/README.md#quantum-and-hybrid-results-from-the-literature">README</a>.`,
   maxcut: `Target: the larger of the best cut verified here and the best value published in the literature
-      (for planted instances: the optimum, known by construction). Gap = (target − cut) / target, i.e. 100% minus the usual cut/target ratio.`,
+      (for planted instances: the optimum, known by construction). Gap = (target − cut) / target, i.e. 100% minus the usual cut/target ratio.
+      "Reported" rows (MOH, BLS, MQLib) are published results, taken as printed: compare them on the instances they report (table below the main one).`,
   ksat: `Instances and reference results: RandCSPBench, <a href="https://arxiv.org/abs/2602.18419">Skenderi et al. (2026)</a>;
       QAOA rows: <a href="https://arxiv.org/abs/2306.03238">Pelofske et al. (2023)</a>, best of all published shots.
       Target: the proven optimum (unsatisfied clauses) if known, else 0 on instances known to be satisfiable. Gap = (unsatisfied − target) / M clauses.
@@ -171,16 +177,20 @@ const NOTES = {
       (their solution is secret). Every instance is feasible: target = A x = b. Gap = Σ|b − A x| / Σ b.
       Rows from QOBLIB are rechecked from the published solutions where there are any, otherwise "reported (QOBLIB)".`
 };
-const HEAD = ["#", "Method", "Paradigm", "Source", "At target", "Attempted", "Mean gap", "Median time to target (s)", "Budget", "Hardware"];
-const NUM = [false, false, false, false, true, true, true, true, false, false];
+const HEAD = ["#", "Method", "Paradigm", "Source", "At target", "Attempted", "Runs", "Mean gap [95% CI]", "Median time to target (s) [95% CI]", "Budget", "Hardware"];
+const NUM = [false, false, false, false, true, true, true, true, true, false, false];
 const fgap = g => g == null ? "–" : g === 0 ? "0%" : g < 0.001 ? "&lt; 0.001%" : g >= 0.01 ? `${g.toFixed(2)}%` : `${g.toFixed(4)}%`;
 const ftime = (t, res) => t == null ? "–" : t === 0 ? `&lt; ${res || 0.001}` : Number(t).toPrecision(3);
+const fci = (ci, f) => ci ? ` <small>[${f(ci[0]).replace("%", "")}, ${f(ci[1]).replace("%", "")}]</small>` : "";
+const gapCell = r => fgap(r.gap) + (r.gap ? fci(r.gap_ci, fgap) : "");
+const timeCell = r => { if (r.tts == null) return "–"; const t = ftime(r.tts, r.time_resolution) + fci(r.tts_ci, x => ftime(x, r.time_resolution)); return r.measured ? t : `<i>${t}</i>`; };
 const srcCell = r => r.link ? `<a href="${esc(r.link)}" title="${esc(r.where || "")}">${esc(r.source)}</a>${r.where ? `<br><small>${esc(r.where)}</small>` : ""}` : esc(r.source);
-const cells = r => [esc(r.method), pill(r.paradigm), srcCell(r), `${r.hits}/${r.with_target}`, `${r.attempted}/${r.total}`,
-                    fgap(r.gap), ftime(r.tts, r.time_resolution), esc(r.budget), esc(r.hardware)];
+const cells = r => [esc(r.method), pill(r), srcCell(r), `${r.hits}/${r.with_target}`, `${r.attempted}/${r.total}`,
+                    esc(r.runs ?? "1"), gapCell(r), timeCell(r), esc(r.budget), esc(r.hardware)];
 const score = r => `${r.hits} / ${r.with_target}`;
 const subline = r => `instances at target · mean gap ${fgap(r.gap).replace("&lt;", "<")} · ${r.method}`;
-const pill = p => `<span class="pill ${esc(p)}">${esc(p)}</span>`;
+const pill = r => `<span class="pill ${esc(r.paradigm)}">${esc(r.paradigm_label || r.paradigm)}</span>`;
+const onHardware = r => r.paradigm !== "classical" && r.platform !== "simulator";
 
 function specificHTML(specs) {
   return (specs || []).map(sp => {
@@ -209,23 +219,22 @@ function render() {
   const tb = document.getElementById("rows");
   tb.innerHTML = rows.length ? rows.map((r, i) => "<tr>" + [i + 1, ...cells(r)].map((c, j) => `<td${NUM[j] ? ' class="num"' : ""}>${c}</td>`).join("") + "</tr>").join("")
     : `<tr class="empty"><td colspan="${cols}">No submissions on this track yet.</td></tr>`;
-  if (!rows.some(r => r.paradigm !== "classical"))
-    tb.insertAdjacentHTML("beforeend", `<tr class="empty"><td colspan="${cols}">No quantum or hybrid submission yet on this track. <a href="#submit">Be the first.</a></td></tr>`);
+  if (!rows.some(onHardware))
+    tb.insertAdjacentHTML("beforeend", `<tr class="empty"><td colspan="${cols}">No quantum or hybrid result from hardware yet on this track. <a href="#submit">Be the first.</a></td></tr>`);
   document.getElementById("specific").innerHTML = specificHTML((D.specific || {})[TRACK]);
 
-  const best = p => rows.find(r => p(r.paradigm));
-  const c = best(p => p === "classical"), q = best(p => p !== "classical");
+  const c = rows.find(r => r.paradigm === "classical"), q = rows.find(onHardware);
   document.getElementById("vs-c").textContent = c ? score(c) : "none yet";
   document.getElementById("vs-c-sub").textContent = c ? subline(c) : "";
   document.getElementById("vs-q").textContent = q ? score(q) : "none yet";
-  document.getElementById("vs-q-sub").innerHTML = q ? esc(subline(q)) : `No quantum or hybrid entry yet. <a href="#submit">Submit one.</a>`;
+  document.getElementById("vs-q-sub").innerHTML = q ? esc(subline(q)) : `No quantum or hybrid result from hardware yet. <a href="#submit">Submit one.</a>`;
 }
 
 function show(problem) {
   PROBLEM = problem;
   if (CACHE[problem]) return render();
   fetch(`data/${problem}.json`).then(r => r.json()).then(d => { CACHE[problem] = d; render(); }).catch(() => {
-    document.getElementById("rows").innerHTML = `<tr class="empty"><td colspan="11">Could not load the leaderboard data. See <a href="data/${problem}.json">${problem}.json</a>.</td></tr>`;
+    document.getElementById("rows").innerHTML = `<tr class="empty"><td colspan="12">Could not load the leaderboard data. See <a href="data/${problem}.json">${problem}.json</a>.</td></tr>`;
   });
 }
 document.querySelectorAll("#ptabs button").forEach(b => b.onclick = () => { TRACK = "all"; show(b.dataset.p); });

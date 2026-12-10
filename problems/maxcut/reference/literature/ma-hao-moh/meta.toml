@@ -1,0 +1,13 @@
+# Values typed from the PDF by script (pdftotext) and checked by hand; see `where`. Read on 2026-12-10.
+[submission]
+method = "MOH, multiple search operator heuristic (Ma & Hao)"
+paradigm = "classical"
+authors = ["F. Ma, J.-K. Hao"]
+hardware = "Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core"
+budget = "20 runs per instance; 30 min per run (n < 5000), 120 min (5000 ≤ n < 10000), 240 min (n ≥ 10000)"
+runs_label = "best of 20 runs"
+source = "reported (paper)"
+link = "https://arxiv.org/pdf/1510.09156v1"
+where = "arXiv:1510.09156v1 (2015), Table 1 (max-2-cut), pp. 17–18; time limits Sec. 3.5"
+reference = "https://doi.org/10.1007/s10479-016-2234-0"
+note = "Best cut over 20 runs (f_best); results.csv also gives f_avg, std and the average time to reach f_best, which QvsC uses as time to target only when f_best reaches the target (italic: declared by the authors). Transcribed from the arXiv preprint; the journal version (Ann. Oper. Res. 248, 2017) may differ. Instances 3dl* of the paper are sg3dl* here (same name and size; assumed to be the same graphs). No solutions published, so not rechecked; reported values never set a best-known value."

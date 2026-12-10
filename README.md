@@ -31,6 +31,10 @@ it shows that too.
 | [LABS](problems/labs/README.md) (low-autocorrelation binary sequences) | **live** | 189 | one instance per length N = 3–128 (proven optima up to 66) plus a skew-symmetric track; the problem of the QAOA scaling study of Shaydulin et al. (2024). The leaderboard reports the scaling exponent of the time to solution |
 | [Market Split](problems/marketsplit/README.md) (multi-dimensional subset sum) | **live** | 228 | the 156 instances of QOBLIB (41 not yet solved by any published method) plus 72 hidden ones with a secret planted solution; tiny for branch-and-bound to state, yet hard for it. The classical reference is lattice reduction, and QOBLIB already has runs on IBM quantum processors |
 
+Why each family of instances is there, how hard it is in QvsC's runs and in the literature, and what the
+instances cannot show (they are small where quantum results exist, chosen after the hardware, with no
+industrial instance): [INSTANCES.md](INSTANCES.md).
+
 ## How results are presented
 
 Every track of every problem opens with the same main table: instances **at target** (the best value
@@ -82,7 +86,7 @@ that exhaustive search solves in under 0.1 s. Full tables:
 On LABS the question is how fast the time to solution grows with the sequence length N, not only which
 method finds the best sequence. The reference memetic tabu search (one CPU thread, 16 runs per N) reaches
 the proven optimum at every length N = 3–66 (64 of 64 at target) and its median cost to the optimum grows
-as **1.399^N** (95% interval [1.365, 1.420], energy evaluations, N = 28–60), slightly above the 1.34^N
+as **1.399^N** (95% interval [1.368, 1.422], energy evaluations, N = 28–60), slightly above the 1.34^N
 reported in the literature for the original implementation. For comparison,
 [Shaydulin et al. (2024)](https://arxiv.org/abs/2308.02342) report 1.46^N for QAOA at depth p = 12 in
 noiseless simulation, and 1.21^N only when QAOA is combined with quantum minimum finding, which needs a
@@ -106,8 +110,20 @@ solves 13 of those 16 on its own within the hour. Full tables:
 [problems/marketsplit/LEADERBOARD.md](problems/marketsplit/LEADERBOARD.md); how to read them:
 [problems/marketsplit/README.md](problems/marketsplit/README.md#how-the-leaderboard-works).
 
-No quantum submission yet on Max-Cut and LABS, and none on MIS, K-SAT and Market Split beyond the published runs on quantum hardware.
-**Be the first:** see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Simulated quantum rows.** Every track also has rows of noiseless QAOA, simulated exactly on a classical computer
+and labelled "quantum (simulator)", on the instances with at most 26 qubits: depth 1 and the linear-ramp LR-QAOA at
+depth 10 (MIS 13 instances, Max-Cut 8, the 1,000 SATLIB uf20-91 K-SAT instances, LABS 17, Market Split 12), the
+published depths for LABS (p = 12) and Max-Cut (p = 10), and a noiseless twin of every K-SAT hardware run of
+Pelofske et al. (2023). With 10 runs of 1,000 shots, LR-QAOA satisfies all 1,000 uf20 formulas and QAOA at p = 12
+finds the optimal LABS sequence at all 17 lengths N = 10–26, but no shot of either Market Split row is feasible:
+without noise a shot solves A x = b with probability 3–21 in a million. Over the 53 (instance, device) pairs of that
+experiment, the twins reach the optimum on 49, the hardware on 35. These rows bound from above what the same circuits
+can do on a device, and they have no times: [notebooks/quantum-sim.ipynb](notebooks/quantum-sim.ipynb).
+
+No quantum hardware submission yet on Max-Cut and LABS, and none on MIS, K-SAT and Market Split beyond the published runs on quantum hardware.
+**Teams with quantum hardware:** [QUANTUM.md](QUANTUM.md) lists the instances that fit each kind of device, what to
+send and how it is checked. Results can come as a pull request ([CONTRIBUTING.md](CONTRIBUTING.md)) or through the
+[Quantum results](https://github.com/qvsc-bench/qvsc/issues/new?template=quantum-results.yml) issue form.
 
 ## Quick start
 
@@ -157,7 +173,11 @@ built: [hf/SETUP.md](hf/SETUP.md).
 Open a pull request that adds one folder under `problems/<problem>/submissions/`.
 CI verifies every solution; on merge the leaderboard and best-known values update automatically.
 Quantum and hybrid submissions report device, shots, device time and any classical post-processing,
-so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
+so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md); for teams with quantum hardware,
+[QUANTUM.md](QUANTUM.md).
+To rerun QvsC's own baselines in the pinned container used from Phase B on, see [REPRODUCE.md](REPRODUCE.md).
+[BASELINES.md](BASELINES.md) states, for every track, the classical state of the art, whether QvsC has it, and how
+the parameters of each baseline were chosen.
 
 ## Repository layout
 
@@ -172,7 +192,12 @@ hf/                  dataset card and setup of the Hugging Face copy (built by q
 docs/                landing page and leaderboard (GitHub Pages); docs/data/*.json is generated
 notebooks/           notebooks that rebuild the analyses from the submission folders
 third_party/         external solvers copied at a fixed commit (KaMIS, solvediophant, MarketShareGpu), so that every result can be rerun
+qvsc/quantum/        noiseless QAOA simulation and export of instances as Hamiltonians (needs numpy: pip install qvsc[quantum])
 tests/               unit tests
+Dockerfile, docker/  the container image of QvsC's own runs (pinned toolchain and Python packages); REPRODUCE.md explains it
+scripts/build_all.sh compile every baseline and third-party solver
+BASELINES.md         classical state of the art per track, budgets and tuning of QvsC's baselines
+INSTANCES.md         why each family of instances is there, how hard it is, what it cannot show (tables written by scripts/instances_report.py)
 ```
 
 ## Citing

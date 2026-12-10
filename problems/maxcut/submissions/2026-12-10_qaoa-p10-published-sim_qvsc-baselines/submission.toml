@@ -1,0 +1,32 @@
+[submission]
+method = "QAOA p = 10, published angles for 3-regular and SK graphs (noiseless simulator)"
+authors = ["QvsC maintainers"]
+paradigm = "quantum"   # classical | quantum | hybrid
+date = "2026-12-10"
+hardware = "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread"
+time_limit_s = "10 runs × 1,000 shots"   # no time budget: each circuit is simulated exactly, then sampled
+runs_per_instance = 10
+technology = "simulator (noiseless state vector, classical CPU)"
+deterministic = false
+rerun_by_qvsc = true   # QvsC ran the code (the times are those of the simulator and are not shown)
+tuning = "literature"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "p = 10; angles published for the graph family, not trained on these instances (QOKit, commit a00cc72, Apache-2.0); 10 runs × 1,000 shots"
+code = "https://github.com/qvsc-bench/qvsc/blob/main/qvsc/quantum/campaign.py"
+description = "QAOA at depth 10 with angles published for the family of the graph (3-regular: Wurtz & Lykov 2021; Sherrington-Kirkpatrick: QOKit), so no training on the instance; each run keeps its best measured cut."
+reference = "https://doi.org/10.1103/PhysRevA.104.052419"
+# GitHub Actions run 48553127780 (workflow quantum-sim.yml), raw output on branch quantum-sim-results
+
+[submission.quantum]
+platform = "simulator"
+device = "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution"
+shots_per_run = 1000
+schedule = "QAOA p = 10 with published angles: Wurtz & Lykov fixed angles (3-regular graphs), QOKit SK-model angles with weights / sqrt(n) (SK graphs)"
+error_mitigation = "none"
+parameter_training = "transferred"
+classical_preprocessing = "none"
+classical_postprocessing = "none: the best measured shot of each run, as measured"
+
+[submission.environment]
+cpu = "AMD EPYC 9V74 80-Core Processor"
+threads = 1

@@ -93,7 +93,7 @@ the `problems/` prefix:
 mis/instances/index.csv            instance index: size, best known value, status, bound, origin, licence, hash
 mis/instances/<family>/<name>.gph.gz
 mis/submissions/<submission>/      submission.toml, results.csv, solutions/<name>.sol
-mis/results.csv                    all results.csv concatenated, with submission, method, paradigm, date
+mis/results.csv                    all results.csv concatenated, with submission, method, paradigm, platform, date
 maxcut/instances/index.csv         (+ references.csv, planted.csv, topologies/)
 maxcut/instances/<family>/<name>.mc.gz
 maxcut/submissions/ ...            maxcut/results.csv

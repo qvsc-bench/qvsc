@@ -5,5 +5,16 @@ paradigm = "classical"
 date = 2026-12-04
 hardware = "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)"
 time_limit_s = 3600
+runs_per_instance = 1   # deterministic: one run
+deterministic = true
+time_resolution = 0.05   # s: run_baselines.py checks the two solver processes every 50 ms
+rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "literature"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "BKZ block size 40 (-bkz -beta40), as in Wassermann's QOBLIB submission; QvsC runs two processes per instance, plain enumeration and limited discrepancy search (-lds20), one thread each, and keeps the first solution; 3600 s"
 code = "third_party/solvediophant; problems/marketsplit/scripts/run_baselines.py"
 notes = "A. Wassermann's lattice solver, run with the options of his QOBLIB runs: BKZ block size 40, then depth-first and limited-discrepancy (20) enumeration in parallel, first solution wins (2 processes per instance). An instance without a solution has no x, so its gap is unknown."
+
+[submission.environment]
+cpu = "GitHub-hosted runners, several CPU models (column cpu of results.csv)"
+threads = 2   # per run

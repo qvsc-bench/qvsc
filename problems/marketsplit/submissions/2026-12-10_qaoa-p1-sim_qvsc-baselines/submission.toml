@@ -1,0 +1,32 @@
+[submission]
+method = "QAOA p = 1, angles optimised per instance (noiseless simulator)"
+authors = ["QvsC maintainers"]
+paradigm = "quantum"   # classical | quantum | hybrid
+date = "2026-12-10"
+hardware = "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread"
+time_limit_s = "10 runs × 1,000 shots"   # no time budget: each circuit is simulated exactly, then sampled
+runs_per_instance = 10
+technology = "simulator (noiseless state vector, classical CPU)"
+deterministic = false
+rerun_by_qvsc = true   # QvsC ran the code (the times are those of the simulator and are not shown)
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "p = 1; (gamma, beta) minimising the expected squared residual on each instance: 10 × 10 grid then pattern search (as for MIS); 10 runs × 1,000 shots"
+code = "https://github.com/qvsc-bench/qvsc/blob/main/qvsc/quantum/campaign.py"
+description = "Textbook QAOA at depth 1 on the squared residual (no slack variables), angles optimised on each instance by exact simulation; each run keeps the measured x with the smallest residual sum_i |b_i - (A x)_i|."
+reference = "https://arxiv.org/abs/1411.4028"
+# GitHub Actions run 48553127780 (workflow quantum-sim.yml), raw output on branch quantum-sim-results
+
+[submission.quantum]
+platform = "simulator"
+device = "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution"
+shots_per_run = 1000
+schedule = "QAOA p = 1 on the squared residual sum_i (b_i - (A x)_i)^2, mixer sum X"
+error_mitigation = "none"
+parameter_training = "per-instance"
+classical_preprocessing = "squared residual sum_i (b_i - (A x)_i)^2, no slack variables"
+classical_postprocessing = "none: the measured x with the smallest residual of each run"
+
+[submission.environment]
+cpu = "AMD EPYC 9V74 80-Core Processor"
+threads = 1

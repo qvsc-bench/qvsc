@@ -42,6 +42,8 @@
     "id": "paper:FMS_nsteps=1000N^2",
     "method": "Focused Metropolis Search (FMS), 10\u00d7 budget",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "1000 N\u00b2 flip attempts",
@@ -53,8 +55,20 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.010979,
     "tts_n": 28656,
+    "tts_ci": [
+     0.010969,
+     0.010989
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": false,
     "solved": 28656,
@@ -73,6 +87,8 @@
     "id": "paper:FMS_nsteps=100N^2",
     "method": "Focused Metropolis Search (FMS)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "100 N\u00b2 flip attempts; \u03b7 = 0.37 (K=3), 0.293 (K=4)",
@@ -84,8 +100,20 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 9.585297965606453e-06,
+    "gap_ci": [
+     -1.2616038055272624e-06,
+     2.043219973674017e-05
+    ],
     "tts": 0.01639,
     "tts_n": 28653,
+    "tts_ci": [
+     0.01637,
+     0.016409
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 28653,
@@ -104,6 +132,8 @@
     "id": "paper:SimulatedAnnealing_nsteps=1000N^2",
     "method": "Simulated annealing (SA)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "1000 N sweeps, linear schedule from T = 0.2 to 0",
@@ -115,8 +145,17 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 0.005924456154339288,
+    "gap_ci": [
+     0.005030752034708323,
+     0.006818160273970251
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 28299,
@@ -135,6 +174,8 @@
     "id": "paper:QuerySAT_niters=2N_Ntrain=256",
     "method": "QuerySAT",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "2N recurrent iterations; trained on N \u2264 256",
@@ -146,8 +187,17 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 0.04156057206571111,
+    "gap_ci": [
+     0.03923695975286784,
+     0.043884184378554375
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 26476,
@@ -166,6 +216,8 @@
     "id": "paper:NeuroSAT_unsupervised_niters=2N_Ntrain=256",
     "method": "NeuroSAT (unsupervised)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "2N message-passing iterations; trained on N \u2264 256",
@@ -177,8 +229,17 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 0.08177053155946887,
+    "gap_ci": [
+     0.07852568294220243,
+     0.08501538017673531
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 24212,
@@ -197,6 +258,8 @@
     "id": "paper:SurveyPropagation_frac-decimated=0.00125",
     "method": "Survey propagation + decimation (SP)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "decimating 0.125% of the variables per step, WalkSAT on the simplified formula",
@@ -208,8 +271,20 @@
     "attempted": 42000,
     "total": 42000,
     "gap": 2.493568844468436,
+    "gap_ci": [
+     2.4032591741609264,
+     2.5838785147759458
+    ],
     "tts": 0.0190518,
     "tts_n": 23580,
+    "tts_ci": [
+     0.0187531,
+     0.0193337
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "message passing",
     "in_table1": false,
     "solved": 23580,
@@ -230,6 +305,8 @@
     "id": "paper:FMS_nsteps=1000N^2",
     "method": "Focused Metropolis Search (FMS), 10\u00d7 budget",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "1000 N\u00b2 flip attempts",
@@ -241,8 +318,20 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 2.218550275011492e-06,
+    "gap_ci": [
+     -2.1297283962011316e-06,
+     6.566828946224116e-06
+    ],
     "tts": 0.018283,
     "tts_n": 10479,
+    "tts_ci": [
+     0.017991,
+     0.018599
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": false,
     "solved": 10479,
@@ -258,6 +347,8 @@
     "id": "paper:FMS_nsteps=100N^2",
     "method": "Focused Metropolis Search (FMS)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "100 N\u00b2 flip attempts; \u03b7 = 0.37 (K=3), 0.293 (K=4)",
@@ -269,8 +360,20 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 7.034783940823778e-05,
+    "gap_ci": [
+     4.10601848968335e-05,
+     9.963549391964206e-05
+    ],
     "tts": 0.026115,
     "tts_n": 10455,
+    "tts_ci": [
+     0.02575,
+     0.026597
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 10455,
@@ -286,6 +389,8 @@
     "id": "paper:SimulatedAnnealing_nsteps=1000N^2",
     "method": "Simulated annealing (SA)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "1000 N sweeps, linear schedule from T = 0.2 to 0",
@@ -297,8 +402,17 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 0.001784443854061864,
+    "gap_ci": [
+     0.0016179885962222154,
+     0.0019508991119015122
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 9986,
@@ -314,6 +428,8 @@
     "id": "paper:SurveyPropagation_frac-decimated=0.00125",
     "method": "Survey propagation + decimation (SP)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "decimating 0.125% of the variables per step, WalkSAT on the simplified formula",
@@ -325,8 +441,20 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 1.0116367092012861,
+    "gap_ci": [
+     0.9309856210396646,
+     1.0922877973629077
+    ],
     "tts": 0.0540122,
     "tts_n": 9537,
+    "tts_ci": [
+     0.0536511,
+     0.0543404
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "message passing",
     "in_table1": false,
     "solved": 9537,
@@ -342,6 +470,8 @@
     "id": "paper:QuerySAT_niters=2N_Ntrain=256",
     "method": "QuerySAT",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "2N recurrent iterations; trained on N \u2264 256",
@@ -353,8 +483,17 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 0.00534286962319617,
+    "gap_ci": [
+     0.004994765216259306,
+     0.005690974030133035
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 9386,
@@ -370,6 +509,8 @@
     "id": "paper:NeuroSAT_unsupervised_niters=2N_Ntrain=256",
     "method": "NeuroSAT (unsupervised)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "2N message-passing iterations; trained on N \u2264 256",
@@ -381,8 +522,17 @@
     "attempted": 16800,
     "total": 16800,
     "gap": 0.0271973522349784,
+    "gap_ci": [
+     0.0261853778147753,
+     0.0282093266551815
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 7450,
@@ -400,6 +550,8 @@
     "id": "paper:FMS_nsteps=1000N^2",
     "method": "Focused Metropolis Search (FMS), 10\u00d7 budget",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "1000 N\u00b2 flip attempts",
@@ -411,8 +563,20 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.01869214292254204,
+    "gap_ci": [
+     0.017340920004222035,
+     0.020043365840862047
+    ],
     "tts": 0.014173,
     "tts_n": 18859,
+    "tts_ci": [
+     0.014013,
+     0.014327
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": false,
     "solved": 18859,
@@ -431,6 +595,8 @@
     "id": "paper:FMS_nsteps=100N^2",
     "method": "Focused Metropolis Search (FMS)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "100 N\u00b2 flip attempts; \u03b7 = 0.37 (K=3), 0.293 (K=4)",
@@ -442,8 +608,20 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.018720159056559382,
+    "gap_ci": [
+     0.0173689205999765,
+     0.020071397513142266
+    ],
     "tts": 0.0205365,
     "tts_n": 18846,
+    "tts_ci": [
+     0.020326,
+     0.020762
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 18846,
@@ -462,6 +640,8 @@
     "id": "paper:SimulatedAnnealing_nsteps=1000N^2",
     "method": "Simulated annealing (SA)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "1000 N sweeps, linear schedule from T = 0.2 to 0",
@@ -473,8 +653,17 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.04590751208468179,
+    "gap_ci": [
+     0.0439969977173722,
+     0.047818026451991374
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 16364,
@@ -493,6 +682,8 @@
     "id": "paper:QuerySAT_niters=2N_Ntrain=256",
     "method": "QuerySAT",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "2N recurrent iterations; trained on N \u2264 256",
@@ -504,8 +695,17 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.08545818414515624,
+    "gap_ci": [
+     0.08291435781201924,
+     0.08800201047829323
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 13185,
@@ -524,6 +724,8 @@
     "id": "paper:SurveyPropagation_frac-decimated=0.00125",
     "method": "Survey propagation + decimation (SP)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "decimating 0.125% of the variables per step, WalkSAT on the simplified formula",
@@ -535,8 +737,20 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 2.305285994543664,
+    "gap_ci": [
+     2.240328747792771,
+     2.370243241294556
+    ],
     "tts": 0.03845065,
     "tts_n": 11928,
+    "tts_ci": [
+     0.0379629,
+     0.0388696
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "message passing",
     "in_table1": false,
     "solved": 11928,
@@ -555,6 +769,8 @@
     "id": "paper:NeuroSAT_unsupervised_niters=2N_Ntrain=256",
     "method": "NeuroSAT (unsupervised)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "2N message-passing iterations; trained on N \u2264 256",
@@ -566,8 +782,17 @@
     "attempted": 21000,
     "total": 21000,
     "gap": 0.1436325049827877,
+    "gap_ci": [
+     0.14054361904819745,
+     0.14672139091737796
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 9417,
@@ -588,6 +813,8 @@
     "id": "paper:FMS_nsteps=1000N^2",
     "method": "Focused Metropolis Search (FMS), 10\u00d7 budget",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "1000 N\u00b2 flip attempts",
@@ -599,8 +826,20 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 1.2777435661937928e-06,
+    "gap_ci": [
+     -1.2265878247776577e-06,
+     3.7820749571652433e-06
+    ],
     "tts": 0.2009355,
     "tts_n": 7798,
+    "tts_ci": [
+     0.19027,
+     0.214004
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": false,
     "solved": 7798,
@@ -616,6 +855,8 @@
     "id": "paper:FMS_nsteps=100N^2",
     "method": "Focused Metropolis Search (FMS)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "100 N\u00b2 flip attempts; \u03b7 = 0.37 (K=3), 0.293 (K=4)",
@@ -627,8 +868,20 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 0.00019796223657383974,
+    "gap_ci": [
+     0.00015888215024217203,
+     0.00023704232290550745
+    ],
     "tts": 0.22900399999999999,
     "tts_n": 7690,
+    "tts_ci": [
+     0.21472,
+     0.244787
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 7690,
@@ -644,6 +897,8 @@
     "id": "paper:SimulatedAnnealing_nsteps=1000N^2",
     "method": "Simulated annealing (SA)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "1000 N sweeps, linear schedule from T = 0.2 to 0",
@@ -655,8 +910,17 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 0.006807114527386026,
+    "gap_ci": [
+     0.006426863280850074,
+     0.007187365773921979
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "local search",
     "in_table1": true,
     "solved": 6342,
@@ -672,6 +936,8 @@
     "id": "paper:SurveyPropagation_frac-decimated=0.00125",
     "method": "Survey propagation + decimation (SP)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "decimating 0.125% of the variables per step, WalkSAT on the simplified formula",
@@ -683,8 +949,20 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 1.4731440966726743,
+    "gap_ci": [
+     1.3930600358366227,
+     1.5532281575087261
+    ],
     "tts": 0.290204,
     "tts_n": 5970,
+    "tts_ci": [
+     0.283169,
+     0.298185
+    ],
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "message passing",
     "in_table1": false,
     "solved": 5970,
@@ -700,6 +978,8 @@
     "id": "paper:QuerySAT_niters=2N_Ntrain=256",
     "method": "QuerySAT",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "2N recurrent iterations; trained on N \u2264 256",
@@ -711,8 +991,17 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 0.017434515721099678,
+    "gap_ci": [
+     0.016833389487353762,
+     0.018035641954845597
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 4679,
@@ -728,6 +1017,8 @@
     "id": "paper:NeuroSAT_unsupervised_niters=2N_Ntrain=256",
     "method": "NeuroSAT (unsupervised)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Skenderi et al. 2026",
     "hardware": "AMD Threadripper PRO 5975WX (paper, Table 3)",
     "time_limit": "2N message-passing iterations; trained on N \u2264 256",
@@ -739,8 +1030,17 @@
     "attempted": 8400,
     "total": 8400,
     "gap": 0.06568987751251282,
+    "gap_ci": [
+     0.06447461006988693,
+     0.0669051449551387
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best reported",
+    "n_runs": 1,
+    "timing": {},
     "kind": "GNN",
     "in_table1": true,
     "solved": 1194,
@@ -758,19 +1058,35 @@
     "id": "2026-11-27_exhaustive_qvsc-baselines",
     "method": "Exhaustive search (Gray code)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 17,
     "with_target": 17,
     "attempted": 17,
     "total": 17,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 6.2e-05,
     "tts_n": 17,
+    "tts_ci": [
+     1.3e-05,
+     0.000276
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.000374
+    },
     "kind": "exact",
     "in_table1": null,
     "solved": 17,
@@ -798,9 +1114,151 @@
     }
    },
    {
+    "id": "2026-12-10_qaoa-twin-ionq-forte-sim_qvsc-baselines",
+    "method": "QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread",
+    "time_limit": "the shots of every published hardware run, all depths p",
+    "budget": "the shots of every published hardware run, all depths p",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 17,
+    "with_target": 17,
+    "attempted": 17,
+    "total": 17,
+    "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "best of all shots",
+    "n_runs": 6,
+    "robust": {
+     "instances": 17,
+     "mean_p": 0.9705882352941176,
+     "median_run_hits": 17,
+     "best_hits": 17,
+     "with_target": 17,
+     "wilson_best": [
+      0.8156818626193445,
+      1.0
+     ],
+     "wilson_median": [
+      0.8156818626193445,
+      1.0
+     ],
+     "all_runs_hits": 16,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "kind": "",
+    "in_table1": null,
+    "solved": 17,
+    "known_sat": 17,
+    "score": 100.0,
+    "residual": null,
+    "by_n": {
+     "6": 100.0,
+     "7": 100.0,
+     "8": 100.0,
+     "9": 100.0,
+     "10": 100.0,
+     "11": 100.0,
+     "12": 100.0,
+     "13": 100.0,
+     "14": 100.0,
+     "15": 100.0,
+     "16": 100.0,
+     "17": 100.0,
+     "18": 100.0,
+     "19": 100.0,
+     "20": 100.0,
+     "21": 100.0,
+     "22": 100.0
+    }
+   },
+   {
+    "id": "2026-12-10_qaoa-twin-quantinuum-h1-1-sim_qvsc-baselines",
+    "method": "QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread",
+    "time_limit": "the shots of every published hardware run, all depths p",
+    "budget": "the shots of every published hardware run, all depths p",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 15,
+    "with_target": 17,
+    "attempted": 15,
+    "total": 17,
+    "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "best of all shots",
+    "n_runs": 28,
+    "robust": {
+     "instances": 15,
+     "mean_p": 0.8333333333333334,
+     "median_run_hits": 14,
+     "best_hits": 15,
+     "with_target": 17,
+     "wilson_best": [
+      0.6566364919396065,
+      0.9671202265340099
+     ],
+     "wilson_median": [
+      0.5897054122922163,
+      0.938088734108536
+     ],
+     "all_runs_hits": 9,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "kind": "",
+    "in_table1": null,
+    "solved": 15,
+    "known_sat": 15,
+    "score": 100.0,
+    "residual": null,
+    "by_n": {
+     "6": 100.0,
+     "7": 100.0,
+     "8": 100.0,
+     "9": 100.0,
+     "10": 100.0,
+     "11": 100.0,
+     "12": 100.0,
+     "13": 100.0,
+     "14": 100.0,
+     "15": 100.0,
+     "16": 100.0,
+     "17": 100.0,
+     "18": 100.0,
+     "19": 100.0,
+     "20": 100.0
+    }
+   },
+   {
     "id": "pelofske2023:IonQ Forte",
     "method": "QAOA on IonQ Forte",
     "paradigm": "quantum",
+    "paradigm_label": "quantum",
+    "platform": "hardware",
     "authors": "Pelofske, B\u00e4rtschi, Golden & Eidenbenz 2023",
     "hardware": "IonQ Forte",
     "time_limit": "best of all measured shots, all depths p",
@@ -812,8 +1270,17 @@
     "attempted": 17,
     "total": 17,
     "gap": 0.2350494565027437,
+    "gap_ci": [
+     0.0,
+     0.49456502743699976
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of all shots",
+    "n_runs": 1,
+    "timing": {},
     "kind": "QAOA (hardware)",
     "in_table1": null,
     "solved": 14,
@@ -841,9 +1308,80 @@
     }
    },
    {
+    "id": "2026-12-10_qaoa-twin-ionq-aria-1-sim_qvsc-baselines",
+    "method": "QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread",
+    "time_limit": "the shots of every published hardware run, all depths p",
+    "budget": "the shots of every published hardware run, all depths p",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 11,
+    "with_target": 17,
+    "attempted": 15,
+    "total": 17,
+    "gap": 0.39739872557210015,
+    "gap_ci": [
+     0.09259259259259259,
+     0.7634691303421953
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "best of all shots",
+    "n_runs": 20,
+    "robust": {
+     "instances": 15,
+     "mean_p": 0.6622222222222223,
+     "median_run_hits": 11,
+     "best_hits": 11,
+     "with_target": 17,
+     "wilson_best": [
+      0.4130036331490377,
+      0.8269027970331224
+     ],
+     "wilson_median": [
+      0.4130036331490377,
+      0.8269027970331224
+     ],
+     "all_runs_hits": 8,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "kind": "",
+    "in_table1": null,
+    "solved": 11,
+    "known_sat": 15,
+    "score": 73.33333333333333,
+    "residual": 0.018191925893164283,
+    "by_n": {
+     "6": 100.0,
+     "7": 100.0,
+     "8": 100.0,
+     "9": 100.0,
+     "10": 100.0,
+     "11": 100.0,
+     "12": 100.0,
+     "13": 100.0,
+     "14": 0.0,
+     "15": 100.0,
+     "16": 100.0,
+     "17": 0.0,
+     "18": 0.0,
+     "19": 0.0,
+     "20": 100.0
+    }
+   },
+   {
     "id": "pelofske2023:Quantinuum H1-1",
     "method": "QAOA on Quantinuum H1-1",
     "paradigm": "quantum",
+    "paradigm_label": "quantum",
+    "platform": "hardware",
     "authors": "Pelofske, B\u00e4rtschi, Golden & Eidenbenz 2023",
     "hardware": "Quantinuum H1-1",
     "time_limit": "best of all measured shots, all depths p",
@@ -855,8 +1393,17 @@
     "attempted": 15,
     "total": 17,
     "gap": 0.428625296272355,
+    "gap_ci": [
+     0.09803921568627451,
+     0.8159340659340659
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of all shots",
+    "n_runs": 1,
+    "timing": {},
     "kind": "QAOA (hardware)",
     "in_table1": null,
     "solved": 11,
@@ -882,9 +1429,71 @@
     }
    },
    {
+    "id": "2026-12-10_qaoa-twin-ionq-harmony-sim_qvsc-baselines",
+    "method": "QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread",
+    "time_limit": "the shots of every published hardware run, all depths p",
+    "budget": "the shots of every published hardware run, all depths p",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 6,
+    "with_target": 17,
+    "attempted": 6,
+    "total": 17,
+    "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "best of all shots",
+    "n_runs": 28,
+    "robust": {
+     "instances": 6,
+     "mean_p": 1.0,
+     "median_run_hits": 6,
+     "best_hits": 6,
+     "with_target": 17,
+     "wilson_best": [
+      0.1730972029668777,
+      0.5869963668509622
+     ],
+     "wilson_median": [
+      0.1730972029668777,
+      0.5869963668509622
+     ],
+     "all_runs_hits": 6,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "kind": "",
+    "in_table1": null,
+    "solved": 6,
+    "known_sat": 6,
+    "score": 100.0,
+    "residual": null,
+    "by_n": {
+     "6": 100.0,
+     "7": 100.0,
+     "8": 100.0,
+     "9": 100.0,
+     "10": 100.0,
+     "11": 100.0
+    }
+   },
+   {
     "id": "pelofske2023:IonQ Harmony",
     "method": "QAOA on IonQ Harmony",
     "paradigm": "quantum",
+    "paradigm_label": "quantum",
+    "platform": "hardware",
     "authors": "Pelofske, B\u00e4rtschi, Golden & Eidenbenz 2023",
     "hardware": "IonQ Harmony",
     "time_limit": "best of all measured shots, all depths p",
@@ -896,8 +1505,17 @@
     "attempted": 6,
     "total": 17,
     "gap": 0.3787878787878788,
+    "gap_ci": [
+     0.0,
+     1.1363636363636362
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of all shots",
+    "n_runs": 1,
+    "timing": {},
     "kind": "QAOA (hardware)",
     "in_table1": null,
     "solved": 5,
@@ -917,6 +1535,8 @@
     "id": "pelofske2023:IonQ Aria 1",
     "method": "QAOA on IonQ Aria 1",
     "paradigm": "quantum",
+    "paradigm_label": "quantum",
+    "platform": "hardware",
     "authors": "Pelofske, B\u00e4rtschi, Golden & Eidenbenz 2023",
     "hardware": "IonQ Aria 1",
     "time_limit": "best of all measured shots, all depths p",
@@ -928,8 +1548,17 @@
     "attempted": 15,
     "total": 17,
     "gap": 2.389670679337862,
+    "gap_ci": [
+     1.3791582872465225,
+     3.44661183186725
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of all shots",
+    "n_runs": 1,
+    "timing": {},
     "kind": "QAOA (hardware)",
     "in_table1": null,
     "solved": 5,
@@ -960,19 +1589,35 @@
     "id": "2026-11-27_exhaustive_qvsc-baselines",
     "method": "Exhaustive search (Gray code)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC maintainers",
     "hardware": "Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread",
     "time_limit": 0,
     "budget": "none (runs to completion)",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 1000,
     "with_target": 1000,
     "attempted": 1000,
     "total": 1000,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.007878,
     "tts_n": 1000,
+    "tts_ci": [
+     0.007134,
+     0.0086075
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.022247000000000003
+    },
     "kind": "exact",
     "in_table1": null,
     "solved": 1000,
@@ -981,6 +1626,116 @@
     "residual": null,
     "by_n": {
      "20": 100.0
+    }
+   },
+   {
+    "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+    "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V45 96-Core Processor; AMD EPYC 9V74 80-Core Processor; Intel(R) Xeon(R) 6975P-C, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 1000,
+    "with_target": 1000,
+    "attempted": 1000,
+    "total": 1000,
+    "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 1000,
+     "mean_p": 0.9482999999999999,
+     "median_run_hits": 973,
+     "best_hits": 1000,
+     "with_target": 1000,
+     "wilson_best": [
+      0.9961732414543059,
+      1.0
+     ],
+     "wilson_median": [
+      0.9610012691359279,
+      0.9813786172798454
+     ],
+     "all_runs_hits": 805,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "kind": "",
+    "in_table1": null,
+    "solved": 1000,
+    "known_sat": 1000,
+    "score": 100.0,
+    "residual": null,
+    "by_n": {
+     "20": 100.0
+    }
+   },
+   {
+    "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+    "method": "QAOA p = 1, transferred angles (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 985,
+    "with_target": 1000,
+    "attempted": 1000,
+    "total": 1000,
+    "gap": 0.016483516483516487,
+    "gap_ci": [
+     0.008791208791208793,
+     0.025274725274725282
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 1000,
+     "mean_p": 0.6504,
+     "median_run_hits": 715,
+     "best_hits": 985,
+     "with_target": 1000,
+     "wilson_best": [
+      0.9753990229795733,
+      0.9908890212311035
+     ],
+     "wilson_median": [
+      0.686240270603642,
+      0.7421142232217094
+     ],
+     "all_runs_hits": 226,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "kind": "",
+    "in_table1": null,
+    "solved": 985,
+    "known_sat": 1000,
+    "score": 98.5,
+    "residual": 0.01098901098901099,
+    "by_n": {
+     "20": 98.5
     }
    }
   ]
@@ -1397,6 +2152,52 @@
       "100.0"
      ],
      [
+      "QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator)",
+      "quantum (simulator)",
+      "100.00%",
+      "\u2013",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator)",
+      "quantum (simulator)",
+      "100.00%",
+      "\u2013",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "\u2013",
+      "\u2013"
+     ],
+     [
       "QAOA on IonQ Forte",
       "QAOA (hardware)",
       "82.35%",
@@ -1420,6 +2221,29 @@
       "0.0"
      ],
      [
+      "QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator)",
+      "quantum (simulator)",
+      "73.33%",
+      "0.0182",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "0.0",
+      "100.0",
+      "100.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "100.0",
+      "\u2013",
+      "\u2013"
+     ],
+     [
       "QAOA on Quantinuum H1-1",
       "QAOA (hardware)",
       "73.33%",
@@ -1439,6 +2263,29 @@
       "100.0",
       "100.0",
       "0.0",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator)",
+      "quantum (simulator)",
+      "100.00%",
+      "\u2013",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
+      "\u2013",
       "\u2013",
       "\u2013"
      ],
@@ -1489,6 +2336,572 @@
       "\u2013"
      ]
     ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator)",
+      "best of all shots",
+      "17/17 [82%, 100%]",
+      "17/17 [82%, 100%]",
+      "16/17",
+      "97%",
+      "\u2013"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator)",
+      "best of all shots",
+      "15/17 [66%, 97%]",
+      "14/17 [59%, 94%]",
+      "9/17",
+      "83%",
+      "\u2013"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator)",
+      "best of all shots",
+      "11/17 [41%, 83%]",
+      "11/17 [41%, 83%]",
+      "8/17",
+      "66%",
+      "\u2013"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator)",
+      "best of all shots",
+      "6/17 [17%, 59%]",
+      "6/17 [17%, 59%]",
+      "6/17",
+      "100%",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Simulated quantum rows: probability of a shot at the target",
+    "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 \u2212 p) (median; \u221e when p = 0); instances with p \u2265 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.",
+    "head": [
+     "Method",
+     "Instances",
+     "p, median",
+     "p, range",
+     "Gain over random",
+     "Shots for 99%, median",
+     "Instances with p \u2265 0.001"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator)",
+      17,
+      "0.067",
+      "4.9e-03 \u2013 0.677",
+      "170.3\u00d7",
+      "66",
+      "17/17"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator)",
+      15,
+      "0.543",
+      "0.037 \u2013 0.987",
+      "543.8\u00d7",
+      "6",
+      "15/15"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator)",
+      15,
+      "0.067",
+      "4.9e-03 \u2013 0.987",
+      "170.3\u00d7",
+      "66",
+      "15/15"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator)",
+      6,
+      "0.959",
+      "0.470 \u2013 0.987",
+      "118.5\u00d7",
+      "1",
+      "6/6"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): \"not stated\" when the source was read and does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).",
+    "head": [
+     "Method",
+     "Platform",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing",
+     "Source"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA on IonQ Aria 1",
+      "hardware",
+      "IonQ Aria 1 (25 qubits), via Amazon Braket",
+      "40 per circuit (140 for n = 6, 8, 10 at p = 1\u20135 and n = 8 at p = 6\u20138); QvsC pools all circuits",
+      "QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts)",
+      "not stated (IonQ backend parameters left at their defaults, Sec. II C)",
+      "per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device",
+      "transpilation to the gate set cx, rz, ry, rx",
+      "none",
+      "Pelofske et al., arXiv:2306.03238, Sec. II C\u2013D and III"
+     ],
+     [
+      "QAOA on IonQ Forte",
+      "hardware",
+      "IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files",
+      "2,500 per circuit; QvsC pools all circuits",
+      "QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts)",
+      "not stated (IonQ backend parameters left at their defaults, Sec. II C)",
+      "per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device",
+      "transpilation to the gate set cx, rz, ry, rx",
+      "none",
+      "Pelofske et al., arXiv:2306.03238, Sec. II C\u2013D and III"
+     ],
+     [
+      "QAOA on IonQ Harmony",
+      "hardware",
+      "IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin",
+      "40 per circuit (140 for n = 6, 8, 10 at p = 1\u20135 and n = 8 at p = 6\u20138); QvsC pools all circuits",
+      "QAOA p = 1 up to 20",
+      "not stated (IonQ backend parameters left at their defaults, Sec. II C)",
+      "per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device",
+      "transpilation to the gate set cx, rz, ry, rx",
+      "none",
+      "Pelofske et al., arXiv:2306.03238, Sec. II C\u2013D and III"
+     ],
+     [
+      "QAOA on Quantinuum H1-1",
+      "hardware",
+      "Quantinuum H1-1 (20 qubits)",
+      "40 per circuit (140 for n = 6, 8, 10 at p = 1\u20135 and n = 8 at p = 6\u20138); QvsC pools all circuits",
+      "QAOA p = 1 up to 20",
+      "not stated (default backend settings; pytket optimisation level 2 applied server side, Sec. II C)",
+      "per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device",
+      "transpilation to the gate set rzz, rz, ry, rx",
+      "none",
+      "Pelofske et al., arXiv:2306.03238, Sec. II C\u2013D and III"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "as many as the hardware run it mirrors",
+      "the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses",
+      "none",
+      "per-instance",
+      "none",
+      "none: the best measured shot of all runs (as in the hardware row)",
+      "submission.toml"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "as many as the hardware run it mirrors",
+      "the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses",
+      "none",
+      "per-instance",
+      "none",
+      "none: the best measured shot of all runs (as in the hardware row)",
+      "submission.toml"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "as many as the hardware run it mirrors",
+      "the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses",
+      "none",
+      "per-instance",
+      "none",
+      "none: the best measured shot of all runs (as in the hardware row)",
+      "submission.toml"
+     ],
+     [
+      "QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "as many as the hardware run it mirrors",
+      "the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses",
+      "none",
+      "per-instance",
+      "none",
+      "none: the best measured shot of all runs (as in the hardware row)",
+      "submission.toml"
+     ]
+    ]
+   },
+   {
+    "title": "QAOA hardware against the noiseless simulation of the same circuits: approximation ratio",
+    "note": "Mean over the instances run at depth p on each device of the approximation ratio (mean satisfied clauses / maximum satisfiable clauses): hardware / noiseless / uniformly random assignment (instances). The random value is exact: 7/8 of the clauses (3 distinct variables each) over the maximum. Hardware: every published shot of Pelofske, B\u00e4rtschi, Golden & Eidenbenz, IEEE QCE 2023, arXiv:2306.03238 (Zenodo 10.5281/zenodo.8201693), recomputed by QvsC from the bit strings. Noiseless: exact state-vector simulation by QvsC (qvsc.quantum) of the same circuits, with the published angles; it reproduces the ideal ratios published by the authors to their 4 decimals, except n = 21, 22, where the published values differ by up to 0.009 (reference/pelofske2023/ideal.csv keeps both).",
+    "head": [
+     "p",
+     "IonQ Aria 1",
+     "IonQ Forte",
+     "IonQ Harmony",
+     "Quantinuum H1-1"
+    ],
+    "align": [
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      1,
+      "0.883 / 0.938 / 0.879 (15)",
+      "0.907 / 0.938 / 0.879 (17)",
+      "0.885 / 0.940 / 0.881 (6)",
+      "0.928 / 0.938 / 0.879 (15)"
+     ],
+     [
+      2,
+      "0.881 / 0.956 / 0.879 (15)",
+      "0.901 / 0.957 / 0.879 (17)",
+      "0.883 / 0.958 / 0.881 (6)",
+      "0.931 / 0.956 / 0.879 (15)"
+     ],
+     [
+      3,
+      "0.899 / 0.971 / 0.888 (3)",
+      "0.907 / 0.963 / 0.875 (1)",
+      "0.886 / 0.971 / 0.888 (3)",
+      "0.937 / 0.971 / 0.888 (3)"
+     ],
+     [
+      4,
+      "0.892 / 0.977 / 0.888 (3)",
+      "0.897 / 0.970 / 0.875 (1)",
+      "0.889 / 0.977 / 0.888 (3)",
+      "0.942 / 0.977 / 0.888 (3)"
+     ],
+     [
+      5,
+      "0.911 / 0.981 / 0.888 (3)",
+      "0.893 / 0.976 / 0.875 (1)",
+      "0.890 / 0.981 / 0.888 (3)",
+      "0.935 / 0.981 / 0.888 (3)"
+     ],
+     [
+      6,
+      "0.897 / 0.984 / 0.888 (3)",
+      "0.887 / 0.980 / 0.875 (1)",
+      "0.886 / 0.984 / 0.888 (3)",
+      "0.921 / 0.984 / 0.888 (3)"
+     ],
+     [
+      7,
+      "0.886 / 0.987 / 0.888 (3)",
+      "",
+      "0.886 / 0.987 / 0.888 (3)",
+      "0.922 / 0.987 / 0.888 (3)"
+     ],
+     [
+      8,
+      "0.892 / 0.990 / 0.888 (3)",
+      "",
+      "0.882 / 0.990 / 0.888 (3)",
+      "0.920 / 0.990 / 0.888 (3)"
+     ],
+     [
+      9,
+      "0.897 / 0.991 / 0.888 (3)",
+      "",
+      "0.892 / 0.991 / 0.888 (3)",
+      "0.905 / 0.991 / 0.888 (3)"
+     ],
+     [
+      10,
+      "0.899 / 0.995 / 0.883 (5)",
+      "",
+      "0.881 / 0.993 / 0.881 (6)",
+      "0.902 / 0.990 / 0.879 (14)"
+     ],
+     [
+      11,
+      "0.887 / 0.995 / 0.888 (3)",
+      "",
+      "0.882 / 0.995 / 0.888 (3)",
+      "0.911 / 0.995 / 0.888 (3)"
+     ],
+     [
+      12,
+      "0.923 / 0.996 / 0.894 (2)",
+      "",
+      "0.888 / 0.996 / 0.888 (3)",
+      "0.902 / 0.996 / 0.888 (3)"
+     ],
+     [
+      13,
+      "",
+      "",
+      "0.877 / 0.996 / 0.875 (2)",
+      "0.888 / 0.996 / 0.875 (2)"
+     ],
+     [
+      14,
+      "",
+      "",
+      "0.889 / 0.997 / 0.888 (3)",
+      "0.903 / 0.997 / 0.888 (3)"
+     ],
+     [
+      15,
+      "",
+      "",
+      "0.863 / 0.997 / 0.875 (2)",
+      "0.875 / 0.997 / 0.875 (2)"
+     ],
+     [
+      16,
+      "",
+      "",
+      "0.882 / 0.998 / 0.888 (3)",
+      "0.897 / 0.998 / 0.888 (3)"
+     ],
+     [
+      17,
+      "",
+      "",
+      "0.878 / 0.998 / 0.875 (2)",
+      "0.886 / 0.998 / 0.875 (2)"
+     ],
+     [
+      18,
+      "",
+      "",
+      "0.887 / 0.999 / 0.888 (3)",
+      "0.906 / 0.999 / 0.888 (3)"
+     ],
+     [
+      19,
+      "",
+      "",
+      "0.868 / 0.999 / 0.875 (2)",
+      "0.890 / 0.999 / 0.875 (2)"
+     ],
+     [
+      20,
+      "",
+      "",
+      "0.879 / 0.999 / 0.888 (3)",
+      "0.908 / 0.999 / 0.888 (3)"
+     ]
+    ]
+   },
+   {
+    "title": "QAOA hardware against the noiseless simulation of the same circuits: optimal shots",
+    "note": "Mean over the instances run at depth p on each device of the fraction of shots that are optimal assignments: hardware / noiseless probability (instances). The noiseless probability is computed by QvsC; the authors publish the ratio only. Uniform random guessing: column Random of the table 'QAOA hardware runs in detail' of LEADERBOARD.md.",
+    "head": [
+     "p",
+     "IonQ Aria 1",
+     "IonQ Forte",
+     "IonQ Harmony",
+     "Quantinuum H1-1"
+    ],
+    "align": [
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      1,
+      "0.024 / 0.066 (15)",
+      "0.043 / 0.059 (17)",
+      "0.042 / 0.142 (6)",
+      "0.052 / 0.066 (15)"
+     ],
+     [
+      2,
+      "0.022 / 0.121 (15)",
+      "0.050 / 0.113 (17)",
+      "0.031 / 0.233 (6)",
+      "0.076 / 0.121 (15)"
+     ],
+     [
+      3,
+      "0.088 / 0.382 (3)",
+      "0.050 / 0.193 (1)",
+      "0.057 / 0.382 (3)",
+      "0.221 / 0.382 (3)"
+     ],
+     [
+      4,
+      "0.060 / 0.472 (3)",
+      "0.038 / 0.303 (1)",
+      "0.067 / 0.472 (3)",
+      "0.286 / 0.472 (3)"
+     ],
+     [
+      5,
+      "0.074 / 0.551 (3)",
+      "0.035 / 0.414 (1)",
+      "0.057 / 0.551 (3)",
+      "0.224 / 0.551 (3)"
+     ],
+     [
+      6,
+      "0.130 / 0.630 (3)",
+      "0.027 / 0.501 (1)",
+      "0.036 / 0.630 (3)",
+      "0.226 / 0.630 (3)"
+     ],
+     [
+      7,
+      "0.067 / 0.694 (3)",
+      "",
+      "0.046 / 0.694 (3)",
+      "0.190 / 0.694 (3)"
+     ],
+     [
+      8,
+      "0.058 / 0.746 (3)",
+      "",
+      "0.050 / 0.746 (3)",
+      "0.171 / 0.746 (3)"
+     ],
+     [
+      9,
+      "0.092 / 0.789 (3)",
+      "",
+      "0.067 / 0.789 (3)",
+      "0.158 / 0.789 (3)"
+     ],
+     [
+      10,
+      "0.135 / 0.878 (5)",
+      "",
+      "0.058 / 0.810 (6)",
+      "0.037 / 0.615 (14)"
+     ],
+     [
+      11,
+      "0.075 / 0.883 (3)",
+      "",
+      "0.033 / 0.883 (3)",
+      "0.117 / 0.883 (3)"
+     ],
+     [
+      12,
+      "0.250 / 0.923 (2)",
+      "",
+      "0.042 / 0.913 (3)",
+      "0.142 / 0.913 (3)"
+     ],
+     [
+      13,
+      "",
+      "",
+      "0.013 / 0.893 (2)",
+      "0.038 / 0.893 (2)"
+     ],
+     [
+      14,
+      "",
+      "",
+      "0.050 / 0.936 (3)",
+      "0.125 / 0.936 (3)"
+     ],
+     [
+      15,
+      "",
+      "",
+      "0.000 / 0.928 (2)",
+      "0.013 / 0.928 (2)"
+     ],
+     [
+      16,
+      "",
+      "",
+      "0.033 / 0.959 (3)",
+      "0.167 / 0.959 (3)"
+     ],
+     [
+      17,
+      "",
+      "",
+      "0.013 / 0.956 (2)",
+      "0.013 / 0.956 (2)"
+     ],
+     [
+      18,
+      "",
+      "",
+      "0.058 / 0.972 (3)",
+      "0.200 / 0.972 (3)"
+     ],
+     [
+      19,
+      "",
+      "",
+      "0.000 / 0.969 (2)",
+      "0.037 / 0.969 (2)"
+     ],
+     [
+      20,
+      "",
+      "",
+      "0.025 / 0.977 (3)",
+      "0.158 / 0.977 (3)"
+     ]
+    ]
    }
   ],
   "satlib-uf20": [
@@ -1516,9 +2929,2524 @@
       "100.00%",
       "\u2013",
       "100.0"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "quantum (simulator)",
+      "100.00%",
+      "\u2013",
+      "100.0"
+     ],
+     [
+      "QAOA p = 1, transferred angles (noiseless simulator)",
+      "quantum (simulator)",
+      "98.50%",
+      "0.0110",
+      "98.5"
+     ]
+    ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "10",
+      "1000/1000 [100%, 100%]",
+      "973/1000 [96%, 98%]",
+      "805/1000",
+      "95%",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, transferred angles (noiseless simulator)",
+      "10",
+      "985/1000 [98%, 99%]",
+      "715/1000 [69%, 74%]",
+      "226/1000",
+      "65%",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Simulated quantum rows: probability of a shot at the target",
+    "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 \u2212 p) (median; \u221e when p = 0); instances with p \u2265 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.",
+    "head": [
+     "Method",
+     "Instances",
+     "p, median",
+     "p, range",
+     "Gain over random",
+     "Shots for 99%, median",
+     "Instances with p \u2265 0.001"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      1000,
+      "9.0e-03",
+      "3.4e-04 \u2013 0.122",
+      "1,513.2\u00d7",
+      "511",
+      "955/1000"
+     ],
+     [
+      "QAOA p = 1, transferred angles (noiseless simulator)",
+      1000,
+      "1.1e-03",
+      "1.0e-04 \u2013 0.018",
+      "203.5\u00d7",
+      "4,121",
+      "538/1000"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): \"not stated\" when the source was read and does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).",
+    "head": [
+     "Method",
+     "Platform",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing",
+     "Source"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided by its largest spin coefficient",
+      "none",
+      "none",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 1, transferred angles (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1, cost = number of unsatisfied clauses (terms up to degree 3), mixer sum X",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
      ]
     ]
    }
   ]
- }
+ },
+ "curves": [
+  {
+   "id": "pelofske2023:IonQ Aria 1:p1",
+   "method": "QAOA p = 1 on IonQ Aria 1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 1,
+   "device": "IonQ Aria 1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 12.205779484238558,
+     "q1": 12.205779484238558,
+     "q3": 12.205779484238558,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 320.0538060631653,
+     "q1": 320.0538060631653,
+     "q3": 320.0538060631653,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 4.824476283741101,
+     "ci": [
+      2.7808958150645395,
+      14.86310239607217
+     ],
+     "n_min": 6,
+     "n_max": 20,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 503,
+     "unstable": true
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Aria 1:p2",
+   "method": "QAOA p = 2 on IonQ Aria 1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 2,
+   "device": "IonQ Aria 1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 18.399003745721,
+     "q1": 18.399003745721,
+     "q3": 18.399003745721,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 43.70869065356566,
+     "q1": 43.70869065356566,
+     "q3": 43.70869065356566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 642.4184899381927,
+     "q1": 642.4184899381927,
+     "q3": 642.4184899381927,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 5.044414081551797,
+     "ci": [
+      3.3391188427505165,
+      12.570041344269315
+     ],
+     "n_min": 6,
+     "n_max": 20,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 63,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Aria 1:p10",
+   "method": "QAOA p = 10 on IonQ Aria 1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 10,
+   "device": "IonQ Aria 1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 6.186082488748191,
+     "q1": 6.186082488748191,
+     "q3": 6.186082488748191,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 43.70869065356566,
+     "q1": 43.70869065356566,
+     "q3": 43.70869065356566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 6.467466477990251,
+     "ci": [
+      3.5689967833531653,
+      21.503924019009936
+     ],
+     "n_min": 6,
+     "n_max": 10,
+     "sizes": 5,
+     "instances": 5,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 17,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Forte:p1",
+   "method": "QAOA p = 1 on IonQ Forte",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 1,
+   "device": "IonQ Forte",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 9.416291003189437,
+     "q1": 9.416291003189437,
+     "q3": 9.416291003189437,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 24.09059431433547,
+     "q1": 24.09059431433547,
+     "q3": 24.09059431433547,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": 84.89573094447584,
+     "q1": 84.89573094447584,
+     "q3": 84.89573094447584,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 9,
+     "median": 110.55324769716918,
+     "q1": 110.55324769716918,
+     "q3": 110.55324769716918,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 10,
+     "median": 147.20392184493633,
+     "q1": 147.20392184493633,
+     "q3": 147.20392184493633,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 11,
+     "median": 300.6632596899364,
+     "q1": 300.6632596899364,
+     "q3": 300.6632596899364,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 12,
+     "median": 336.307614767006,
+     "q1": 336.307614767006,
+     "q3": 336.307614767006,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 637.3016120882581,
+     "q1": 637.3016120882581,
+     "q3": 637.3016120882581,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 14,
+     "median": 3835.3387757702094,
+     "q1": 3835.3387757702094,
+     "q3": 3835.3387757702094,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 637.3016120882581,
+     "q1": 637.3016120882581,
+     "q3": 637.3016120882581,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 16,
+     "median": 2875.9281666351544,
+     "q1": 2875.9281666351544,
+     "q3": 2875.9281666351544,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": 11510.622726340851,
+     "q1": 11510.622726340851,
+     "q3": 11510.622726340851,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 21,
+     "median": 3835.3387757702094,
+     "q1": 3835.3387757702094,
+     "q3": 3835.3387757702094,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 22,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.7449434200274572,
+     "a": -0.5958273831238845,
+     "k": 5.154193825428227,
+     "ci": [
+      1.6765042149751384,
+      1.8465631015490416
+     ],
+     "k_ci": [
+      4.814830039798075,
+      5.63021464698255
+     ],
+     "n_min": 6,
+     "n_max": 13,
+     "points": 8,
+     "instances": 8,
+     "runs": 2500,
+     "window": "0-1000000",
+     "closed_at": 14,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 14,
+   "fit_sizes": 8,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 2.020878267615535,
+     "ci": [
+      1.93988436741349,
+      2.112524427022456
+     ],
+     "n_min": 6,
+     "n_max": 22,
+     "sizes": 17,
+     "instances": 17,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": 1.5468049155262182
+  },
+  {
+   "id": "pelofske2023:IonQ Forte:p2",
+   "method": "QAOA p = 2 on IonQ Forte",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 2,
+   "device": "IonQ Forte",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 7.437848903610247,
+     "q1": 7.437848903610247,
+     "q3": 7.437848903610247,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 18.65014617597566,
+     "q1": 18.65014617597566,
+     "q3": 18.65014617597566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": 84.2397859219999,
+     "q1": 84.2397859219999,
+     "q3": 84.2397859219999,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 9,
+     "median": 82.95704158153362,
+     "q1": 82.95704158153362,
+     "q3": 82.95704158153362,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 10,
+     "median": 138.086146677181,
+     "q1": 138.086146677181,
+     "q3": 138.086146677181,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 11,
+     "median": 292.89459807332116,
+     "q1": 292.89459807332116,
+     "q3": 292.89459807332116,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 12,
+     "median": 424.09789456918924,
+     "q1": 424.09789456918924,
+     "q3": 424.09789456918924,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 765.2234697191443,
+     "q1": 765.2234697191443,
+     "q3": 765.2234697191443,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 2300.281739604185,
+     "q1": 2300.281739604185,
+     "q3": 2300.281739604185,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 16,
+     "median": 11510.622726340851,
+     "q1": 11510.622726340851,
+     "q3": 11510.622726340851,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": 11510.622726340851,
+     "q1": 11510.622726340851,
+     "q3": 11510.622726340851,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": 5754.159840257907,
+     "q1": 5754.159840257907,
+     "q3": 5754.159840257907,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 21,
+     "median": 5754.159840257907,
+     "q1": 5754.159840257907,
+     "q3": 5754.159840257907,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 22,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.8638839553444915,
+     "a": -1.2800122734077233,
+     "k": 5.734082532458092,
+     "ci": [
+      1.7832400241742676,
+      1.9813170154236153
+     ],
+     "k_ci": [
+      5.360366736730372,
+      6.249204887625283
+     ],
+     "n_min": 6,
+     "n_max": 13,
+     "points": 8,
+     "instances": 8,
+     "runs": 2500,
+     "window": "0-1000000",
+     "closed_at": 14,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 14,
+   "fit_sizes": 8,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 2.264970389050783,
+     "ci": [
+      2.1706911421338098,
+      2.3728627540465297
+     ],
+     "n_min": 6,
+     "n_max": 22,
+     "sizes": 17,
+     "instances": 17,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": 1.4450954375290073
+  },
+  {
+   "id": "pelofske2023:IonQ Harmony:p1",
+   "method": "QAOA p = 1 on IonQ Harmony",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 1,
+   "device": "IonQ Harmony",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 22.41569850655732,
+     "q1": 22.41569850655732,
+     "q3": 22.41569850655732,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 642.4184899381927,
+     "q1": 642.4184899381927,
+     "q3": 642.4184899381927,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 642.4184899381927,
+     "q1": 642.4184899381927,
+     "q3": 642.4184899381927,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 3.6705210818734444,
+     "ci": [
+      2.27807391734448,
+      12.938998574898445
+     ],
+     "n_min": 6,
+     "n_max": 11,
+     "sizes": 6,
+     "instances": 6,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 173,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Harmony:p2",
+   "method": "QAOA p = 2 on IonQ Harmony",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 2,
+   "device": "IonQ Harmony",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 24.48878244721123,
+     "q1": 24.48878244721123,
+     "q3": 24.48878244721123,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 320.0538060631653,
+     "q1": 320.0538060631653,
+     "q3": 320.0538060631653,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 3.32794475095657,
+     "ci": [
+      1.961203146234273,
+      5.83763353884812
+     ],
+     "n_min": 6,
+     "n_max": 11,
+     "sizes": 6,
+     "instances": 6,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 1353,
+     "unstable": true
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:IonQ Harmony:p10",
+   "method": "QAOA p = 10 on IonQ Harmony",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 10,
+   "device": "IonQ Harmony",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 23.9388931647494,
+     "q1": 23.9388931647494,
+     "q3": 23.9388931647494,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 28.336207974167966,
+     "q1": 28.336207974167966,
+     "q3": 28.336207974167966,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 8,
+   "fit_sizes": 2,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 2.7048694972490366,
+     "ci": [
+      1.8341737533018156,
+      5.325773806649628
+     ],
+     "n_min": 6,
+     "n_max": 11,
+     "sizes": 6,
+     "instances": 6,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 4,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:Quantinuum H1-1:p1",
+   "method": "QAOA p = 1 on Quantinuum H1-1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 1,
+   "device": "Quantinuum H1-1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 9.228961349768579,
+     "q1": 9.228961349768579,
+     "q3": 9.228961349768579,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 20.637702317032335,
+     "q1": 20.637702317032335,
+     "q3": 20.637702317032335,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": 158.86724719399757,
+     "q1": 158.86724719399757,
+     "q3": 158.86724719399757,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 158.86724719399757,
+     "q1": 158.86724719399757,
+     "q3": 158.86724719399757,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 8,
+   "fit_sizes": 2,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 2.0398253424828017,
+     "ci": [
+      1.6308316147795858,
+      2.990072587367012
+     ],
+     "n_min": 6,
+     "n_max": 20,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:Quantinuum H1-1:p2",
+   "method": "QAOA p = 2 on Quantinuum H1-1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 2,
+   "device": "Quantinuum H1-1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 6.508744035111577,
+     "q1": 6.508744035111577,
+     "q3": 6.508744035111577,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 23.9388931647494,
+     "q1": 23.9388931647494,
+     "q3": 23.9388931647494,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 8,
+     "median": 78.26531358831413,
+     "q1": 78.26531358831413,
+     "q3": 78.26531358831413,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 9,
+     "median": 43.70869065356566,
+     "q1": 43.70869065356566,
+     "q3": 43.70869065356566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 62.14136012837599,
+     "q1": 62.14136012837599,
+     "q3": 62.14136012837599,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 11,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 59.069768236653,
+     "q1": 59.069768236653,
+     "q3": 59.069768236653,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 9,
+   "fit_sizes": 3,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.629693536424634,
+     "ci": [
+      1.4202091260914425,
+      2.0319089257613117
+     ],
+     "n_min": 6,
+     "n_max": 20,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:Quantinuum H1-1:p10",
+   "method": "QAOA p = 10 on Quantinuum H1-1",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "angles per instance from noiseless simulation, p fixed",
+   "p": 10,
+   "device": "Quantinuum H1-1",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 6,
+     "median": 16.007845559302186,
+     "q1": 16.007845559302186,
+     "q3": 16.007845559302186,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 7,
+     "median": 43.70869065356566,
+     "q1": 43.70869065356566,
+     "q3": 43.70869065356566,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 8,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 9,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 10,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 15,
+     "median": 89.78113496070975,
+     "q1": 89.78113496070975,
+     "q3": 89.78113496070975,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 16,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 17,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 18,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 19,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 7,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.4948588347281744,
+     "ci": [
+      1.2436954573577972,
+      2.354860727031117
+     ],
+     "n_min": 6,
+     "n_max": 19,
+     "sizes": 14,
+     "instances": 14,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null,
+   "noiseless_same_n": null
+  },
+  {
+   "id": "pelofske2023:ideal-p1",
+   "method": "QAOA p = 1, published angles, noiseless (exact probabilities computed by QvsC)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "published angles, p fixed",
+   "p": 1,
+   "device": "",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 6,
+     "median": 7.501207063666425,
+     "q1": 7.501207063666425,
+     "q3": 7.501207063666425,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 20.34107424378196,
+     "q1": 20.34107424378196,
+     "q3": 20.34107424378196,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 63.446243863803836,
+     "q1": 63.446243863803836,
+     "q3": 63.446243863803836,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 84.08479685794521,
+     "q1": 84.08479685794521,
+     "q3": 84.08479685794521,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 105.23809925305075,
+     "q1": 105.23809925305075,
+     "q3": 105.23809925305075,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 195.92649494324817,
+     "q1": 195.92649494324817,
+     "q3": 195.92649494324817,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 158.9007015257459,
+     "q1": 158.9007015257459,
+     "q3": 158.9007015257459,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 193.59295295841466,
+     "q1": 193.59295295841466,
+     "q3": 193.59295295841466,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 730.204520238983,
+     "q1": 730.204520238983,
+     "q3": 730.204520238983,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 109.16334307839186,
+     "q1": 109.16334307839186,
+     "q3": 109.16334307839186,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 318.29239617366215,
+     "q1": 318.29239617366215,
+     "q3": 318.29239617366215,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 5782.759745183094,
+     "q1": 5782.759745183094,
+     "q3": 5782.759745183094,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 1081.4029307242706,
+     "q1": 1081.4029307242706,
+     "q3": 1081.4029307242706,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 688.742649661337,
+     "q1": 688.742649661337,
+     "q3": 688.742649661337,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 532.4980591191097,
+     "q1": 532.4980591191097,
+     "q3": 532.4980591191097,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 231.4049341621154,
+     "q1": 231.4049341621154,
+     "q3": 231.4049341621154,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 4198.1532223197,
+     "q1": 4198.1532223197,
+     "q3": 4198.1532223197,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.3583160303757296,
+     "a": 1.3113366662455235,
+     "k": 3.7798182560963944,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 6,
+     "n_max": 20,
+     "points": 15,
+     "instances": 15,
+     "runs": 1,
+     "window": "0-20",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 15,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": 20
+  },
+  {
+   "id": "pelofske2023:ideal-p2",
+   "method": "QAOA p = 2, published angles, noiseless (exact probabilities computed by QvsC)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "published angles, p fixed",
+   "p": 2,
+   "device": "",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 6,
+     "median": 4.074821952065776,
+     "q1": 4.074821952065776,
+     "q3": 4.074821952065776,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 11.802769982126495,
+     "q1": 11.802769982126495,
+     "q3": 11.802769982126495,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 35.525688528279744,
+     "q1": 35.525688528279744,
+     "q3": 35.525688528279744,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 32.92457543707351,
+     "q1": 32.92457543707351,
+     "q3": 32.92457543707351,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 48.34583179505477,
+     "q1": 48.34583179505477,
+     "q3": 48.34583179505477,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 83.19401836094517,
+     "q1": 83.19401836094517,
+     "q3": 83.19401836094517,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 64.03209106012935,
+     "q1": 64.03209106012935,
+     "q3": 64.03209106012935,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 66.38550006526137,
+     "q1": 66.38550006526137,
+     "q3": 66.38550006526137,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 209.72804196796758,
+     "q1": 209.72804196796758,
+     "q3": 209.72804196796758,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 33.08721699130214,
+     "q1": 33.08721699130214,
+     "q3": 33.08721699130214,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 106.97986961524654,
+     "q1": 106.97986961524654,
+     "q3": 106.97986961524654,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 942.5318944963143,
+     "q1": 942.5318944963143,
+     "q3": 942.5318944963143,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 209.5602434440218,
+     "q1": 209.5602434440218,
+     "q3": 209.5602434440218,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 178.71050119081656,
+     "q1": 178.71050119081656,
+     "q3": 178.71050119081656,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 121.01719435628294,
+     "q1": 121.01719435628294,
+     "q3": 121.01719435628294,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 43.65896244342756,
+     "q1": 43.65896244342756,
+     "q3": 43.65896244342756,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 828.5679973145006,
+     "q1": 828.5679973145006,
+     "q3": 828.5679973145006,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.2570666518185272,
+     "a": 1.2448433077697132,
+     "k": 2.8683134231659486,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 6,
+     "n_max": 20,
+     "points": 15,
+     "instances": 15,
+     "runs": 1,
+     "window": "0-20",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 15,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": 20
+  },
+  {
+   "id": "pelofske2023:ideal-p10",
+   "method": "QAOA p = 10, published angles, noiseless (exact probabilities computed by QvsC)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "published angles, p fixed",
+   "p": 10,
+   "device": "",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "shots (S99)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 6,
+     "median": 1.0540006752258073,
+     "q1": 1.0540006752258073,
+     "q3": 1.0540006752258073,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 1.4817123593334054,
+     "q1": 1.4817123593334054,
+     "q3": 1.4817123593334054,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 3.1740161797868143,
+     "q1": 3.1740161797868143,
+     "q3": 3.1740161797868143,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 1.940103020698138,
+     "q1": 1.940103020698138,
+     "q3": 1.940103020698138,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 3.0899943510830608,
+     "q1": 3.0899943510830608,
+     "q3": 3.0899943510830608,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 7.261846592148989,
+     "q1": 7.261846592148989,
+     "q3": 7.261846592148989,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 6.46745631500489,
+     "q1": 6.46745631500489,
+     "q3": 6.46745631500489,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 3.9617479157122886,
+     "q1": 3.9617479157122886,
+     "q3": 3.9617479157122886,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 28.06276068106331,
+     "q1": 28.06276068106331,
+     "q3": 28.06276068106331,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 2.2618470074791674,
+     "q1": 2.2618470074791674,
+     "q3": 2.2618470074791674,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 5.883286896641069,
+     "q1": 5.883286896641069,
+     "q3": 5.883286896641069,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 42.66132466873001,
+     "q1": 42.66132466873001,
+     "q3": 42.66132466873001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 6.863302406493129,
+     "q1": 6.863302406493129,
+     "q3": 6.863302406493129,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 9.00586351659776,
+     "q1": 9.00586351659776,
+     "q3": 9.00586351659776,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.186757385558685,
+     "a": -0.5390301958171113,
+     "k": 2.045557524922633,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 6,
+     "n_max": 19,
+     "points": 14,
+     "instances": 14,
+     "runs": 1,
+     "window": "0-1000000",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 14,
+   "floor": null,
+   "fit_from": null,
+   "fit_to": null
+  },
+  {
+   "id": "2026-11-27_exhaustive_qvsc-baselines",
+   "method": "Exhaustive search (Gray code)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "p": null,
+   "device": "",
+   "family": "pelofske",
+   "family_title": "MAX 3-SAT of Pelofske et al. 2023 (one instance per n, clause density 4)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 6,
+     "median": 4e-06,
+     "q1": 4e-06,
+     "q3": 4e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 5e-06,
+     "q1": 5e-06,
+     "q3": 5e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 1e-05,
+     "q1": 1e-05,
+     "q3": 1e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 1.9e-05,
+     "q1": 1.9e-05,
+     "q3": 1.9e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 2.9e-05,
+     "q1": 2.9e-05,
+     "q3": 2.9e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 0.000115,
+     "q1": 0.000115,
+     "q3": 0.000115,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 0.000111,
+     "q1": 0.000111,
+     "q3": 0.000111,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 0.00025,
+     "q1": 0.00025,
+     "q3": 0.00025,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 0.000374,
+     "q1": 0.000374,
+     "q3": 0.000374,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 0.000717,
+     "q1": 0.000717,
+     "q3": 0.000717,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 0.001465,
+     "q1": 0.001465,
+     "q3": 0.001465,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 0.003175,
+     "q1": 0.003175,
+     "q3": 0.003175,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 0.004553,
+     "q1": 0.004553,
+     "q3": 0.004553,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 0.010696,
+     "q1": 0.010696,
+     "q3": 0.010696,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 0.014777,
+     "q1": 0.014777,
+     "q3": 0.014777,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.049451,
+     "q1": 0.049451,
+     "q3": 0.049451,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 0.076521,
+     "q1": 0.076521,
+     "q3": 0.076521,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 4,
+   "floor": 0.01,
+   "fit_from": 19,
+   "fit_to": null
+  }
+ ]
 }

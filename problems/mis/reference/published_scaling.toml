@@ -1,0 +1,41 @@
+# Scaling exponents published for MIS solvers on the graph families of QvsC's curves, shown next to QvsC's
+# fits (LEADERBOARD.md, "Scaling of the cost to target") and never used for anything else.
+# Required fields: method, family (kings = square lattice with nearest- and next-nearest-neighbour edges, the
+# family of the Ebadi and Schuetz graphs; or a family key of qvsc/mis/curves.py), paradigm (classical | quantum |
+# hybrid), b (base per vertex: cost ∝ b^N), unit, model (as published), lengths, statistic, hardware, where, link.
+# Optional: platform (hardware | simulator, for quantum and hybrid rows), decimals (digits printed after the
+# point), note.
+#
+# Andrist et al., "Hardness of the maximum-independent-set problem on unit-disk graphs and prospects for quantum speedups",
+# Phys. Rev. Research 5, 043277 (2023), arXiv:2307.09442, read on 2026-12-10. Union-Jack-type unit-disk graphs
+# (maximum degree 8) with 80% of the sites filled, as in Ebadi et al. 2022; 1,000 random graphs per size. Both
+# fits are least squares of log(time) over the 2% of graphs with the highest time at each size (captions of
+# Fig. 4 and Fig. 5). The paper writes the base as 2^c; b = 2^c per vertex.
+
+[andrist-bnb]
+method = "Branch and bound (CPLEX), MIS as an integer program"
+family = "kings"
+paradigm = "classical"
+b = 1.0031
+decimals = 4
+unit = "process time, CPU seconds"
+model = "TTS = O(2^(0.0045 N))"
+lengths = "hundreds to thousands of vertices (the text gives no exact range); 1,000 random graphs per N"
+statistic = "least squares of log TTS over the 2% of graphs with the highest TTS at each N"
+hardware = "commodity hardware (abstract); the machine is given in the paper's appendix, not transcribed here"
+where = "Sec. IV.1; Fig. 4(b)"
+link = "https://arxiv.org/abs/2307.09442"
+
+[andrist-sa]
+method = "Simulated annealing (geometric cooling schedule with frequent restarts)"
+family = "kings"
+paradigm = "classical"
+b = 1.0089
+decimals = 4
+unit = "seconds to 99% success (TTS99)"
+model = "TTS99 = O(2^(0.0128 N))"
+lengths = "hundreds of vertices (the paper: L ≤ 25, about 500 vertices at 80% filling); 1,000 random graphs per N"
+statistic = "least squares of log TTS99 over the 2% hardest graphs at each N"
+hardware = "commodity hardware (abstract); the machine is given in the paper's appendix, not transcribed here"
+where = "Sec. IV.1; Fig. 5"
+link = "https://arxiv.org/abs/2307.09442"

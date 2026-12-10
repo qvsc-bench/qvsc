@@ -1,0 +1,28 @@
+# Protocol of the published quantum and hybrid rows of the Market Split track (METRICS.md, "The
+# evaluation protocol"), transcribed by hand from the QOBLIB submission READMEs (01-marketsplit/submissions,
+# QOBLIB commit of problems/marketsplit/scripts/import_qoblib.py). One table per reference folder.
+# platform = "hardware" (a quantum device) or "simulator" (a classical computer simulating one).
+# "not stated": the source was read and does not say. parameter_training starts with per-instance,
+# transferred, none or "not stated", then the detail.
+
+["qoblib/20260728_Parity_Twine_Optimizer"]
+platform = "hardware"
+device = "ibm_boston (IBM QPU)"
+shots_per_run = "100,000 (README, Hardware Specifications; per run or in total not stated)"
+schedule = "QAOA p = 1 (Parity Twine Optimizer 0.1.8)"
+error_mitigation = "not stated"
+parameter_training = "not stated whether per instance: β, γ optimised classically"
+classical_preprocessing = "QUBO formulation"
+classical_postprocessing = "classical post-processing of the samples (not described)"
+source = "QOBLIB README (Workflow, Modeling Approach, Hardware Specifications)"
+
+["qoblib/20260826_QHybrid_Verma"]
+platform = "hardware"
+device = "ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode"
+shots_per_run = "16,384 or 65,536 for the read-out that gave the submitted solution, per instance"
+schedule = "variational quantum sampling circuit (not further described)"
+error_mitigation = "not stated"
+parameter_training = "not stated (hyperparameter and basis-search time excluded from the runtimes)"
+classical_preprocessing = "lattice-based pre-conditioning"
+classical_postprocessing = "stated, not described"
+source = "QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs"

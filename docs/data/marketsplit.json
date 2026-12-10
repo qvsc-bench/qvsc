@@ -13,6 +13,8 @@
     "id": "qoblib:20250715_Lattice_Wassermann",
     "method": "solvediophant (BKZ-40 + enumeration)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "A. Wassermann (Univ. Bayreuth)",
     "hardware": "Intel Xeon E-2288G, 1 core",
     "time_limit": "until solved (QOBLIB)",
@@ -24,8 +26,40 @@
     "attempted": 115,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 2.0,
     "tts_n": 114,
+    "tts_ci": [
+     0.0,
+     4.0
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 115,
+     "mean_p": 1.0,
+     "median_run_hits": 115,
+     "best_hits": 115,
+     "with_target": 156,
+     "wilson_best": [
+      0.6630047520301209,
+      0.799953985445837
+     ],
+     "wilson_median": [
+      0.6630047520301209,
+      0.799953985445837
+     ],
+     "all_runs_hits": 115,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 2.0
+    },
     "bands": {
      "3-7": [
       60,
@@ -50,25 +84,38 @@
     "qpu": null,
     "note": "Time = 'Total Runtime' of the QOBLIB summary files (no separate time to the first solution is given); for the instances where the solver enumerated all solutions it includes that enumeration.",
     "reference": "arXiv:2508.08702; QOBLIB submission 2025-07-15",
-    "time_resolution": null
+    "time_resolution": 1
    },
    {
     "id": "2026-12-04_solvediophant_qvsc-baselines",
     "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 102,
     "with_target": 156,
     "attempted": 156,
     "total": 156,
     "gap": null,
+    "gap_ci": null,
     "tts": 3.335,
     "tts_n": 102,
+    "tts_ci": [
+     2.3834999999999997,
+     5.3975
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 12.333
+    },
     "bands": {
      "3-7": [
       60,
@@ -93,12 +140,14 @@
     "qpu": null,
     "note": "",
     "reference": "",
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    {
     "id": "qoblib:20250715_SchroeppelShamir_Kempke",
     "method": "Schroeppel\u2013Shamir, CPU+GPU",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "N.-C. Kempke, T. Koch (ZIB)",
     "hardware": "NVIDIA GH200 (H200 GPU + 72-core Grace CPU)",
     "time_limit": "until solved (QOBLIB)",
@@ -110,8 +159,40 @@
     "attempted": 96,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.37,
     "tts_n": 96,
+    "tts_ci": [
+     0.27,
+     1.285
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 96,
+     "mean_p": 1.0,
+     "median_run_hits": 96,
+     "best_hits": 96,
+     "with_target": 156,
+     "wilson_best": [
+      0.5371400167536211,
+      0.6880831528292772
+     ],
+     "wilson_median": [
+      0.5371400167536211,
+      0.6880831528292772
+     ],
+     "all_runs_hits": 96,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 0.37
+    },
     "bands": {
      "3-7": [
       60,
@@ -142,19 +223,32 @@
     "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
     "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 71,
     "with_target": 156,
     "attempted": 156,
     "total": 156,
     "gap": null,
+    "gap_ci": null,
     "tts": 2.016,
     "tts_n": 71,
+    "tts_ci": [
+     1.096,
+     4.707
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 3.995
+    },
     "bands": {
      "3-7": [
       60,
@@ -185,6 +279,8 @@
     "id": "qoblib:20241224_MIP_Schicker",
     "method": "Gurobi 11 (binary linear program)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "M. Schicker (ZIB)",
     "hardware": "AMD EPYC 7542 (32 cores)",
     "time_limit": "until solved (QOBLIB)",
@@ -196,8 +292,40 @@
     "attempted": 60,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0,
     "tts_n": 60,
+    "tts_ci": [
+     0.0,
+     9.5
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 60,
+     "mean_p": 1.0,
+     "median_run_hits": 60,
+     "best_hits": 60,
+     "with_target": 156,
+     "wilson_best": [
+      0.3119168471707227,
+      0.46285998324637895
+     ],
+     "wilson_median": [
+      0.3119168471707227,
+      0.46285998324637895
+     ],
+     "all_runs_hits": 60,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 0.0
+    },
     "bands": {
      "3-7": [
       60,
@@ -228,6 +356,8 @@
     "id": "qoblib:20241222_Abs2_Schicker",
     "method": "ABS2 (GPU QUBO solver)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "M. Schicker (ZIB)",
     "hardware": "4\u00d7 NVIDIA Tesla V100",
     "time_limit": "600 s",
@@ -239,8 +369,40 @@
     "attempted": 60,
     "total": 156,
     "gap": 0.009986161582625245,
+    "gap_ci": [
+     0.005758052847327094,
+     0.01474190519534283
+    ],
     "tts": 0.206665,
     "tts_n": 42,
+    "tts_ci": [
+     0.021624499999999998,
+     7.461410000000001
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 60,
+     "mean_p": 0.7,
+     "median_run_hits": 42,
+     "best_hits": 42,
+     "with_target": 156,
+     "wilson_best": [
+      0.20579037179822735,
+      0.34376328903597597
+     ],
+     "wilson_median": [
+      0.20579037179822735,
+      0.34376328903597597
+     ],
+     "all_runs_hits": 42,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 26.2162
+    },
     "bands": {
      "3-7": [
       42,
@@ -271,19 +433,35 @@
     "id": "2026-12-04_sa-qubo_qvsc-baselines",
     "method": "Simulated annealing on the QUBO model",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 30,
     "with_target": 156,
     "attempted": 156,
     "total": 156,
     "gap": 0.14581381131352697,
+    "gap_ci": [
+     0.13069902365276004,
+     0.16127299785564153
+    ],
     "tts": 5.8155,
     "tts_n": 30,
+    "tts_ci": [
+     0.088,
+     40.138000000000005
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "3-7": [
       30,
@@ -314,19 +492,35 @@
     "id": "2026-12-04_cpsat_qvsc-baselines",
     "method": "OR-Tools CP-SAT (slack minimisation)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 28,
     "with_target": 156,
     "attempted": 156,
     "total": 156,
     "gap": 0.1333662205327378,
+    "gap_ci": [
+     0.11749817047125585,
+     0.15007593957636978
+    ],
     "tts": 4.7865,
     "tts_n": 28,
+    "tts_ci": [
+     0.14650000000000002,
+     19.7935
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "3-7": [
       28,
@@ -357,6 +551,8 @@
     "id": "qoblib:20260826_QHybrid_Verma",
     "method": "Lattice pre-conditioning + variational quantum sampling (IBM)",
     "paradigm": "hybrid",
+    "paradigm_label": "hybrid",
+    "platform": "hardware",
     "authors": "D. Verma, K. Dasgupta, D. Phan, J. Kalagnanam (IBM)",
     "hardware": "ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max",
     "time_limit": "5 runs per instance",
@@ -368,8 +564,41 @@
     "attempted": 16,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 213.515,
     "tts_n": 16,
+    "tts_ci": [
+     190.39,
+     230.54
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 16,
+     "mean_p": 0.8125,
+     "median_run_hits": 13,
+     "best_hits": 16,
+     "with_target": 156,
+     "wilson_best": [
+      0.06412256662397428,
+      0.16010873814604257
+     ],
+     "wilson_median": [
+      0.0493456506521367,
+      0.1373484591873971
+     ],
+     "all_runs_hits": 10,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "qpu": 70.32,
+     "total": 213.515
+    },
     "bands": {
      "3-7": [
       4,
@@ -400,6 +629,8 @@
     "id": "qoblib:20260709_SA_QBridge",
     "method": "GPU-parallel simulated annealing (penalty QUBO, proprietary)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Q-Bridge Team",
     "hardware": "Apple M5 Max (CPU backend)",
     "time_limit": "60 s per run, 5 runs",
@@ -411,8 +642,40 @@
     "attempted": 4,
     "total": 156,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 1.15,
     "tts_n": 4,
+    "tts_ci": [
+     0.9,
+     1.9
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 4,
+     "mean_p": 1.0,
+     "median_run_hits": 4,
+     "best_hits": 4,
+     "with_target": 156,
+     "wilson_best": [
+      0.010015466003460486,
+      0.06406705904462413
+     ],
+     "wilson_median": [
+      0.010015466003460486,
+      0.06406705904462413
+     ],
+     "all_runs_hits": 4,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 1.15
+    },
     "bands": {
      "3-7": [
       4,
@@ -443,6 +706,8 @@
     "id": "qoblib:20260728_Parity_Twine_Optimizer",
     "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
     "paradigm": "hybrid",
+    "paradigm_label": "hybrid",
+    "platform": "hardware",
     "authors": "ParityQC Team",
     "hardware": "ibm_boston (IBM QPU, 100,000 shots) + Apple M3",
     "time_limit": "5 runs; QPU time \u2248 30 s per instance",
@@ -454,8 +719,41 @@
     "attempted": 10,
     "total": 156,
     "gap": 0.0737907565288182,
+    "gap_ci": [
+     0.03281569834326634,
+     0.12163863697419633
+    ],
     "tts": 136.5752,
     "tts_n": 3,
+    "tts_ci": [
+     125.1012,
+     144.4302
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 10,
+     "mean_p": 0.3,
+     "median_run_hits": 3,
+     "best_hits": 3,
+     "with_target": 156,
+     "wilson_best": [
+      0.006561406337214231,
+      0.05500872040070938
+     ],
+     "wilson_median": [
+      0.006561406337214231,
+      0.05500872040070938
+     ],
+     "all_runs_hits": 3,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "qpu": 29.0,
+     "total": 325.3856
+    },
     "bands": {
      "3-7": [
       3,
@@ -481,6 +779,148 @@
     "note": "QOBLIB lists it as 'Quantum Hardware'; QvsC lists it as hybrid because, by the submission's own workflow, the QPU samples are classically post-processed before the reported solution is chosen (step 3 of the QOBLIB README); the post-processing is not described, so its effect cannot be separated, and most of the time to solution is CPU time (e.g. 115 s CPU vs 29 s QPU on ms_03_050_002).",
     "reference": "QOBLIB submission 2026-07-28",
     "time_resolution": null
+   },
+   {
+    "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+    "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 0,
+    "with_target": 156,
+    "attempted": 12,
+    "total": 156,
+    "gap": 0.3335351983493402,
+    "gap_ci": [
+     0.28198527502943593,
+     0.3878694292229662
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 156,
+     "wilson_best": [
+      0.0,
+      0.024032931807440552
+     ],
+     "wilson_median": [
+      0.0,
+      0.024032931807440552
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "bands": {
+     "3-7": [
+      0,
+      12,
+      60
+     ],
+     "8-11": [
+      0,
+      0,
+      48
+     ],
+     "12-15": [
+      0,
+      0,
+      48
+     ]
+    },
+    "miss_l2": 20.416666666666668,
+    "miss_rows": 2.5833333333333335,
+    "runs_ok": 0,
+    "runs_all": 120,
+    "qpu": null,
+    "note": "",
+    "reference": "https://arxiv.org/abs/2405.09169",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+    "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 0,
+    "with_target": 156,
+    "attempted": 12,
+    "total": 156,
+    "gap": 0.4285740821064854,
+    "gap_ci": [
+     0.3735551200661362,
+     0.47675784690931616
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 156,
+     "wilson_best": [
+      0.0,
+      0.024032931807440552
+     ],
+     "wilson_median": [
+      0.0,
+      0.024032931807440552
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "bands": {
+     "3-7": [
+      0,
+      12,
+      60
+     ],
+     "8-11": [
+      0,
+      0,
+      48
+     ],
+     "12-15": [
+      0,
+      0,
+      48
+     ]
+    },
+    "miss_l2": 39.916666666666664,
+    "miss_rows": 2.5833333333333335,
+    "runs_ok": 0,
+    "runs_all": 120,
+    "qpu": null,
+    "note": "",
+    "reference": "https://arxiv.org/abs/1411.4028",
+    "time_resolution": null
    }
   ],
   "solved": [
@@ -488,6 +928,8 @@
     "id": "qoblib:20250715_Lattice_Wassermann",
     "method": "solvediophant (BKZ-40 + enumeration)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "A. Wassermann (Univ. Bayreuth)",
     "hardware": "Intel Xeon E-2288G, 1 core",
     "time_limit": "until solved (QOBLIB)",
@@ -499,8 +941,40 @@
     "attempted": 115,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 2.0,
     "tts_n": 114,
+    "tts_ci": [
+     0.0,
+     4.0
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 115,
+     "mean_p": 1.0,
+     "median_run_hits": 115,
+     "best_hits": 115,
+     "with_target": 115,
+     "wilson_best": [
+      0.9676757680572317,
+      1.0
+     ],
+     "wilson_median": [
+      0.9676757680572317,
+      1.0
+     ],
+     "all_runs_hits": 115,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 2.0
+    },
     "bands": {
      "3-7": [
       60,
@@ -525,25 +999,38 @@
     "qpu": null,
     "note": "Time = 'Total Runtime' of the QOBLIB summary files (no separate time to the first solution is given); for the instances where the solver enumerated all solutions it includes that enumeration.",
     "reference": "arXiv:2508.08702; QOBLIB submission 2025-07-15",
-    "time_resolution": null
+    "time_resolution": 1
    },
    {
     "id": "2026-12-04_solvediophant_qvsc-baselines",
     "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 100,
     "with_target": 115,
     "attempted": 115,
     "total": 115,
     "gap": null,
+    "gap_ci": null,
     "tts": 3.1864999999999997,
     "tts_n": 100,
+    "tts_ci": [
+     1.9345,
+     5.112
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 4.416
+    },
     "bands": {
      "3-7": [
       60,
@@ -568,12 +1055,14 @@
     "qpu": null,
     "note": "",
     "reference": "",
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    {
     "id": "qoblib:20250715_SchroeppelShamir_Kempke",
     "method": "Schroeppel\u2013Shamir, CPU+GPU",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "N.-C. Kempke, T. Koch (ZIB)",
     "hardware": "NVIDIA GH200 (H200 GPU + 72-core Grace CPU)",
     "time_limit": "until solved (QOBLIB)",
@@ -585,8 +1074,40 @@
     "attempted": 96,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.37,
     "tts_n": 96,
+    "tts_ci": [
+     0.27,
+     1.285
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 96,
+     "mean_p": 1.0,
+     "median_run_hits": 96,
+     "best_hits": 96,
+     "with_target": 115,
+     "wilson_best": [
+      0.7563201690412242,
+      0.8916018669623134
+     ],
+     "wilson_median": [
+      0.7563201690412242,
+      0.8916018669623134
+     ],
+     "all_runs_hits": 96,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 0.37
+    },
     "bands": {
      "3-7": [
       60,
@@ -617,19 +1138,32 @@
     "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
     "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 71,
     "with_target": 115,
     "attempted": 115,
     "total": 115,
     "gap": null,
+    "gap_ci": null,
     "tts": 2.016,
     "tts_n": 71,
+    "tts_ci": [
+     1.096,
+     4.707
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 33.448
+    },
     "bands": {
      "3-7": [
       60,
@@ -660,6 +1194,8 @@
     "id": "qoblib:20241224_MIP_Schicker",
     "method": "Gurobi 11 (binary linear program)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "M. Schicker (ZIB)",
     "hardware": "AMD EPYC 7542 (32 cores)",
     "time_limit": "until solved (QOBLIB)",
@@ -671,8 +1207,40 @@
     "attempted": 60,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 0.0,
     "tts_n": 60,
+    "tts_ci": [
+     0.0,
+     9.5
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 60,
+     "mean_p": 1.0,
+     "median_run_hits": 60,
+     "best_hits": 60,
+     "with_target": 115,
+     "wilson_best": [
+      0.4312239825411934,
+      0.6108488769395557
+     ],
+     "wilson_median": [
+      0.4312239825411934,
+      0.6108488769395557
+     ],
+     "all_runs_hits": 60,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 0.0
+    },
     "bands": {
      "3-7": [
       60,
@@ -703,6 +1271,8 @@
     "id": "qoblib:20241222_Abs2_Schicker",
     "method": "ABS2 (GPU QUBO solver)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "M. Schicker (ZIB)",
     "hardware": "4\u00d7 NVIDIA Tesla V100",
     "time_limit": "600 s",
@@ -714,8 +1284,40 @@
     "attempted": 60,
     "total": 115,
     "gap": 0.009986161582625245,
+    "gap_ci": [
+     0.005758052847327094,
+     0.01474190519534283
+    ],
     "tts": 0.206665,
     "tts_n": 42,
+    "tts_ci": [
+     0.021624499999999998,
+     7.461410000000001
+    ],
+    "measured": false,
+    "runs": "1 run",
+    "n_runs": 1,
+    "robust": {
+     "instances": 60,
+     "mean_p": 0.7,
+     "median_run_hits": 42,
+     "best_hits": 42,
+     "with_target": 115,
+     "wilson_best": [
+      0.28289757681929933,
+      0.4562506944000558
+     ],
+     "wilson_median": [
+      0.28289757681929933,
+      0.4562506944000558
+     ],
+     "all_runs_hits": 42,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 26.2162
+    },
     "bands": {
      "3-7": [
       42,
@@ -746,19 +1348,35 @@
     "id": "2026-12-04_sa-qubo_qvsc-baselines",
     "method": "Simulated annealing on the QUBO model",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 30,
     "with_target": 115,
     "attempted": 115,
     "total": 115,
     "gap": 0.10891265533632624,
+    "gap_ci": [
+     0.09272366558062584,
+     0.12543829151422842
+    ],
     "tts": 5.8155,
     "tts_n": 30,
+    "tts_ci": [
+     0.088,
+     40.138000000000005
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "3-7": [
       30,
@@ -789,19 +1407,35 @@
     "id": "2026-12-04_cpsat_qvsc-baselines",
     "method": "OR-Tools CP-SAT (slack minimisation)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 28,
     "with_target": 115,
     "attempted": 115,
     "total": 115,
     "gap": 0.08908298488658004,
+    "gap_ci": [
+     0.07655999546676873,
+     0.10154117832284339
+    ],
     "tts": 4.7865,
     "tts_n": 28,
+    "tts_ci": [
+     0.14650000000000002,
+     19.7935
+    ],
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "3-7": [
       28,
@@ -832,6 +1466,8 @@
     "id": "qoblib:20260826_QHybrid_Verma",
     "method": "Lattice pre-conditioning + variational quantum sampling (IBM)",
     "paradigm": "hybrid",
+    "paradigm_label": "hybrid",
+    "platform": "hardware",
     "authors": "D. Verma, K. Dasgupta, D. Phan, J. Kalagnanam (IBM)",
     "hardware": "ibm_aachen (IBM Heron r3, 156 qubits) + Apple M4 Max",
     "time_limit": "5 runs per instance",
@@ -843,8 +1479,41 @@
     "attempted": 16,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 213.515,
     "tts_n": 16,
+    "tts_ci": [
+     190.39,
+     230.54
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 16,
+     "mean_p": 0.8125,
+     "median_run_hits": 13,
+     "best_hits": 16,
+     "with_target": 115,
+     "wilson_best": [
+      0.08748931399323864,
+      0.21410121862632478
+     ],
+     "wilson_median": [
+      0.06726407610406784,
+      0.18383902513859648
+     ],
+     "all_runs_hits": 10,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "qpu": 70.32,
+     "total": 213.515
+    },
     "bands": {
      "3-7": [
       4,
@@ -875,6 +1544,8 @@
     "id": "qoblib:20260709_SA_QBridge",
     "method": "GPU-parallel simulated annealing (penalty QUBO, proprietary)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "Q-Bridge Team",
     "hardware": "Apple M5 Max (CPU backend)",
     "time_limit": "60 s per run, 5 runs",
@@ -886,8 +1557,40 @@
     "attempted": 4,
     "total": 115,
     "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
     "tts": 1.15,
     "tts_n": 4,
+    "tts_ci": [
+     0.9,
+     1.9
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 4,
+     "mean_p": 1.0,
+     "median_run_hits": 4,
+     "best_hits": 4,
+     "with_target": 115,
+     "wilson_best": [
+      0.013607842695693477,
+      0.08603296441627376
+     ],
+     "wilson_median": [
+      0.013607842695693477,
+      0.08603296441627376
+     ],
+     "all_runs_hits": 4,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "total": 1.15
+    },
     "bands": {
      "3-7": [
       4,
@@ -918,6 +1621,8 @@
     "id": "qoblib:20260728_Parity_Twine_Optimizer",
     "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
     "paradigm": "hybrid",
+    "paradigm_label": "hybrid",
+    "platform": "hardware",
     "authors": "ParityQC Team",
     "hardware": "ibm_boston (IBM QPU, 100,000 shots) + Apple M3",
     "time_limit": "5 runs; QPU time \u2248 30 s per instance",
@@ -929,8 +1634,41 @@
     "attempted": 10,
     "total": 115,
     "gap": 0.0737907565288182,
+    "gap_ci": [
+     0.03281569834326634,
+     0.12163863697419633
+    ],
     "tts": 136.5752,
     "tts_n": 3,
+    "tts_ci": [
+     125.1012,
+     144.4302
+    ],
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 5,
+    "robust": {
+     "instances": 10,
+     "mean_p": 0.3,
+     "median_run_hits": 3,
+     "best_hits": 3,
+     "with_target": 115,
+     "wilson_best": [
+      0.008911044665136196,
+      0.07390061865453137
+     ],
+     "wilson_median": [
+      0.008911044665136196,
+      0.07390061865453137
+     ],
+     "all_runs_hits": 3,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "timing": {
+     "qpu": 29.0,
+     "total": 325.3856
+    },
     "bands": {
      "3-7": [
       3,
@@ -956,6 +1694,148 @@
     "note": "QOBLIB lists it as 'Quantum Hardware'; QvsC lists it as hybrid because, by the submission's own workflow, the QPU samples are classically post-processed before the reported solution is chosen (step 3 of the QOBLIB README); the post-processing is not described, so its effect cannot be separated, and most of the time to solution is CPU time (e.g. 115 s CPU vs 29 s QPU on ms_03_050_002).",
     "reference": "QOBLIB submission 2026-07-28",
     "time_resolution": null
+   },
+   {
+    "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+    "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 0,
+    "with_target": 115,
+    "attempted": 12,
+    "total": 115,
+    "gap": 0.3335351983493402,
+    "gap_ci": [
+     0.28198527502943593,
+     0.3878694292229662
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 115,
+     "wilson_best": [
+      0.0,
+      0.032324231942768525
+     ],
+     "wilson_median": [
+      0.0,
+      0.032324231942768525
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "bands": {
+     "3-7": [
+      0,
+      12,
+      60
+     ],
+     "8-11": [
+      0,
+      0,
+      48
+     ],
+     "12-15": [
+      0,
+      0,
+      7
+     ]
+    },
+    "miss_l2": 20.416666666666668,
+    "miss_rows": 2.5833333333333335,
+    "runs_ok": 0,
+    "runs_all": 120,
+    "qpu": null,
+    "note": "",
+    "reference": "https://arxiv.org/abs/2405.09169",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+    "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 0,
+    "with_target": 115,
+    "attempted": 12,
+    "total": 115,
+    "gap": 0.4285740821064854,
+    "gap_ci": [
+     0.3735551200661362,
+     0.47675784690931616
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 115,
+     "wilson_best": [
+      0.0,
+      0.032324231942768525
+     ],
+     "wilson_median": [
+      0.0,
+      0.032324231942768525
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "bands": {
+     "3-7": [
+      0,
+      12,
+      60
+     ],
+     "8-11": [
+      0,
+      0,
+      48
+     ],
+     "12-15": [
+      0,
+      0,
+      7
+     ]
+    },
+    "miss_l2": 39.916666666666664,
+    "miss_rows": 2.5833333333333335,
+    "runs_ok": 0,
+    "runs_all": 120,
+    "qpu": null,
+    "note": "",
+    "reference": "https://arxiv.org/abs/1411.4028",
+    "time_resolution": null
    }
   ],
   "open": [
@@ -963,19 +1843,32 @@
     "id": "2026-12-04_solvediophant_qvsc-baselines",
     "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 2,
     "with_target": 41,
     "attempted": 41,
     "total": 41,
     "gap": null,
+    "gap_ci": null,
     "tts": 344.9585,
     "tts_n": 2,
+    "tts_ci": [
+     272.935,
+     416.982
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "12-15": [
       2,
@@ -990,25 +1883,38 @@
     "qpu": null,
     "note": "",
     "reference": "",
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    {
     "id": "2026-12-04_sa-qubo_qvsc-baselines",
     "method": "Simulated annealing on the QUBO model",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 41,
     "attempted": 41,
     "total": 41,
     "gap": 0.24931705368860216,
+    "gap_ci": [
+     0.23931124339914792,
+     0.25896457223213243
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "12-15": [
       0,
@@ -1029,19 +1935,32 @@
     "id": "2026-12-04_cpsat_qvsc-baselines",
     "method": "OR-Tools CP-SAT (slack minimisation)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 41,
     "attempted": 41,
     "total": 41,
     "gap": 0.25757529612561925,
+    "gap_ci": [
+     0.23235166528636103,
+     0.28470262916845773
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "12-15": [
       0,
@@ -1062,19 +1981,29 @@
     "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
     "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 41,
     "attempted": 41,
     "total": 41,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 0.12
+    },
     "bands": {
      "12-15": [
       0,
@@ -1097,19 +2026,32 @@
     "id": "2026-12-04_solvediophant_qvsc-baselines",
     "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 19,
     "with_target": 72,
     "attempted": 72,
     "total": 72,
     "gap": null,
+    "gap_ci": null,
     "tts": 90.891,
     "tts_n": 19,
+    "tts_ci": [
+     17.06,
+     992.822
+    ],
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "8-11": [
       15,
@@ -1129,25 +2071,38 @@
     "qpu": null,
     "note": "",
     "reference": "",
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    {
     "id": "2026-12-04_cpsat_qvsc-baselines",
     "method": "OR-Tools CP-SAT (slack minimisation)",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 72,
     "attempted": 72,
     "total": 72,
     "gap": 0.2208207698435976,
+    "gap_ci": [
+     0.20201639373221134,
+     0.24104988780747733
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "8-11": [
       0,
@@ -1173,19 +2128,32 @@
     "id": "2026-12-04_sa-qubo_qvsc-baselines",
     "method": "Simulated annealing on the QUBO model",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 72,
     "attempted": 72,
     "total": 72,
     "gap": 0.23153420895352678,
+    "gap_ci": [
+     0.22233691116361065,
+     0.24093847296659754
+    ],
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1",
+    "n_runs": 1,
+    "timing": {
+     "total": 3600.0
+    },
     "bands": {
      "8-11": [
       0,
@@ -1211,19 +2179,29 @@
     "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
     "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
     "paradigm": "classical",
+    "paradigm_label": "classical",
+    "platform": "",
     "authors": "QvsC baselines",
     "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
     "time_limit": 3600,
     "budget": "3600 s",
-    "source": "verified",
+    "source": "verified, re-run",
     "verified": true,
     "hits": 0,
     "with_target": 72,
     "attempted": 72,
     "total": 72,
     "gap": null,
+    "gap_ci": null,
     "tts": null,
     "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "timing": {
+     "total": 14.061499999999999
+    },
     "bands": {
      "8-11": [
       0,
@@ -1372,6 +2350,242 @@
       "9.4",
       "15/50",
       "29"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "0/60 (12 attempted)",
+      "0/48 (0 attempted)",
+      "0/48 (0 attempted)",
+      "2.58",
+      "20.4",
+      "0/120",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "0/60 (12 attempted)",
+      "0/48 (0 attempted)",
+      "0/48 (0 attempted)",
+      "2.58",
+      "39.9",
+      "0/120",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "best of 5 runs",
+      "16/156 [6%, 16%]",
+      "13/156 [5%, 14%]",
+      "10/156",
+      "81%",
+      "\u2013"
+     ],
+     [
+      "GPU-parallel simulated annealing (penalty QUBO, proprietary)",
+      "best of 5 runs",
+      "4/156 [1%, 6%]",
+      "4/156 [1%, 6%]",
+      "4/156",
+      "100%",
+      "\u2013"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "best of 5 runs",
+      "3/156 [1%, 6%]",
+      "3/156 [1%, 6%]",
+      "3/156",
+      "30%",
+      "\u2013"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "10",
+      "0/156 [0%, 2%]",
+      "0/156 [0%, 2%]",
+      "0/156",
+      "0%",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "10",
+      "0/156 [0%, 2%]",
+      "0/156 [0%, 2%]",
+      "0/156",
+      "0%",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Time breakdown",
+    "note": "Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.",
+    "head": [
+     "Method",
+     "QPU",
+     "Pre-processing",
+     "Post-processing",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "70.3",
+      "\u2013",
+      "\u2013",
+      "214"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "29",
+      "\u2013",
+      "\u2013",
+      "325"
+     ]
+    ]
+   },
+   {
+    "title": "Simulated quantum rows: probability of a shot at the target",
+    "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 \u2212 p) (median; \u221e when p = 0); instances with p \u2265 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.",
+    "head": [
+     "Method",
+     "Instances",
+     "p, median",
+     "p, range",
+     "Gain over random",
+     "Shots for 99%, median",
+     "Instances with p \u2265 0.001"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      12,
+      "7.4e-06",
+      "5.6e-06 \u2013 2.1e-05",
+      "7.4\u00d7",
+      "625,751",
+      "0/12"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      12,
+      "3.2e-06",
+      "2.9e-06 \u2013 9.3e-06",
+      "3.3\u00d7",
+      "1,460,752",
+      "0/12"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): \"not stated\" when the source was read and does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).",
+    "head": [
+     "Method",
+     "Platform",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing",
+     "Source"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "hardware",
+      "ibm_boston (IBM QPU)",
+      "100,000 (README, Hardware Specifications; per run or in total not stated)",
+      "QAOA p = 1 (Parity Twine Optimizer 0.1.8)",
+      "not stated",
+      "not stated whether per instance: \u03b2, \u03b3 optimised classically",
+      "QUBO formulation",
+      "classical post-processing of the samples (not described)",
+      "QOBLIB README (Workflow, Modeling Approach, Hardware Specifications)"
+     ],
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "hardware",
+      "ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode",
+      "16,384 or 65,536 for the read-out that gave the submitted solution, per instance",
+      "variational quantum sampling circuit (not further described)",
+      "not stated",
+      "not stated (hyperparameter and basis-search time excluded from the runtimes)",
+      "lattice-based pre-conditioning",
+      "stated, not described",
+      "QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided by its largest spin coefficient",
+      "none",
+      "none",
+      "squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
+      "none: the measured x with the smallest residual of each run",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1 on the squared residual sum_i (b_i - (A x)_i)^2, mixer sum X",
+      "none",
+      "per-instance",
+      "squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
+      "none: the measured x with the smallest residual of each run",
+      "submission.toml"
      ]
     ]
    }
@@ -1500,6 +2714,242 @@
       "9.4",
       "15/50",
       "29"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "0/60 (12 attempted)",
+      "0/48 (0 attempted)",
+      "0/7 (0 attempted)",
+      "2.58",
+      "20.4",
+      "0/120",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "0/60 (12 attempted)",
+      "0/48 (0 attempted)",
+      "0/7 (0 attempted)",
+      "2.58",
+      "39.9",
+      "0/120",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Robustness over the runs",
+    "note": "Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.",
+    "head": [
+     "Method",
+     "Runs",
+     "At target, best run",
+     "At target, median run",
+     "At target, every run",
+     "Mean p",
+     "Times to target, IQR (s)"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "best of 5 runs",
+      "16/115 [9%, 21%]",
+      "13/115 [7%, 18%]",
+      "10/115",
+      "81%",
+      "\u2013"
+     ],
+     [
+      "GPU-parallel simulated annealing (penalty QUBO, proprietary)",
+      "best of 5 runs",
+      "4/115 [1%, 9%]",
+      "4/115 [1%, 9%]",
+      "4/115",
+      "100%",
+      "\u2013"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "best of 5 runs",
+      "3/115 [1%, 7%]",
+      "3/115 [1%, 7%]",
+      "3/115",
+      "30%",
+      "\u2013"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "10",
+      "0/115 [0%, 3%]",
+      "0/115 [0%, 3%]",
+      "0/115",
+      "0%",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "10",
+      "0/115 [0%, 3%]",
+      "0/115 [0%, 3%]",
+      "0/115",
+      "0%",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Time breakdown",
+    "note": "Medians over the attempted instances, in seconds, as declared: device time (QPU), classical pre-processing (embedding, compilation, parameter training on the instance), classical post-processing (repair, local search, decoding) and the whole run. Device time alone is never used as the time to target of the main table.",
+    "head": [
+     "Method",
+     "QPU",
+     "Pre-processing",
+     "Post-processing",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "70.3",
+      "\u2013",
+      "\u2013",
+      "214"
+     ],
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "29",
+      "\u2013",
+      "\u2013",
+      "325"
+     ]
+    ]
+   },
+   {
+    "title": "Simulated quantum rows: probability of a shot at the target",
+    "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 \u2212 p) (median; \u221e when p = 0); instances with p \u2265 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.",
+    "head": [
+     "Method",
+     "Instances",
+     "p, median",
+     "p, range",
+     "Gain over random",
+     "Shots for 99%, median",
+     "Instances with p \u2265 0.001"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      12,
+      "7.4e-06",
+      "5.6e-06 \u2013 2.1e-05",
+      "7.4\u00d7",
+      "625,751",
+      "0/12"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      12,
+      "3.2e-06",
+      "2.9e-06 \u2013 9.3e-06",
+      "3.3\u00d7",
+      "1,460,752",
+      "0/12"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): \"not stated\" when the source was read and does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).",
+    "head": [
+     "Method",
+     "Platform",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing",
+     "Source"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+      "hardware",
+      "ibm_boston (IBM QPU)",
+      "100,000 (README, Hardware Specifications; per run or in total not stated)",
+      "QAOA p = 1 (Parity Twine Optimizer 0.1.8)",
+      "not stated",
+      "not stated whether per instance: \u03b2, \u03b3 optimised classically",
+      "QUBO formulation",
+      "classical post-processing of the samples (not described)",
+      "QOBLIB README (Workflow, Modeling Approach, Hardware Specifications)"
+     ],
+     [
+      "Lattice pre-conditioning + variational quantum sampling (IBM)",
+      "hardware",
+      "ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode",
+      "16,384 or 65,536 for the read-out that gave the submitted solution, per instance",
+      "variational quantum sampling circuit (not further described)",
+      "not stated",
+      "not stated (hyperparameter and basis-search time excluded from the runtimes)",
+      "lattice-based pre-conditioning",
+      "stated, not described",
+      "QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided by its largest spin coefficient",
+      "none",
+      "none",
+      "squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
+      "none: the measured x with the smallest residual of each run",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1 on the squared residual sum_i (b_i - (A x)_i)^2, mixer sum X",
+      "none",
+      "per-instance",
+      "squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
+      "none: the measured x with the smallest residual of each run",
+      "submission.toml"
      ]
     ]
    }
@@ -1606,6 +3056,1127 @@
    }
   ]
  },
+ "families": {
+  "hidden": {
+   "instances": 72,
+   "size": [
+    10,
+    15
+   ],
+   "status": {
+    "planted, secret": 72
+   },
+   "classical": {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 19,
+    "attempted": 72,
+    "with_target": 72,
+    "tts": 90.891,
+    "tts_n": 19,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "time_resolution": 0.05
+   },
+   "reported": null,
+   "classical_rows": 4,
+   "classical_all": 0,
+   "quantum": [],
+   "proof": null
+  },
+  "qoblib/planted": {
+   "instances": 96,
+   "size": [
+    8,
+    15
+   ],
+   "status": {
+    "planted only": 41,
+    "planted, also found by solvers": 55
+   },
+   "classical": {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 42,
+    "attempted": 96,
+    "with_target": 96,
+    "tts": 14.7915,
+    "tts_n": 42,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "time_resolution": 0.05
+   },
+   "reported": {
+    "id": "qoblib:20250715_Lattice_Wassermann",
+    "method": "solvediophant (BKZ-40 + enumeration)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "published solutions, rechecked",
+    "measured": false,
+    "hits": 55,
+    "attempted": 55,
+    "with_target": 96,
+    "tts": 24.0,
+    "tts_n": 55,
+    "runs": "1 run",
+    "n_runs": 1,
+    "time_resolution": 1
+   },
+   "classical_rows": 4,
+   "classical_all": 0,
+   "quantum": [
+    {
+     "id": "qoblib:20260826_QHybrid_Verma",
+     "method": "Lattice pre-conditioning + variational quantum sampling (IBM)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 12,
+     "attempted": 12,
+     "with_target": 96,
+     "tts": 228.715,
+     "tts_n": 12,
+     "runs": "best of 5 runs",
+     "n_runs": 5,
+     "time_resolution": null
+    },
+    {
+     "id": "qoblib:20260728_Parity_Twine_Optimizer",
+     "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 0,
+     "attempted": 1,
+     "with_target": 96,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 5 runs",
+     "n_runs": 5,
+     "time_resolution": null
+    }
+   ],
+   "proof": null
+  },
+  "qoblib/random": {
+   "instances": 60,
+   "size": [
+    3,
+    7
+   ],
+   "status": {
+    "found by solvers": 60
+   },
+   "classical": {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 60,
+    "attempted": 60,
+    "with_target": 60,
+    "tts": 0.052,
+    "tts_n": 60,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "time_resolution": 0.05
+   },
+   "reported": {
+    "id": "qoblib:20241224_MIP_Schicker",
+    "method": "Gurobi 11 (binary linear program)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "reported (QOBLIB)",
+    "measured": false,
+    "hits": 60,
+    "attempted": 60,
+    "with_target": 60,
+    "tts": 0.0,
+    "tts_n": 60,
+    "runs": "1 run",
+    "n_runs": 1,
+    "time_resolution": 1
+   },
+   "classical_rows": 4,
+   "classical_all": 2,
+   "quantum": [
+    {
+     "id": "qoblib:20260826_QHybrid_Verma",
+     "method": "Lattice pre-conditioning + variational quantum sampling (IBM)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 4,
+     "attempted": 4,
+     "with_target": 60,
+     "tts": 209.175,
+     "tts_n": 4,
+     "runs": "best of 5 runs",
+     "n_runs": 5,
+     "time_resolution": null
+    },
+    {
+     "id": "qoblib:20260728_Parity_Twine_Optimizer",
+     "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 3,
+     "attempted": 9,
+     "with_target": 60,
+     "tts": 136.5752,
+     "tts_n": 3,
+     "runs": "best of 5 runs",
+     "n_runs": 5,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+     "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 0,
+     "attempted": 12,
+     "with_target": 60,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 0,
+     "attempted": 12,
+     "with_target": 60,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": null
+  }
+ },
+ "curves": [
+  {
+   "id": "qoblib:20241222_Abs2_Schicker",
+   "method": "ABS2 (GPU QUBO solver)",
+   "paradigm": "classical",
+   "source": "published solutions, rechecked",
+   "hardware": "4\u00d7 NVIDIA Tesla V100",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.003294,
+     "q1": 0.0022275,
+     "q3": 0.004349250000000001,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.0335795,
+     "q1": 0.02205025,
+     "q3": 0.2025465,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 39.1008,
+     "q1": 7.107654999999999,
+     "q3": 161.60325,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": null,
+     "q1": 393.68050000000005,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 6
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 6,
+   "fit_sizes": 2,
+   "floor": 0.01,
+   "fit_from": 4,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20241224_MIP_Schicker",
+   "method": "Gurobi 11 (binary linear program)",
+   "paradigm": "classical",
+   "source": "reported (QOBLIB)",
+   "hardware": "AMD EPYC 7542 (32 cores)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.25,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 26.5,
+     "q1": 14.5,
+     "q3": 49.0,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 1018.5,
+     "q1": 236.0,
+     "q3": 2366.5,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 10.0,
+   "fit_from": 6,
+   "time_resolution": 1.0
+  },
+  {
+   "id": "2026-12-04_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (slack minimisation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.0765,
+     "q1": 0.06075,
+     "q3": 0.13775,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 16.0635,
+     "q1": 6.23775,
+     "q3": 30.75575,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": null,
+     "q1": 2098.28675,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 8
+    },
+    {
+     "n": 6,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 5,
+   "fit_sizes": 1,
+   "floor": 0.14,
+   "fit_from": 4,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+   "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.2255,
+     "q1": 0.1255,
+     "q3": 0.5325,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.8785000000000001,
+     "q1": 0.4185,
+     "q3": 1.0985,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 1.996,
+     "q1": 0.48774999999999996,
+     "q3": 2.6427500000000004,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 2.8815,
+     "q1": 1.4609999999999999,
+     "q3": 4.58175,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 34.8725,
+     "q1": 8.51925,
+     "q3": 90.22675,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "runs",
+     "b": 3.08641977697494,
+     "a": -4.898622808373697,
+     "k": 5.21556653371843,
+     "ci": [
+      2.231781984025593,
+      4.198287774880897
+     ],
+     "k_ci": [
+      3.6959124532485834,
+      6.614436377793016
+     ],
+     "n_min": 3,
+     "n_max": 7,
+     "points": 5,
+     "instances": 60,
+     "runs": 1,
+     "window": "3-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 5,
+   "floor": 0.04,
+   "fit_from": 3,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20250715_SchroeppelShamir_Kempke",
+   "method": "Schroeppel\u2013Shamir, CPU+GPU",
+   "paradigm": "classical",
+   "source": "reported (QOBLIB)",
+   "hardware": "NVIDIA GH200 (H200 GPU + 72-core Grace CPU)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.17,
+     "q1": 0.17,
+     "q3": 0.18,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.20500000000000002,
+     "q1": 0.1875,
+     "q3": 0.2125,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 0.22,
+     "q1": 0.195,
+     "q3": 0.2675,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 0.28500000000000003,
+     "q1": 0.2275,
+     "q3": 0.3425,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 1.035,
+     "q1": 0.385,
+     "q3": 1.7625,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 5,
+   "floor": 1.6,
+   "fit_from": null,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "2026-12-04_sa-qubo_qvsc-baselines",
+   "method": "Simulated annealing on the QUBO model",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.053,
+     "q1": 0.03175,
+     "q3": 0.059750000000000004,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 25.8555,
+     "q1": 6.1507499999999995,
+     "q3": 48.450500000000005,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": null,
+     "q1": 332.55,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 6
+    },
+    {
+     "n": 6,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 5,
+   "fit_sizes": 2,
+   "floor": 0.01,
+   "fit_from": 3,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20250715_Lattice_Wassermann",
+   "method": "solvediophant (BKZ-40 + enumeration)",
+   "paradigm": "classical",
+   "source": "published solutions, rechecked",
+   "hardware": "Intel Xeon E-2288G, 1 core",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 0,
+   "floor": 10.0,
+   "fit_from": null,
+   "time_resolution": 1.0
+  },
+  {
+   "id": "2026-12-04_solvediophant_qvsc-baselines",
+   "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.051,
+     "q1": 0.039,
+     "q3": 0.052,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.052,
+     "q1": 0.051,
+     "q3": 0.052,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 0.0525,
+     "q1": 0.052,
+     "q3": 0.05325,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 2.6135,
+     "q1": 1.37,
+     "q3": 3.276,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 4.2165,
+     "q1": 3.0759999999999996,
+     "q3": 5.331,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 0.5,
+   "fit_from": 6,
+   "time_resolution": 0.05
+  },
+  {
+   "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+   "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
+   "family": "qoblib/planted",
+   "family_title": "QOBLIB planted (m 8\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 8,
+     "median": 1429.349,
+     "q1": 144.6225,
+     "q3": 2532.50375,
+     "instances": 12,
+     "not_reached": 2
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 11
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 9,
+   "fit_sizes": 1,
+   "floor": 0.04,
+   "fit_from": 8,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20250715_SchroeppelShamir_Kempke",
+   "method": "Schroeppel\u2013Shamir, CPU+GPU",
+   "paradigm": "classical",
+   "source": "reported (QOBLIB)",
+   "hardware": "NVIDIA GH200 (H200 GPU + 72-core Grace CPU)",
+   "family": "qoblib/planted",
+   "family_title": "QOBLIB planted (m 8\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 8,
+     "median": 8.175,
+     "q1": 1.4675,
+     "q3": 10.7925,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 200.945,
+     "q1": 21.2875,
+     "q3": 491.58750000000003,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 1.6,
+   "fit_from": 8,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20250715_Lattice_Wassermann",
+   "method": "solvediophant (BKZ-40 + enumeration)",
+   "paradigm": "classical",
+   "source": "published solutions, rechecked",
+   "hardware": "Intel Xeon E-2288G, 1 core",
+   "family": "qoblib/planted",
+   "family_title": "QOBLIB planted (m 8\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 8,
+     "median": 6.0,
+     "q1": 3.75,
+     "q3": 7.25,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 3.5,
+     "q1": 0.0,
+     "q3": 17.75,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 819.0,
+     "q1": 8.5,
+     "q3": 3544.25,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 10936.5,
+     "q1": 42.75,
+     "q3": 189799.5,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 10.0,
+   "fit_from": 10,
+   "time_resolution": 1.0
+  },
+  {
+   "id": "2026-12-04_solvediophant_qvsc-baselines",
+   "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+   "family": "qoblib/planted",
+   "family_title": "QOBLIB planted (m 8\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 8,
+     "median": 10.381499999999999,
+     "q1": 7.491750000000001,
+     "q3": 12.157,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 15.296,
+     "q1": 4.8557500000000005,
+     "q3": 44.74425,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 1406.317,
+     "q1": 12.5435,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 4
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": 59.0805,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 8
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": 1911.0269999999998,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 8
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 10
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 11,
+   "fit_sizes": 3,
+   "floor": 0.5,
+   "fit_from": 8,
+   "time_resolution": 0.05
+  },
+  {
+   "id": "2026-12-04_solvediophant_qvsc-baselines",
+   "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+   "family": "hidden",
+   "family_title": "Hidden planted (m 10\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 10,
+     "median": 615.6555,
+     "q1": 16.84125,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 3
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": 79.98025000000001,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 6
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 9
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 11
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 11,
+   "fit_sizes": 1,
+   "floor": 0.5,
+   "fit_from": 10,
+   "time_resolution": 0.05
+  }
+ ],
+ "curves_left_out": [
+  {
+   "id": "qoblib:20260709_SA_QBridge",
+   "method": "GPU-parallel simulated annealing (penalty QUBO, proprietary)",
+   "paradigm": "classical",
+   "family": "qoblib/random",
+   "reason": "attempted 4 of the 12 instances at m = 3"
+  },
+  {
+   "id": "qoblib:20260728_Parity_Twine_Optimizer",
+   "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+   "paradigm": "hybrid",
+   "family": "qoblib/random",
+   "reason": "attempted 3 of the 12 instances at m = 3"
+  },
+  {
+   "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+   "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "family": "qoblib/random",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+   "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "family": "qoblib/random",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-04_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (slack minimisation)",
+   "paradigm": "classical",
+   "family": "qoblib/planted",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-04_sa-qubo_qvsc-baselines",
+   "method": "Simulated annealing on the QUBO model",
+   "paradigm": "classical",
+   "family": "qoblib/planted",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "qoblib:20260826_QHybrid_Verma",
+   "method": "Lattice pre-conditioning + variational quantum sampling (IBM)",
+   "paradigm": "hybrid",
+   "family": "qoblib/planted",
+   "reason": "attempted 4 of the 12 instances at m = 8"
+  },
+  {
+   "id": "qoblib:20260728_Parity_Twine_Optimizer",
+   "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+   "paradigm": "hybrid",
+   "family": "qoblib/planted",
+   "reason": "attempted 1 of the 12 instances at m = 8"
+  },
+  {
+   "id": "2026-12-04_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (slack minimisation)",
+   "paradigm": "classical",
+   "family": "hidden",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+   "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+   "paradigm": "classical",
+   "family": "hidden",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-04_sa-qubo_qvsc-baselines",
+   "method": "Simulated annealing on the QUBO model",
+   "paradigm": "classical",
+   "family": "hidden",
+   "reason": "no instance solved"
+  }
+ ],
  "instances": {
   "ms_03_050_002": {
    "name": "ms_03_050_002",

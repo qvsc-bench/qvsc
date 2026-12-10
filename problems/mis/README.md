@@ -29,6 +29,7 @@ Tracks on the leaderboard:
 
 Graphs are in DIMACS format (`p edge n m`, then `e u v`, 1-based), gzip-compressed.
 Sources, licences and column meanings: [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#mis).
 
 ## How the leaderboard works
 
@@ -119,6 +120,64 @@ Published experiments **not** in the table, and why:
 
 Scripts: `scripts/import_rydberg.py` (graphs and literature rows from the published data),
 `scripts/import_qoblib_submissions.py` (QOBLIB submissions). Analysis: [`notebooks/mis-quantum.ipynb`](../../notebooks/mis-quantum.ipynb).
+
+## Scaling with N
+
+The section "Scaling of the cost to target" of [LEADERBOARD.md](LEADERBOARD.md) gives, for every row and
+family of graphs, the cost to reach a maximum independent set at each N and its exponential fit
+cost ∝ b^N, with b per vertex; [`docs/figures/mis-scaling.svg`](../../docs/figures/mis-scaling.svg) draws the
+curves and [`notebooks/scaling.ipynb`](../../notebooks/scaling.ipynb) recomputes them step by step. The method
+is the one of every track ([METRICS.md](../../METRICS.md#scaling-with-n)); the MIS part is in
+[`qvsc/mis/curves.py`](../../qvsc/mis/curves.py).
+
+**Families.** N grows at fixed structure only inside a family, so curves are never pooled across families:
+the King's-lattice graphs (80% of the sites of an L × L square lattice, edges between nearest and
+next-nearest neighbours) of Ebadi et al. and, separately, of Schuetz et al.; the dugg graphs of Rava et al.;
+the unit-disk graphs of Pelofske; and each EVIL gadget (copies of one gadget; the five gadgets with at least
+5 sizes). The four 137-vertex Aquila graphs have one N and give no curve.
+
+**Costs.** Quantum rows (hardware, hybrid and QvsC's noiseless simulations) in shots, S99 = ln 0.01 /
+ln(1 − p), with p the share of all published shots of the graph that are a maximum independent set.
+Classical rows in seconds: the median over 10 runs of the time to the optimum (ARW, ReduMIS), or the time to
+prove the optimum (branch-and-reduce, CP-SAT; one run, so no interval). A time is used in a fit only if it
+is at least 10 ms and at least 10 times the smallest median of that solver over all its graphs (its
+start-up cost: about 30 ms for ReduMIS), because below that the clock measures start-up and timer
+resolution, not search.
+
+What the curves show, at the time of writing (numbers in LEADERBOARD.md):
+
+* **Hardware, King's lattice.** Raw QAA shots of Schuetz et al. on Aquila: b = 1.0491 [1.0401, 1.0581] per
+  vertex on N 7–97; at N = 115 fewer than half of the graphs have 5 optimal shots and the window closes. With
+  the authors' fixup (hybrid): 1.0367 [1.0253, 1.0457] on N 7–135, an unstable interval (14% of the
+  resamples lose a median). Raw shots of Ebadi et al.: the window closes at N = 180 after 4 sizes, so there
+  is no fit; the binomial check over every size, N 80–289, gives 1.0323 [1.0276, 1.0365]. With the paper's
+  post-processing (hybrid): 1.0298 [1.0166, 1.0356] on N 80–231.
+* **Hardware, dugg graphs** (one graph per N, so the interval is shot noise only). QAA on Aquila: 1.0800
+  [1.0751, 1.0850] on N 11–30, but the binomial check over N 11–102 gives 1.1338 [1.1291, 1.1389]: the
+  median window stops where optimal shots become rare, and the larger N, which it leaves out, are steeper.
+  QAA on Fresnel: 1.1337 on N 11–54. QAOA: 1.0907 (Aquila) and 1.1899 (Fresnel) on N 11–30.
+* **Pelofske's graphs** (N 128–243): no optimal shot in 40,000 per graph, so only a bound, S99 > 61,400 shots
+  at 95%.
+* **QvsC's noiseless simulations** reach N = 25: on the dugg graphs (5 sizes) QAOA p = 1 with angles
+  optimised per graph gives 1.4807 [1.4279, 1.5793] and LR-QAOA p = 10 gives 1.3691 [1.3462, 1.3986] on
+  N 11–25; on the King's-lattice graphs there are 1–2 sizes, no fit. These are other algorithms than the
+  hardware rows, on few qubits: not a hardware prediction.
+* **Classical solvers on the same Rydberg graphs** need milliseconds at every N: branch-and-reduce proves the
+  optimum of every graph in at most 8 ms up to N = 289, CP-SAT in at most 20 ms, and the median time of ARW
+  to the optimum is at most 57 ms on every graph. So these graphs give no classical exponent in seconds. The classical scaling on this family comes from Andrist et
+  al. (Phys. Rev. Research 5, 043277, 2023), on random King's-lattice (union-jack) graphs with 80% filling,
+  1,000 per size, fitted on the hardest 2%: branch and bound (CPLEX) 2^(0.0045 N), b = 1.0031 per vertex,
+  up to thousands of vertices; simulated annealing 2^(0.0128 N), b = 1.0089, up to about 500 vertices. Both
+  are in seconds on other graphs and at larger N, so they are context, not a fit on the same points as the
+  hardware curves (table under the curves).
+* **EVIL graphs.** Branch-and-reduce, the exact solver, grows fast: b = 1.0759 per vertex (myc5, N 150–300),
+  1.1121 (myc11, 55–154), 1.1049 (s3m25, 75–200) and 1.0931 (chv12, 60–120), then hits its 3,600 s limit.
+  The median time of ARW to the optimum is under 10 ms on every graph of four gadgets (s3m25: at most
+  0.21 s), and ReduMIS grows slowly, to 20–50 s at the largest N, with b = 1.002–1.005: these graphs are
+  hard to prove, not hard to solve.
+* **Units.** b in shots and b in seconds are not comparable numbers, and every hardware curve here uses a
+  schedule that does not grow with N, which can make a curve flatter than the scaling of the best protocol
+  (Rønnow et al., Science 345, 420, 2014).
 
 ## Quick start
 

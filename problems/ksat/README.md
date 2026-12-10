@@ -42,6 +42,7 @@ What QvsC adds on top of the paper:
 
 89,217 instances in three groups. Sources, licences and how each optimum is known:
 [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#k-sat).
 
 | Group | Instances | N | M | What they are |
 |:--|--:|--:|--:|:--|
@@ -167,6 +168,44 @@ QAOA helps on an instance when its fraction of optimal shots is higher than rand
 calibration: on these sizes (N ≤ 22) a plain exhaustive search, included as a verified submission,
 proves the optimum of each instance in less than 0.08 s on one CPU core.
 
+Under the main table of the track, two tables put each hardware run next to the noiseless simulation of
+the same circuit, per device and depth p: the approximation ratio (mean satisfied clauses / maximum) and
+the fraction of optimal shots. The hardware numbers are recomputed from the published shots; the noiseless
+ones come from QvsC's exact state-vector simulation of the published angles
+([`scripts/import_pelofske_ideal.py`](scripts/import_pelofske_ideal.py)), which reproduces the ideal ratios
+the authors publish to their 4 decimals for n ≤ 20. For n = 21 and 22 (depths 1–4) the published ratios
+differ from the simulation by 0.0004 to 0.009 although the formulas and their optima match; the paper does
+not say how those were obtained, and `reference/pelofske2023/ideal.csv` keeps both values. The noiseless
+rows are a simulation, not a device. What the tables show: the approximation ratio of IonQ Harmony and Aria 1
+stays within 0.03 of a uniformly random assignment at every depth, IonQ Forte is 0.01–0.03 above it,
+Quantinuum H1-1 0.03–0.05 above it up to p = 8 and 0.00–0.02 above it from p = 9 to 20, while the noiseless
+circuits are 0.06–0.12 above it and improve with p.
+
+### Scaling with n
+
+The section "Scaling of the cost to target" of [LEADERBOARD.md](LEADERBOARD.md) fits the cost to the optimum
+against the number of variables n on the instances of Pelofske et al., the only K-SAT instances with quantum
+shots (method: [METRICS.md](../../METRICS.md#scaling-with-n); code:
+[`qvsc/ksat/curves.py`](../../qvsc/ksat/curves.py); figure:
+[`docs/figures/ksat-scaling.svg`](../../docs/figures/ksat-scaling.svg); step by step: part 3 of
+[`notebooks/scaling.ipynb`](../../notebooks/scaling.ipynb)). There is one instance per n, so an interval is
+the noise of the shots only, and one easy or hard formula moves a point. There is no curve on RandCSPBench,
+where QvsC runs nothing.
+
+* **Hardware**, one curve per device and depth p, in shots (S99, from the share of optimal shots, the files of
+  an instance pooled): only IonQ Forte, with 2,500 shots per circuit, has 5 sizes before an instance with fewer
+  than 5 optimal shots. b = 1.745 [1.677, 1.847] per variable at p = 1 and 1.864 [1.783, 1.981] at p = 2, on
+  n = 6–13; the noiseless circuits of the same depth on the same n give 1.547 and 1.445, so the device makes
+  the curve steeper. Aria 1, Harmony and H1-1 ran 40 shots per circuit (140 on a few): their window closes at
+  n = 7–9, and only the binomial check, with wide intervals, uses the larger n.
+* **Noiseless circuits** with the published angles (exact probabilities): b = 1.358 at p = 1 and 1.257 at
+  p = 2 on n = 6–20, 1.187 at p = 10 on n = 6–19. The fit stops at n = 20 because at n = 21 and 22 QvsC does
+  not reproduce the published ratios (above).
+* **Exhaustive search** enumerates all 2ⁿ assignments: it stays under 10 ms up to n = 18 and takes 76.5 ms at
+  n = 22, so only 4 sizes are above the floor of classical times and there is no fit.
+* The angles of every instance were optimised in noiseless simulation and the depth p does not grow with n:
+  each curve describes that protocol, not the best QAOA can do (Rønnow et al., Science 345, 420, 2014).
+
 ## Quick start
 
 From the repository root (Python ≥ 3.11, no dependencies):
@@ -200,7 +239,7 @@ Same folder layout as the other tracks, under `problems/ksat/submissions/<YYYY-M
 with `submission.toml` and the assignments, in either form:
 
 * `solutions.txt.gz`: one line `<instance> <bit string>` per instance (convenient for thousands of
-  instances);
+  instances), or one line `<instance> <run> <bit string>` per run when there are several runs;
 * `solutions/<instance>.sol`: one file per instance, a bit string or `v` literals.
 
 Optionally, `results.csv` with columns `instance,time_to_solution_s,total_time_s`. You may submit
@@ -213,9 +252,11 @@ assignments that do not satisfy the formula: they count toward the residual ener
 instances/index.csv.gz   one row per instance: source, path, K, N, M, alpha, hash, paper_solved, optimum, status
 instances/SOURCES.md     where the instances come from, licences, how the optimum is known
 reference/randcspbench/  per-instance results of the paper (FMS, SA, SP, NeuroSAT, QuerySAT) + algorithms.toml
-reference/pelofske2023/  best measured assignment per device and instance; optimal assignments per instance
+reference/pelofske2023/  best measured assignment per device and instance; optimal assignments per instance;
+                         runs.csv.gz (each hardware run) and ideal.csv (noiseless ratio, published and recomputed)
 baselines/exhaustive.cpp exhaustive search (Gray code), certifies optima for N <= 30
-scripts/                 import_randcspbench.py, import_extra.py: how the index and the references were built
+scripts/                 import_randcspbench.py, import_extra.py, import_pelofske_ideal.py: how the index
+                         and the references were built
 submissions/             one folder per submitted method
 LEADERBOARD.md           generated, do not edit
 ```

@@ -8,12 +8,16 @@
 > (unsatisfied clauses − target) / M. *Reported* rows come from the paper (no assignments published);
 > *verified* rows are recomputed by QvsC from the submitted assignments.
 >
-> **Main table (same columns for every problem of QvsC).** **At target** = instances where the verified
-> solution reaches the target / instances of the track with a known target. **Mean gap** = mean of
-> |value − target| / scale over the attempted instances, in %: 0 means always at target, lower is better.
-> **Median time to target** = median, over the instances at target, of the time at which the run first
-> reached the target (self-reported). **Source** = *verified* when QvsC recomputed the values from the
-> submitted solutions. Budgets and hardware differ between rows: read them before comparing.
+> **Main table (same columns for every problem of QvsC).** **At target** = instances where the best of the
+> R runs reaches the target (verified solution) / instances of the track with a known target. **Runs** = R,
+> runs per instance (published rows: shots, or "best reported"). **Mean gap** = mean of |value − target| / scale
+> of the best run over the attempted instances, in %: 0 means always at target, lower is better.
+> **Median time to target** = median, over the instances at target, of the per-instance time to target
+> (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).
+> [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*
+> when QvsC recomputed the values from the submitted solutions. **quantum (simulator)** = a quantum algorithm
+> simulated on a classical computer, no quantum device: no time to target. Budgets and hardware differ between
+> rows: read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
 >
 > Below each main table, specific to K-SAT (definitions of the paper): **score S** = solved / known
 > satisfiable among the attempted instances, **residual energy** = mean unsatisfied clauses / M over the
@@ -24,14 +28,14 @@
 
 42000 instances, 28656 known satisfiable.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 28656/28656 | 42000/42000 | 0% | 0.011 | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 28653/28656 | 42000/42000 | < 0.001% | 0.0164 | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 3 | Simulated annealing (SA) | classical | reported (paper) | 28299/28656 | 42000/42000 | 0.0059% | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 4 | QuerySAT | classical | reported (paper) | 26476/28656 | 42000/42000 | 0.04% | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 5 | NeuroSAT (unsupervised) | classical | reported (paper) | 24212/28656 | 42000/42000 | 0.08% | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 6 | Survey propagation + decimation (SP) | classical | reported (paper) | 23580/28656 | 42000/42000 | 2.49% | 0.0191 | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 28656/28656 | 42000/42000 | best reported | 0% | *0.011 [0.011, 0.011]* | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 28653/28656 | 42000/42000 | best reported | < 0.001% [< 0.001, < 0.001] | *0.0164 [0.0164, 0.0164]* | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 3 | Simulated annealing (SA) | classical | reported (paper) | 28299/28656 | 42000/42000 | best reported | 0.0059% [0.0050, 0.0068] | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 4 | QuerySAT | classical | reported (paper) | 26476/28656 | 42000/42000 | best reported | 0.04% [0.04, 0.04] | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 5 | NeuroSAT (unsupervised) | classical | reported (paper) | 24212/28656 | 42000/42000 | best reported | 0.08% [0.08, 0.09] | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 6 | Survey propagation + decimation (SP) | classical | reported (paper) | 23580/28656 | 42000/42000 | best reported | 2.49% [2.40, 2.58] | *0.0191 [0.0188, 0.0193]* | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -50,14 +54,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 16800 instances, 10480 known satisfiable.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 10479/10480 | 16800/16800 | < 0.001% | 0.0183 | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 10455/10480 | 16800/16800 | < 0.001% | 0.0261 | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 3 | Simulated annealing (SA) | classical | reported (paper) | 9986/10480 | 16800/16800 | 0.0018% | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 4 | Survey propagation + decimation (SP) | classical | reported (paper) | 9537/10480 | 16800/16800 | 1.01% | 0.054 | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 5 | QuerySAT | classical | reported (paper) | 9386/10480 | 16800/16800 | 0.0053% | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 7450/10480 | 16800/16800 | 0.03% | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 10479/10480 | 16800/16800 | best reported | < 0.001% [< 0.001, < 0.001] | *0.0183 [0.018, 0.0186]* | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 10455/10480 | 16800/16800 | best reported | < 0.001% [< 0.001, < 0.001] | *0.0261 [0.0257, 0.0266]* | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 3 | Simulated annealing (SA) | classical | reported (paper) | 9986/10480 | 16800/16800 | best reported | 0.0018% [0.0016, 0.0020] | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 4 | Survey propagation + decimation (SP) | classical | reported (paper) | 9537/10480 | 16800/16800 | best reported | 1.01% [0.93, 1.09] | *0.054 [0.0537, 0.0543]* | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 5 | QuerySAT | classical | reported (paper) | 9386/10480 | 16800/16800 | best reported | 0.0053% [0.0050, 0.0057] | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 7450/10480 | 16800/16800 | best reported | 0.03% [0.03, 0.03] | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -76,14 +80,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 21000 instances, 19806 known satisfiable.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 18859/19806 | 21000/21000 | 0.02% | 0.0142 | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 18846/19806 | 21000/21000 | 0.02% | 0.0205 | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 3 | Simulated annealing (SA) | classical | reported (paper) | 16364/19806 | 21000/21000 | 0.05% | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 4 | QuerySAT | classical | reported (paper) | 13185/19806 | 21000/21000 | 0.09% | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 5 | Survey propagation + decimation (SP) | classical | reported (paper) | 11928/19806 | 21000/21000 | 2.31% | 0.0385 | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 9417/19806 | 21000/21000 | 0.14% | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 18859/19806 | 21000/21000 | best reported | 0.02% [0.02, 0.02] | *0.0142 [0.014, 0.0143]* | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 18846/19806 | 21000/21000 | best reported | 0.02% [0.02, 0.02] | *0.0205 [0.0203, 0.0208]* | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 3 | Simulated annealing (SA) | classical | reported (paper) | 16364/19806 | 21000/21000 | best reported | 0.05% [0.04, 0.05] | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 4 | QuerySAT | classical | reported (paper) | 13185/19806 | 21000/21000 | best reported | 0.09% [0.08, 0.09] | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 5 | Survey propagation + decimation (SP) | classical | reported (paper) | 11928/19806 | 21000/21000 | best reported | 2.31% [2.24, 2.37] | *0.0385 [0.038, 0.0389]* | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 9417/19806 | 21000/21000 | best reported | 0.14% [0.14, 0.15] | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -102,14 +106,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 8400 instances, 7799 known satisfiable.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 7798/7799 | 8400/8400 | < 0.001% | 0.201 | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 7690/7799 | 8400/8400 | < 0.001% | 0.229 | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 3 | Simulated annealing (SA) | classical | reported (paper) | 6342/7799 | 8400/8400 | 0.0068% | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 4 | Survey propagation + decimation (SP) | classical | reported (paper) | 5970/7799 | 8400/8400 | 1.47% | 0.29 | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 5 | QuerySAT | classical | reported (paper) | 4679/7799 | 8400/8400 | 0.02% | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
-| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 1194/7799 | 8400/8400 | 0.07% | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Focused Metropolis Search (FMS), 10× budget | classical | reported (paper) | 7798/7799 | 8400/8400 | best reported | < 0.001% [< 0.001, < 0.001] | *0.201 [0.19, 0.214]* | 1000 N² flip attempts | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 2 | Focused Metropolis Search (FMS) | classical | reported (paper) | 7690/7799 | 8400/8400 | best reported | < 0.001% [< 0.001, < 0.001] | *0.229 [0.215, 0.245]* | 100 N² flip attempts; η = 0.37 (K=3), 0.293 (K=4) | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 3 | Simulated annealing (SA) | classical | reported (paper) | 6342/7799 | 8400/8400 | best reported | 0.0068% [0.0064, 0.0072] | – | 1000 N sweeps, linear schedule from T = 0.2 to 0 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 4 | Survey propagation + decimation (SP) | classical | reported (paper) | 5970/7799 | 8400/8400 | best reported | 1.47% [1.39, 1.55] | *0.29 [0.283, 0.298]* | decimating 0.125% of the variables per step, WalkSAT on the simplified formula | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 5 | QuerySAT | classical | reported (paper) | 4679/7799 | 8400/8400 | best reported | 0.02% [0.02, 0.02] | – | 2N recurrent iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
+| 6 | NeuroSAT (unsupervised) | classical | reported (paper) | 1194/7799 | 8400/8400 | best reported | 0.07% [0.06, 0.07] | – | 2N message-passing iterations; trained on N ≤ 256 | AMD Threadripper PRO 5975WX (paper, Table 3) | RandCSPBench |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -128,13 +132,17 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 17 instances, 17 with a proven optimum or a known satisfying assignment.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Exhaustive search (Gray code) | classical | verified | 17/17 | 17/17 | 0% | 6.2e-05 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
-| 2 | QAOA on IonQ Forte | quantum | published samples, rechecked | 14/17 | 17/17 | 0.24% | – | best of all measured shots, all depths p | IonQ Forte | Pelofske et al. |
-| 3 | QAOA on Quantinuum H1-1 | quantum | published samples, rechecked | 11/17 | 15/17 | 0.43% | – | best of all measured shots, all depths p | Quantinuum H1-1 | Pelofske et al. |
-| 4 | QAOA on IonQ Harmony | quantum | published samples, rechecked | 5/17 | 6/17 | 0.38% | – | best of all measured shots, all depths p | IonQ Harmony | Pelofske et al. |
-| 5 | QAOA on IonQ Aria 1 | quantum | published samples, rechecked | 5/17 | 15/17 | 2.39% | – | best of all measured shots, all depths p | IonQ Aria 1 | Pelofske et al. |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Exhaustive search (Gray code) | classical | verified, re-run | 17/17 | 17/17 | 1 (deterministic) | 0% | 6.2e-05 [1.3e-05, 0.000276] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
+| 2 | QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | quantum (simulator) | verified, re-run | 17/17 | 17/17 | best of all shots | 0% | – | the shots of every published hardware run, all depths p | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread | [2026-12-10_qaoa-twin-ionq-forte-sim_qvsc-baselines](submissions/2026-12-10_qaoa-twin-ionq-forte-sim_qvsc-baselines) |
+| 3 | QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | quantum (simulator) | verified, re-run | 15/17 | 15/17 | best of all shots | 0% | – | the shots of every published hardware run, all depths p | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread | [2026-12-10_qaoa-twin-quantinuum-h1-1-sim_qvsc-baselines](submissions/2026-12-10_qaoa-twin-quantinuum-h1-1-sim_qvsc-baselines) |
+| 4 | QAOA on IonQ Forte | quantum | published samples, rechecked | 14/17 | 17/17 | best of all shots | 0.24% [0, 0.49] | – | best of all measured shots, all depths p | IonQ Forte | Pelofske et al. |
+| 5 | QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | quantum (simulator) | verified, re-run | 11/17 | 15/17 | best of all shots | 0.40% [0.09, 0.76] | – | the shots of every published hardware run, all depths p | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread | [2026-12-10_qaoa-twin-ionq-aria-1-sim_qvsc-baselines](submissions/2026-12-10_qaoa-twin-ionq-aria-1-sim_qvsc-baselines) |
+| 6 | QAOA on Quantinuum H1-1 | quantum | published samples, rechecked | 11/17 | 15/17 | best of all shots | 0.43% [0.10, 0.82] | – | best of all measured shots, all depths p | Quantinuum H1-1 | Pelofske et al. |
+| 7 | QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | quantum (simulator) | verified, re-run | 6/17 | 6/17 | best of all shots | 0% | – | the shots of every published hardware run, all depths p | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread | [2026-12-10_qaoa-twin-ionq-harmony-sim_qvsc-baselines](submissions/2026-12-10_qaoa-twin-ionq-harmony-sim_qvsc-baselines) |
+| 8 | QAOA on IonQ Harmony | quantum | published samples, rechecked | 5/17 | 6/17 | best of all shots | 0.38% [0, 1.14] | – | best of all measured shots, all depths p | IonQ Harmony | Pelofske et al. |
+| 9 | QAOA on IonQ Aria 1 | quantum | published samples, rechecked | 5/17 | 15/17 | best of all shots | 2.39% [1.38, 3.45] | – | best of all measured shots, all depths p | IonQ Aria 1 | Pelofske et al. |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -143,18 +151,115 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 | Method | Kind | Score S | Residual energy | N=6 | N=7 | N=8 | N=9 | N=10 | N=11 | N=12 | N=13 | N=14 | N=15 | N=16 | N=17 | N=18 | N=19 | N=20 | N=21 | N=22 |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Exhaustive search (Gray code) | exact | 100.00% | – | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | quantum (simulator) | 100.00% | – | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | quantum (simulator) | 100.00% | – | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | – | – |
 | QAOA on IonQ Forte | QAOA (hardware) | 82.35% | 0.0133 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | 0.0 | 100.0 | 100.0 | 100.0 | 0.0 |
+| QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | quantum (simulator) | 73.33% | 0.0182 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | 100.0 | 100.0 | 0.0 | 0.0 | 0.0 | 100.0 | – | – |
 | QAOA on Quantinuum H1-1 | QAOA (hardware) | 73.33% | 0.0192 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | 0.0 | 100.0 | 100.0 | 0.0 | 100.0 | 100.0 | 0.0 | – | – |
+| QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | quantum (simulator) | 100.00% | – | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | – | – | – | – | – | – | – | – | – | – | – |
 | QAOA on IonQ Harmony | QAOA (hardware) | 83.33% | 0.0227 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | – | – | – | – | – | – | – | – | – | – | – |
 | QAOA on IonQ Aria 1 | QAOA (hardware) | 33.33% | 0.0384 | 100.0 | 100.0 | 100.0 | 0.0 | 100.0 | 100.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | – | – |
+
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | best of all shots | 17/17 [82%, 100%] | 17/17 [82%, 100%] | 16/17 | 97% | – |
+| QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | best of all shots | 15/17 [66%, 97%] | 14/17 [59%, 94%] | 9/17 | 83% | – |
+| QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | best of all shots | 11/17 [41%, 83%] | 11/17 [41%, 83%] | 8/17 | 66% | – |
+| QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | best of all shots | 6/17 [17%, 59%] | 6/17 [17%, 59%] | 6/17 | 100% | – |
+
+**Simulated quantum rows: probability of a shot at the target**
+
+Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 − p) (median; ∞ when p = 0); instances with p ≥ 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.
+
+| Method | Instances | p, median | p, range | Gain over random | Shots for 99%, median | Instances with p ≥ 0.001 |
+|:--|--:|--:|--:|--:|--:|--:|
+| QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | 17 | 0.067 | 4.9e-03 – 0.677 | 170.3× | 66 | 17/17 |
+| QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | 15 | 0.543 | 0.037 – 0.987 | 543.8× | 6 | 15/15 |
+| QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | 15 | 0.067 | 4.9e-03 – 0.987 | 170.3× | 66 | 15/15 |
+| QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | 6 | 0.959 | 0.470 – 0.987 | 118.5× | 1 | 6/6 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
+
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA on IonQ Aria 1 | hardware | IonQ Aria 1 (25 qubits), via Amazon Braket | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on IonQ Forte | hardware | IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files | 2,500 per circuit; QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on IonQ Harmony | hardware | IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on Quantinuum H1-1 | hardware | Quantinuum H1-1 (20 qubits) | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (default backend settings; pytket optimisation level 2 applied server side, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set rzz, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | as many as the hardware run it mirrors | the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses | none | per-instance | none | none: the best measured shot of all runs (as in the hardware row) | submission.toml |
+| QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | as many as the hardware run it mirrors | the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses | none | per-instance | none | none: the best measured shot of all runs (as in the hardware row) | submission.toml |
+| QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | as many as the hardware run it mirrors | the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses | none | per-instance | none | none: the best measured shot of all runs (as in the hardware row) | submission.toml |
+| QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | as many as the hardware run it mirrors | the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses | none | per-instance | none | none: the best measured shot of all runs (as in the hardware row) | submission.toml |
+
+**QAOA hardware against the noiseless simulation of the same circuits: approximation ratio**
+
+Mean over the instances run at depth p on each device of the approximation ratio (mean satisfied clauses / maximum satisfiable clauses): hardware / noiseless / uniformly random assignment (instances). The random value is exact: 7/8 of the clauses (3 distinct variables each) over the maximum. Hardware: every published shot of Pelofske, Bärtschi, Golden & Eidenbenz, IEEE QCE 2023, arXiv:2306.03238 (Zenodo 10.5281/zenodo.8201693), recomputed by QvsC from the bit strings. Noiseless: exact state-vector simulation by QvsC (qvsc.quantum) of the same circuits, with the published angles; it reproduces the ideal ratios published by the authors to their 4 decimals, except n = 21, 22, where the published values differ by up to 0.009 (reference/pelofske2023/ideal.csv keeps both).
+
+| p | IonQ Aria 1 | IonQ Forte | IonQ Harmony | Quantinuum H1-1 |
+|--:|--:|--:|--:|--:|
+| 1 | 0.883 / 0.938 / 0.879 (15) | 0.907 / 0.938 / 0.879 (17) | 0.885 / 0.940 / 0.881 (6) | 0.928 / 0.938 / 0.879 (15) |
+| 2 | 0.881 / 0.956 / 0.879 (15) | 0.901 / 0.957 / 0.879 (17) | 0.883 / 0.958 / 0.881 (6) | 0.931 / 0.956 / 0.879 (15) |
+| 3 | 0.899 / 0.971 / 0.888 (3) | 0.907 / 0.963 / 0.875 (1) | 0.886 / 0.971 / 0.888 (3) | 0.937 / 0.971 / 0.888 (3) |
+| 4 | 0.892 / 0.977 / 0.888 (3) | 0.897 / 0.970 / 0.875 (1) | 0.889 / 0.977 / 0.888 (3) | 0.942 / 0.977 / 0.888 (3) |
+| 5 | 0.911 / 0.981 / 0.888 (3) | 0.893 / 0.976 / 0.875 (1) | 0.890 / 0.981 / 0.888 (3) | 0.935 / 0.981 / 0.888 (3) |
+| 6 | 0.897 / 0.984 / 0.888 (3) | 0.887 / 0.980 / 0.875 (1) | 0.886 / 0.984 / 0.888 (3) | 0.921 / 0.984 / 0.888 (3) |
+| 7 | 0.886 / 0.987 / 0.888 (3) |  | 0.886 / 0.987 / 0.888 (3) | 0.922 / 0.987 / 0.888 (3) |
+| 8 | 0.892 / 0.990 / 0.888 (3) |  | 0.882 / 0.990 / 0.888 (3) | 0.920 / 0.990 / 0.888 (3) |
+| 9 | 0.897 / 0.991 / 0.888 (3) |  | 0.892 / 0.991 / 0.888 (3) | 0.905 / 0.991 / 0.888 (3) |
+| 10 | 0.899 / 0.995 / 0.883 (5) |  | 0.881 / 0.993 / 0.881 (6) | 0.902 / 0.990 / 0.879 (14) |
+| 11 | 0.887 / 0.995 / 0.888 (3) |  | 0.882 / 0.995 / 0.888 (3) | 0.911 / 0.995 / 0.888 (3) |
+| 12 | 0.923 / 0.996 / 0.894 (2) |  | 0.888 / 0.996 / 0.888 (3) | 0.902 / 0.996 / 0.888 (3) |
+| 13 |  |  | 0.877 / 0.996 / 0.875 (2) | 0.888 / 0.996 / 0.875 (2) |
+| 14 |  |  | 0.889 / 0.997 / 0.888 (3) | 0.903 / 0.997 / 0.888 (3) |
+| 15 |  |  | 0.863 / 0.997 / 0.875 (2) | 0.875 / 0.997 / 0.875 (2) |
+| 16 |  |  | 0.882 / 0.998 / 0.888 (3) | 0.897 / 0.998 / 0.888 (3) |
+| 17 |  |  | 0.878 / 0.998 / 0.875 (2) | 0.886 / 0.998 / 0.875 (2) |
+| 18 |  |  | 0.887 / 0.999 / 0.888 (3) | 0.906 / 0.999 / 0.888 (3) |
+| 19 |  |  | 0.868 / 0.999 / 0.875 (2) | 0.890 / 0.999 / 0.875 (2) |
+| 20 |  |  | 0.879 / 0.999 / 0.888 (3) | 0.908 / 0.999 / 0.888 (3) |
+
+**QAOA hardware against the noiseless simulation of the same circuits: optimal shots**
+
+Mean over the instances run at depth p on each device of the fraction of shots that are optimal assignments: hardware / noiseless probability (instances). The noiseless probability is computed by QvsC; the authors publish the ratio only. Uniform random guessing: column Random of the table 'QAOA hardware runs in detail' of LEADERBOARD.md.
+
+| p | IonQ Aria 1 | IonQ Forte | IonQ Harmony | Quantinuum H1-1 |
+|--:|--:|--:|--:|--:|
+| 1 | 0.024 / 0.066 (15) | 0.043 / 0.059 (17) | 0.042 / 0.142 (6) | 0.052 / 0.066 (15) |
+| 2 | 0.022 / 0.121 (15) | 0.050 / 0.113 (17) | 0.031 / 0.233 (6) | 0.076 / 0.121 (15) |
+| 3 | 0.088 / 0.382 (3) | 0.050 / 0.193 (1) | 0.057 / 0.382 (3) | 0.221 / 0.382 (3) |
+| 4 | 0.060 / 0.472 (3) | 0.038 / 0.303 (1) | 0.067 / 0.472 (3) | 0.286 / 0.472 (3) |
+| 5 | 0.074 / 0.551 (3) | 0.035 / 0.414 (1) | 0.057 / 0.551 (3) | 0.224 / 0.551 (3) |
+| 6 | 0.130 / 0.630 (3) | 0.027 / 0.501 (1) | 0.036 / 0.630 (3) | 0.226 / 0.630 (3) |
+| 7 | 0.067 / 0.694 (3) |  | 0.046 / 0.694 (3) | 0.190 / 0.694 (3) |
+| 8 | 0.058 / 0.746 (3) |  | 0.050 / 0.746 (3) | 0.171 / 0.746 (3) |
+| 9 | 0.092 / 0.789 (3) |  | 0.067 / 0.789 (3) | 0.158 / 0.789 (3) |
+| 10 | 0.135 / 0.878 (5) |  | 0.058 / 0.810 (6) | 0.037 / 0.615 (14) |
+| 11 | 0.075 / 0.883 (3) |  | 0.033 / 0.883 (3) | 0.117 / 0.883 (3) |
+| 12 | 0.250 / 0.923 (2) |  | 0.042 / 0.913 (3) | 0.142 / 0.913 (3) |
+| 13 |  |  | 0.013 / 0.893 (2) | 0.038 / 0.893 (2) |
+| 14 |  |  | 0.050 / 0.936 (3) | 0.125 / 0.936 (3) |
+| 15 |  |  | 0.000 / 0.928 (2) | 0.013 / 0.928 (2) |
+| 16 |  |  | 0.033 / 0.959 (3) | 0.167 / 0.959 (3) |
+| 17 |  |  | 0.013 / 0.956 (2) | 0.013 / 0.956 (2) |
+| 18 |  |  | 0.058 / 0.972 (3) | 0.200 / 0.972 (3) |
+| 19 |  |  | 0.000 / 0.969 (2) | 0.037 / 0.969 (2) |
+| 20 |  |  | 0.025 / 0.977 (3) | 0.158 / 0.977 (3) |
 
 ## SATLIB uf20-91 (n = 20, satisfiable)
 
 1000 instances, 1000 with a proven optimum or a known satisfying assignment.
 
-| # | Method | Paradigm | Source | At target | Attempted | Mean gap | Median time to target (s) | Budget | Hardware | Submission |
-|--:|:--|:--|:--|--:|--:|--:|--:|:--|:--|:--|
-| 1 | Exhaustive search (Gray code) | classical | verified | 1000/1000 | 1000/1000 | 0% | 0.00788 | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
+| # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
+|--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
+| 1 | Exhaustive search (Gray code) | classical | verified, re-run | 1000/1000 | 1000/1000 | 1 (deterministic) | 0% | 0.00788 [0.00713, 0.00861] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
+| 2 | LR-QAOA p = 10, linear ramp (noiseless simulator) | quantum (simulator) | verified, re-run | 1000/1000 | 1000/1000 | 10 | 0% | – | 10 runs × 1,000 shots | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V45 96-Core Processor; AMD EPYC 9V74 80-Core Processor; Intel(R) Xeon(R) 6975P-C, 1 thread | [2026-12-10_lr-qaoa-p10-sim_qvsc-baselines](submissions/2026-12-10_lr-qaoa-p10-sim_qvsc-baselines) |
+| 3 | QAOA p = 1, transferred angles (noiseless simulator) | quantum (simulator) | verified, re-run | 985/1000 | 1000/1000 | 10 | 0.02% [0.0088, 0.03] | – | 10 runs × 1,000 shots | no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread | [2026-12-10_qaoa-p1-sim_qvsc-baselines](submissions/2026-12-10_qaoa-p1-sim_qvsc-baselines) |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -163,6 +268,59 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 | Method | Kind | Score S | Residual energy | N=20 |
 |:--|:--|--:|--:|--:|
 | Exhaustive search (Gray code) | exact | 100.00% | – | 100.0 |
+| LR-QAOA p = 10, linear ramp (noiseless simulator) | quantum (simulator) | 100.00% | – | 100.0 |
+| QAOA p = 1, transferred angles (noiseless simulator) | quantum (simulator) | 98.50% | 0.0110 | 98.5 |
+
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| LR-QAOA p = 10, linear ramp (noiseless simulator) | 10 | 1000/1000 [100%, 100%] | 973/1000 [96%, 98%] | 805/1000 | 95% | – |
+| QAOA p = 1, transferred angles (noiseless simulator) | 10 | 985/1000 [98%, 99%] | 715/1000 [69%, 74%] | 226/1000 | 65% | – |
+
+**Simulated quantum rows: probability of a shot at the target**
+
+Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 − p) (median; ∞ when p = 0); instances with p ≥ 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.
+
+| Method | Instances | p, median | p, range | Gain over random | Shots for 99%, median | Instances with p ≥ 0.001 |
+|:--|--:|--:|--:|--:|--:|--:|
+| LR-QAOA p = 10, linear ramp (noiseless simulator) | 1000 | 9.0e-03 | 3.4e-04 – 0.122 | 1,513.2× | 511 | 955/1000 |
+| QAOA p = 1, transferred angles (noiseless simulator) | 1000 | 1.1e-03 | 1.0e-04 – 0.018 | 203.5× | 4,121 | 538/1000 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
+
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| LR-QAOA p = 10, linear ramp (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided by its largest spin coefficient | none | none | none | none: the best measured shot of each run, as measured | submission.toml |
+| QAOA p = 1, transferred angles (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1, cost = number of unsatisfied clauses (terms up to degree 3), mixer sum X | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
+
+## Scaling of the cost to target (instances of Pelofske et al. 2023)
+
+![Cost to the optimum against n, K-SAT](../../docs/figures/ksat-scaling.svg)
+
+Cost to reach the optimum (the maximum number of satisfied clauses) against the number of variables n, with its exponential fit cost ∝ b^n (b per variable; method: [METRICS.md](../../METRICS.md#scaling-with-n), code: `qvsc/ksat/curves.py`). **One instance per n**: the intervals reflect the noise of the shots, not the spread between instances, and a single easy or hard formula moves a point. Hardware rows: S99 = ln(0.01) / ln(1 − p) shots, p = share of the published shots of that device and depth that are optimal, one curve per device and depth p with at least 5 sizes. The angles of each instance were optimized in noiseless simulation, not on the device, and the depth p does not grow with n: the curve is that protocol's, not the best QAOA can do (Rønnow et al., Science 345, 420 (2014), Sec. IV A). Noiseless rows: the same circuits (published angles) simulated exactly by QvsC; the fit stops before the first n where the simulation does not reproduce the approximation ratio published by the authors (n = 21 and 22: see the tables of the QAOA hardware track). Exhaustive search: the time to enumerate all 2^n assignments, which proves the optimum; fitted only from 10 ms and 10 times its smallest time (below that the time is start-up and timer resolution). *Noiseless b, same n*: the fit of the noiseless row of the same depth over the same sizes as the hardware fit, so that the two differ only by the device. *Stopped at*: the first n where the instance has fewer than 5 optimal shots. *Binomial check*: a logistic fit of every shot over all n, the zero-hit sizes included. Shots and seconds are different units: compare b only within one unit.
+
+| Method | Paradigm | Unit | b per variable [95% interval] | n of the fit | Noiseless b, same n | Stopped at | Sizes | Largest finite cost | Binomial check b_bin [95% interval] |
+|:--|:--|:--|:--|:--|--:|--:|:--|--:|:--|
+| QAOA p = 1 on IonQ Aria 1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 15 (n 6–20) | 320 | 4.824 [2.781, 14.863] (n 6–20) |
+| QAOA p = 2 on IonQ Aria 1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 15 (n 6–20) | 642 | 5.044 [3.339, 12.570] (n 6–20) |
+| QAOA p = 10 on IonQ Aria 1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 5 (n 6–10) | 89.8 | 6.467 [3.569, 21.504] (n 6–10) |
+| QAOA p = 1 on IonQ Forte | quantum | shots (S99) | 1.745 [1.677, 1.847] | 6–13 | 1.547 | 14 | 17 (n 6–22) | 1.15e+04 | 2.021 [1.940, 2.113] (n 6–22) |
+| QAOA p = 2 on IonQ Forte | quantum | shots (S99) | 1.864 [1.783, 1.981] | 6–13 | 1.445 | 14 | 17 (n 6–22) | 1.15e+04 | 2.265 [2.171, 2.373] (n 6–22) |
+| QAOA p = 1 on IonQ Harmony | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 6 (n 6–11) | 642 | 3.671 [2.278, 12.939] (n 6–11) |
+| QAOA p = 2 on IonQ Harmony | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 6 (n 6–11) | 320 | 3.328 [1.961, 5.838] (n 6–11) |
+| QAOA p = 10 on IonQ Harmony | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 8 | 6 (n 6–11) | 182 | 2.705 [1.834, 5.326] (n 6–11) |
+| QAOA p = 1 on Quantinuum H1-1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 8 | 15 (n 6–20) | 182 | 2.040 [1.631, 2.990] (n 6–20) |
+| QAOA p = 2 on Quantinuum H1-1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 9 | 15 (n 6–20) | 182 | 1.630 [1.420, 2.032] (n 6–20) |
+| QAOA p = 10 on Quantinuum H1-1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 14 (n 6–19) | 182 | 1.495 [1.244, 2.355] (n 6–19) |
+| QAOA p = 1, published angles, noiseless (exact probabilities computed by QvsC) | quantum (simulator) | shots (S99) | 1.358 | 6–20 | – | 21 (not reproduced) | 17 (n 6–22) | 5.78e+03 | – |
+| QAOA p = 2, published angles, noiseless (exact probabilities computed by QvsC) | quantum (simulator) | shots (S99) | 1.257 | 6–20 | – | 21 (not reproduced) | 17 (n 6–22) | 943 | – |
+| QAOA p = 10, published angles, noiseless (exact probabilities computed by QvsC) | quantum (simulator) | shots (S99) | 1.187 | 6–19 | – | – | 14 (n 6–19) | 42.7 | – |
+| Exhaustive search (Gray code) | classical | s (time to prove the optimum) | – (fewer than 5 sizes with a time of at least 10 ms) | – | – | – | 17 (n 6–22) | 76.5 ms | – |
 
 ## QAOA hardware runs in detail (Pelofske et al. 2023)
 

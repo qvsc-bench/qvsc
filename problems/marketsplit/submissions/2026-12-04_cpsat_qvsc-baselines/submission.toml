@@ -5,5 +5,15 @@ paradigm = "classical"
 date = 2026-12-04
 hardware = "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)"
 time_limit_s = 3600
+runs_per_instance = 1   # one run only: a single pass costs too much (METRICS.md, Runs per instance)
+deterministic = false
+rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "OR-Tools CP-SAT defaults, 2 workers, seed 0, slack-minimisation model (cpsat.py); 3600 s"
 code = "problems/marketsplit/baselines/cpsat.py"
 notes = "a_i.x + p_i - q_i = b_i, minimise sum(p_i + q_i); 2 search workers per instance; stops when the residual is 0."
+
+[submission.environment]
+cpu = "GitHub-hosted runners, several CPU models (column cpu of results.csv)"
+threads = 2   # per run

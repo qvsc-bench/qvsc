@@ -128,7 +128,8 @@ def graph_hash(g: WGraph) -> str:
 def read_solution(path: str | Path) -> list[int]:
     """Read the vertices of one side of the cut: 1-based ids, whitespace separated, '#' comments."""
     out = []
-    with open(path, "r", encoding="utf-8") as fh:
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as fh:
         for lineno, line in enumerate(fh, 1):
             s = line.split("#", 1)[0].strip()
             for tok in s.split():
