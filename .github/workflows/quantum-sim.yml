@@ -26,7 +26,7 @@ jobs:
         include:
           - { name: mis-p1, methods: "mis-p1", shard: "" }
           - { name: mis-lr10, methods: "mis-lr10", shard: "" }
-          - { name: maxcut, methods: "maxcut-p1 maxcut-pub10 maxcut-lr10", shard: "" }
+          - { name: maxcut, methods: "maxcut-pub1 maxcut-pub10 maxcut-hh-p1 maxcut-hh-lr10", shard: "" }
           - { name: ksat-uf20-p1, methods: "ksat-uf20-p1", shard: "" }
           - { name: ksat-uf20-lr10-1, methods: "ksat-uf20-lr10", shard: "1/4" }
           - { name: ksat-uf20-lr10-2, methods: "ksat-uf20-lr10", shard: "2/4" }

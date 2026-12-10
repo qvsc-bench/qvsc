@@ -13,12 +13,14 @@ independent sets count). One JSON line per instance goes to raw/<method>[-<i>of<
 problems/<track>/submissions/, in each track's usual format, with platform = "simulator".
 
 The methods (METHODS below): two depths per track, with angles that are published, trained on other
-instances, optimised per instance (p = 1 only) or not trained at all (linear ramp, LR-QAOA):
+instances, optimised per instance (p = 1 only) or not trained at all (linear ramp, LR-QAOA). One row per
+way of choosing the angles, so that each row has one parameter_training (Max-Cut: four rows):
 
     mis-p1, mis-lr10                  MIS, 13 graphs with n <= 25: p = 1 optimised per instance; LR-QAOA p = 10
-    maxcut-p1, maxcut-lr10            Max-Cut, 8 graphs with n <= 20: p = 1 optimised per instance; LR-QAOA p = 10
-    maxcut-pub10                      the 6 three-regular and SK graphs: p = 10 with published angles (Wurtz &
-                                      Lykov for 3-regular graphs, QOKit for SK graphs)
+    maxcut-pub1, maxcut-pub10         Max-Cut, the 6 three-regular and SK graphs (n = 20): published angles at
+                                      p = 1 and 10 (Wurtz & Lykov for 3-regular graphs, QOKit for SK graphs)
+    maxcut-hh-p1, maxcut-hh-lr10      Max-Cut, the 2 heavy-hex graphs (n = 19): p = 1 optimised per instance;
+                                      LR-QAOA p = 10 (delta = 0.75, native layout)
     ksat-uf20-p1, ksat-uf20-lr10      SATLIB uf20-91 (1000 formulas): p = 1 angles trained on 10 random
                                       formulas that are not in the benchmark; LR-QAOA p = 10
     ksat-twin                         Pelofske et al. (2023): the circuit of every published hardware run (same
@@ -301,11 +303,6 @@ def angles_labs(n: int, p: int):
                   "QAOA_with_fixed_parameters_p_opt.json", "p_target_published": float(row["p_opt_fixed"])}
 
 
-# LR-QAOA slope rule for each Max-Cut family: heavy-hex graphs are the native layout of the paper's devices;
-# 3-regular graphs are sparse like them; SK graphs are complete ("FC").
-LR_TOPOLOGY = {"heavyhex": "NL", "reg3": "NL", "sk": "FC"}
-
-
 def angles_maxcut(task: Task, p: int):
     """Published angles: Wurtz-Lykov for 3-regular graphs, QOKit's SK angles for SK graphs."""
     if task.family == "reg3":
@@ -342,12 +339,14 @@ METHODS = {m.key: m for m in [
            "per-instance", "none", "per-instance", "mis"),
     Method("mis-lr10", "mis", "lr-qaoa-p10-sim", "10", "LR-QAOA p = 10, linear ramp (noiseless simulator)",
            "lr:NL", "literature", "none", "mis"),
-    Method("maxcut-p1", "maxcut", "qaoa-p1-sim", "1", "QAOA p = 1, angles optimised per instance (noiseless "
-           "simulator)", "per-instance", "none", "per-instance", "maxcut"),
+    Method("maxcut-pub1", "maxcut", "qaoa-p1-published-sim", "1", "QAOA p = 1, published angles for 3-regular and "
+           "SK graphs (noiseless simulator)", "maxcut:1", "literature", "transferred", "maxcut", ("reg3", "sk")),
     Method("maxcut-pub10", "maxcut", "qaoa-p10-published-sim", "10", "QAOA p = 10, published angles for 3-regular "
            "and SK graphs (noiseless simulator)", "maxcut:10", "literature", "transferred", "maxcut", ("reg3", "sk")),
-    Method("maxcut-lr10", "maxcut", "lr-qaoa-p10-sim", "10", "LR-QAOA p = 10, linear ramp (noiseless simulator)",
-           "lr:family", "literature", "none", "maxcut"),
+    Method("maxcut-hh-p1", "maxcut", "qaoa-p1-sim", "1", "QAOA p = 1, angles optimised per instance (noiseless "
+           "simulator)", "per-instance", "none", "per-instance", "maxcut", ("heavyhex",)),
+    Method("maxcut-hh-lr10", "maxcut", "lr-qaoa-p10-sim", "10", "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+           "lr:NL", "literature", "none", "maxcut", ("heavyhex",)),
     Method("ksat-uf20-p1", "ksat", "qaoa-p1-sim", "1", "QAOA p = 1, transferred angles (noiseless simulator)",
            "uf20", "none", "transferred", "satlib"),
     Method("ksat-uf20-lr10", "ksat", "lr-qaoa-p10-sim", "10", "LR-QAOA p = 10, linear ramp (noiseless simulator)",
@@ -388,8 +387,6 @@ def angles_for(m: Method, task: Task, cache: dict):
     a = m.angles
     if a == "per-instance":
         return angles_per_instance(task)
-    if a == "lr:family":
-        return angles_lr(task, LR_TOPOLOGY[task.family])
     if a.startswith("lr:"):
         return angles_lr(task, a[3:])
     if a.startswith("labs:"):

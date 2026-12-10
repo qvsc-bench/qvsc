@@ -129,7 +129,7 @@ class AssembleTest(unittest.TestCase):
     def test_maxcut(self):
         from qvsc.maxcut import leaderboard
         from qvsc.maxcut.registry import load_index
-        folder, rec = self._raw("maxcut-lr10", campaign.maxcut_tasks(["heavyhex-d3-pm1-s1"]))
+        folder, rec = self._raw("maxcut-hh-lr10", campaign.maxcut_tasks(["heavyhex-d3-pm1-s1"]))
         s = leaderboard.load_submission(folder, load_index(), {})
         self.assertEqual(s.errors, [])
         self.assertEqual(s.meta["quantum"]["platform"], "simulator")

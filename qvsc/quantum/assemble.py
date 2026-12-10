@@ -26,7 +26,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from .campaign import LR_TOPOLOGY, METHODS, ROOT, RUNS, SHOTS, UF20_TRAIN_SEEDS
+from .campaign import METHODS, ROOT, RUNS, SHOTS, UF20_TRAIN_SEEDS
 
 CODE = "https://github.com/qvsc-bench/qvsc/blob/main/qvsc/quantum/campaign.py"
 QAOA = "https://arxiv.org/abs/1411.4028"
@@ -38,9 +38,9 @@ POST = "none: the best measured shot of each run, as measured"
 TEXT = {
     "mis-p1": dict(
         schedule="QAOA p = 1, cost -|S| + 2 x (edges inside S), mixer sum X, start |+>^n",
-        parameters="p = 1; (gamma, beta) minimising the expected cost on each instance: 10 x 10 grid (gamma "
+        parameters="p = 1; (gamma, beta) minimising the expected cost on each instance: 10 × 10 grid (gamma "
                    "log-spaced over [0.02, pi] / max|spin coefficient|, beta over [-pi/2, pi/2)), then a pattern "
-                   "search halving its steps 4 times; 10 runs x 1,000 shots",
+                   "search halving its steps 4 times; 10 runs × 1,000 shots",
         description="Textbook QAOA at depth 1 on the penalty QUBO of MIS, with the angles optimised on each "
                     "instance by exact simulation; each run keeps the largest independent set among its 1,000 "
                     "shots (shots that are not independent sets are discarded, not repaired).",
@@ -51,38 +51,47 @@ TEXT = {
         schedule="LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.75, cost divided "
                  "by its largest spin coefficient",
         parameters="p = 10, delta = 0.75 (rule of Montanez-Barrera et al. for sparse native-layout graphs), no "
-                   "training; 10 runs x 1,000 shots",
+                   "training; 10 runs × 1,000 shots",
         description="Linear-ramp QAOA (a discretised quantum anneal, no parameter search) at depth 10 on the "
                     "penalty QUBO of MIS; each run keeps the largest independent set among its 1,000 shots.",
         pre="penalty QUBO: -sum x_v + 2 sum over edges x_u x_v",
         post="none: the largest independent set among the measured shots of each run (other shots discarded, "
              "not repaired)", reference=LRQAOA),
-    "maxcut-p1": dict(
-        schedule="QAOA p = 1, cost -cut, mixer sum X, start |+>^n",
-        parameters="p = 1; (gamma, beta) minimising the expected cost on each instance: 10 x 10 grid then pattern "
-                   "search (as for MIS); 10 runs x 1,000 shots",
-        description="Textbook QAOA at depth 1 with the angles optimised on each instance by exact simulation; each "
-                    "run keeps its best measured cut.", pre="none", post=POST, reference=QAOA),
+    "maxcut-pub1": dict(
+        schedule="QAOA p = 1 with published angles: Wurtz & Lykov fixed angles (3-regular graphs), QOKit SK-model "
+                 "angles with weights / sqrt(n) (SK graphs)",
+        parameters="p = 1; angles published for the graph family, not trained on these instances (QOKit, "
+                   "commit a00cc72, Apache-2.0); 10 runs × 1,000 shots",
+        description="QAOA at depth 1 with angles published for the family of the graph (3-regular: Wurtz & Lykov "
+                    "2021; Sherrington-Kirkpatrick: QOKit), so no training on the instance; each run keeps its best "
+                    "measured cut.", pre="none", post=POST, reference="https://doi.org/10.1103/PhysRevA.104.052419"),
     "maxcut-pub10": dict(
         schedule="QAOA p = 10 with published angles: Wurtz & Lykov fixed angles (3-regular graphs), QOKit SK-model "
                  "angles with weights / sqrt(n) (SK graphs)",
         parameters="p = 10; angles published for the graph family, not trained on these instances (QOKit, "
-                   "commit a00cc72, Apache-2.0); 10 runs x 1,000 shots",
+                   "commit a00cc72, Apache-2.0); 10 runs × 1,000 shots",
         description="QAOA at depth 10 with angles published for the family of the graph (3-regular: Wurtz & Lykov "
                     "2021; Sherrington-Kirkpatrick: QOKit), so no training on the instance; each run keeps its best "
                     "measured cut.", pre="none", post=POST, reference="https://doi.org/10.1103/PhysRevA.104.052419"),
-    "maxcut-lr10": dict(
-        schedule="LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, cost divided by its "
-                 "largest spin coefficient; delta = 0.75 (heavy-hex, 3-regular), 0.3 (SK)",
-        parameters="p = 10, delta from the rule of Montanez-Barrera et al. (0.75 sparse, 0.3 fully connected with "
-                   "18-45 qubits), no training; 10 runs x 1,000 shots",
-        description="Linear-ramp QAOA (a discretised quantum anneal, no parameter search) at depth 10; each run "
-                    "keeps its best measured cut.", pre="none", post=POST, reference=LRQAOA),
+    "maxcut-hh-p1": dict(
+        schedule="QAOA p = 1, cost -cut, mixer sum X, start |+>^n",
+        parameters="p = 1; (gamma, beta) minimising the expected cost on each instance: 10 × 10 grid then pattern "
+                   "search (as for MIS); 10 runs × 1,000 shots",
+        description="Textbook QAOA at depth 1 on the heavy-hex graphs, with the angles optimised on each instance by "
+                    "exact simulation; each run keeps its best measured cut.", pre="none", post=POST, reference=QAOA),
+    "maxcut-hh-lr10": dict(
+        schedule="LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.75, cost divided "
+                 "by its largest spin coefficient",
+        parameters="p = 10, delta = 0.75 (rule of Montanez-Barrera et al. for the native heavy-hex layout), no "
+                   "training; 10 runs × 1,000 shots",
+        description="Linear-ramp QAOA (a discretised quantum anneal, no parameter search) at depth 10 on the heavy-hex "
+                    "graphs, the native layout of the devices of the LR-QAOA benchmark; each run keeps its best "
+                    "measured cut.", pre="none", post=POST, reference=LRQAOA),
     "ksat-uf20-p1": dict(
         schedule="QAOA p = 1, cost = number of unsatisfied clauses (terms up to degree 3), mixer sum X",
         parameters="p = 1; one (gamma, beta) for all 1000 formulas, minimising the mean expected number of "
                    "unsatisfied clauses of 10 random 3-SAT formulas with n = 20, m = 91 (seeds "
-                   f"{UF20_TRAIN_SEEDS[0]}-{UF20_TRAIN_SEEDS[-1]}, not SATLIB formulas); 10 runs x 1,000 shots",
+                   f"{UF20_TRAIN_SEEDS[0]}-{UF20_TRAIN_SEEDS[-1]}, not SATLIB formulas); 10 runs × 1,000 shots",
         description="Textbook QAOA at depth 1 with angles trained on other random formulas of the same size and "
                     "transferred unchanged to the 1000 SATLIB uf20-91 formulas; each run keeps its best measured "
                     "assignment.", pre="none", post=POST, reference=QAOA),
@@ -90,7 +99,7 @@ TEXT = {
         schedule="LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided "
                  "by its largest spin coefficient",
         parameters="p = 10, delta = 0.3 (rule of Montanez-Barrera et al. for fully connected problems with 18-45 "
-                   "qubits), no training; 10 runs x 1,000 shots",
+                   "qubits), no training; 10 runs × 1,000 shots",
         description="Linear-ramp QAOA (a discretised quantum anneal, no parameter search) at depth 10 on the "
                     "number of unsatisfied clauses; each run keeps its best measured assignment.", pre="none",
         post=POST, reference=LRQAOA),
@@ -107,7 +116,7 @@ TEXT = {
     "labs-p1": dict(
         schedule="QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
         parameters="p = 1; the fixed parameters of Shaydulin et al. (2024) for each N (QOKit, commit a00cc72, "
-                   "Apache-2.0), not trained on these runs; 10 runs x 1,000 shots",
+                   "Apache-2.0), not trained on these runs; 10 runs × 1,000 shots",
         description="QAOA with the fixed parameters published by Shaydulin et al. (Sci. Adv. 2024) for LABS, at "
                     "depth 1; each run keeps its lowest measured energy. The exact probability of an optimal shot "
                     "equals the published one (quantum.csv).", pre="none", post=POST,
@@ -115,15 +124,15 @@ TEXT = {
     "labs-p12": dict(
         schedule="QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
         parameters="p = 12; the fixed parameters of Shaydulin et al. (2024) for each N (QOKit, commit a00cc72, "
-                   "Apache-2.0), not trained on these runs; 10 runs x 1,000 shots",
+                   "Apache-2.0), not trained on these runs; 10 runs × 1,000 shots",
         description="QAOA with the fixed parameters published by Shaydulin et al. (Sci. Adv. 2024) for LABS, at "
                     "depth 12; each run keeps its lowest measured energy. The exact probability of an optimal shot "
                     "equals the published one (quantum.csv).", pre="none", post=POST,
         reference="https://doi.org/10.1126/sciadv.adm6761"),
     "marketsplit-p1": dict(
         schedule="QAOA p = 1 on the squared residual sum_i (b_i - (A x)_i)^2, mixer sum X",
-        parameters="p = 1; (gamma, beta) minimising the expected squared residual on each instance: 10 x 10 grid "
-                   "then pattern search (as for MIS); 10 runs x 1,000 shots",
+        parameters="p = 1; (gamma, beta) minimising the expected squared residual on each instance: 10 × 10 grid "
+                   "then pattern search (as for MIS); 10 runs × 1,000 shots",
         description="Textbook QAOA at depth 1 on the squared residual (no slack variables), angles optimised on "
                     "each instance by exact simulation; each run keeps the measured x with the smallest residual "
                     "sum_i |b_i - (A x)_i|.", pre="squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
@@ -132,14 +141,13 @@ TEXT = {
         schedule="LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided "
                  "by its largest spin coefficient",
         parameters="p = 10, delta = 0.3 (rule of Montanez-Barrera et al. for fully connected problems with 18-45 "
-                   "qubits), no training; 10 runs x 1,000 shots",
+                   "qubits), no training; 10 runs × 1,000 shots",
         description="Linear-ramp QAOA (a discretised quantum anneal, no parameter search) at depth 10 on the squared "
                     "residual; each run keeps the measured x with the smallest residual.",
         pre="squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
         post="none: the measured x with the smallest residual of each run", reference=LRQAOA),
 }
 assert set(TEXT) == set(METHODS)
-assert LR_TOPOLOGY == {"heavyhex": "NL", "reg3": "NL", "sk": "FC"}   # the maxcut-lr10 text above
 
 
 def _q(s: str) -> str:
