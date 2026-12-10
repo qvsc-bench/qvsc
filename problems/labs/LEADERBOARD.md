@@ -45,6 +45,15 @@ Rows with more than one run per instance. The main table counts an instance at t
 | Memetic tabu search | 4–16 | 66/126 [44%, 61%] | 60/126 [39%, 56%] | 55/126 | 48% | 0.000418 – 9.58 |
 | Steepest descent with restarts | 10 | 53/126 [34%, 51%] | 49/126 [31%, 48%] | 44/126 | 76% | 5.98e-05 – 1.02 |
 
+**Published scaling exponents of classical solvers (reported, not re-run)**
+
+From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.
+
+| Solver | b, evaluations | b, seconds | Lengths of the fit | Statistic | Hardware | Where |
+|:--|--:|--:|:--|:--|:--|:--|
+| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), odd N | 1.3421 | 1.3421 | odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6) |
+| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), even N | 1.3464 | 1.3464 | even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6) |
+
 ## Proven optimum (N = 3–66)
 
 | # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
@@ -69,6 +78,15 @@ Rows with more than one run per instance. The main table counts an instance at t
 |:--|--:|--:|--:|--:|--:|--:|
 | Memetic tabu search | 16 | 64/64 [94%, 100%] | 60/64 [85%, 98%] | 55/64 | 94% | 0.000417 – 9.48 |
 | Steepest descent with restarts | 10 | 53/64 [72%, 90%] | 49/64 [65%, 85%] | 44/64 | 76% | 5.98e-05 – 1.02 |
+
+**Published scaling exponents of classical solvers (reported, not re-run)**
+
+From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.
+
+| Solver | b, evaluations | b, seconds | Lengths of the fit | Statistic | Hardware | Where |
+|:--|--:|--:|:--|:--|:--|:--|
+| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), odd N | 1.3421 | 1.3421 | odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6) |
+| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), even N | 1.3464 | 1.3464 | even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6) |
 
 ## Best known (N = 67–128)
 
@@ -113,6 +131,14 @@ Rows with more than one run per instance. The main table counts an instance at t
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
 | Memetic tabu search (skew-symmetric subspace) | 4 | 56/63 [79%, 95%] | 49/63 [66%, 86%] | 46/63 | 79% | 0.000396 – 3.06 |
+
+**Published scaling exponents of classical solvers (reported, not re-run)**
+
+From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.
+
+| Solver | b, evaluations | b, seconds | Lengths of the fit | Statistic | Hardware | Where |
+|:--|--:|--:|:--|:--|:--|:--|
+| lssOrel_8 (self-avoiding walk segments), skew-symmetric sequences | 1.1435 | 1.1504 | odd N 71–127, hardest skew-symmetric instances (Eq. 27) | mean over 100 runs per N | a PC, and a grid of 100 processors for the largest N (experimental setup of the paper) | Eqs. 27, 31; Fig. 9; abstract (https://arxiv.org/pdf/1406.5301v6) |
 
 ## Scaling of the time to target
 

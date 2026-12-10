@@ -510,6 +510,48 @@
       "5.98e-05 \u2013 1.02"
      ]
     ]
+   },
+   {
+    "title": "Published scaling exponents of classical solvers (reported, not re-run)",
+    "note": "From Bo\u0161kovi\u0107, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.",
+    "head": [
+     "Solver",
+     "b, evaluations",
+     "b, seconds",
+     "Lengths of the fit",
+     "Statistic",
+     "Hardware",
+     "Where"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "lMAts (memetic tabu search of Gallardo, Cotta & Fern\u00e1ndez, instrumented), odd N",
+      "1.3421",
+      "1.3421",
+      "odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57",
+      "mean over 100 runs per N",
+      "cluster of 22 processors, one run per processor at a time",
+      "Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6)"
+     ],
+     [
+      "lMAts (memetic tabu search of Gallardo, Cotta & Fern\u00e1ndez, instrumented), even N",
+      "1.3464",
+      "1.3464",
+      "even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64",
+      "mean over 100 runs per N",
+      "cluster of 22 processors, one run per processor at a time",
+      "Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6)"
+     ]
+    ]
    }
   ],
   "optimum-known": [
@@ -576,6 +618,48 @@
       "44/64",
       "76%",
       "5.98e-05 \u2013 1.02"
+     ]
+    ]
+   },
+   {
+    "title": "Published scaling exponents of classical solvers (reported, not re-run)",
+    "note": "From Bo\u0161kovi\u0107, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.",
+    "head": [
+     "Solver",
+     "b, evaluations",
+     "b, seconds",
+     "Lengths of the fit",
+     "Statistic",
+     "Hardware",
+     "Where"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "lMAts (memetic tabu search of Gallardo, Cotta & Fern\u00e1ndez, instrumented), odd N",
+      "1.3421",
+      "1.3421",
+      "odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57",
+      "mean over 100 runs per N",
+      "cluster of 22 processors, one run per processor at a time",
+      "Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6)"
+     ],
+     [
+      "lMAts (memetic tabu search of Gallardo, Cotta & Fern\u00e1ndez, instrumented), even N",
+      "1.3464",
+      "1.3464",
+      "even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64",
+      "mean over 100 runs per N",
+      "cluster of 22 processors, one run per processor at a time",
+      "Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6)"
      ]
     ]
    }
@@ -674,6 +758,39 @@
       "46/63",
       "79%",
       "0.000396 \u2013 3.06"
+     ]
+    ]
+   },
+   {
+    "title": "Published scaling exponents of classical solvers (reported, not re-run)",
+    "note": "From Bo\u0161kovi\u0107, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.",
+    "head": [
+     "Solver",
+     "b, evaluations",
+     "b, seconds",
+     "Lengths of the fit",
+     "Statistic",
+     "Hardware",
+     "Where"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "lssOrel_8 (self-avoiding walk segments), skew-symmetric sequences",
+      "1.1435",
+      "1.1504",
+      "odd N 71\u2013127, hardest skew-symmetric instances (Eq. 27)",
+      "mean over 100 runs per N",
+      "a PC, and a grid of 100 processors for the largest N (experimental setup of the paper)",
+      "Eqs. 27, 31; Fig. 9; abstract (https://arxiv.org/pdf/1406.5301v6)"
      ]
     ]
    }

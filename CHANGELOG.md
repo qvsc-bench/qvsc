@@ -32,6 +32,13 @@ changing between releases as submissions are merged.
   instances. A new table compares each published row with QvsC's runs on exactly the instances it reports.
 * Targets of 12 3D spin glasses (sg3dl) raised to the larger cuts published by MOH. QvsC's simulated
   annealing goes from 322 to 312 of 401 instances at target, tabu search from 276 to 267.
+### LABS: published scaling exponents (Phase B)
+
+* `problems/labs/reference/published_scaling.toml`: the exponents of Bošković, Brglez & Brest (2017) for lMAts
+  (1.3421^N odd, 1.3464^N even) and lssOrel_8 (skew-symmetric, 1.1504^N in seconds), shown in a table under the
+  LABS main tables; not re-run.
+* `problems/labs/scripts/scaling_conventions.py`: QvsC's memetic tabu search re-fitted with the paper's
+  conventions from the existing runs (b = 1.389–1.412 in every variant); the README explains what remains.
 
 ## v0.2.0 (2026-12-07)
 

@@ -80,13 +80,15 @@ confirmed on 2026-12-09). On the small instances the exhaustive search proves ev
 | Memetic tabu search (Gallardo, Cotta & Fernández 2009) | state of the art, all N | re-run | 4800 s (N ≤ 66), 600 s (N 67–128) | literature |
 | Memetic tabu search, skew-symmetric subspace | odd N | re-run | 300 s | literature |
 | Steepest descent with restarts | floor | re-run | 60 s | none |
-| lMAts (Bošković, Brglez & Brest 2017) | instrumented memetic tabu, scaling 1.3421^N (odd N) and 1.3464^N (even N) | absent; reported scaling row planned | hours on a 22-processor cluster | as published |
-| lssOrel (same authors) | state of the art on skew-symmetric sequences, 0.000032 · 1.1504^N s | absent; reported scaling row planned | as published | as published |
+| lMAts (Bošković, Brglez & Brest 2017) | instrumented memetic tabu, scaling 1.3421^N (odd N) and 1.3464^N (even N) | reported scaling exponent | up to 10 h per run, 100 runs per N, 22-processor cluster | as published |
+| lssOrel (same authors) | state of the art on skew-symmetric sequences, 0.000032 · 1.1504^N s | reported scaling exponent (skew track) | as published | as published |
 
 QvsC's runs miss 60 instances with N 67–128, whose records come from very long campaigns, and 7 of 63 in the
-skew track. QvsC's memetic tabu scales as 1.40^N in evaluations against 1.34^N reported for the same method;
-the planned explanation compares code and parameters (mean against median, odd and even N fitted together,
-different windows of N, parameters not tuned), without large runs.
+skew track. QvsC's memetic tabu scales as 1.40^N in evaluations against 1.34^N reported for the same method.
+Re-fitting QvsC's existing runs with the paper's conventions (mean instead of median, odd and even N apart,
+only the hardest lengths) still gives 1.389–1.412, so the difference lies in the code or in the range of N
+(the paper goes up to N = 87); problems/labs/README.md, "Our exponent and the published one". Both exponents
+are shown in the leaderboard.
 
 ## Market Split (156 QOBLIB + 72 hidden)
 

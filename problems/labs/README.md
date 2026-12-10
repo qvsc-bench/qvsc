@@ -162,8 +162,8 @@ Run on GitHub-hosted runners, one thread per run
   so seconds are not comparable across N): **b = 1.399, 95% interval [1.365, 1.420], on N = 28–60** (the fit
   stops at 61, see above); **b = 1.546 [1.445, 1.642] on N = 28–40**. The value on 28–60 is somewhat above the
   1.34 reported in the literature for the original implementation (Bošković et al., arXiv:1406.5301; Shaydulin
-  et al. 2024). Our parameters are not tuned, so this baseline is a conservative reference: a quantum claim
-  should be compared with the literature value as well. On 28–40 the fit is dominated by fixed costs at small
+  et al. 2024); see "Our exponent and the published one" below. Our parameters are not tuned, so this baseline
+  is a conservative reference: a quantum claim should be compared with the literature value as well. On 28–40 the fit is dominated by fixed costs at small
   N (the population of 100 is built before any search), which is why b is larger there: small-N exponents
   depend strongly on the implementation, for classical and quantum methods alike.
 * **Steepest descent with restarts**, 4 runs of 60 s per N: optimum on 50 of 64 lengths, mean merit ratio 97.3%.
@@ -172,6 +172,38 @@ Run on GitHub-hosted runners, one thread per run
   to 48 hours on an A100), so a short single-thread run is not expected to reach them.
 * **Skew-symmetric track** (memetic tabu search restricted to skew-symmetric sequences, 4 runs of 300 s per N):
   the target on 56 of 63 lengths, mean merit ratio 99.1%.
+
+### Our exponent and the published one
+
+The memetic tabu search here gives b = 1.399 in energy evaluations on N = 28–60; Bošković, Brglez & Brest
+(Appl. Soft Comput. 56, 2017, [arXiv:1406.5301](https://arxiv.org/abs/1406.5301), Eqs. 22–25) report 1.3421
+(odd N) and 1.3464 (even N) for lMAts, their instrumented version of the original memetic tabu search, in
+"probes", which are energy evaluations too. Their fits differ from ours in three ways: the mean over 100 runs
+instead of the median over 16, odd and even N fitted separately, and only the hardest lengths (Eqs. 22–23).
+Re-fitting our existing runs with each of these conventions
+([`scripts/scaling_conventions.py`](scripts/scaling_conventions.py), nothing re-run) gives:
+
+| Lengths | Statistic | b (evaluations) | Lengths used | Left out (a run did not reach the optimum) |
+|:--|:--|--:|--:|:--|
+| all N 28–60 (QvsC) | median | 1.399 | 33 | – |
+| all N 28–60 (QvsC) | mean | 1.398 | 30 | 57, 58, 60 |
+| odd N 28–60 | median | 1.399 | 16 | – |
+| odd N 28–60 | mean | 1.390 | 15 | 57 |
+| even N 28–60 | median | 1.399 | 17 | – |
+| even N 28–60 | mean | 1.405 | 15 | 58, 60 |
+| odd N of Eq. 22, ≤ 57 | median | 1.389 | 8 | – |
+| odd N of Eq. 22, ≤ 57 | mean | 1.398 | 7 | 57 |
+| even N of Eq. 23, ≤ 60 | median | 1.397 | 15 | – |
+| even N of Eq. 23, ≤ 60 | mean | 1.412 | 13 | 58, 60 |
+
+Every variant stays between 1.389 and 1.412, so the statistics and the choice of lengths do not explain the
+difference. What remains is the code and the range of N: ours is a re-implementation "in the style of"
+Gallardo et al. with the paper's parameters, not tuned, and their fits extend to N = 87 (odd) and 86 (even),
+where fixed costs per run may weigh less. We have not run the authors' code to separate the two. Until then, a
+quantum claim on LABS should be compared with the published 1.34 as well as with our 1.40; the leaderboard
+shows both (table "Published scaling exponents" under the main tables). The same paper gives lssOrel_8,
+1.1435^N in evaluations and 1.1504^N in seconds, for skew-symmetric sequences only; it is shown under the
+skew-symmetric track.
 
 ## Layout
 
