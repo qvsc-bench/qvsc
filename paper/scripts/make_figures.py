@@ -99,59 +99,115 @@ def fig_mis():
     plt.close(fig)
 
 
-# ===================================================================== LABS scaling
+# ===================================================================== scaling with N (all problems)
 
-def fig_labs():
-    from qvsc.labs import leaderboard as L
-    from qvsc.labs.registry import load_index
+def _curve(d: dict, cid: str, unit: str | None = None, family: str | None = None) -> dict:
+    cs = [c for c in d["curves"] if c["id"] == cid and (unit is None or c["unit"] == unit)
+          and (family is None or c.get("family") == family)]
+    assert len(cs) == 1, (cid, unit, family, len(cs))
+    return cs[0]
 
-    idx = load_index()
-    s = L.load_submission(ROOT / "problems/labs/submissions/2026-11-30_mts_qvsc-baselines", idx)
-    assert not s.errors, s.errors
-    col = "evals_to_target"
-    pts = []
-    for name, runs in s.runs.items():
-        r = idx[name]
-        if r["family"] != "labs":
+
+def _plot_curve(ax, c: dict, fit_keys, color: str, marker: str, label: str, line_label: bool = True,
+                n_max_plot: int | None = None):
+    """Median cost per N (filled inside the fit window, open outside), quartile bars, and the fitted lines."""
+    fits = [c["fits"][k] for k in fit_keys if (c.get("fits") or {}).get(k)]
+    lo = min((f["n_min"] for f in fits), default=None)
+    hi = max((f["n_max"] for f in fits), default=None)
+    pts = [p for p in c["points"] if p["median"] is not None and p["median"] > 0 and math.isfinite(p["median"])
+           and (n_max_plot is None or p["n"] <= n_max_plot)]
+    inside = [p for p in pts if lo is not None and lo <= p["n"] <= hi]
+    outside = [p for p in pts if p not in inside]
+    for group, filled in ((inside, True), (outside, False)):
+        if not group:
             continue
-        m = L.median_cost(runs, col)
-        pts.append((r["n"], m))
-    pts.sort()
-    sc = L.scaling(s, idx, 28, 66, col)
-    fit_pts = [(n, c) for n, c in pts if c and sc["n_min"] <= n <= sc["n_max"]]
-    xs = [n for n, _ in fit_pts]
-    ys = [math.log(c) for _, c in fit_pts]
-    mx, my = statistics.mean(xs), statistics.mean(ys)
-    lb = math.log(sc["b"])
-    a0 = my - lb * mx
+        xs = [p["n"] for p in group]
+        ys = [p["median"] for p in group]
+        err = [[max(p["median"] - (p["q1"] or p["median"]), 0) for p in group],
+               [max((p["q3"] or p["median"]) - p["median"], 0) for p in group]]
+        if any(p["instances"] > 1 for p in group):
+            ax.errorbar(xs, ys, yerr=err, fmt="none", ecolor=color, elinewidth=0.6, alpha=0.6, zorder=2)
+        ax.scatter(xs, ys, s=11, marker=marker, facecolor=color if filled else "white", edgecolor=color,
+                   linewidth=0.7, zorder=3, label=label if (filled or not inside) else None)
+    for i, f in enumerate(fits):
+        nn = [f["n_min"], f["n_max"]]
+        ax.plot(nn, [math.exp(f["a"] + n * math.log(f["b"])) for n in nn], color=color, lw=1.1,
+                ls="-" if i == 0 else (0, (3, 1.5)), zorder=2,
+                label=(f"${f['b']:.3f}^N$, $N$ {f['n_min']}–{f['n_max']}" if line_label else None))
 
-    fig, ax = plt.subplots(figsize=(COL, 2.4))
-    ok = [(n, c) for n, c in pts if c]
-    ax.scatter([n for n, _ in ok if n < sc["n_min"] or n > sc["n_max"]],
-               [c for n, c in ok if n < sc["n_min"] or n > sc["n_max"]],
-               s=10, facecolor="white", edgecolor=C[0], linewidth=0.8, zorder=3,
-               label="median of 16 runs, not fitted")
-    ax.scatter(xs, [c for _, c in fit_pts], s=12, facecolor=C[0], edgecolor="white", linewidth=0.3, zorder=4,
-               label=f"fitted, $N$ = {sc['n_min']}–{sc['n_max']}")
-    nn = [sc["n_min"], 66]
-    ax.plot(nn, [math.exp(a0 + lb * n) for n in nn], color=INK, lw=1,
-            label=f"fit: ${sc['b']:.3f}^N$", zorder=2)
-    # slope guides from the literature, anchored at the fitted line at N = 28 (slopes only)
-    for base, txt, ls in [(1.34, "$1.34^N$: MTS, literature", (0, (4, 2))),
-                          (1.46, "$1.46^N$: QAOA $p$=12, simulated", (0, (1, 1.5)))]:
-        y0 = math.exp(a0 + lb * 28)
-        ax.plot(nn, [y0 * base ** (n - 28) for n in nn], color=INK2, lw=0.9, ls=ls, label=txt, zorder=1)
-    if sc["censored_at"]:
-        ax.axvline(sc["censored_at"] - 0.5, color=GRID, lw=3, zorder=0)
-        ax.text(sc["censored_at"] + 0.8, 30, f"$N\\geq${sc['censored_at']}:\ncensored", fontsize=6, color=INK2,
-                ha="left", va="center")
-    ax.set_yscale("log")
-    ax.set_xlabel("sequence length $N$")
-    ax.set_ylabel("energy evaluations to the optimum")
-    ax.set_xlim(2, 70)
-    ax.set_ylim(3, 3e12)
-    ax.legend(loc="upper left", handletextpad=0.3, borderaxespad=0.1, fontsize=6)
-    fig.savefig(OUT / "fig_labs_scaling.pdf", metadata={"CreationDate": None})
+
+def fig_scaling():
+    labs, mis, ks, ms = load("labs"), load("mis"), load("ksat"), load("marketsplit")
+    fig, axs = plt.subplots(2, 3, figsize=(FULL, 4.9))
+    S = "shots (S99)"
+
+    a = axs[0, 0]
+    _plot_curve(a, _curve(labs, "2026-11-30_mts_qvsc-baselines", "evals"), ["28-66", "28-40"], C[0], "o",
+                "memetic tabu search, 16 runs")
+    _plot_curve(a, _curve(labs, "2026-11-30_ls_qvsc-baselines", "evals"), ["28-40"], C[1], "s",
+                "steepest descent, 10 runs")
+    a.set_yscale("log")
+    a.set_xlabel("length $N$")
+    a.set_ylabel("energy evaluations (median)")
+    a.set_title("(a) LABS, classical (QvsC runs)", loc="left")
+    a.legend(loc="lower right", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
+
+    b = axs[0, 1]
+    _plot_curve(b, _curve(labs, "qokit-p12", S), ["28-40", "10-26"], C[6], "D", "QAOA $p$=12, exact")
+    _plot_curve(b, _curve(labs, "qokit-p1", S), ["28-40"], C[3], "v", "QAOA $p$=1, exact")
+    _plot_curve(b, _curve(labs, "2026-12-10_qaoa-p12-sim_qvsc-baselines", S), [], C[2], "o",
+                "QAOA $p$=12, sampled (QvsC)", line_label=False)
+    b.set_yscale("log")
+    b.set_xlabel("length $N$")
+    b.set_ylabel("shots to 99% (S99)")
+    b.set_title("(b) LABS, noiseless QAOA", loc="left")
+    b.legend(loc="upper left", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
+
+    c = axs[0, 2]
+    _plot_curve(c, _curve(mis, "ref:literature/schuetz26-qaa-raw", S, "kings-schuetz"), ["all"], C[0], "o",
+                "QAA, Aquila, raw (Q)")
+    _plot_curve(c, _curve(mis, "ref:literature/schuetz26-qaa-fixup", S, "kings-schuetz"), ["all"], C[1], "s",
+                "QAA + fix-up (H)")
+    c.set_yscale("log")
+    c.set_xlabel("vertices $N$")
+    c.set_ylabel("shots to 99% (S99)")
+    c.set_title("(c) MIS, King's graphs of Schuetz et al.", loc="left")
+    c.legend(loc="upper left", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
+
+    e = axs[1, 0]
+    for cid, col, mk, lab in [("ref:literature/rava25-aquila-qaa", C[0], "o", "QAA, Aquila"),
+                              ("ref:literature/rava25-fresnel-qaa", C[1], "s", "QAA, Fresnel"),
+                              ("2026-12-10_lr-qaoa-p10-sim_qvsc-baselines", C[2], "^", "LR-QAOA $p$=10, noiseless"),
+                              ("2026-12-10_qaoa-p1-sim_qvsc-baselines", C[3], "v", "QAOA $p$=1, noiseless")]:
+        _plot_curve(e, _curve(mis, cid, S, "dugg-rava"), ["all"], col, mk, lab, line_label=False)
+    e.set_yscale("log")
+    e.set_xlabel("vertices $N$")
+    e.set_ylabel("shots to 99% (S99)")
+    e.set_title("(d) MIS, unit-disk graphs of Rava et al.", loc="left")
+    e.legend(loc="upper left", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
+
+    f = axs[1, 1]
+    _plot_curve(f, _curve(ks, "pelofske2023:IonQ Forte:p1"), ["all"], C[0], "o", "IonQ Forte, $p$=1")
+    _plot_curve(f, _curve(ks, "pelofske2023:ideal-p1"), ["all"], C[2], "D", "noiseless $p$=1, exact")
+    _plot_curve(f, _curve(ks, "pelofske2023:ideal-p10"), ["all"], C[6], "v", "noiseless $p$=10, exact")
+    f.set_yscale("log")
+    f.set_xlabel("variables $n$")
+    f.set_ylabel("shots to 99% (S99)")
+    f.set_title("(e) MAX 3-SAT of Pelofske et al.", loc="left")
+    f.legend(loc="upper left", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
+
+    g = axs[1, 2]
+    cs = [x for x in ms["curves"] if x["id"] == "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines"
+          and (x.get("fits") or {}).get("all")]
+    assert len(cs) == 1
+    _plot_curve(g, cs[0], ["all"], C[0], "o", "Schroeppel–Shamir, CPU")
+    g.set_yscale("log")
+    g.set_xlabel("rows $m$")
+    g.set_ylabel("seconds to $Ax=b$ (median)")
+    g.set_title("(f) market split, QOBLIB random", loc="left")
+    g.legend(loc="upper left", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
+    fig.tight_layout(w_pad=0.8, h_pad=1.0)
+    fig.savefig(OUT / "fig_scaling.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -209,7 +265,7 @@ def fig_marketsplit():
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     fig_mis()
-    fig_labs()
+    fig_scaling()
     fig_marketsplit()
     print("wrote", ", ".join(sorted(p.name for p in OUT.glob("fig_*.pdf"))))
     return 0

@@ -3,14 +3,15 @@
     python paper/scripts/make_numbers.py      # from the repository root
 
 Reads the leaderboard data (docs/data/*.json, written by `python -m qvsc.<problem>.leaderboard`) and, where
-a per-instance comparison is needed, the submission folders through the leaderboard modules themselves.
-Writes paper/generated/numbers.tex (one LaTeX macro per number) and paper/generated/tab_*.tex (tables).
+a per-instance comparison is needed, the submission folders, directly or through the leaderboard modules.
+Writes paper/generated/numbers.tex (one LaTeX macro per number) and paper/generated/tab_*.tex (table rows).
 Nothing in the paper's text is typed by hand: if a leaderboard changes, rerun this script and rebuild.
 """
 
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 import statistics
 import sys
@@ -22,6 +23,13 @@ OUT = ROOT / "paper" / "generated"
 DATA = ROOT / "docs" / "data"
 
 MACROS: dict[str, str] = {}
+
+# The DOI of the release this paper describes. Zenodo assigns it when the release is published on GitHub;
+# until it has been checked on doi.org it stays None and the text shows a visible placeholder.
+VERSION = "0.3.0"
+VERSION_DOI: str | None = None
+CONCEPT_DOI = "10.5281/zenodo.24590732"
+PREVIOUS_DOI = "10.5281/zenodo.24947707"     # release 0.2.0
 
 
 def load(problem: str) -> dict:
@@ -38,6 +46,7 @@ def macro(name: str, value) -> str:
     assert name.isalpha(), name
     if isinstance(value, float):
         raise TypeError(f"{name}: format floats explicitly")
+    assert name not in MACROS or MACROS[name] == str(value), f"{name} defined twice with different values"
     MACROS[name] = str(value)
     return str(value)
 
@@ -49,6 +58,10 @@ def num(n: int) -> str:
 
 def pct(x: float, digits: int = 2) -> str:
     return f"{x:.{digits}f}"
+
+
+def b3(x: float) -> str:
+    return f"{x:.3f}"
 
 
 def fmt_s(t: float | None) -> str:
@@ -63,6 +76,15 @@ def fmt_s(t: float | None) -> str:
     return f"{t:.0f}"
 
 
+def sci(s: str) -> str:
+    """A number as the leaderboards print it ('7.1e-03', '0.420', '1,513.2') in LaTeX."""
+    s = str(s).strip()
+    if "e" in s:
+        m, e = s.split("e")
+        return f"${m}\\times10^{{{int(e)}}}$"
+    return s.replace(",", "{,}")
+
+
 def row(d: dict, track: str, rid: str) -> dict:
     for r in d["tracks"][track]:
         if r["id"] == rid:
@@ -70,13 +92,51 @@ def row(d: dict, track: str, rid: str) -> dict:
     raise KeyError(f"{rid} not in track {track}")
 
 
+def med(r: dict) -> int:
+    """Instances at target with the median run (p >= 0.5); a row with one run has its own hits."""
+    rb = r.get("robust")
+    return rb["median_run_hits"] if rb else r["hits"]
+
+
+def spec(d: dict, track: str, title: str) -> dict:
+    """A table of the problem's own section, by the start of its title."""
+    tabs = [t for t in d["specific"][track] if t["title"].startswith(title)]
+    assert len(tabs) == 1, (track, title, [t["title"] for t in d["specific"][track]])
+    return tabs[0]
+
+
+def spec_rows(tab: dict) -> list[dict]:
+    return [dict(zip(tab["head"], r)) for r in tab["rows"]]
+
+
 def tex_escape(s: str) -> str:
     return (s.replace("&", "\\&").replace("%", "\\%").replace("_", "\\_").replace("#", "\\#")
-             .replace("≤", "$\\le$").replace("×", "$\\times$").replace("–", "--").replace("ž", "\\v{z}")
-             .replace("⁸⁷", "$^{87}$"))
+             .replace("≤", "$\\le$").replace("≥", "$\\ge$").replace("×", "$\\times$").replace("–", "--")
+             .replace("ž", "\\v{z}").replace("⁸⁷", "$^{87}$"))
+
+
+def sim_table(d: dict, track: str) -> dict[str, dict]:
+    """'Simulated quantum rows: probability of a shot at the target', by method."""
+    return {r["Method"]: r for r in spec_rows(spec(d, track, "Simulated quantum rows"))}
+
+
+def sizes_of(sub: dict, key: str) -> dict:
+    """Values of a submission (MIS sizes, Max-Cut cuts), reported values included."""
+    return {**{k: v for k, v in (sub.get("reported") or {}).items() if v is not None}, **sub.get(key, {})}
+
+
+def is_qvsc_sim(r: dict) -> bool:
+    return r["id"].endswith("-sim_qvsc-baselines") and r.get("platform") == "simulator"
 
 
 # ===================================================================== MIS
+
+MIS_ILS = "2026-11-25_arw_ils_qvsc-baselines"
+MIS_REDU = "2026-12-03_kamis-redumis_qvsc-baselines"
+MIS_BR = "2026-12-03_kamis-branch-reduce_qvsc-baselines"
+MIS_LR = "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines"
+MIS_P1 = "2026-12-10_qaoa-p1-sim_qvsc-baselines"
+
 
 def mis():
     d = load("mis")
@@ -106,27 +166,31 @@ def mis():
     opt_multi = sum(len(set(r["bound_source"])) >= 2 for r in I.values() if r["status"] == "optimal")
     macro("MISoptimalTwoSources", opt_multi)
 
-    # main table, all instances
-    for rid, name in [("2026-12-03_kamis-redumis_qvsc-baselines", "Redumis"),
-                      ("2026-11-25_arw_ils_qvsc-baselines", "ILS"),
-                      ("2026-12-03_kamis-online-mis_qvsc-baselines", "Online"),
-                      ("2026-12-03_kamis-branch-reduce_qvsc-baselines", "BR"),
-                      ("2026-11-25_cpsat_qvsc-baselines", "CPSAT"),
-                      ("2026-11-25_greedy_qvsc-baselines", "Greedy")]:
+    # main table, all instances: best of R (main table) and median run (robustness table)
+    for rid, name in [(MIS_REDU, "Redumis"), (MIS_ILS, "ILS"),
+                      ("2026-12-03_kamis-online-mis_qvsc-baselines", "Online"), (MIS_BR, "BR"),
+                      ("2026-11-25_cpsat_qvsc-baselines", "CPSAT"), ("2026-11-25_greedy_qvsc-baselines", "Greedy")]:
         r = row(d, "all", rid)
         macro(f"MIS{name}Hits", r["hits"])
+        macro(f"MIS{name}Med", med(r))
+        macro(f"MIS{name}Runs", r["n_runs"])
         macro(f"MIS{name}Gap", pct(r["gap"]))
-    r = row(d, "quantum-scale", "2026-11-25_arw_ils_qvsc-baselines")
+    assert MACROS["MISILSRuns"] == MACROS["MISRedumisRuns"] == "10"
+    r = row(d, "quantum-scale", MIS_ILS)
     macro("MISqsILSHits", r["hits"])
+    macro("MISqsILSMed", med(r))
     macro("MISqsILSTotal", r["total"])
-    r = row(d, "rydberg-udg", "2026-11-25_arw_ils_qvsc-baselines")
+    r = row(d, "rydberg-udg", MIS_ILS)
     macro("MISryILSHits", r["hits"])
+    macro("MISryILSMed", med(r))
     open_names = sorted((n for n, r in I.items() if r["status"] != "optimal"), key=lambda n: I[n]["n"])
     macro("MISopenNames", ", ".join(f"\\texttt{{{tex_escape(n)}}}" for n in open_names))
     macro("MISopenMinN", min(I[n]["n"] for n in open_names))
+    macro("MISopenMaxN", num(max(I[n]["n"] for n in open_names)))
+    # does any method at all reach the best known value of the open instances? (they are best known values)
     # quantum-scale: B&R proves every optimum; max time
-    br = ROOT / "problems/mis/submissions/2026-12-03_kamis-branch-reduce_qvsc-baselines/results.csv"
-    br_rows = {}
+    br = ROOT / f"problems/mis/submissions/{MIS_BR}/results.csv"
+    br_rows: dict[str, float | None] = {}
     for r in csv.DictReader(open(br, encoding="utf-8")):
         # two configurations per instance (normal, dense): keep the faster proof
         t = float(r["total_time_s"]) if r["status"] == "optimal" else None
@@ -141,7 +205,7 @@ def mis():
     macro("MISryBRproven", len(ry_t))
     macro("MISryBRmedianMs", f"{statistics.median(ry_t) * 1000:.0f}")
     macro("MISryBRmaxMs", f"{max(ry_t) * 1000:.0f}")
-    r = row(d, "rydberg-udg", "2026-12-03_kamis-branch-reduce_qvsc-baselines")
+    r = row(d, "rydberg-udg", MIS_BR)
     macro("MISryBRhits", r["hits"])
 
     # literature rows on rydberg-udg
@@ -160,35 +224,42 @@ def mis():
         macro(f"MIS{name}Att", r["attempted"])
         if r["gap"] is not None:
             macro(f"MIS{name}Gap", pct(r["gap"]))
+    for rid, name in [("ref:literature/schuetz26-qaa-raw", "SchuetzRaw"), ("ref:literature/ebadi22-raw", "EbadiRaw"),
+                      ("ref:literature/pelofske26-aquila", "PelAquila")]:
+        att = sizes_of(d["submissions"][rid], "sizes")
+        macro(f"MIS{name}MaxN", max(I[n]["n"] for n in att))
+        macro(f"MIS{name}MinN", min(I[n]["n"] for n in att))
     # shot statistics (rydberg-udg)
-    shots = {t["title"]: t for t in d["specific"]["rydberg-udg"]}["Shots of the published samples"]
-    for rowv in shots["rows"]:
-        if rowv[0].startswith("Quantum annealing, raw shots"):
-            macro("MISEbadiShots", rowv[2].replace(",", "{,}"))
-            macro("MISEbadiValid", rowv[3].rstrip("%"))
-            macro("MISEbadiPmis", rowv[4].rstrip("%"))
-        if rowv[0] == "QAA on QuEra Aquila, raw shots":
-            macro("MISSchuetzValid", rowv[3].rstrip("%"))
-        if rowv[0].startswith("Linear-ramp quantum annealing on QuEra Aquila"):
-            macro("MISPelAquilaShots", rowv[2].replace(",", "{,}"))
-            macro("MISPelAquilaValid", rowv[3].rstrip("%"))
+    shots = {r["Method"]: r for r in spec_rows(spec(d, "rydberg-udg", "Shots of the published samples"))}
+    for m, rv in shots.items():
+        if m.startswith("Quantum annealing, raw shots"):
+            macro("MISEbadiShots", str(rv["Shots"]).replace(",", "{,}"))
+            macro("MISEbadiValid", str(rv["Valid shots"]).rstrip("%"))
+            macro("MISEbadiPmis", str(rv["Median P_MIS"]).rstrip("%"))
+        if m == "QAA on QuEra Aquila, raw shots":
+            macro("MISSchuetzValid", str(rv["Valid shots"]).rstrip("%"))
+        if m.startswith("Linear-ramp quantum annealing on QuEra Aquila"):
+            macro("MISPelAquilaShots", str(rv["Shots"]).replace(",", "{,}"))
+            macro("MISPelAquilaValid", str(rv["Valid shots"]).rstrip("%"))
+    for k in ("MISEbadiShots", "MISSchuetzValid", "MISPelAquilaShots"):
+        assert k in MACROS, k
     # all quantum / hybrid rows
     q = [r for r in d["tracks"]["all"] if r["paradigm"] in ("quantum", "hybrid")]
     macro("MISqhRows", len(q))
     macro("MISquantumRows", sum(r["paradigm"] == "quantum" for r in q))
     macro("MIShybridRows", sum(r["paradigm"] == "hybrid" for r in q))
+    macro("MISsimRowsPublished", sum(r["platform"] == "simulator" and not is_qvsc_sim(r) for r in q))
     qob = [r for r in d["tracks"]["all"] if r["id"].startswith("ref:qoblib/")]
     macro("MISqoblibSubs", len(qob))
 
     # head-to-head check: does any quantum/hybrid row reach a target that KaMIS B&R does not?
     subs = d["submissions"]
-    brs = subs["2026-12-03_kamis-branch-reduce_qvsc-baselines"]["sizes"]
+    brs = subs[MIS_BR]["sizes"]
     worse = []
     for sid, s in subs.items():
         if s["meta"].get("paradigm") not in ("quantum", "hybrid"):
             continue
-        sizes = {**{k: v for k, v in (s.get("reported") or {}).items() if v is not None}, **s["sizes"]}
-        for n, v in sizes.items():
+        for n, v in sizes_of(s, "sizes").items():
             if v >= I[n]["best_known"] and brs.get(n, -1) < I[n]["best_known"]:
                 worse.append((sid, n))
     macro("MISqhBeatsBR", len(worse))
@@ -198,23 +269,39 @@ def mis():
         for sid, s in subs.items():
             if s["meta"].get("paradigm") not in ("quantum", "hybrid"):
                 continue
-            if hw_only and platform.get(sid) == "simulator":
+            if hw_only and platform.get(sid) != "hardware":
                 continue
             qh_inst |= set(s["sizes"]) | set(s.get("reported") or {})
         macro(f"MISqh{name}Instances", len(qh_inst))
         macro(f"MISqh{name}InstancesBR", sum(brs.get(n, -1) >= I[n]["best_known"] for n in qh_inst))
         macro(f"MISqh{name}MaxN", max(I[n]["n"] for n in qh_inst))
     macro("MISqhExperiments", sum(1 for r in d["tracks"]["all"] if r["paradigm"] in ("quantum", "hybrid")
-                                  and r["platform"] != "simulator"))
+                                  and r["platform"] == "hardware"))
+
+    # QvsC's noiseless QAOA rows (Phase C)
+    st = sim_table(d, "all")
+    for rid, name in [(MIS_LR, "LR"), (MIS_P1, "Pone")]:
+        r = row(d, "all", rid)
+        att = list(subs[rid]["sizes"])
+        macro(f"MISsim{name}Hits", r["hits"])
+        macro(f"MISsim{name}Med", med(r))
+        macro(f"MISsim{name}Att", r["attempted"])
+        macro(f"MISsim{name}Runs", r["n_runs"])
+        macro(f"MISsim{name}MinN", min(I[n]["n"] for n in att))
+        macro(f"MISsim{name}MaxN", max(I[n]["n"] for n in att))
+        t = st[r["method"]]
+        assert t["Instances"] == r["attempted"]
+        macro(f"MISsim{name}P", sci(t["p, median"]))
+        macro(f"MISsim{name}Pk", str(t["Instances with p ≥ 0.001"]).split("/")[0])
     return d, worse
 
 
-def mis_head_to_head_table(d: dict) -> list[list[str]]:
+def mis_head_to_head_table(d: dict) -> list[dict]:
     """Rows of the cross-problem table for MIS, grouped by experiment (all tracks)."""
     I = instances(d)
     subs = d["submissions"]
-    br = subs["2026-12-03_kamis-branch-reduce_qvsc-baselines"]["sizes"]
-    ils = subs["2026-11-25_arw_ils_qvsc-baselines"]["sizes"]
+    br = subs[MIS_BR]["sizes"]
+    ils = subs[MIS_ILS]["sizes"]
     out = []
     for r in d["tracks"]["all"]:
         if r["paradigm"] not in ("quantum", "hybrid"):
@@ -227,12 +314,48 @@ def mis_head_to_head_table(d: dict) -> list[list[str]]:
             "maxn": max(I[n]["n"] for n in att),
             "br": sum(br.get(n, -1) >= I[n]["best_known"] for n in att),
             "ils": sum(ils.get(n, -1) >= I[n]["best_known"] for n in att),
-            "source": r["source"], "platform": r["platform"],
+            "source": r["source"], "platform": r["platform"], "technology": r.get("technology", ""),
         })
     return out
 
 
 # ===================================================================== Max-Cut
+
+MC_SA = "2026-11-27_sa_qvsc-baselines"
+MC_SIM = [("2026-12-10_qaoa-p1-published-sim_qvsc-baselines", "PonePub"),
+          ("2026-12-10_qaoa-p10-published-sim_qvsc-baselines", "PtenPub"),
+          ("2026-12-10_lr-qaoa-p10-sim_qvsc-baselines", "LR"),
+          ("2026-12-10_qaoa-p1-sim_qvsc-baselines", "Pone")]
+
+
+def maxcut_99(I: dict) -> dict[str, int | str]:
+    """Simulated annealing at 99% of the target, from the logged trajectories (time, cut) of its 10 runs."""
+    base = ROOT / f"problems/maxcut/submissions/{MC_SA}/trajectories"
+    best = median = first = 0
+    times = []
+    for name, r in I.items():
+        target = r["target"]
+        hit = []
+        t_first = None
+        for k in range(1, 11):
+            f = base / name / f"run-{k}.traj.gz"
+            t99 = None
+            with gzip.open(f, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    t, cut = line.split()
+                    if int(cut) >= 0.99 * target:
+                        t99 = float(t)
+                        break
+            hit.append(t99 is not None)
+            if k == 1:
+                t_first = t99
+        best += any(hit)
+        median += sum(hit) >= 5          # the median run reaches it: at least half of the 10 runs
+        first += hit[0]
+        if t_first is not None:
+            times.append(t_first)
+    return {"best": best, "median": median, "first": first, "time": statistics.median(times)}
+
 
 def maxcut():
     d = load("maxcut")
@@ -246,25 +369,35 @@ def maxcut():
     macro("MChardware", fam["pegasus"] + fam["zephyr"] + fam["heavyhex"])
     macro("MCqaoa", fam["reg3"] + fam["sk"])
     macro("MCplanted", fam["planted"])
+    macro("MCgenerated", fam["pegasus"] + fam["zephyr"] + fam["heavyhex"] + fam["reg3"] + fam["sk"] + fam["planted"])
     macro("MCmaxN", num(max(r["n"] for r in I.values())))
-    for rid, name in [("2026-11-27_sa_qvsc-baselines", "SA"), ("2026-11-27_tabu_qvsc-baselines", "Tabu"),
+    for rid, name in [(MC_SA, "SA"), ("2026-11-27_tabu_qvsc-baselines", "Tabu"),
                       ("2026-11-27_bm_qvsc-baselines", "BM"), ("2026-11-27_cpsat_qvsc-baselines", "CPSAT"),
                       ("2026-11-27_greedy-ls_qvsc-baselines", "Greedy"),
                       ("2026-11-27_exact_qvsc-baselines", "Exact")]:
         r = row(d, "all", rid)
         macro(f"MC{name}Hits", r["hits"])
+        macro(f"MC{name}Med", med(r))
+        macro(f"MC{name}Runs", r["n_runs"])
         macro(f"MC{name}Gap", pct(r["gap"]))
         if r["tts"] is not None:
             macro(f"MC{name}Tts", fmt_s(r["tts"]))
+    macro("MCCPSATAtt", row(d, "all", "2026-11-27_cpsat_qvsc-baselines")["attempted"])
     for track, name in [("planted", "Planted"), ("gate-scale", "Gate"), ("hardware-native", "HW"),
                         ("qaoa", "QAOA"), ("literature", "Lit")]:
-        best = max(d["tracks"][track], key=lambda r: r["hits"])
+        best = max((r for r in d["tracks"][track] if r["source"] == "verified, re-run"), key=lambda r: r["hits"])
         macro(f"MC{name}BestHits", best["hits"])
+        macro(f"MC{name}BestMed", med(best))
         macro(f"MC{name}Total", best["total"])
-    # instances that no baseline reaches
     subs = d["submissions"]
-    planted_missed = [n for n, r in I.items() if r["family"] == "planted"
-                      and all(s["cuts"].get(n, -1) < r["target"] for s in subs.values())]
+    qv = {k: s for k, s in subs.items() if s["source"] == "verified, re-run"}      # QvsC's own runs
+    rep = {k: s for k, s in subs.items() if k not in qv}                              # reported rows
+
+    def reached(n, group):
+        return any(sizes_of(s, "cuts").get(n, -1) >= I[n]["target"] for s in group.values())
+
+    # instances that no QvsC run reaches, and those that no row at all (reported values included) reaches
+    planted_missed = [n for n, r in I.items() if r["family"] == "planted" and not reached(n, qv)]
     macro("MCplantedMissed", len(planted_missed))
     wishart = [n for n in I if n.startswith("planted-wishart-")]
     wishart_missed = [n for n in planted_missed if n in wishart]
@@ -277,22 +410,87 @@ def maxcut():
     macro("MCloops", sum(n.startswith("planted-loops-") for n in I))
     macro("MCloopsMissed", len(loops_missed))
     macro("MCloopsMissedMinN", num(min(I[n]["n"] for n in loops_missed)))
-    gset_below = [n for n, r in I.items() if r["family"] == "gset"
-                  and all(s["cuts"].get(n, -1) < r["target"] for s in subs.values())]
-    macro("MCgsetBelow", len(gset_below))
-    lit_below = [n for n, r in I.items() if r["family"] in ("gset", "biqmac", "mqlib")
-                 and all(s["cuts"].get(n, -1) < r["target"] for s in subs.values())]
-    macro("MCliteratureBelow", len(lit_below))
-    any_hit = [n for n, r in I.items() if any(s["cuts"].get(n, -1) >= r["target"] for s in subs.values())]
+    for fams, name in [(("gset",), "gset"), (("gset", "biqmac", "mqlib"), "literature"), (("biqmac",), "biqmac"),
+                       (("mqlib",), "mqlib")]:
+        below_q = [n for n, r in I.items() if r["family"] in fams and not reached(n, qv)]
+        below_all = [n for n in below_q if not reached(n, rep)]
+        macro(f"MC{name}Below", len(below_q))
+        macro(f"MC{name}BelowAll", len(below_all))
+    gset = [n for n, r in I.items() if r["family"] == "gset"]
+    macro("MCgsetQvsC", sum(reached(n, qv) for n in gset))
+    macro("MCgsetSA", sum(subs[MC_SA]["cuts"].get(n, -1) >= I[n]["target"] for n in gset))
+    any_hit = [n for n in I if reached(n, qv)]
     macro("MCanyHit", len(any_hit))
     status: dict[str, int] = {}
     for r in I.values():
         status[r["status"]] = status.get(r["status"], 0) + 1
     macro("MCoptimal", status.get("optimal", 0))
-    return d
+    macro("MCbelowReference", status.get("below-reference", 0))
+    # targets set by a published value that no verified QvsC cut reaches
+    macro("MCtargetLiterature", sum(1 for r in I.values() if r["target"] > r["best_known"]))
+    sg = [r for n, r in I.items() if n.startswith("sg3dl")]
+    macro("MCsgThreeD", len(sg))
+    macro("MCsgMOH", sum(1 for r in sg if "Ma" in (r.get("reference_source") or "") and "Hao" in (r.get("reference_source") or "")))
+
+    # published state of the art against QvsC's runs, on the instances each publication reports
+    pub = {r["Published method"]: r for r in spec_rows(spec(d, "all", "Published methods against QvsC"))}
+    keys = {"BLS": "BLS, breakout", "MOH": "MOH, multiple", "MQbest": "MQLib: best", "MQburer": "MQLib: BURER2002"}
+    sota = []
+    for k, prefix in keys.items():
+        (m, r), = [(m, r) for m, r in pub.items() if m.startswith(prefix)]
+        a, b = str(r["Published at target"]).split("/")
+        q = str(r["QvsC at target"]).split("/")[0]
+        macro(f"MC{k}Inst", r["Instances"])
+        macro(f"MC{k}Hits", a)
+        macro(f"MC{k}QvsC", q)
+        macro(f"MC{k}Higher", r["Published higher"])
+        macro(f"MC{k}Lower", r["QvsC higher"])
+        sota.append((k, m, r))
+    # the MOH row: G-set and 3D spin glasses
+    moh = subs["ref:literature/ma-hao-moh"]
+    mv = sizes_of(moh, "cuts")
+    macro("MCMOHgset", sum(1 for n in mv if I[n]["family"] == "gset" and mv[n] >= I[n]["target"]))
+    macro("MCMOHsg", sum(1 for n in mv if n.startswith("sg3dl") and mv[n] >= I[n]["target"]))
+    macro("MCMOHsgInst", sum(1 for n in mv if n.startswith("sg3dl")))
+    bls = sizes_of(subs["ref:literature/benlic-hao-bls"], "cuts")
+    assert all(I[n]["family"] == "gset" for n in bls)
+    assert int(MACROS["MCMOHgset"]) + int(MACROS["MCMOHsg"]) == int(MACROS["MCMOHHits"])
+
+    # 99% of the target: simulated annealing, from the trajectories
+    m99 = maxcut_99(I)
+    macro("MCSAnineBest", m99["best"])
+    macro("MCSAnineMed", m99["median"])
+    macro("MCSAnineFirst", m99["first"])
+    macro("MCSAnineTime", f"{m99['time']:.3f}".rstrip("0"))
+
+    # QvsC's noiseless QAOA rows
+    st = sim_table(d, "all")
+    for rid, name in MC_SIM:
+        r = row(d, "all", rid)
+        att = list(subs[rid]["cuts"])
+        macro(f"MCsim{name}Hits", r["hits"])
+        macro(f"MCsim{name}Med", med(r))
+        macro(f"MCsim{name}Att", r["attempted"])
+        macro(f"MCsim{name}MinN", min(I[n]["n"] for n in att))
+        macro(f"MCsim{name}MaxN", max(I[n]["n"] for n in att))
+        t = st[r["method"]]
+        assert t["Instances"] == r["attempted"]
+        macro(f"MCsim{name}P", sci(t["p, median"]))
+        macro(f"MCsim{name}Pk", str(t["Instances with p ≥ 0.001"]).split("/")[0])
+    simi = set()
+    for rid, _ in MC_SIM:
+        simi |= set(subs[rid]["cuts"])
+    macro("MCsimInstances", len(simi))
+    macro("MCsimMinN", min(I[n]["n"] for n in simi))
+    macro("MCsimMaxN", max(I[n]["n"] for n in simi))
+    return d, sota
 
 
 # ===================================================================== K-SAT
+
+KS_DEV = [("IonQ Aria 1", "Aria", "ionq-aria-1"), ("IonQ Forte", "Forte", "ionq-forte"),
+          ("IonQ Harmony", "Harmony", "ionq-harmony"), ("Quantinuum H1-1", "Hone", "quantinuum-h1-1")]
+
 
 def ksat():
     d = load("ksat")
@@ -303,8 +501,7 @@ def ksat():
     for t, name in [("3sat", "Three"), ("3sat-ood", "ThreeOOD"), ("4sat", "Four"), ("4sat-ood", "FourOOD")]:
         macro(f"KS{name}Inst", num(c[t]["instances"]))
         macro(f"KS{name}Known", num(c[t]["known_sat"]))
-        spec = d["specific"][t][0]["rows"]
-        for rowv in spec:
+        for rowv in spec(d, t, "Specific to K-SAT")["rows"]:
             key = {"Focused Metropolis Search (FMS)": "FMS", "Simulated annealing (SA)": "SA",
                    "QuerySAT": "QuerySAT", "NeuroSAT (unsupervised)": "NeuroSAT",
                    "Survey propagation + decimation (SP)": "SP"}.get(rowv[0])
@@ -312,29 +509,101 @@ def ksat():
                 macro(f"KS{name}{key}", rowv[2].rstrip("%"))
     macro("KSpelofske", c["qaoa-hardware"]["instances"])
     macro("KSsatlib", num(c["satlib-uf20"]["instances"]))
-    for r in d["tracks"]["qaoa-hardware"]:
-        key = {"QAOA on IonQ Forte": "Forte", "QAOA on Quantinuum H1-1": "Hone", "QAOA on IonQ Harmony": "Harmony",
-               "QAOA on IonQ Aria 1": "Aria", "Exhaustive search (Gray code)": "Exh"}[r["method"]]
-        macro(f"KS{key}Hits", r["hits"])
-        macro(f"KS{key}Att", r["attempted"])
-        if key == "Exh":
-            macro("KSExhTts", f"{r['tts'] * 1e6:.0f}")
-    import gzip
+    rows = {r["id"]: r for r in d["tracks"]["qaoa-hardware"]}
+    exh = rows["2026-11-27_exhaustive_qvsc-baselines"]
+    macro("KSExhHits", exh["hits"])
+    macro("KSExhAtt", exh["attempted"])
+    macro("KSExhTts", f"{exh['tts'] * 1e6:.0f}")
+    tw_h = tw_t = tw_n = 0
+    for dev, key, slug in KS_DEV:
+        hw = rows[f"pelofske2023:{dev}"]
+        tw = rows[f"2026-12-10_qaoa-twin-{slug}-sim_qvsc-baselines"]
+        assert hw["paradigm"] == "quantum" and hw["platform"] == "hardware" and tw["platform"] == "simulator"
+        assert hw["attempted"] == tw["attempted"]
+        macro(f"KS{key}Hits", hw["hits"])
+        macro(f"KS{key}Att", hw["attempted"])
+        macro(f"KS{key}TwinHits", tw["hits"])
+        macro(f"KS{key}TwinMed", med(tw))
+        tw_h += hw["hits"]
+        tw_t += tw["hits"]
+        tw_n += hw["attempted"]
+    macro("KShwHits", tw_h)
+    macro("KStwinHits", tw_t)
+    macro("KStwinPairs", tw_n)
     ref = ROOT / "problems/ksat/reference/pelofske2023"
     inst = {r["name"]: r for r in csv.DictReader(open(ref / "instances.csv", encoding="utf-8"))}
     with gzip.open(ref / "devices.csv.gz", "rt", encoding="utf-8") as fh:
-        rows = list(csv.DictReader(fh))
-    for dev, key in [("IonQ Forte", "Forte"), ("Quantinuum H1-1", "Hone"), ("IonQ Harmony", "Harmony"),
-                     ("IonQ Aria 1", "Aria")]:
-        mine = [r for r in rows if r["device"] == dev]
+        drows = list(csv.DictReader(fh))
+    maxn = {}
+    for dev, key, _ in KS_DEV:
+        mine = [r for r in drows if r["device"] == dev]
         above = sum(int(r["optimal_shots"]) / int(r["shots"]) > int(inst[r["name"]]["optimal_assignments"])
                     / 2 ** int(inst[r["name"]]["n"]) for r in mine)
         macro(f"KS{key}AboveRandom", above)
         macro(f"KS{key}Shots", num(sum(int(r["shots"]) for r in mine)))
-    return d
+        maxn[dev] = max(int(inst[r["name"]]["n"]) for r in mine)
+        macro(f"KS{key}MaxN", maxn[dev])
+    # hardware against noiseless twins at depth p = 1: approximation ratio and optimal-shot fraction
+    ar = {r["p"]: r for r in spec_rows(spec(d, "qaoa-hardware", "QAOA hardware against the noiseless simulation of the same circuits: approximation"))}
+    op = {r["p"]: r for r in spec_rows(spec(d, "qaoa-hardware", "QAOA hardware against the noiseless simulation of the same circuits: optimal"))}
+    twins = []
+    for dev, key, slug in KS_DEV:
+        a = ar[1][dev]          # 'hardware / noiseless / random (instances)'
+        hw_r, nl_r, rnd = [x.strip() for x in a.split("(")[0].split("/")]
+        k1 = int(a.split("(")[1].rstrip(")"))
+        o = op[1][dev]
+        hw_o, nl_o = [x.strip() for x in o.split("(")[0].split("/")]
+        assert int(o.split("(")[1].rstrip(")")) == k1
+        for nm, v in [("ArHw", hw_r), ("ArNl", nl_r), ("ArRnd", rnd), ("OptHw", hw_o), ("OptNl", nl_o)]:
+            macro(f"KS{key}{nm}", v)
+        macro(f"KS{key}PoneInst", k1)
+        twins.append((dev, key, slug, rows[f"pelofske2023:{dev}"], rows[f"2026-12-10_qaoa-twin-{slug}-sim_qvsc-baselines"],
+                      hw_r, nl_r, rnd, hw_o, nl_o, k1))
+    # SATLIB uf20-91: QvsC's noiseless QAOA rows
+    st = sim_table(d, "satlib-uf20")
+    for rid, name in [("2026-12-10_lr-qaoa-p10-sim_qvsc-baselines", "LR"), ("2026-12-10_qaoa-p1-sim_qvsc-baselines", "Pone")]:
+        r = row(d, "satlib-uf20", rid)
+        macro(f"KSsim{name}Hits", num(r["hits"]))
+        macro(f"KSsim{name}Med", num(med(r)))
+        macro(f"KSsim{name}Att", num(r["attempted"]))
+        t = st[r["method"]]
+        macro(f"KSsim{name}P", sci(t["p, median"]))
+        macro(f"KSsim{name}Pk", num(int(str(t["Instances with p ≥ 0.001"]).split("/")[0])))
+    tt = sim_table(d, "qaoa-hardware")
+    for dev, key, slug in KS_DEV:
+        t = [v for m, v in tt.items() if dev in m]
+        assert len(t) == 1
+        macro(f"KS{key}TwinP", sci(t[0]["p, median"]))
+    # scaling of the shots to the optimum with n (Pelofske et al.: one instance per n)
+    cur = {c["id"]: c for c in d["curves"]}
+    f = cur["pelofske2023:IonQ Forte:p1"]
+    macro("KSFortebOne", b3(f["fits"]["all"]["b"]))
+    macro("KSFortebOneLo", b3(f["fits"]["all"]["ci"][0]))
+    macro("KSFortebOneHi", b3(f["fits"]["all"]["ci"][1]))
+    macro("KSFortebOneNmin", f["fits"]["all"]["n_min"])
+    macro("KSFortebOneNmax", f["fits"]["all"]["n_max"])
+    macro("KSFortebOneNoiseless", b3(f["noiseless_same_n"]))
+    macro("KSFortebOneBinom", b3(f["binomial"]["all"]["b"]))
+    f2 = cur["pelofske2023:IonQ Forte:p2"]
+    macro("KSFortebTwo", b3(f2["fits"]["all"]["b"]))
+    macro("KSFortebTwoNoiseless", b3(f2["noiseless_same_n"]))
+    for p, nm in [(1, "One"), (2, "Two"), (10, "Ten")]:
+        fi = cur[f"pelofske2023:ideal-p{p}"]["fits"]["all"]
+        macro(f"KSidealb{nm}", b3(fi["b"]))
+        macro(f"KSidealb{nm}Nmax", fi["n_max"])
+    closed = [c["closed_at"] for k, c in cur.items() if k.startswith("pelofske2023:") and "ideal" not in k
+              and "Forte" not in k]
+    macro("KSotherClosedMin", min(closed))
+    macro("KSotherClosedMax", max(closed))
+    return d, twins, maxn
 
 
 # ===================================================================== LABS
+
+LABS_MTS = "2026-11-30_mts_qvsc-baselines"
+LABS_LS = "2026-11-30_ls_qvsc-baselines"
+LABS_SIM = [("2026-12-10_qaoa-p12-sim_qvsc-baselines", "Ptwelve"), ("2026-12-10_qaoa-p1-sim_qvsc-baselines", "Pone")]
+
 
 def labs():
     d = load("labs")
@@ -347,24 +616,60 @@ def labs():
     macro("LABSoptimal", sum(r["status"] == "optimal" for r in plain))
     macro("LABSmaxOptN", max(r["n"] for r in plain if r["status"] == "optimal"))
     macro("LABSmaxN", max(r["n"] for r in plain))
-    sc = d["scaling"]["2026-11-30_mts_qvsc-baselines"]
+    macro("LABSskewMaxOptN", max(r["n"] for r in skew if r["status"] == "optimal"))
+    sc = d["scaling"][LABS_MTS]
     for key, name in [("28-66/evals", "Wide"), ("28-40/evals", "Narrow"), ("28-66/s", "WideSec"),
                       ("28-40/s", "NarrowSec")]:
         s = sc[key]
-        macro(f"LABSb{name}", f"{s['b']:.3f}")
-        macro(f"LABSb{name}Lo", f"{s['ci'][0]:.3f}")
-        macro(f"LABSb{name}Hi", f"{s['ci'][1]:.3f}")
+        macro(f"LABSb{name}", b3(s["b"]))
+        macro(f"LABSb{name}Lo", b3(s["ci"][0]))
+        macro(f"LABSb{name}Hi", b3(s["ci"][1]))
+        macro(f"LABSb{name}Nmin", s["n_min"])
         macro(f"LABSb{name}Nmax", s["n_max"])
         macro(f"LABSb{name}Runs", s["runs"])
-    macro("LABSbWideCensored", sc["28-66/evals"]["censored_at"])
+    macro("LABSbWideClosed", sc["28-66/evals"]["closed_at"])
+    s = d["scaling"][LABS_LS]["28-40/evals"]
+    macro("LABSlsbNarrow", b3(s["b"]))
+    macro("LABSlsbNarrowLo", b3(s["ci"][0]))
+    macro("LABSlsbNarrowHi", b3(s["ci"][1]))
     for track, name in [("optimum-known", "Opt"), ("open", "Open"), ("skew", "Skew")]:
         for r in d["tracks"][track]:
-            if r["id"] == "2026-11-30_mts_qvsc-baselines" or (track == "skew" and "skew" in r["id"]):
+            if r["id"] == LABS_MTS or (track == "skew" and "skew" in r["id"]):
                 macro(f"LABSmts{name}Hits", r["hits"])
+                macro(f"LABSmts{name}Med", med(r))
                 macro(f"LABSmts{name}Total", r["total"])
                 macro(f"LABSmts{name}Gap", pct(r["gap"], 1))
-    r = row(d, "optimum-known", "2026-11-30_ls_qvsc-baselines")
+    r = row(d, "optimum-known", LABS_LS)
     macro("LABSlsOptHits", r["hits"])
+    macro("LABSlsOptMed", med(r))
+    macro("LABSlsRuns", r["n_runs"])
+    macro("LABSlsAtt", r["attempted"])
+    merit = {x["Method"]: x for x in spec_rows(spec(d, "optimum-known", "Specific to LABS"))}
+    macro("LABSlsMerit", f"{float(merit['Steepest descent with restarts']['Merit ratio'].rstrip('%')):.1f}")
+    # QvsC's noiseless QAOA rows (fixed parameters of Shaydulin et al.)
+    st = sim_table(d, "optimum-known")
+    subs = d["submissions"]
+    for rid, name in LABS_SIM:
+        r = row(d, "optimum-known", rid)
+        att = list(subs[rid]["energies"])
+        macro(f"LABSsim{name}Hits", r["hits"])
+        macro(f"LABSsim{name}Med", med(r))
+        macro(f"LABSsim{name}Att", r["attempted"])
+        macro(f"LABSsim{name}MinN", min(I[n]["n"] for n in att))
+        macro(f"LABSsim{name}MaxN", max(I[n]["n"] for n in att))
+        t = st[r["method"]]
+        macro(f"LABSsim{name}P", sci(t["p, median"]))
+        macro(f"LABSsim{name}Pk", str(t["Instances with p ≥ 0.001"]).split("/")[0])
+    cur = {(c["id"], c["unit"]): c for c in d["curves"]}
+    q12 = cur[("qokit-p12", "shots (S99)")]["fits"]
+    q1 = cur[("qokit-p1", "shots (S99)")]["fits"]
+    macro("LABSqokitTwelveWide", b3(q12["28-40"]["b"]))
+    macro("LABSqokitTwelveSmall", b3(q12["10-26"]["b"]))
+    macro("LABSqokitOneWide", b3(q1["28-40"]["b"]))
+    f = cur[("2026-12-10_qaoa-p12-sim_qvsc-baselines", "shots (S99)")]["fits"]["10-26"]
+    macro("LABSsimbTwelve", b3(f["b"]))
+    macro("LABSsimbTwelveLo", b3(f["ci"][0]))
+    macro("LABSsimbTwelveHi", b3(f["ci"][1]))
     return d
 
 
@@ -415,7 +720,6 @@ def marketsplit():
     sd_open = sorted(hits(sd, op))
     macro("MSsdOpenNames", ", ".join(f"\\texttt{{{tex_escape(n)}}}" for n in sd_open))
 
-    import gzip
     differ = 0
     for n in sd_open:
         text = gzip.open(ROOT / f"problems/marketsplit/instances/qoblib/{n}.dat.gz", "rt").read()
@@ -429,14 +733,19 @@ def marketsplit():
     macro("MSqhUnionSdPub", len(hits(sd_pub, sorted(vm.attempted() | pt.attempted()))))
     unsolved_open = [n for n in op if not any(n in e.attempted() and e.at_target(n) for e in entries)]
     macro("MSopenUnsolved", len(unsolved_open))
+    macro("MSopenUnsolvedMinM", min(idx[n]["m"] for n in unsolved_open))
     unsolved_hidden = [n for n in hid if not any(n in e.attempted() and e.at_target(n) for e in entries)]
     macro("MShiddenUnsolved", len(unsolved_hidden))
     rows = []
+    trk = {r["id"]: r for r in d["tracks"]["qoblib"]}
     for e, name in [(vm, "Verma"), (pt, "Parity")]:
         att = sorted(e.attempted())
         h = hits(e, att)
         macro(f"MS{name}Att", len(att))
         macro(f"MS{name}Hits", len(h))
+        macro(f"MS{name}Med", med(trk[e.id]))
+        macro(f"MS{name}Runs", trk[e.id]["n_runs"])
+        assert trk[e.id]["hits"] == len(h)
         macro(f"MS{name}MinM", min(idx[n]["m"] for n in att))
         macro(f"MS{name}MaxM", max(idx[n]["m"] for n in att))
         macro(f"MS{name}HitMaxM", max(idx[n]["m"] for n in h))
@@ -447,16 +756,40 @@ def marketsplit():
         q_t = [e.tts[n] for n in h if n in e.tts]
         macro(f"MS{name}Median", fmt_s(statistics.median(q_t)))
         rows.append((e, name, att, h))
-    return d, E, idx, rows
+    # QvsC's noiseless QAOA rows: no shot satisfies Ax = b
+    st = sim_table(d, "qoblib")
+    for rid, name in [("2026-12-10_lr-qaoa-p10-sim_qvsc-baselines", "LR"), ("2026-12-10_qaoa-p1-sim_qvsc-baselines", "Pone")]:
+        r = trk[rid]
+        e = E[rid]
+        macro(f"MSsim{name}Hits", r["hits"])
+        macro(f"MSsim{name}Med", med(r))
+        macro(f"MSsim{name}Att", r["attempted"])
+        macro(f"MSsim{name}N", "--".join(sorted({str(idx[n]["n"]) for n in e.attempted()})))
+        macro(f"MSsim{name}M", "--".join(sorted({str(idx[n]["m"]) for n in e.attempted()})))
+        t = st[r["method"]]
+        macro(f"MSsim{name}P", sci(t["p, median"]))
+        macro(f"MSsim{name}Pk", str(t["Instances with p ≥ 0.001"]).split("/")[0])
+    cur = [c for c in d["curves"] if c["id"] == "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines" and (c.get("fits") or {}).get("all")]
+    assert len(cur) == 1
+    f = cur[0]["fits"]["all"]
+    macro("MSssb", f"{f['b']:.2f}")
+    macro("MSssbLo", f"{f['ci'][0]:.2f}")
+    macro("MSssbHi", f"{f['ci'][1]:.2f}")
+    macro("MSssbMmin", f["n_min"])
+    macro("MSssbMmax", f["n_max"])
+    return d, E, idx, rows, cur[0]
 
 
 # ===================================================================== tables
 
+def write(name: str, lines: list[str]) -> None:
+    (OUT / name).write_text("\n".join(["% generated by paper/scripts/make_numbers.py -- do not edit"] + lines) + "\n",
+                            encoding="utf-8")
+
+
 def write_cross_table(misrows, ks, ms):
     """Every published quantum or hybrid hardware result in QvsC next to the classical reference."""
-    d_ks = ks
-    lines = []
-    lines.append("% generated by paper/scripts/make_numbers.py -- do not edit")
+    d_ks, twins, ks_maxn = ks
     groups = [
         ("Ebadi et al.~\\cite{ebadi2022}", "Rydberg array (289 atoms)",
          ["ref:literature/ebadi22-raw", "ref:literature/ebadi22-postprocessed", "ref:literature/ebadi22-fig4"]),
@@ -477,10 +810,10 @@ def write_cross_table(misrows, ks, ms):
     short = {
         "ref:literature/ebadi22-raw": "annealing, raw shots",
         "ref:literature/ebadi22-postprocessed": "annealing + post-processing",
-        "ref:literature/ebadi22-fig4": "optimised sweep + post-proc., hard graphs",
+        "ref:literature/ebadi22-fig4": "optimised sweep + post-proc., hard graphs$^{\\dagger}$",
         "ref:literature/schuetz26-qaa-raw": "QAA, raw shots",
         "ref:literature/schuetz26-qaa-fixup": "QAA + greedy fix-up",
-        "ref:literature/schuetz26-qredumis": "qReduMIS (reductions + QAA)",
+        "ref:literature/schuetz26-qredumis": "qReduMIS (reductions + QAA)$^{\\dagger}$",
         "ref:literature/rava25-aquila-qaa": "QAA, raw samples",
         "ref:literature/rava25-aquila-qaoa": "QAOA, raw samples",
         "ref:literature/rava25-fresnel-qaa": "QAA, raw samples",
@@ -492,60 +825,249 @@ def write_cross_table(misrows, ks, ms):
         "ref:literature/angara26-table1": "QAOA $p{=}1$ + mapping$^{\\dagger}$",
         "ref:literature/angara26-table2": "reductions + QAOA pipeline$^{\\dagger}$",
     }
-    body = []
-    body.append("\\multicolumn{8}{l}{\\textit{Maximum independent set}: (a) KaMIS branch-and-reduce, exact, 3600\\,s; (b) iterated local search, 10\\,s}\\\\")
+    used = set()
+    body = ["\\multicolumn{8}{l}{\\textit{Maximum independent set}: (a) KaMIS branch-and-reduce, exact, 3600\\,s; "
+            "(b) iterated local search, best of 10 runs of 10\\,s}\\\\"]
     for exp, plat, ids in groups:
         first = True
         for rid in ids:
             r = by_id[rid]
+            assert r["platform"] == "hardware", rid
+            assert ("reported" in r["source"]) == ("dagger" in short[rid]), rid
+            used.add(rid)
             body.append(" & ".join([
                 exp if first else "", plat if first else "", short[rid],
                 "Q" if r["paradigm"] == "quantum" else "H",
                 str(r["maxn"]), f"{r['hits']}/{r['att']}", f"{r['br']}/{r['att']}", f"{r['ils']}/{r['att']}",
             ]) + "\\\\")
             first = False
-    qob = [r for r in misrows if r["id"].startswith("ref:qoblib/") and r["platform"] == "superconducting (IBM)"]
+    qob = [r for r in misrows if r["id"].startswith("ref:qoblib/") and r["platform"] == "hardware"]
+    assert all(r["technology"] == "superconducting (IBM)" and r["paradigm"] == "hybrid" for r in qob)
+    used |= {r["id"] for r in qob}
+    missing = [r["id"] for r in misrows if r["platform"] == "hardware" and r["id"] not in used]
+    assert not missing, f"hardware rows missing from the cross table: {missing}"
     att = sum(r["att"] for r in qob)
-    body.append(" & ".join([f"QOBLIB submissions~\\cite{{qoblib}} ({len(qob)})", "IBM Heron", "various, all hybrid",
-                            "H" if all(r["paradigm"] == "hybrid" for r in qob) else "Q/H",
+    body.append(" & ".join([f"QOBLIB submissions~\\cite{{qoblib}} ({len(qob)})", "IBM Heron, Nighthawk", "various, all hybrid", "H",
                             str(max(r["maxn"] for r in qob)),
                             f"{sum(r['hits'] for r in qob)}/{att}", f"{sum(r['br'] for r in qob)}/{att}",
                             f"{sum(r['ils'] for r in qob)}/{att}"]) + "\\\\")
     macro("MISqoblibHW", len(qob))
-    body.append("\\midrule")
-    body.append("\\multicolumn{8}{l}{\\textit{MAX 3-SAT}: (a) exhaustive search}\\\\")
-    import gzip
-    maxn: dict[str, int] = {}
-    with gzip.open(ROOT / "problems/ksat/reference/pelofske2023/devices.csv.gz", "rt", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            maxn[r["device"]] = max(maxn.get(r["device"], 0), len(r["best_assignment"]))
-    exh = [r for r in d_ks["tracks"]["qaoa-hardware"] if r["paradigm"] == "classical"][0]
-    assert exh["hits"] == exh["attempted"] == exh["total"]
+    macro("MISqoblibHWHits", sum(r["hits"] for r in qob))
+    macro("MISqoblibHWAtt", att)
+    body.append("\\hline")
+    body.append("\\multicolumn{8}{l}{\\textit{MAX 3-SAT}: (a) exhaustive search; (b) not needed}\\\\")
     first = True
-    for r in d_ks["tracks"]["qaoa-hardware"]:
-        if r["paradigm"] == "classical":
-            continue
+    for dev, key, slug, hw, tw, *_ in twins:
         body.append(" & ".join([
-            "Pelofske et al.~\\cite{pelofske2023}" if first else "", r["hardware"], "QAOA, raw shots", "Q",
-            str(maxn[r["hardware"]]), f"{r['hits']}/{r['attempted']}", f"{r['attempted']}/{r['attempted']}",
+            "Pelofske et al.~\\cite{pelofske2023}" if first else "", dev, "QAOA $p{=}1$--20, raw shots", "Q",
+            str(ks_maxn[dev]), f"{hw['hits']}/{hw['attempted']}", f"{hw['attempted']}/{hw['attempted']}",
             "--"]) + "\\\\")
         first = False
-    body.append("\\midrule")
-    body.append("\\multicolumn{8}{l}{\\textit{Market split}: (a) lattice reduction (solvediophant), published QOBLIB runs, no time limit; (b) the same solver rerun by QvsC, 1\\,h}\\\\")
-    d_ms, E, idx, msrows = ms
+    body.append("\\hline")
+    body.append("\\multicolumn{8}{l}{\\textit{Market split}: (a) lattice reduction (solvediophant), published QOBLIB "
+                "runs, no time limit; (b) the same solver rerun by \\qvsc, 1\\,h}\\\\")
+    d_ms, E, idx, msrows, _ = ms
     sd_pub = E["qoblib:20250715_Lattice_Wassermann"]
+    sdr = E["2026-12-04_solvediophant_qvsc-baselines"]
     for e, name, att, h in msrows:
         label = {"Verma": ("Verma et al.~(IBM)~\\cite{qoblib}", "IBM Heron", "lattice + variational sampling"),
                  "Parity": ("ParityQC~\\cite{qoblib}", "IBM Heron", "QAOA $p{=}1$ + post-processing")}[name]
         mmax = max(idx[n]["m"] for n in att)
         nmax = max(idx[n]["n"] for n in att)
         sdp = sum(1 for n in att if n in sd_pub.attempted() and sd_pub.at_target(n))
-        sdr = E["2026-12-04_solvediophant_qvsc-baselines"]
         sdq = sum(1 for n in att if n in sdr.attempted() and sdr.at_target(n))
         body.append(" & ".join([label[0], label[1], label[2], "H", f"{nmax} ($m{{=}}{mmax}$)",
                                 f"{len(h)}/{len(att)}", f"{sdp}/{len(att)}", f"{sdq}/{len(att)}"]) + "\\\\")
-    lines += body
-    (OUT / "tab_cross_rows.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write("tab_cross_rows.tex", body)
+
+
+SIM_LABEL = {
+    "QAOA p = 1, angles optimised per instance (noiseless simulator)": "QAOA $p{=}1$, angles optimised per instance",
+    "LR-QAOA p = 10, linear ramp (noiseless simulator)": "LR-QAOA $p{=}10$, linear ramp, no training",
+    "QAOA p = 1, published angles for 3-regular and SK graphs (noiseless simulator)": "QAOA $p{=}1$, published angles",
+    "QAOA p = 10, published angles for 3-regular and SK graphs (noiseless simulator)": "QAOA $p{=}10$, published angles",
+    "QAOA p = 1, transferred angles (noiseless simulator)": "QAOA $p{=}1$, transferred angles",
+    "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)": "QAOA $p{=}12$, fixed parameters~\\cite{shaydulin2024}",
+    "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)": "QAOA $p{=}1$, fixed parameters~\\cite{shaydulin2024}",
+}
+
+
+def write_sim_table():
+    """QvsC's noiseless QAOA rows of every track (the twins of the K-SAT hardware runs are in their own table)."""
+    body = []
+    specs = [
+        ("Maximum independent set", "mis", "all", "MISsim", [("LR", MIS_LR), ("Pone", MIS_P1)], "MIS"),
+        ("Max-Cut", "maxcut", "all", "MCsim", [(n, rid) for rid, n in MC_SIM], "MC"),
+        ("MAX 3-SAT (SATLIB uf20-91)", "ksat", "satlib-uf20", "KSsim",
+         [("LR", "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines"), ("Pone", "2026-12-10_qaoa-p1-sim_qvsc-baselines")], "KS"),
+        ("LABS", "labs", "optimum-known", "LABSsim", [(n, rid) for rid, n in LABS_SIM], "LABS"),
+        ("Market split ($m{=}3$)", "marketsplit", "qoblib", "MSsim",
+         [("LR", "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines"), ("Pone", "2026-12-10_qaoa-p1-sim_qvsc-baselines")], "MS"),
+    ]
+    count = 0
+    for title, prob, track, pre, rids, short in specs:
+        d = load(prob)
+        first = True
+        for name, rid in rids:
+            r = row(d, track, rid)
+            assert is_qvsc_sim(r), rid
+            count += 1
+            if prob == "ksat":
+                nrange = "20"
+            elif prob == "marketsplit":
+                nrange = MACROS[f"MSsim{name}N"]
+            else:
+                lo, hi = MACROS[f"{pre}{name}MinN"], MACROS[f"{pre}{name}MaxN"]
+                nrange = lo if lo == hi else f"{lo}--{hi}"
+            body.append(" & ".join([
+                title if first else "", SIM_LABEL[r["method"]], nrange, MACROS[f"{pre}{name}Att"],
+                f"{MACROS[f'{pre}{name}Hits']} / {MACROS[f'{pre}{name}Med']}",
+                MACROS[f"{pre}{name}P"], MACROS[f"{pre}{name}Pk"],
+            ]) + "\\\\")
+            first = False
+    macro("SIMtableRows", count)
+    write("tab_sim_rows.tex", body)
+
+
+def write_twins_table(twins, maxn):
+    body = []
+    for dev, key, slug, hw, tw, hw_r, nl_r, rnd, hw_o, nl_o, k1 in twins:
+        body.append(" & ".join([
+            dev, f"6--{maxn[dev]}", str(hw["attempted"]), str(hw["hits"]), str(tw["hits"]),
+            f"{hw_r} / {nl_r} / {rnd}", f"{hw_o} / {nl_o}", str(k1)]) + "\\\\")
+    body.append("\\hline")
+    body.append(" & ".join(["All devices", "", MACROS["KStwinPairs"], MACROS["KShwHits"], MACROS["KStwinHits"], "", "", ""]) + "\\\\")
+    write("tab_twins_rows.tex", body)
+
+
+def write_sota_table(sota):
+    label = {"MOH": "MOH, Ma \\& Hao~\\cite{ma2017}", "BLS": "BLS, Benlic \\& Hao~\\cite{benlic2013}",
+             "MQbest": "MQLib, best of 37 heuristics~\\cite{dunning2018}",
+             "MQburer": "MQLib, BURER2002~\\cite{burer2002,dunning2018}"}
+    body = []
+    for k in ("MOH", "BLS", "MQbest", "MQburer"):
+        body.append(" & ".join([label[k], MACROS[f"MC{k}Inst"], MACROS[f"MC{k}Hits"], MACROS[f"MC{k}QvsC"],
+                                MACROS[f"MC{k}Higher"], MACROS[f"MC{k}Lower"]]) + "\\\\")
+    write("tab_sota_rows.tex", body)
+
+
+def ci_text(f: dict) -> str:
+    if not f.get("ci"):
+        return f"{f['b']:.3f}"
+    u = "$^{u}$" if f.get("unstable") else ""
+    return f"{f['b']:.3f} [{f['ci'][0]:.3f}, {f['ci'][1]:.3f}]{u}"
+
+
+def fit_range(text: str) -> str:
+    """The lengths of a published fit, from the text of published_scaling.toml: '{13, 21, ..., 87}' or '27–37'."""
+    import re
+    parity = "odd $N$, " if text.startswith("odd") else "even $N$, " if text.startswith("even") else ""
+    if "{" in text:
+        ns = [int(x) for x in re.findall(r"\d+", text[text.index("{"):text.index("}")])]
+        return f"{parity}{min(ns)}--{max(ns)}"
+    m = re.search(r"(\d+)\s*[–-]\s*(\d+)", text)
+    assert m, text
+    return f"{parity}{m.group(1)}--{m.group(2)}"
+
+
+def write_scaling_table(d_mis, d_ks, d_labs, ms_curve):
+    """The exponents b of C(N) ~ b^N: every fit of QvsC's curves that the paper discusses, and published ones."""
+    body = []
+
+    def head(text):
+        body.append(f"\\multicolumn{{6}}{{l}}{{\\textit{{{text}}}}}\\\\")
+
+    def line(method, data, unit, f, note=""):
+        rng = f"{f['n_min']}--{f['n_max']}"
+        body.append(" & ".join([method, data, unit, rng, ci_text(f), note]) + "\\\\")
+
+    lc = {(c["id"], c["unit"]): c for c in d_labs["curves"]}
+    head("LABS: one sequence per length $N$")
+    mts = lc[(LABS_MTS, "evals")]["fits"]
+    line("Memetic tabu search (\\qvsc)", "C, 16 runs", "evaluations", mts["28-66"])
+    line("", "", "evaluations", mts["28-40"])
+    line("Steepest descent (\\qvsc)", "C, 10 runs", "evaluations", lc[(LABS_LS, "evals")]["fits"]["28-40"])
+    sk = lc[("2026-11-30_mts-skew_qvsc-baselines", "evals")]["fits"]["29-119"]
+    line("Memetic tabu search, skew-symmetric (\\qvsc)", "C, 4 runs", "evaluations", sk)
+    q12 = lc[("qokit-p12", "shots (S99)")]["fits"]
+    line("QAOA $p{=}12$, fixed parameters~\\cite{shaydulin2024}", "Q sim, exact", "shots", q12["28-40"])
+    line("", "", "shots", q12["10-26"])
+    line("", "Q sim, 10 runs", "shots", lc[("2026-12-10_qaoa-p12-sim_qvsc-baselines", "shots (S99)")]["fits"]["10-26"],
+         "\\qvsc{} sampled shots")
+    q1 = lc[("qokit-p1", "shots (S99)")]["fits"]
+    line("QAOA $p{=}1$, fixed parameters~\\cite{shaydulin2024}", "Q sim, exact", "shots", q1["28-40"])
+    # published exponents, as printed in the papers
+    pub = spec_rows(spec(d_labs, "optimum-known", "Published scaling exponents"))
+    want = [("lMAts", "odd N", "lMAts, odd $N$~\\cite{boskovic2017}", "C, reported"),
+            ("lMAts", "even N", "lMAts, even $N$~\\cite{boskovic2017}", "C, reported"),
+            ("Memetic tabu search, run by Cadavid", "", "Memetic tabu search~\\cite{cadavid2025}", "C, reported"),
+            ("QE-MTS", "", "QE-MTS: MTS seeded by simulated DCQO~\\cite{cadavid2025}", "H sim, reported"),
+            ("Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4)", "", "IsoSubsys~\\cite{lau2026}", "C, reported"),
+            ("PCE", "even N", "PCE, even $N$~\\cite{sciorilli2025}", "Q sim, reported"),
+            ("QAOA p = 12 with fixed parameters, combined", "", "QAOA $p{=}12$ + quantum minimum finding~\\cite{shaydulin2024}", "projection"),
+            ]
+    for start, extra, label, data in want:
+        rs = [r for r in pub if r["Method"].startswith(start) and (not extra or r["Method"].endswith(extra))]
+        if start.startswith("Isolated"):
+            rs = [r for r in pub if r["Method"] == start]
+        assert len(rs) == 1, (start, extra, [r["Method"] for r in pub])
+        r = rs[0]
+        b = str(r["b, evaluations [interval]"]).replace("(projected runs of the QAOA circuit, not energy evaluations)", "").strip()
+        unit = "circuit runs" if data == "projection" else "evaluations"
+        rng = fit_range(str(r["Lengths of the fit"]))
+        same = str(r["QvsC, same N"])
+        note = "" if same in ("–", "-", "") else f"\\qvsc{{}} MTS, same $N$: {same.split('(')[0].strip()}"
+        body.append(" & ".join([label, data, unit, rng, b, note]) + "\\\\")
+    body.append("\\hline")
+    head("Maximum independent set on the unit-disk graphs of Rydberg-atom experiments: $N$ = vertices")
+    mc = {(c["id"], c["family"], c["unit"]): c for c in d_mis["curves"]}
+    S = "shots (S99)"
+    line("QAA, raw shots, QuEra Aquila~\\cite{schuetz2026}", "Q hw", "shots",
+         mc[("ref:literature/schuetz26-qaa-raw", "kings-schuetz", S)]["fits"]["all"])
+    line("QAA + greedy fix-up~\\cite{schuetz2026}", "H hw", "shots",
+         mc[("ref:literature/schuetz26-qaa-fixup", "kings-schuetz", S)]["fits"]["all"])
+    line("Annealing + post-processing~\\cite{ebadi2022}", "H hw", "shots",
+         mc[("ref:literature/ebadi22-postprocessed", "kings-ebadi", S)]["fits"]["all"])
+    for rid, lab in [("ref:literature/rava25-aquila-qaa", "QAA, QuEra Aquila~\\cite{rava2025}"),
+                     ("ref:literature/rava25-fresnel-qaa", "QAA, Pasqal Fresnel~\\cite{rava2025}"),
+                     ("ref:literature/rava25-aquila-qaoa", "QAOA, QuEra Aquila~\\cite{rava2025}"),
+                     ("ref:literature/rava25-fresnel-qaoa", "QAOA, Pasqal Fresnel~\\cite{rava2025}")]:
+        line(lab, "Q hw", "shots", mc[(rid, "dugg-rava", S)]["fits"]["all"])
+    line("LR-QAOA $p{=}10$ (\\qvsc), graphs of Ref.~\\cite{rava2025}", "Q sim, 10 runs", "shots",
+         mc[(MIS_LR, "dugg-rava", S)]["fits"]["all"])
+    line("QAOA $p{=}1$ (\\qvsc), graphs of Ref.~\\cite{rava2025}", "Q sim, 10 runs", "shots",
+         mc[(MIS_P1, "dugg-rava", S)]["fits"]["all"])
+    # classical solvers on the EVIL gadgets (on the Rydberg graphs their times stay below the 10 ms floor)
+    brf = [c["fits"]["all"] for c in d_mis["curves"] if c["id"] == MIS_BR and c["family"].startswith("evil")
+           and (c.get("fits") or {}).get("all")]
+    br = [f["b"] for f in brf]
+    rd = [c["fits"]["all"]["b"] for c in d_mis["curves"] if c["id"] == MIS_REDU and c["family"].startswith("evil")
+          and (c.get("fits") or {}).get("all")]
+    macro("MISevilBRbMin", b3(min(br)))
+    macro("MISevilBRbMax", b3(max(br)))
+    macro("MISevilBRfits", len(br))
+    macro("MISevilRedubMin", b3(min(rd)))
+    macro("MISevilRedubMax", b3(max(rd)))
+    macro("MISevilRedufits", len(rd))
+    ry_classical = [c for c in d_mis["curves"] if c["family"] in ("kings-ebadi", "kings-schuetz", "dugg-rava", "udg-pelofske")
+                    and c.get("paradigm") == "classical"]
+    assert ry_classical and not any((c.get("fits") or {}).get("all") for c in ry_classical)
+    body.append(" & ".join(["KaMIS branch-and-reduce, EVIL graphs (\\qvsc)", "C, exact", "seconds",
+                            f"{min(f['n_min'] for f in brf)}--{max(f['n_max'] for f in brf)}",
+                            f"{min(br):.3f}--{max(br):.3f}", f"{len(br)} gadget families"]) + "\\\\")
+    body.append("\\hline")
+    head("MAX 3-SAT of Pelofske et al.~\\cite{pelofske2023}: one formula per number of variables $n$")
+    kc = {c["id"]: c for c in d_ks["curves"]}
+    for p in (1, 2):
+        c = kc[f"pelofske2023:IonQ Forte:p{p}"]
+        line(f"QAOA $p{{=}}{p}$, IonQ Forte", "Q hw", "shots", c["fits"]["all"],
+             f"noiseless, same $n$: {c['noiseless_same_n']:.3f}")
+    for p in (1, 2, 10):
+        line(f"QAOA $p{{=}}{p}$, noiseless (exact)", "Q sim, exact", "shots", kc[f"pelofske2023:ideal-p{p}"]["fits"]["all"])
+    body.append("\\hline")
+    head("Market split, QOBLIB random instances: $N$ = rows $m$")
+    line("Schroeppel--Shamir, CPU (\\qvsc)", "C, 1 run", "seconds", ms_curve["fits"]["all"], "per added row")
+    write("tab_scaling_rows.tex", body)
 
 
 def totals():
@@ -555,30 +1077,60 @@ def totals():
     t += sum(v["instances"] for v in load("ksat")["track_counts"].values())
     macro("TOTALinstances", num(t))
     hw = sum(1 for r in load("mis")["tracks"]["all"] if r["paradigm"] in ("quantum", "hybrid")
-             and r["platform"] != "simulator")
-    hw += sum(1 for r in load("ksat")["tracks"]["qaoa-hardware"] if r["paradigm"] != "classical")
-    hw += sum(1 for r in load("marketsplit")["tracks"]["qoblib"] if r["paradigm"] in ("quantum", "hybrid"))
+             and r["platform"] == "hardware")
+    hw += sum(1 for r in load("ksat")["tracks"]["qaoa-hardware"] if r["platform"] == "hardware")
+    hw += sum(1 for r in load("marketsplit")["tracks"]["qoblib"] if r["platform"] == "hardware")
     macro("TOTALhwRows", hw)
+    sims = set()
+    for prob in ("mis", "maxcut", "ksat", "labs", "marketsplit"):
+        for t_rows in load(prob)["tracks"].values():
+            for r in t_rows:
+                if is_qvsc_sim(r):
+                    sims.add((prob, r["id"]))
+    macro("TOTALsimRows", len(sims))
 
 
 def write_macros():
     lines = ["% generated by paper/scripts/make_numbers.py -- do not edit"]
     for k in sorted(MACROS):
         lines.append(f"\\newcommand{{\\{k}}}{{{MACROS[k]}}}")
+    lines.append(f"\\newcommand{{\\qvscversion}}{{{VERSION}}}")
+    lines.append(f"\\newcommand{{\\conceptdoi}}{{\\href{{https://doi.org/{CONCEPT_DOI}}}{{{CONCEPT_DOI}}}}}")
+    lines.append(f"\\newcommand{{\\previousdoi}}{{\\href{{https://doi.org/{PREVIOUS_DOI}}}{{{PREVIOUS_DOI}}}}}")
+    if VERSION_DOI:
+        lines.append(f"\\newcommand{{\\versiondoi}}{{\\href{{https://doi.org/{VERSION_DOI}}}{{{VERSION_DOI}}}}}")
+    else:
+        lines.append("\\newcommand{\\versiondoi}{\\textcolor{red}{[DOI of release " + VERSION + ", assigned by Zenodo on publication]}}")
     (OUT / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def protocol_numbers():
+    from qvsc import table
+    macro("PROTboot", num(table.BOOT_N))
+    macro("PROTseed", table.BOOT_SEED)
+    from qvsc import scaling
+    macro("SCminPoints", scaling.MIN_POINTS)
+    macro("SCminHits", scaling.MIN_HITS)
+    macro("SCunstable", f"{scaling.UNSTABLE * 100:.0f}")
+    macro("SCfloorMs", f"{scaling.FLOOR_S * 1000:.0f}")
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
+    protocol_numbers()
     d_mis, worse = mis()
     if worse:
         print("WARNING: quantum/hybrid rows reaching targets that KaMIS B&R misses:", worse)
     misrows = mis_head_to_head_table(d_mis)
-    maxcut()
-    d_ks = ksat()
-    labs()
+    d_mc, sota = maxcut()
+    ks = ksat()
+    d_labs = labs()
     ms = marketsplit()
-    write_cross_table(misrows, d_ks, ms)
+    write_cross_table(misrows, ks, ms)
+    write_sim_table()
+    write_twins_table(ks[1], ks[2])
+    write_sota_table(sota)
+    write_scaling_table(d_mis, ks[0], d_labs, ms[4])
     totals()
     write_macros()
     print(f"wrote {len(MACROS)} macros to {OUT / 'numbers.tex'}")
