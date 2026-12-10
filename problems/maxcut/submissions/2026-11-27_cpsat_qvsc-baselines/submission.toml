@@ -8,6 +8,9 @@ time_limit_s = 10   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 1   # one run (anytime exact solver with several threads, not deterministic)
 deterministic = false
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "OR-Tools CP-SAT defaults, 4 workers, seed 1, XOR model (cpsat.py); 10 s"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines"
 description = "Exact solver from Google OR-Tools on the XOR formulation, used as an anytime solver with a time limit; certifies optimality when it closes the gap."
 exact = true   # results.csv upper_bound column holds proven bounds

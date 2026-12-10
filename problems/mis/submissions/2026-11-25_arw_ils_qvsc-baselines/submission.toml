@@ -8,6 +8,9 @@ time_limit_s = 10   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 10   # independent runs (seeds) per instance
 deterministic = false
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "literature"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "scheme of Andrade, Resende & Werneck (2012), not tuned by QvsC: (1,2)-swap local search; each perturbation forces in k = 1 vertex, k > 1 with probability 1/(2|S|) (geometric); candidate = least recently touched of 4 random non-solution vertices, half of the time at distance 2 from the last one; 10 s per run"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/mis/baselines"
 description = "Iterated local search with (1,2)-swaps and random kicks, after Andrade, Resende and Werneck (J. Heuristics 2012)."
 reference = "https://doi.org/10.1007/s10732-012-9196-4"

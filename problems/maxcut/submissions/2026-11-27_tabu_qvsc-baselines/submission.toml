@@ -8,6 +8,9 @@ time_limit_s = 10   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 10   # independent runs (seeds) per instance
 deterministic = false
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "tuned"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "not recorded: the defaults were chosen by trial runs on a few G-set graphs (comment in maxcut_heur.cpp); which graphs, how many runs and the CPU time were not logged, and the same G-set graphs are in the benchmark"
+parameters = "tenure 0.1 n plus a random 0..14 iterations, perturbation of the best cut after 10 n iterations without improvement, 0.1 n random flips per perturbation (--tenure 0.1 --stall 10 --pert 0.1); 10 s"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines"
 description = "1-flip tabu search with incremental gains, random tenure, aspiration and perturbation restarts from the best cut."
 reference = "https://doi.org/10.1016/j.engappai.2012.09.001"

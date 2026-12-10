@@ -27,6 +27,8 @@ ENVIRONMENT = ["threads"]                            # [submission.environment],
 QUANTUM = ["device", "shots_per_run", "schedule", "error_mitigation", "parameter_training",
            "classical_preprocessing", "classical_postprocessing"]   # [submission.quantum], quantum and hybrid
 PARAMETER_TRAINING = {"per-instance", "transferred", "none"}
+TUNING = {"none", "literature", "tuned"}              # how the parameters of a method were chosen
+TUNING_FIELDS = ["tuning", "tuning_budget", "parameters"]   # required on QvsC's own runs, optional otherwise
 MIN_RUNS = 10                                        # stochastic methods: below this the row says so
 MAINTAINERS = ("QvsC maintainers", "QvsC baselines")   # author names of QvsC's own runs
 
@@ -75,10 +77,43 @@ def check_meta(meta: dict, folder: Path | None = None) -> tuple[list[str], list[
     if t_run is not None and (isinstance(t_run, bool) or not isinstance(t_run, (int, float)) or t_run <= 0):
         err.append("submission.toml: sampler_run_s (duration of one run of a fixed-length sampler) must be a "
                    "number > 0")
+    err += check_tuning(meta)
     if meta.get("rerun_by_qvsc") and not (isinstance(meta.get("authors"), list) and len(meta["authors"]) == 1
                                           and meta["authors"][0] in MAINTAINERS):
         err.append("submission.toml: rerun_by_qvsc is set by the maintainers, only on their own runs")
     return err, warn
+
+
+def is_maintainer_run(meta: dict) -> bool:
+    """True for a submission run by QvsC itself (its authors are the maintainers)."""
+    a = meta.get("authors")
+    return isinstance(a, list) and len(a) >= 1 and all(x in MAINTAINERS for x in a)
+
+
+def check_tuning(meta: dict) -> list[str]:
+    """Errors of the tuning fields (BASELINES.md): `tuning` (none | literature | tuned), `tuning_budget`
+    (what was spent choosing the parameters) and `parameters` (the settings of the runs). Required on QvsC's
+    own runs, so that a reader can see how hard the classical side was pushed; optional on external
+    submissions, but checked when present."""
+    present = [k for k in TUNING_FIELDS if k in meta]
+    if not present and not is_maintainer_run(meta):
+        return []
+    err = [f"submission.toml: missing field '{k}' (BASELINES.md, tuning fields)" for k in TUNING_FIELDS
+           if k not in meta]
+    t = meta.get("tuning")
+    if t is not None and t not in TUNING:
+        err.append(f"submission.toml: tuning must be one of {sorted(TUNING)}")
+    for k in ("tuning_budget", "parameters"):
+        v = meta.get(k)
+        if v is not None and not (isinstance(v, str) and v.strip()):
+            err.append(f"submission.toml: {k} must be a non-empty string")
+    b = meta.get("tuning_budget")
+    if t == "tuned" and isinstance(b, str) and b.strip().lower() in ("", "none", "0"):
+        err.append("submission.toml: a tuned method states its tuning_budget (instances and CPU time used, "
+                   "or 'not recorded' with what is known)")
+    if t in ("none", "literature") and isinstance(b, str) and b.strip().lower() != "none":
+        err.append("submission.toml: tuning_budget is 'none' unless tuning = 'tuned'")
+    return err
 
 
 def check_environment(folder: Path) -> list[str]:

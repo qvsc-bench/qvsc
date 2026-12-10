@@ -159,6 +159,8 @@ CI verifies every solution; on merge the leaderboard and best-known values updat
 Quantum and hybrid submissions report device, shots, device time and any classical post-processing,
 so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 To rerun QvsC's own baselines in the pinned container used from Phase B on, see [REPRODUCE.md](REPRODUCE.md).
+[BASELINES.md](BASELINES.md) states, for every track, the classical state of the art, whether QvsC has it, and how
+the parameters of each baseline were chosen.
 
 ## Repository layout
 
@@ -176,6 +178,7 @@ third_party/         external solvers copied at a fixed commit (KaMIS, solvediop
 tests/               unit tests
 Dockerfile, docker/  the container image of QvsC's own runs (pinned toolchain and Python packages); REPRODUCE.md explains it
 scripts/build_all.sh compile every baseline and third-party solver
+BASELINES.md         classical state of the art per track, budgets and tuning of QvsC's baselines
 ```
 
 ## Citing

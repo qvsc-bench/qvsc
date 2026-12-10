@@ -9,6 +9,9 @@ runs_per_instance = 10   # independent runs (seeds) per instance
 deterministic = false
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
 cost_units = ["seconds", "evaluations"]   # columns time_to_target_s and evals_to_target
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "no parameters besides the budget (60 s per run): steepest descent (best single flip) to a local minimum, then a new random sequence"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines"
 description = "Steepest-descent local search (best single flip) from a random sequence until a local minimum, then a new random restart. A deliberately simple floor."
 

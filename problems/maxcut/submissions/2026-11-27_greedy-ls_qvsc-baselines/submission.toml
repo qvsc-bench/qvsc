@@ -8,6 +8,9 @@ time_limit_s = 0   # wall-clock budget per instance (0 = run to completion)
 runs_per_instance = 1   # deterministic: one run
 deterministic = true
 rerun_by_qvsc = true   # QvsC ran the code: the times are measured by QvsC
+tuning = "none"   # none | literature | tuned (BASELINES.md)
+tuning_budget = "none"
+parameters = "no parameters: greedy placement, then 1-flip local search"
 code = "https://github.com/qvsc-bench/qvsc/tree/main/problems/maxcut/baselines"
 description = "Places vertices one at a time on the better side, then moves single vertices while the cut grows. Deterministic, single pass: the floor."
 
