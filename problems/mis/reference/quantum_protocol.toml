@@ -2,6 +2,7 @@
 # transcribed by hand from the source named in `source` of each table. One table per reference folder
 # (problems/mis/reference/<collection>/<id>/), so that re-running an import script does not erase it.
 #
+# platform = "hardware" (a quantum device) or "simulator" (a classical computer simulating one).
 # "not stated": the source was read and does not say. Every value is what the authors state, not what
 # QvsC measured. parameter_training starts with per-instance, transferred, none or "not stated", then the detail. QOBLIB rows: the source is the submission's README.md at the QOBLIB commit of
 # problems/mis/scripts/import_qoblib_submissions.py, completed by the method paper when the README cites one.
@@ -9,6 +10,7 @@
 # ------------------------------------------------------------------ literature
 
 ["literature/angara26-table1"]
+platform = "hardware"
 device = "ibm_quebec (IBM Heron r2, 156 qubits)"
 shots_per_run = "not stated"
 schedule = "QAOA p = 1"
@@ -19,6 +21,7 @@ classical_postprocessing = "best sampled max-profit cover mapped back to an inde
 source = "Angara et al., arXiv:2604.25162v2, Sec. III–IV and Table I"
 
 ["literature/angara26-table2"]
+platform = "hardware"
 device = "ibm_quebec (IBM Heron r2, 156 qubits)"
 shots_per_run = "not stated"
 schedule = "QAOA, depth not stated for these runs"
@@ -29,6 +32,7 @@ classical_postprocessing = "redundant cover vertices removed, uncovered edges co
 source = "Angara et al., arXiv:2604.25162v2, Sec. III, IV, VI and Table II"
 
 ["literature/ebadi22-fig4"]
+platform = "hardware"
 device = "289-atom Rb-87 Rydberg array (Harvard/QuEra)"
 shots_per_run = "not stated per graph"
 schedule = "optimised sweep (cubic spline), 7 durations"
@@ -39,6 +43,7 @@ classical_postprocessing = "greedy: remove vertices in conflict, then add free v
 source = "Ebadi et al., Science 376, 1209 (2022), arXiv:2202.09372v1, main text and Supplement Sec. 2–5"
 
 ["literature/ebadi22-raw"]
+platform = "hardware"
 device = "289-atom Rb-87 Rydberg array (Harvard/QuEra)"
 shots_per_run = "not stated per graph; QvsC uses every published shot"
 schedule = "quasi-adiabatic piecewise-linear detuning sweep, Ω/2π = 4 MHz, several durations"
@@ -49,6 +54,7 @@ classical_postprocessing = "none (raw shots)"
 source = "Ebadi et al., Science 376, 1209 (2022), arXiv:2202.09372v1, main text and Supplement Sec. 2–5"
 
 ["literature/ebadi22-postprocessed"]
+platform = "hardware"
 device = "289-atom Rb-87 Rydberg array (Harvard/QuEra)"
 shots_per_run = "not stated per graph; QvsC uses every published shot"
 schedule = "quasi-adiabatic piecewise-linear detuning sweep, Ω/2π = 4 MHz, several durations"
@@ -59,6 +65,7 @@ classical_postprocessing = "greedy: remove vertices in conflict, then add free v
 source = "Ebadi et al., Science 376, 1209 (2022), arXiv:2202.09372v1, main text and Supplement Sec. 2–5"
 
 ["literature/pelofske26-aquila"]
+platform = "hardware"
 device = "QuEra Aquila, programs submitted with Bloqade.jl (Sec. II)"
 shots_per_run = "40,000 per graph (4 annealing times × 10 × 1,000)"
 schedule = "standard linear detuning ramp (−125 to 125 rad/µs) at constant Ω = 15.8 rad/µs, 1–4 µs"
@@ -69,6 +76,7 @@ classical_postprocessing = "none"
 source = "Pelofske et al., arXiv:2611.40254v1, Sec. II–III"
 
 ["literature/pelofske26-dwave"]
+platform = "hardware"
 device = "D-Wave Advantage2_system1 (Zephyr)"
 shots_per_run = "90,000 per graph"
 schedule = "default linear ramp, 9 annealing times from 0.5 to 2,000 µs"
@@ -79,6 +87,7 @@ classical_postprocessing = "none"
 source = "Pelofske et al., arXiv:2611.40254v1, Sec. II–III and App. B"
 
 ["literature/perseguers25-hlinear"]
+platform = "hardware"
 device = "QuEra Aquila"
 shots_per_run = "720 per graph (about 380 with a correctly filled lattice)"
 schedule = "hardness-adapted piecewise-linear (H-linear), t_f = 4 µs"
@@ -89,6 +98,7 @@ classical_postprocessing = "greedy fixup of Ebadi et al. (Sec. III B)"
 source = "Perseguers et al., arXiv:2410.08995v3, Sec. II–III and App. C"
 
 ["literature/perseguers25-linear"]
+platform = "hardware"
 device = "QuEra Aquila"
 shots_per_run = "720 per graph (about 380 with a correctly filled lattice)"
 schedule = "linear, t_f = 4 µs"
@@ -99,6 +109,7 @@ classical_postprocessing = "greedy fixup of Ebadi et al. (Sec. III B)"
 source = "Perseguers et al., arXiv:2410.08995v3, Sec. II–III"
 
 ["literature/rava25-aquila-qaa"]
+platform = "hardware"
 device = "QuEra Aquila"
 shots_per_run = "500 per graph size on each of 3 days"
 schedule = "QAA, Ω_max = 5.5 MHz, Δ from −5.5 to 5.5 MHz, 4 durations (4 µs for the main results)"
@@ -109,6 +120,7 @@ classical_postprocessing = "none (raw samples; the authors' greedy post-processi
 source = "Rava, Michielsen & Montañez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
 
 ["literature/rava25-aquila-qaoa"]
+platform = "hardware"
 device = "QuEra Aquila"
 shots_per_run = "500 per graph size on each of 3 days"
 schedule = "QAOA p = 10, 2 µs, pulses applied simultaneously"
@@ -119,6 +131,7 @@ classical_postprocessing = "none (raw samples; the authors' greedy post-processi
 source = "Rava, Michielsen & Montañez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
 
 ["literature/rava25-fresnel-qaa"]
+platform = "hardware"
 device = "Pasqal Fresnel"
 shots_per_run = "500 per graph size on each of 3 days"
 schedule = "QAA, Ω_max = 5.5 MHz, Δ from −5.5 to 5.5 MHz, 4 durations (4 µs for the main results)"
@@ -129,6 +142,7 @@ classical_postprocessing = "none (raw samples; the authors' greedy post-processi
 source = "Rava, Michielsen & Montañez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
 
 ["literature/rava25-fresnel-qaoa"]
+platform = "hardware"
 device = "Pasqal Fresnel"
 shots_per_run = "500 per graph size on each of 3 days"
 schedule = "QAOA p = 10, 2 µs, pulses applied simultaneously"
@@ -139,6 +153,7 @@ classical_postprocessing = "none (raw samples; the authors' greedy post-processi
 source = "Rava, Michielsen & Montañez-Barrera, arXiv:2511.22967v2, Sec. II and Table I"
 
 ["literature/schuetz26-qaa-raw"]
+platform = "hardware"
 device = "QuEra Aquila (Amazon Braket)"
 shots_per_run = "1,000 per graph"
 schedule = "QAA, τ_f = 4 µs, Ω_max/2π = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)"
@@ -149,6 +164,7 @@ classical_postprocessing = "none (shots with loading errors discarded by the aut
 source = "Schuetz et al., arXiv:2503.12551v3, Sec. II–III and App. A–B"
 
 ["literature/schuetz26-qaa-fixup"]
+platform = "hardware"
 device = "QuEra Aquila (Amazon Braket)"
 shots_per_run = "1,000 per graph"
 schedule = "QAA, τ_f = 4 µs, Ω_max/2π = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)"
@@ -159,6 +175,7 @@ classical_postprocessing = "the authors' greedy fixup, applied by QvsC to the pu
 source = "Schuetz et al., arXiv:2503.12551v3, Sec. II–III and App. A–B"
 
 ["literature/schuetz26-qredumis"]
+platform = "hardware"
 device = "QuEra Aquila (Amazon Braket) + CPU"
 shots_per_run = "1,000 per device call; 20 classical shots per instance. Device calls per solve: none on 30 of the 39 testbed graphs, 1.0–4.0 on average on the other 9 (published data; Fig. 6, p. 13)"
 schedule = "QAA, τ_f = 4 µs, Ω_max/2π = 2.5 MHz, optimised schedule of the authors' Ref. 34 (App. B, p. 12)"
@@ -171,6 +188,7 @@ source = "Schuetz et al., arXiv:2503.12551v3, Sec. II–III and App. A–B"
 # ------------------------------------------------------------------ QOBLIB, quantum hardware
 
 ["qoblib/20250115_QAOA_Egger"]
+platform = "hardware"
 device = "ibm_fez (IBM Heron)"
 shots_per_run = "not stated"
 schedule = "QAOA p = 1"
@@ -181,6 +199,7 @@ classical_postprocessing = "classical post-processing of the samples (not descri
 source = "QOBLIB README (Workflow, Remarks)"
 
 ["qoblib/20260611_QAOA_ibm_boston_Montanez"]
+platform = "hardware"
 device = "ibm_boston (IBM Heron)"
 shots_per_run = "20,000 (1,000 for each of 20 (β, γ) settings)"
 schedule = "linear-ramp QAOA p = 15"
@@ -191,6 +210,7 @@ classical_postprocessing = "samples unfolded to the original graph; only valid s
 source = "QOBLIB README; notebook maximum-independent-set-clean.ipynb of github.com/alejomonbar/qoblib-solutions"
 
 ["qoblib/20260624_QctrlSolver_Maller"]
+platform = "hardware"
 device = "ibm_boston (IBM Heron)"
 shots_per_run = "16 iterations × 8,192 shots"
 schedule = "Fire Opal QAOA solver: QAOA with an Ry-parameterised initial state biased towards the best sample so far (Sachdeva et al., Sec. II, App. C); depth not stated for this run (p = 1 for every problem of the method paper, p. 5)"
@@ -201,6 +221,7 @@ classical_postprocessing = "greedy bit-flip pass on the measured bit strings"
 source = "QOBLIB README; Sachdeva et al., arXiv:2406.01743v5, Sec. II–III and App. A–C"
 
 ["qoblib/20260630_Qunova_Lee"]
+platform = "hardware"
 device = "ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk), per instance (README); processor families from IBM, not from the README"
 shots_per_run = "not stated"
 schedule = "log-encoded variational circuit: H layer, RZZ+RXX+RYY entangling layer, Ry rotations"
@@ -211,6 +232,7 @@ classical_postprocessing = "re-assignments proposed by the samples, accepted cla
 source = "QOBLIB README (Workflow, Remarks, Hardware Specifications)"
 
 ["qoblib/20260709_JIJ"]
+platform = "hardware"
 device = "ibm_boston (IBM Heron)"
 shots_per_run = "not stated"
 schedule = "SQOA (not further described)"
@@ -221,6 +243,7 @@ classical_postprocessing = "stated, not described"
 source = "QOBLIB README (Workflow, Reference)"
 
 ["qoblib/20260711_Aqarios_Optimizer"]
+platform = "hardware"
 device = "ibm_fez (IBM Heron)"
 shots_per_run = "10 iterations × 5 parallel runs × 500 shots"
 schedule = "warm-start QAOA p = 1 with XY mixers"
@@ -231,6 +254,7 @@ classical_postprocessing = "greedy post-processing of the samples; warm start up
 source = "QOBLIB README (Workflow); Bucher et al., arXiv:2604.02083v2, Sec. V"
 
 ["qoblib/20260730_Parity_Twine_Optimizer"]
+platform = "hardware"
 device = "ibm_fez (IBM Heron)"
 shots_per_run = "100,000 (README, Hardware Specifications; per run or in total not stated)"
 schedule = "QAOA p = 1"
@@ -241,6 +265,7 @@ classical_postprocessing = "classical post-processing of the samples (not descri
 source = "QOBLIB README (Workflow, Modeling Approach, Hardware Specifications)"
 
 ["qoblib/20260804_HSQC_Hegade"]
+platform = "hardware"
 device = "ibm_aachen (IBM Heron r3)"
 shots_per_run = "not stated"
 schedule = "BF-DCQO digitized counterdiabatic circuits (HSQC, proprietary)"
@@ -251,6 +276,7 @@ classical_postprocessing = "stated, not described (single CPU core)"
 source = "QOBLIB README; the method papers arXiv:2405.13898, 2505.08663 and 2603.13607 do not describe this MIS run"
 
 ["qoblib/20260907_QAOA_Vivek"]
+platform = "hardware"
 device = "IBM Heron r3 (ibm_aachen, ibm_pittsburgh), Heron r2 (ibm_kingston, ibm_fez) or Nighthawk r1 (ibm_berlin), per instance"
 shots_per_run = "20,000 per circuit, up to 25 iterations"
 schedule = "QAOA p = 2–5, chosen per instance"
@@ -263,6 +289,7 @@ source = "QOBLIB README; Dixit et al., arXiv:2609.00881v1, Sec. II and Tables I,
 # ------------------------------------------------------------------ QOBLIB, simulators
 
 ["qoblib/20260611_QAOA_AerMPS_Montanez"]
+platform = "simulator"
 device = "Qiskit Aer MPS simulator (classical CPU)"
 shots_per_run = "2,000 (1,000 for each of 2 (β, γ) settings)"
 schedule = "linear-ramp QAOA p = 15"
@@ -273,6 +300,7 @@ classical_postprocessing = "samples unfolded to the original graph; only valid s
 source = "QOBLIB README; notebook maximum-independent-set-mps.ipynb of github.com/alejomonbar/qoblib-solutions"
 
 ["qoblib/20260831_VQE_Dasgupta"]
+platform = "simulator"
 device = "Qiskit Aer MPS simulator on Apple M1 Pro (C125-9 and sloane_1dc_64 were also sampled on ibm_marrakesh, with the same best value)"
 shots_per_run = "10 trials × 100,000 shots"
 schedule = "CVaR-VQE, EfficientSU2 ansatz with 2 repetitions (excitation-preserving ansatz on one instance)"
@@ -283,6 +311,7 @@ classical_postprocessing = "greedy repair and local search (iterated local searc
 source = "QOBLIB README (Workflow, Modeling Approach, Remarks)"
 
 ["qoblib/20260902_QAOA_TheStructure"]
+platform = "simulator"
 device = "Qiskit Aer on 4 vCPU (classical CPU)"
 shots_per_run = "4,096 per circuit evaluation"
 schedule = "QAOA p = 1, 2 and 3"
@@ -293,6 +322,7 @@ classical_postprocessing = "none (best sample over all restarts and depths)"
 source = "QOBLIB README (Workflow, Remarks)"
 
 ["qoblib/20260308_Arvak_Hinderink"]
+platform = "simulator"
 device = "Apple M3 Pro (statevector simulation); es60fst01 ran on ibm_torino (QAOA p = 1, COBYLA, 23 iterations, 4,096 final shots) and returned an invalid set"
 shots_per_run = "2,048 per evaluation"
 schedule = "Pauli correlation encoding (17 variables on 5 qubits, 34 on 6)"

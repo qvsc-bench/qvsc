@@ -32,6 +32,11 @@ Definitions of the main table (each instance of a track has a *target*: the valu
 
 Rows are ranked by instances at target, then mean gap, then median time to target.
 
+Simulated quantum rows. A quantum or hybrid row declares platform = "hardware" (a quantum device) or
+"simulator" (a classical computer simulating one). A simulated row reads "quantum (simulator)" (or "hybrid
+(simulator)") in the Paradigm column and has no time to target ("–"): the time of a simulation measures the
+classical computer, not a quantum device. Its cost is counted in shots, in the problem's own tables.
+
 Intervals. Percentile bootstrap over the instances (the population of interest), 10,000 resamples, fixed
 seed, so every rebuild gives the same numbers. The variability between runs of one instance is summarised
 by p, in the robustness table, where the fraction at target also gets a Wilson 95% interval.
@@ -50,6 +55,8 @@ import math
 import random
 import statistics
 
+from qvsc import protocol
+
 HEAD = ["#", "Method", "Paradigm", "Source", "At target", "Attempted", "Runs", "Mean gap [95% CI]",
         "Median time to target (s) [95% CI]", "Budget", "Hardware", "Submission"]
 ALIGN = ["--:", ":--", ":--", ":--", "--:", "--:", "--:", "--:", "--:", ":--", ":--", ":--"]
@@ -62,8 +69,9 @@ LEGEND = [
     "> **Median time to target** = median, over the instances at target, of the per-instance time to target",
     "> (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).",
     "> [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*",
-    "> when QvsC recomputed the values from the submitted solutions. Budgets and hardware differ between rows:",
-    "> read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).",
+    "> when QvsC recomputed the values from the submitted solutions. **quantum (simulator)** = a quantum algorithm",
+    "> simulated on a classical computer, no quantum device: no time to target. Budgets and hardware differ between",
+    "> rows: read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).",
 ]
 
 BOOT_N = 10_000
@@ -146,9 +154,18 @@ def row(*, id: str, meta: dict, attempted: list[str], total: int, with_target: i
     given, maps every attempted instance to its runs [(reached, time)] and feeds the robustness table.
     timing maps qpu / pre / post / total to the per-instance times of that kind (time breakdown table).
     measured: True when QvsC measured the times on its own runs (default: source starts with "verified, re-run").
+
+    A simulated quantum or hybrid row (platform = "simulator", protocol.is_simulator) has no time to target:
+    its times measure the classical computer that simulates the device, so they are dropped here (main
+    table, robustness IQR, time breakdown) and its Paradigm cell reads "quantum (simulator)".
     """
+    simulated = protocol.is_simulator(meta)
+    if simulated:
+        times, timing = [], None
+        runs = {n: [(ok, None) for ok, _ in v] for n, v in runs.items()} if runs else runs
     n_runs = max((len(v) for v in (runs or {}).values()), default=1)
     r = dict(id=id, method=meta.get("method", id), paradigm=meta.get("paradigm", "?"),
+             paradigm_label=protocol.paradigm_label(meta), platform=protocol.platform(meta) or "",
              authors=", ".join(meta.get("authors", [])), hardware=meta.get("hardware", ""),
              time_limit=meta.get("time_limit_s", ""), budget=budget(meta.get("time_limit_s", ""), n_runs),
              source=source, verified=verified,
@@ -233,7 +250,7 @@ def markdown(rows: list[dict], link) -> list[str]:
     """The main table as Markdown lines; link(row) gives the Submission cell."""
     L = ["| " + " | ".join(HEAD) + " |", "|" + "|".join(ALIGN) + "|"]
     for i, r in enumerate(rows, 1):
-        L.append(f"| {i} | {r['method']} | {r['paradigm']} | {r['source']} | {r['hits']}/{r['with_target']} | "
+        L.append(f"| {i} | {r['method']} | {r.get('paradigm_label', r['paradigm'])} | {r['source']} | {r['hits']}/{r['with_target']} | "
                  f"{r['attempted']}/{r['total']} | {r['runs']} | {gap_cell(r)} | {time_cell(r)} | {r['budget']} | "
                  f"{r['hardware']} | {link(r)} |")
     return L

@@ -21,6 +21,19 @@ changing between releases as submissions are merged.
   match: the paper does not say how those were computed.
 * `python -m qvsc.quantum.export` writes instances as the Hamiltonian a quantum device would minimise (JSON:
   binary and spin forms, target value, atom positions for the Rydberg graphs).
+* New required field `platform` (`hardware` or `simulator`) for every quantum and hybrid row: in
+  `[submission.quantum]`, and in `reference/quantum_protocol.toml` for the published rows (MIS 25 hardware and
+  4 simulator, K-SAT 4 hardware, Market Split 2 hardware). A simulated row reads `quantum (simulator)` or
+  `hybrid (simulator)` in the Paradigm column and has no time to target: its time measured the classical
+  computer that ran the simulation. The website never shows it as the best quantum entry of a track.
+  Consequence on the leaderboards: the four MIS rows from QOBLIB simulators keep their values; two of them
+  (CVaR-VQE and Arvak PCE) leave the time breakdown table, where they showed simulation times. No other number
+  changes. METRICS.md, "Simulated quantum rows", explains the rule.
+* MIS reference rows: the descriptive field `platform` of `meta.toml` ("neutral atoms (Rydberg)",
+  "superconducting (IBM)", ...) is renamed `technology`, so that `platform` has one meaning across QvsC.
+* CI: `python -m qvsc.ksat.fetch` now reuses the Zenodo and SATLIB archives restored from the Actions cache
+  instead of downloading them again on every run, and retries server errors (Zenodo answered 504 twice on
+  2026-12-10) up to three times, after 15, 45 and 90 s.
 
 ### Reproducibility (Phase B)
 
