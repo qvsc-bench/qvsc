@@ -24,12 +24,13 @@ import csv
 import json
 import sys
 import gzip
+import re
 import statistics
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import protocol, table
+from .. import instances, protocol, table
 from . import curves as mis_curves
 from .graph import read_dimacs, read_solution
 from .registry import INDEX, PROBLEM_DIR, ROOT, instance_path, load_index, save_index
@@ -472,6 +473,57 @@ def write_markdown(subs, idx, path: Path, curves: list[dict] | None = None):
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
+def groups_of(r: dict) -> list[str]:
+    """Groups of INSTANCES.md: the family of index.csv, and for rydberg-udg the source (prefix of the name:
+    ebadi22, qredumis, aquila137, juelich25, pelofske26) and for evil the gadget (evil-N<n>-p<p>-<gadget>x<k>)."""
+    fam = r["family"]
+    if fam == "rydberg-udg":
+        return [fam, f"{fam}/{r['name'].split('-')[0]}"]
+    if fam == "evil":
+        m = re.fullmatch(r"evil-N\d+-p\d+-(.+?)x\d+", r["name"])
+        return [fam, f"{fam}/{m.group(1) if m else 'other'}"]
+    return [fam]
+
+
+def exact_proofs(subs, idx) -> dict[str, dict[str, float]]:
+    """Optimality proofs of each instance by the QvsC exact runs (exact = true, verified, re-run). A run
+    proves the optimum when KaMIS reports status optimal, or when its proven upper bound equals the size it
+    found (CP-SAT, no status column); the time is its total_time_s. Instance -> {method: seconds}."""
+    out: dict[str, dict[str, float]] = {}
+    for s in subs:
+        if not s.meta.get("exact") or not s.source.startswith("verified, re-run"):
+            continue
+        for name, runs in s.runs.items():
+            for run in runs:
+                r, size = run["row"], run["size"]
+                if size is None or size != idx[name]["best_known"]:
+                    continue
+                status = (r.get("status") or "").strip()
+                proved = status == "optimal" or (not status and _num(r.get("upper_bound")) == size)
+                t = _num(r.get("total_time_s"))
+                if proved and t is not None:
+                    m = s.meta.get("method", s.id)
+                    out.setdefault(name, {})[m] = min(t, out.get(name, {}).get(m, t))
+    return out
+
+
+def target_status(r: dict) -> str:
+    """How the target of an instance is known (bound_source of index.csv)."""
+    if r["status"] != "optimal":
+        return "best known"
+    if "construction" in r["bound_source"]:
+        return "optimum by construction"
+    if "qoblib" in r["bound_source"]:
+        return "optimum from QOBLIB"
+    return "optimum proved by a QvsC exact run"
+
+
+def families(subs, idx) -> dict[str, dict]:
+    """Per-group summary for INSTANCES.md (qvsc/instances.py)."""
+    return instances.families(idx, lambda sub, track: summarize(subs, sub, track), groups_of,
+                              status_of=target_status, proofs=exact_proofs(subs, idx))
+
+
 def write_site(subs, idx, folder: Path, curves: list[dict] | None = None):
     """Write the data the landing page (docs/index.html) renders, and the scaling curves that
     scripts/make_scaling_figures.py draws. The page itself is static."""
@@ -483,6 +535,7 @@ def write_site(subs, idx, folder: Path, curves: list[dict] | None = None):
             "tracks": {t: summarize(subs, idx, t) for t, _ in TRACKS},
             "specific": {t: specific(idx, t, subs) for t, _ in TRACKS},
             "curves": mis_curves.curves(subs, idx) if curves is None else curves,
+            "families": families(subs, idx),
             "instances": idx,
             "submissions": {s.id: {"meta": s.meta, "sizes": s.sizes, "reported": s.reported, "source": s.source}
                             for s in subs}}

@@ -52,6 +52,7 @@ instances, and nothing here should be read as a statement about one.
 All instances are in [`instances/`](instances) (gzipped QOBLIB `.dat` format), indexed in
 [`instances/index.csv`](instances/index.csv). Sources and licences:
 [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#market-split).
 
 | Family | m | n = 10(m − 1) | Coefficient range D | # | How they were made |
 |:--|:--|:--|:--|--:|:--|

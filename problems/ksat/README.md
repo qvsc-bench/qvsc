@@ -42,6 +42,7 @@ What QvsC adds on top of the paper:
 
 89,217 instances in three groups. Sources, licences and how each optimum is known:
 [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#k-sat).
 
 | Group | Instances | N | M | What they are |
 |:--|--:|--:|--:|:--|

@@ -37,7 +37,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import protocol, table
+from .. import instances, protocol, table
 from .. import scaling as scal
 from .registry import INDEX, PROBLEM_DIR, REFERENCES, ROOT, load_index, load_references, save_index
 from .sequence import energy, parse, read_solution
@@ -529,6 +529,29 @@ def write_markdown(subs, idx, path: Path, curves: list[dict] | None = None):
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
+def groups_of(r: dict) -> list[str]:
+    """Groups of INSTANCES.md: all lengths split where the optimum stops being proven (N <= 66), and the
+    skew-symmetric family."""
+    if r["family"] == "labs":
+        return ["labs/optimum-known" if "optimum-known" in r["tracks"] else "labs/open"]
+    return [r["family"]]
+
+
+def families(subs, idx) -> dict[str, dict]:
+    """Per-group summary for INSTANCES.md (qvsc/instances.py). No QvsC exact solver: the proven optima are
+    those of the literature (index.csv, optimum_source)."""
+    return instances.families(idx, lambda sub, track: summarize(subs, sub, track), groups_of,
+                              status_of=target_status)
+
+
+def target_status(r: dict) -> str:
+    """How the target is known: a proven optimum of the literature (for labs-skew: the optimum among
+    skew-symmetric sequences), or the best published record."""
+    if r["status"] != "optimal":
+        return "best known (published record)"
+    return "optimum from the literature" + (" (among skew-symmetric sequences)" if r["family"] == "labs-skew" else "")
+
+
 def write_site(subs, idx, folder: Path, curves: list[dict] | None = None):
     folder.mkdir(parents=True, exist_ok=True)
     data = {"problem": "labs", "title": "LABS",
@@ -538,6 +561,7 @@ def write_site(subs, idx, folder: Path, curves: list[dict] | None = None):
             "scaling": {s.id: {f"{lo}-{hi}/{unit}": scaling(s, idx, lo, hi, col)
                                for lo, hi in WINDOWS for col, unit in UNITS} for s in subs},
             "curves": scaling_curves(subs, idx) if curves is None else curves,
+            "families": families(subs, idx),
             "instances": idx,
             "submissions": {s.id: {"meta": s.meta, "energies": s.energies} for s in subs}}
     (folder / "labs.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")

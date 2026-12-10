@@ -33,7 +33,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import protocol, table
+from .. import instances, protocol, table
 from .graph import read_maxcut, read_solution
 from .registry import INDEX, PROBLEM_DIR, ROOT, instance_path, load_index, refresh_status, save_index, target
 from .verify import verify
@@ -368,6 +368,38 @@ def write_markdown(subs, idx, path: Path):
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
+def exact_proofs(subs, idx) -> dict[str, dict[str, float]]:
+    """Optimality proofs of each instance by the QvsC exact runs (exact = true, verified, re-run): a run
+    proves the optimum when the upper bound in its results.csv row equals the cut it found; the time is its
+    total_time_s. Instance -> {method: seconds}."""
+    out: dict[str, dict[str, float]] = {}
+    for s in subs:
+        if not s.meta.get("exact") or not s.source.startswith("verified, re-run"):
+            continue
+        for name, runs in s.runs.items():
+            for run in runs:
+                ub, t = _num(run["row"].get("upper_bound")), _num(run["row"].get("total_time_s"))
+                if ub is not None and t is not None and run["cut"] >= ub:
+                    m = s.meta.get("method", s.id)
+                    out.setdefault(name, {})[m] = min(t, out.get(name, {}).get(m, t))
+    return out
+
+
+def target_status(r: dict) -> str:
+    """How the target of an instance is known: the planted optimum, a proven upper bound reached by a cut,
+    a cut with no proof, or a literature value that no cut in this repository reaches."""
+    if "construction" in (r.get("reference_source") or ""):
+        return "optimum by construction (planted)"
+    return {"optimal": "optimum proved by a QvsC exact run", "best-known": "best known",
+            "below-reference": "literature value, not reached here"}.get(r["status"], r["status"])
+
+
+def families(subs, idx) -> dict[str, dict]:
+    """Per-family summary for INSTANCES.md (qvsc/instances.py)."""
+    return instances.families(idx, lambda sub, track: summarize(subs, sub, track), lambda r: [r["family"]],
+                              status_of=target_status, proofs=exact_proofs(subs, idx))
+
+
 def write_site(subs, idx, folder: Path):
     folder.mkdir(parents=True, exist_ok=True)
     data = {"problem": "maxcut",
@@ -375,6 +407,7 @@ def write_site(subs, idx, folder: Path):
             "track_titles": dict(TRACKS),
             "tracks": {t: summarize(subs, idx, t) for t, _ in TRACKS},
             "specific": {t: specific(subs, idx, t) for t, _ in TRACKS},
+            "families": families(subs, idx),
             "instances": {n: {**r, "target": target(r)} for n, r in idx.items()},
             "submissions": {s.id: {"meta": s.meta, "cuts": s.cuts, "reported": s.reported, "source": s.source}
                             for s in subs}}

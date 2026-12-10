@@ -4137,6 +4137,547 @@
    }
   ]
  },
+ "families": {
+  "biqmac": {
+   "instances": 178,
+   "size": [
+    60,
+    400
+   ],
+   "status": {
+    "best known": 166,
+    "literature value, not reached here": 9,
+    "optimum proved by a QvsC exact run": 3
+   },
+   "classical": {
+    "id": "2026-11-27_bm_qvsc-baselines",
+    "method": "Burer-Monteiro SDP + rounding",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 163,
+    "attempted": 178,
+    "with_target": 178,
+    "tts": 0.003225,
+    "tts_n": 163,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": {
+    "id": "ref:literature/mqlib-best",
+    "method": "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "reported (MQLib)",
+    "measured": false,
+    "hits": 148,
+    "attempted": 178,
+    "with_target": 178,
+    "tts": null,
+    "tts_n": 0,
+    "runs": "best of 185 runs",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "classical_rows": 5,
+   "classical_all": 0,
+   "quantum": [],
+   "proof": {
+    "proved": 3,
+    "median": 0.986,
+    "max": 8.417,
+    "solvers": {
+     "OR-Tools CP-SAT": {
+      "proved": 3,
+      "median": 0.986,
+      "max": 8.417
+     }
+    }
+   }
+  },
+  "gset": {
+   "instances": 71,
+   "size": [
+    800,
+    20000
+   ],
+   "status": {
+    "best known": 34,
+    "literature value, not reached here": 37
+   },
+   "classical": {
+    "id": "2026-11-27_sa_qvsc-baselines",
+    "method": "Simulated annealing",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 33,
+    "attempted": 71,
+    "with_target": 71,
+    "tts": 1.9206590000000001,
+    "tts_n": 33,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": {
+    "id": "ref:literature/ma-hao-moh",
+    "method": "MOH, multiple search operator heuristic (Ma & Hao)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "reported (paper)",
+    "measured": false,
+    "hits": 57,
+    "attempted": 71,
+    "with_target": 71,
+    "tts": 112.6,
+    "tts_n": 57,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "classical_rows": 4,
+   "classical_all": 0,
+   "quantum": [],
+   "proof": {
+    "proved": 0,
+    "median": null,
+    "max": null,
+    "solvers": {}
+   }
+  },
+  "heavyhex": {
+   "instances": 18,
+   "size": [
+    19,
+    547
+   ],
+   "status": {
+    "best known": 2,
+    "optimum proved by a QvsC exact run": 16
+   },
+   "classical": {
+    "id": "2026-11-27_tabu_qvsc-baselines",
+    "method": "Tabu search (1-flip)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 18,
+    "attempted": 18,
+    "with_target": 18,
+    "tts": 0.000274,
+    "tts_n": 18,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 3,
+   "quantum": [
+    {
+     "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+     "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 2,
+     "attempted": 2,
+     "with_target": 18,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 2,
+     "attempted": 2,
+     "with_target": 18,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 16,
+    "median": 0.019,
+    "max": 0.082,
+    "solvers": {
+     "Exhaustive enumeration": {
+      "proved": 2,
+      "median": 0.001147,
+      "max": 0.001187
+     },
+     "OR-Tools CP-SAT": {
+      "proved": 16,
+      "median": 0.019,
+      "max": 0.082
+     }
+    }
+   }
+  },
+  "mqlib": {
+   "instances": 34,
+   "size": [
+    125,
+    3375
+   ],
+   "status": {
+    "best known": 21,
+    "literature value, not reached here": 12,
+    "optimum proved by a QvsC exact run": 1
+   },
+   "classical": {
+    "id": "2026-11-27_sa_qvsc-baselines",
+    "method": "Simulated annealing",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 20,
+    "attempted": 34,
+    "with_target": 34,
+    "tts": 0.5447755,
+    "tts_n": 20,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": {
+    "id": "ref:literature/ma-hao-moh",
+    "method": "MOH, multiple search operator heuristic (Ma & Hao)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "reported (paper)",
+    "measured": false,
+    "hits": 20,
+    "attempted": 20,
+    "with_target": 34,
+    "tts": 106.0,
+    "tts_n": 20,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "classical_rows": 5,
+   "classical_all": 0,
+   "quantum": [],
+   "proof": {
+    "proved": 1,
+    "median": 6.537,
+    "max": 6.537,
+    "solvers": {
+     "OR-Tools CP-SAT": {
+      "proved": 1,
+      "median": 6.537,
+      "max": 6.537
+     }
+    }
+   }
+  },
+  "pegasus": {
+   "instances": 12,
+   "size": [
+    40,
+    5640
+   ],
+   "status": {
+    "best known": 10,
+    "optimum proved by a QvsC exact run": 2
+   },
+   "classical": {
+    "id": "2026-11-27_sa_qvsc-baselines",
+    "method": "Simulated annealing",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 12,
+    "attempted": 12,
+    "with_target": 12,
+    "tts": 0.9005052499999999,
+    "tts_n": 12,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 5,
+   "classical_all": 1,
+   "quantum": [],
+   "proof": {
+    "proved": 2,
+    "median": 0.0885,
+    "max": 0.11,
+    "solvers": {
+     "OR-Tools CP-SAT": {
+      "proved": 2,
+      "median": 0.0885,
+      "max": 0.11
+     }
+    }
+   }
+  },
+  "planted": {
+   "instances": 28,
+   "size": [
+    32,
+    5640
+   ],
+   "status": {
+    "optimum by construction (planted)": 28
+   },
+   "classical": {
+    "id": "2026-11-27_sa_qvsc-baselines",
+    "method": "Simulated annealing",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 17,
+    "attempted": 28,
+    "with_target": 28,
+    "tts": 0.1138835,
+    "tts_n": 17,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 0,
+   "quantum": [],
+   "proof": {
+    "proved": 4,
+    "median": 88.54427,
+    "max": 206.04668,
+    "solvers": {
+     "Exhaustive enumeration": {
+      "proved": 2,
+      "median": 191.55661,
+      "max": 206.04668
+     },
+     "OR-Tools CP-SAT": {
+      "proved": 2,
+      "median": 0.018,
+      "max": 0.022
+     }
+    }
+   }
+  },
+  "reg3": {
+   "instances": 30,
+   "size": [
+    20,
+    10000
+   ],
+   "status": {
+    "best known": 16,
+    "optimum proved by a QvsC exact run": 14
+   },
+   "classical": {
+    "id": "2026-11-27_sa_qvsc-baselines",
+    "method": "Simulated annealing",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 30,
+    "attempted": 30,
+    "with_target": 30,
+    "tts": 0.18322824999999998,
+    "tts_n": 30,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 1,
+   "quantum": [
+    {
+     "id": "2026-12-10_qaoa-p1-published-sim_qvsc-baselines",
+     "method": "QAOA p = 1, published angles for 3-regular and SK graphs (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 3,
+     "attempted": 3,
+     "with_target": 30,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p10-published-sim_qvsc-baselines",
+     "method": "QAOA p = 10, published angles for 3-regular and SK graphs (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 3,
+     "attempted": 3,
+     "with_target": 30,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 14,
+    "median": 0.015,
+    "max": 7.562,
+    "solvers": {
+     "Exhaustive enumeration": {
+      "proved": 6,
+      "median": 1.2211405000000002,
+      "max": 4.453134
+     },
+     "OR-Tools CP-SAT": {
+      "proved": 14,
+      "median": 0.015,
+      "max": 7.562
+     }
+    }
+   }
+  },
+  "sk": {
+   "instances": 20,
+   "size": [
+    20,
+    2000
+   ],
+   "status": {
+    "best known": 14,
+    "optimum proved by a QvsC exact run": 6
+   },
+   "classical": {
+    "id": "2026-11-27_sa_qvsc-baselines",
+    "method": "Simulated annealing",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 20,
+    "attempted": 20,
+    "with_target": 20,
+    "tts": 0.0027187500000000002,
+    "tts_n": 20,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 1,
+   "quantum": [
+    {
+     "id": "2026-12-10_qaoa-p1-published-sim_qvsc-baselines",
+     "method": "QAOA p = 1, published angles for 3-regular and SK graphs (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 3,
+     "attempted": 3,
+     "with_target": 20,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p10-published-sim_qvsc-baselines",
+     "method": "QAOA p = 10, published angles for 3-regular and SK graphs (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 3,
+     "attempted": 3,
+     "with_target": 20,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 6,
+    "median": 27.8670325,
+    "max": 74.286283,
+    "solvers": {
+     "Exhaustive enumeration": {
+      "proved": 6,
+      "median": 27.8670325,
+      "max": 74.286283
+     },
+     "OR-Tools CP-SAT": {
+      "proved": 3,
+      "median": 0.328,
+      "max": 0.55
+     }
+    }
+   }
+  },
+  "zephyr": {
+   "instances": 10,
+   "size": [
+    160,
+    4800
+   ],
+   "status": {
+    "best known": 10
+   },
+   "classical": {
+    "id": "2026-11-27_sa_qvsc-baselines",
+    "method": "Simulated annealing",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 10,
+    "attempted": 10,
+    "with_target": 10,
+    "tts": 1.399492,
+    "tts_n": 10,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 5,
+   "classical_all": 1,
+   "quantum": [],
+   "proof": {
+    "proved": 0,
+    "median": null,
+    "max": null,
+    "solvers": {}
+   }
+  }
+ },
  "instances": {
   "g05_60.0": {
    "name": "g05_60.0",

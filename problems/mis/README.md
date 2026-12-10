@@ -29,6 +29,7 @@ Tracks on the leaderboard:
 
 Graphs are in DIMACS format (`p edge n m`, then `e u v`, 1-based), gzip-compressed.
 Sources, licences and column meanings: [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#mis).
 
 ## How the leaderboard works
 
