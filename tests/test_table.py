@@ -26,6 +26,25 @@ class TestTable(unittest.TestCase):
         self.assertEqual(table.fmt_time(0), "< 0.001")
         self.assertEqual(len(table.markdown([a], lambda r: r["id"])[2].split("|")), len(table.HEAD) + 2)
 
+    def test_simulated_row_has_no_time(self):
+        q = {"platform": "simulator", "device": "statevector", "shots_per_run": 1000}
+        meta = {"method": "QAOA", "paradigm": "quantum", "quantum": q}
+        runs = {"x": [(True, 3.0), (False, None), (True, 1.0)], "y": [(False, None)] * 3}
+        timing = {"total": [3.0], "qpu": [1.0]}
+        r = table.row(id="s", meta=meta, attempted=["x", "y"], total=2, with_target=2, hit=["x"],
+                      gaps=[0.0, 0.2], times=[2.0], runs=runs, timing=timing, source="verified, re-run")
+        self.assertIsNone(r["tts"])
+        self.assertIsNone(r["robust"]["time_iqr"])
+        self.assertNotIn("timing", r)
+        self.assertEqual((r["hits"], r["robust"]["median_run_hits"]), (1, 1))
+        self.assertEqual((r["paradigm"], r["paradigm_label"], r["platform"]), ("quantum", "quantum (simulator)", "simulator"))
+        line = table.markdown([r], lambda r: r["id"])[2]
+        self.assertIn("| quantum (simulator) |", line)
+        self.assertEqual(line.split("|")[9].strip(), "–")
+        hw = table.row(id="h", meta={**meta, "quantum": {**q, "platform": "hardware"}}, attempted=["x"], total=2,
+                       with_target=2, hit=["x"], gaps=[0.0], times=[2.0])
+        self.assertEqual((hw["tts"], hw["paradigm_label"], hw["platform"]), (2.0, "quantum", "hardware"))
+
     def _check(self, rows):
         self.assertTrue(rows)
         for r in rows:

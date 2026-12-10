@@ -39,8 +39,24 @@ class TestMeta(unittest.TestCase):
     def test_quantum_needs_its_table(self):
         err, _ = protocol.check_meta({**META, "paradigm": "quantum"})
         self.assertTrue(any("submission.quantum" in e for e in err))
-        q = {k: "x" for k in protocol.QUANTUM} | {"parameter_training": "none"}
+        q = {k: "x" for k in protocol.QUANTUM} | {"parameter_training": "none", "platform": "hardware"}
         self.assertEqual(protocol.check_meta({**META, "paradigm": "hybrid", "quantum": q})[0], [])
+
+    def test_quantum_platform(self):
+        q = {k: "x" for k in protocol.QUANTUM} | {"parameter_training": "none"}
+        err, _ = protocol.check_meta({**META, "paradigm": "quantum", "quantum": q})
+        self.assertTrue(any("platform must be one of" in e for e in err))
+        del q["platform"]
+        err, _ = protocol.check_meta({**META, "paradigm": "quantum", "quantum": q})
+        self.assertTrue(any("missing field 'platform'" in e for e in err))
+        sim = {**META, "paradigm": "quantum", "quantum": {**q, "platform": "simulator"}}
+        self.assertEqual(protocol.check_meta(sim)[0], [])
+        self.assertTrue(protocol.is_simulator(sim))
+        self.assertEqual(protocol.paradigm_label(sim), "quantum (simulator)")
+        self.assertEqual(protocol.paradigm_label({**sim, "quantum": {**q, "platform": "hardware"}}), "quantum")
+        # a classical row never has a platform, whatever its meta says
+        self.assertIsNone(protocol.platform({**sim, "paradigm": "classical"}))
+        self.assertEqual(protocol.paradigm_label({**sim, "paradigm": "classical"}), "classical")
 
     def test_environment_cpu_or_gpu(self):
         gpu_only = {**META, "environment": {"gpu": "NVIDIA H100", "threads": 1}}
@@ -185,7 +201,7 @@ class TestIntervals(unittest.TestCase):
 
 
 class QuantumProtocolFile(unittest.TestCase):
-    FULL = dict(device="d", shots_per_run="1", schedule="s", error_mitigation="none",
+    FULL = dict(platform="hardware", device="d", shots_per_run="1", schedule="s", error_mitigation="none",
                 parameter_training="none", classical_preprocessing="none", classical_postprocessing="none",
                 source="paper")
 
@@ -210,6 +226,8 @@ class QuantumProtocolFile(unittest.TestCase):
         self.assertIn("missing fields ['source']", text)
         self.assertIn("unknown fields ['colour']", text)
         self.assertIn("parameter_training must start", text)
+        _, err = self.load(self.toml("lit/a", platform="QPU"))
+        self.assertIn("platform must be one of", " ".join(err))
 
     def test_match(self):
         rows = {"lit/a": {"paradigm": "quantum"}, "lit/b": {"paradigm": "classical"}}
@@ -220,8 +238,9 @@ class QuantumProtocolFile(unittest.TestCase):
     def test_rows_show_source(self):
         meta = protocol.attach_quantum_protocol({"paradigm": "hybrid", "hardware": "h"}, dict(self.FULL))
         row = protocol.quantum_protocol_rows([("m", meta)])[0]
-        self.assertEqual(row[1], "d")
+        self.assertEqual(row[1:3], ["hardware", "d"])
         self.assertEqual(row[-1], "paper")
+        self.assertEqual(len(row), len(protocol.quantum_protocol_table([("m", meta)])[0]["head"]))
         sub = protocol.quantum_protocol_rows([("m", {"paradigm": "quantum", "quantum": {"device": "q"}})])[0]
         self.assertEqual(sub[-1], "submission.toml")
 
@@ -231,6 +250,7 @@ class QuantumProtocolFile(unittest.TestCase):
             qp, err = protocol.load_quantum_protocol(root / track / "reference" / "quantum_protocol.toml")
             self.assertEqual(err, [], track)
             self.assertTrue(qp, track)
+            self.assertTrue(all(q["platform"] in protocol.PLATFORMS for q in qp.values()), track)
 
 
 if __name__ == "__main__":

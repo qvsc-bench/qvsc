@@ -51,14 +51,14 @@ SUBMISSIONS = {
         method="QAOA p = 1 + classical post-processing", paradigm="hybrid",
         authors=["D. Egger (IBM Quantum)"], hardware="ibm_fez (IBM Heron) + laptop",
         budget="5 runs", reference="https://github.com/eggerdj/independent_set_benchmarking",
-        time_field="Total Runtime", source="reported (QOBLIB)", platform="superconducting (IBM)",
+        time_field="Total Runtime", source="reported (QOBLIB)", technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. Samples of the QPU are classically post-processed (QOBLIB workflow, "
              "step 3), hence hybrid. No solution files: values as reported."),
     "20260611_QAOA_ibm_boston_Montanez": dict(
         method="Reductions + QAOA (largest valid sample)", paradigm="hybrid",
         authors=["A. Montañez-Barrera"], hardware="ibm_boston (IBM Heron)",
         budget="20,000 shots", reference="https://github.com/alejomonbar/qoblib-solutions",
-        time_field="Total Runtime", source="published solutions, rechecked", platform="superconducting (IBM)",
+        time_field="Total Runtime", source="published solutions, rechecked", technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. Exact degree-0/1 reductions, degree-2 folding and a heuristic pruning "
              "shrink the graph before QAOA; samples are unfolded and only valid sets kept (no repair; 221 of "
              "20,000 shots valid)."),
@@ -68,7 +68,7 @@ SUBMISSIONS = {
         budget="1 run, 16 iterations × 8,192 shots",
         reference="https://docs.q-ctrl.com/fire-opal/execute/run-algorithms/solve-optimization-problems/fire-opal-qaoa-solver",
         time_field="Total Runtime", time_unit=60, source="published solutions, rechecked",
-        platform="superconducting (IBM)",
+        technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. Listed as hybrid because the solver post-processes the measured bit "
              "strings with a greedy bit-flip pass (Sachdeva et al., arXiv:2406.01743, Sec. II, 'Classical "
              "post-processing'). Runtimes reported in minutes, converted to seconds."),
@@ -76,7 +76,7 @@ SUBMISSIONS = {
         method="Qunova variational solver (log-encoded circuit + classical acceptance)", paradigm="hybrid",
         authors=["J. R. Lee (Qunova Computing)"], hardware="ibm_fez or ibm_marrakesh (IBM Heron) with ibm_miami (IBM Nighthawk) + Intel i9-14900K",
         budget="5 runs", reference="QOBLIB submission 2026-06-30", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="superconducting (IBM)",
+        source="published solutions, rechecked", technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. A classical initial solution is improved by re-assignments proposed by "
              "the circuit and accepted classically (QOBLIB workflow), hence hybrid."),
     "20260709_JIJ": dict(
@@ -84,27 +84,27 @@ SUBMISSIONS = {
         authors=["K. Sato, H. Matsuyama, Y. Nakano, K. Nishimura, Y. Yamashiro (JIJ)"],
         hardware="ibm_boston (IBM Heron) + Apple M4", budget="10 runs",
         reference="https://ieeexplore.ieee.org/document/11250318", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="superconducting (IBM)",
+        source="published solutions, rechecked", technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. The authors state classical pre- and post-processing. Runtimes are "
              "averages over the runs."),
     "20260711_Aqarios_Optimizer": dict(
         method="Iterative warm-start QAOA with XY mixers (Aqarios)", paradigm="hybrid",
         authors=["D. Bucher (Aqarios)"], hardware="ibm_fez (IBM Heron) + MacBook Pro M5",
         budget="5 runs × 10 iterations × 500 shots", reference="https://arxiv.org/abs/2604.02083",
-        time_field="Time to Solution", source="published solutions, rechecked", platform="superconducting (IBM)",
+        time_field="Time to Solution", source="published solutions, rechecked", technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. Classical preprocessing (simplicial and pendant vertices, clique "
              "constraints) and greedy post-processing of the samples. Time to solution averaged over runs."),
     "20260730_Parity_Twine_Optimizer": dict(
         method="Parity Twine Optimizer (QAOA p = 1 + post-processing)", paradigm="hybrid",
         authors=["ParityQC Team"], hardware="ibm_fez (IBM Heron, 100,000 shots) + Apple M3",
         budget="5 runs", reference="https://parityqc.com/products/parity-twine-optimizer",
-        time_field="Time to Solution", source="published solutions, rechecked", platform="superconducting (IBM)",
+        time_field="Time to Solution", source="published solutions, rechecked", technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. Samples are classically post-processed (QOBLIB workflow, step 3)."),
     "20260804_HSQC_Hegade": dict(
         method="HSQC (Kipu Quantum)", paradigm="hybrid",
         authors=["N. N. Hegade (Kipu Quantum)"], hardware="ibm_aachen (IBM Heron r3) + Apple M5 Max",
         budget="5 runs", reference="https://arxiv.org/abs/2505.08663", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="superconducting (IBM)",
+        source="published solutions, rechecked", technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. Hybrid sequential quantum computing: quantum sampling alternated "
              "with classical optimisation (method papers arXiv:2405.13898, 2505.08663)."),
     "20260907_QAOA_Vivek": dict(
@@ -112,7 +112,7 @@ SUBMISSIONS = {
         authors=["V. Dixit, V. Kumar, K. Ohno, A. Maldonado Romo (IBM Research), L. Bowden (Woodside Energy)"],
         hardware="IBM Heron r3, Heron r2 and Nighthawk r1 QPUs (one per instance) + 32-core VM", budget="10 runs",
         reference="https://arxiv.org/abs/2609.00881", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="superconducting (IBM)",
+        source="published solutions, rechecked", technology="superconducting (IBM)",
         note="QOBLIB: Quantum Hardware. Classical reductions fix vertices; QAOA marginals choose the next "
              "vertex, which is added greedily (QOBLIB workflow)."),
     # ---------------------------------------------------------------- quantum simulators
@@ -120,62 +120,62 @@ SUBMISSIONS = {
         method="Reductions + QAOA p = 15 (MPS simulator)", paradigm="hybrid",
         authors=["A. Montañez-Barrera"], hardware="Qiskit Aer MPS simulator (classical CPU)",
         budget="2,000 shots", reference="https://github.com/alejomonbar/qoblib-solutions",
-        time_field="Total Runtime", source="published solutions, rechecked", platform="simulator",
+        time_field="Total Runtime", source="published solutions, rechecked", technology="simulator",
         note="QOBLIB: Quantum Simulator (a classical computer simulates the circuit)."),
     "20260831_VQE_Dasgupta": dict(
         method="CVaR-VQE + greedy repair and local search (MPS simulator)", paradigm="hybrid",
         authors=["K. Dasgupta, S. Mukherjee, D. Verma, S. S. K. Sajja, A. Singh, D. Phan, J. Kalagnanam (IBM Research)"],
         hardware="Qiskit Aer MPS simulator on Apple M1 Pro", budget="6 runs × 10 trials × 100,000 shots",
         reference="https://arxiv.org/abs/2606.28866", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="simulator",
+        source="published solutions, rechecked", technology="simulator",
         note="QOBLIB: Quantum Simulator. Samples are repaired greedily and improved by local search."),
     "20260902_QAOA_TheStructure": dict(
         method="QAOA p ≤ 3, best sample (Qiskit Aer simulator)", paradigm="quantum",
         authors=["The Structure"], hardware="Qiskit Aer on 4 vCPU (classical CPU)",
         budget="10 restarts × 3 depths × 4,096 shots", reference="https://arxiv.org/abs/1411.4028",
-        time_field="Total Runtime", source="published solutions, rechecked", platform="simulator",
+        time_field="Total Runtime", source="published solutions, rechecked", technology="simulator",
         note="QOBLIB: Quantum Simulator. Plain QAOA, best sample kept: quantum algorithm, simulated classically."),
     "20260308_Arvak_Hinderink": dict(
         method="Arvak PCE (qubit-compressed variational, statevector simulator)", paradigm="hybrid",
         authors=["D. Hinderink (hiq-lab)"], hardware="Apple M3 Pro (statevector simulation)",
         budget="1 run", reference="https://arvak.io", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="simulator",
+        source="published solutions, rechecked", technology="simulator",
         note="QOBLIB: Quantum Simulator for farm and karate; its es60fst01 run on ibm_torino returned an invalid "
              "set (the author's own note), so that instance has no valid solution here."),
     # ---------------------------------------------------------------- classical
     "20250715_MIP_Schicker": dict(
         method="Gurobi (binary linear program)", paradigm="classical", authors=["M. Schicker (ZIB)"],
         hardware="Intel Xeon Gold 6338", budget="QOBLIB baseline", reference="https://arxiv.org/abs/2504.03832",
-        time_field="Total Runtime", source="published solutions, rechecked", platform="CPU"),
+        time_field="Total Runtime", source="published solutions, rechecked", technology="CPU"),
     "20250715_Abs2_Schicker": dict(
         method="ABS2 (GPU QUBO solver)", paradigm="classical", authors=["M. Schicker (ZIB)"],
         hardware="4× NVIDIA A40", budget="QOBLIB baseline", reference="https://arxiv.org/abs/2504.03832",
-        time_field="Total Runtime", source="reported (QOBLIB)", platform="GPU"),
+        time_field="Total Runtime", source="reported (QOBLIB)", technology="GPU"),
     "20250627_Quicopt_Bode": dict(
         method="Quicopt 2025 (mean-field AOA, quantum-inspired)", paradigm="classical",
         authors=["T. Bode"], hardware="Apple M1 Pro", budget="QOBLIB submission",
         reference="https://doi.org/10.1103/PRXQuantum.4.030335", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="CPU"),
+        source="published solutions, rechecked", technology="CPU"),
     "20260813_Quicopt_Bode": dict(
         method="Quicopt v0.1 (mean-field AOA, quantum-inspired)", paradigm="classical",
         authors=["T. Bode"], hardware="AMD EPYC-Rome, 1 core", budget="QOBLIB submission",
         reference="https://doi.org/10.1103/PRXQuantum.4.030335", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="CPU"),
+        source="published solutions, rechecked", technology="CPU"),
     "20260709_SA_QBridge": dict(
         method="GPU-parallel simulated annealing + repair (Q-Bridge)", paradigm="classical",
         authors=["Q-Bridge Team"], hardware="Apple M5 Max (CPU backend)", budget="QOBLIB submission",
         reference="QOBLIB submission 2026-07-09", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="CPU"),
+        source="published solutions, rechecked", technology="CPU"),
     "20260806_ParallelILS_Hegade": dict(
         method="Cooperative parallel ILS (Kipu Quantum, classical)", paradigm="classical",
         authors=["N. N. Hegade (Kipu Quantum)"], hardware="Apple M5 Max, 18 cores", budget="QOBLIB submission",
         reference="QOBLIB submission 2026-08-06", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="CPU"),
+        source="published solutions, rechecked", technology="CPU"),
     "20261102_NuMVC_Canli": dict(
         method="NuMVC local search (vertex cover)", paradigm="classical", authors=["Canli"],
         hardware="Apple M5 Pro, 1 thread per run", budget="QOBLIB submission",
         reference="https://doi.org/10.1613/jair.3907", time_field="Total Runtime",
-        source="published solutions, rechecked", platform="CPU"),
+        source="published solutions, rechecked", technology="CPU"),
 }
 
 

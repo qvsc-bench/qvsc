@@ -11,8 +11,9 @@
 > **Median time to target** = median, over the instances at target, of the per-instance time to target
 > (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).
 > [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*
-> when QvsC recomputed the values from the submitted solutions. Budgets and hardware differ between rows:
-> read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
+> when QvsC recomputed the values from the submitted solutions. **quantum (simulator)** = a quantum algorithm
+> simulated on a classical computer, no quantum device: no time to target. Budgets and hardware differ between
+> rows: read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
 >
 > How to read these numbers, and where each row comes from: [README.md](README.md).
 
@@ -71,12 +72,12 @@ Medians over the attempted instances, in seconds, as declared: device time (QPU)
 
 **Protocol of the quantum and hybrid rows**
 
-As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
 
-| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | ibm_boston (IBM QPU) | 100,000 (README, Hardware Specifications; per run or in total not stated) | QAOA p = 1 (Parity Twine Optimizer 0.1.8) | not stated | not stated whether per instance: β, γ optimised classically | QUBO formulation | classical post-processing of the samples (not described) | QOBLIB README (Workflow, Modeling Approach, Hardware Specifications) |
-| Lattice pre-conditioning + variational quantum sampling (IBM) | ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode | 16,384 or 65,536 for the read-out that gave the submitted solution, per instance | variational quantum sampling circuit (not further described) | not stated | not stated (hyperparameter and basis-search time excluded from the runtimes) | lattice-based pre-conditioning | stated, not described | QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs |
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | hardware | ibm_boston (IBM QPU) | 100,000 (README, Hardware Specifications; per run or in total not stated) | QAOA p = 1 (Parity Twine Optimizer 0.1.8) | not stated | not stated whether per instance: β, γ optimised classically | QUBO formulation | classical post-processing of the samples (not described) | QOBLIB README (Workflow, Modeling Approach, Hardware Specifications) |
+| Lattice pre-conditioning + variational quantum sampling (IBM) | hardware | ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode | 16,384 or 65,536 for the read-out that gave the submitted solution, per instance | variational quantum sampling circuit (not further described) | not stated | not stated (hyperparameter and basis-search time excluded from the runtimes) | lattice-based pre-conditioning | stated, not described | QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs |
 
 Notes:
 
@@ -141,12 +142,12 @@ Medians over the attempted instances, in seconds, as declared: device time (QPU)
 
 **Protocol of the quantum and hybrid rows**
 
-As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
 
-| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | ibm_boston (IBM QPU) | 100,000 (README, Hardware Specifications; per run or in total not stated) | QAOA p = 1 (Parity Twine Optimizer 0.1.8) | not stated | not stated whether per instance: β, γ optimised classically | QUBO formulation | classical post-processing of the samples (not described) | QOBLIB README (Workflow, Modeling Approach, Hardware Specifications) |
-| Lattice pre-conditioning + variational quantum sampling (IBM) | ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode | 16,384 or 65,536 for the read-out that gave the submitted solution, per instance | variational quantum sampling circuit (not further described) | not stated | not stated (hyperparameter and basis-search time excluded from the runtimes) | lattice-based pre-conditioning | stated, not described | QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs |
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| Parity Twine Optimizer (QAOA p = 1 + classical post-processing) | hardware | ibm_boston (IBM QPU) | 100,000 (README, Hardware Specifications; per run or in total not stated) | QAOA p = 1 (Parity Twine Optimizer 0.1.8) | not stated | not stated whether per instance: β, γ optimised classically | QUBO formulation | classical post-processing of the samples (not described) | QOBLIB README (Workflow, Modeling Approach, Hardware Specifications) |
+| Lattice pre-conditioning + variational quantum sampling (IBM) | hardware | ibm_aachen (IBM Heron r3, 156 qubits), Qiskit Runtime session mode | 16,384 or 65,536 for the read-out that gave the submitted solution, per instance | variational quantum sampling circuit (not further described) | not stated | not stated (hyperparameter and basis-search time excluded from the runtimes) | lattice-based pre-conditioning | stated, not described | QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs |
 
 Notes:
 

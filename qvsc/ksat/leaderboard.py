@@ -253,7 +253,7 @@ def specific(rows: list[dict], entries=()) -> list[dict]:
                      "score S (%) by number of variables N.",
              "head": ["Method", "Kind", "Score S", "Residual energy"] + [f"N={N}" for N in Ns],
              "align": [":--", ":--"] + ["--:"] * (2 + len(Ns)),
-             "rows": [[r["method"], r["kind"] or r["paradigm"], f"{_f(r['score'], '.2f')}%",
+             "rows": [[r["method"], r["kind"] or r.get("paradigm_label", r["paradigm"]), f"{_f(r['score'], '.2f')}%",
                        _f(r["residual"], ".4f")] + [_f(r.get("by_n", {}).get(N), ".1f") for N in Ns]
                       for r in rows]}] + common
 

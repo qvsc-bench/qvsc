@@ -317,7 +317,7 @@ def summarize(subs, idx, track):
                               hit=hit, gaps=gaps, times=times, source=s.source, verified=s.source.startswith("verified"),
                               runs=runs or None, runs_label=label, timing=timing(s, att),
                               link=s.meta.get("link", ""), where=s.meta.get("where", ""),
-                              platform=s.meta.get("platform", ""), note=s.meta.get("note", "")))
+                              technology=s.meta.get("technology", ""), note=s.meta.get("note", "")))
     return table.rank(rows)
 
 
@@ -351,7 +351,7 @@ def head_to_head(subs, idx, names) -> list[dict]:
         att = [n for n in names if n in q.attempted()]
         if not att:
             continue
-        cells = [q.meta.get("method", q.id), q.meta.get("paradigm"), q.meta.get("platform", ""), len(att),
+        cells = [q.meta.get("method", q.id), protocol.paradigm_label(q.meta), q.meta.get("technology", ""), len(att),
                  sum((q.size(n) or 0) >= idx[n]["best_known"] for n in att)]
         for cid in HEAD_TO_HEAD:
             c = ref.get(cid)
@@ -368,7 +368,7 @@ def head_to_head(subs, idx, names) -> list[dict]:
                      "to the target, and how many of the same instances KaMIS ReduMIS (600 s budget), KaMIS "
                      "branch-and-reduce (exact, 3600 s) and the ILS baseline (10 s) solved to the target, with their "
                      "median time to target. The quantum rows' times are in the main table and the notes.",
-             "head": ["Method", "Paradigm", "Platform", "Instances", "At target",
+             "head": ["Method", "Paradigm", "Technology", "Instances", "At target",
                       "KaMIS ReduMIS", "KaMIS B&R (exact)", "ILS baseline"],
              "align": [":--", ":--", ":--", "--:", "--:", "--:", "--:", "--:"],
              "rows": rows}]
@@ -463,7 +463,7 @@ def write_markdown(subs, idx, path: Path):
                 cell += " R"
             src = source_cell(dict(source=x.source, where=x.meta.get("where", ""), link=x.meta.get("link", "")))
             L.append(f"| {name} | {r['n']} | {r['best_known']} | {x.meta.get('method', x.id)} | "
-                     f"{x.meta.get('paradigm')} | {cell} | {src} |")
+                     f"{protocol.paradigm_label(x.meta)} | {cell} | {src} |")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
