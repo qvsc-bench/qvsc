@@ -250,8 +250,9 @@ def specific(subs, idx, track) -> list[dict]:
     rows = summarize(subs, idx, track)
     if not rows:
         return []
-    common = table.common_specific(rows) + protocol.quantum_protocol_table(
-        (s.meta.get("method", s.id), s.meta) for s in subs)
+    common = table.common_specific(rows) + \
+        table.simulator_specific(rows, [n for n, r in idx.items() if track in r["tracks"]], PROBLEM_DIR / "submissions") + \
+        protocol.quantum_protocol_table((s.meta.get("method", s.id), s.meta) for s in subs)
     pub, _ = load_published_scaling()
     fam = "labs" if track in SCALING_TRACKS else "labs-skew" if track == "skew" else None
     common += published_scaling_table(pub, fam) if fam else []

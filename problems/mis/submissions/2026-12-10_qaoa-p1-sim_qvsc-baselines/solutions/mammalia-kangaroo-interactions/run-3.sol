@@ -1,0 +1,5 @@
+# mis-p1 run 3: largest independent set among 1000 shots, size 4
+2
+6
+7
+8

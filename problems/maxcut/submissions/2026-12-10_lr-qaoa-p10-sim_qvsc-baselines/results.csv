@@ -1,0 +1,21 @@
+instance,reported_cut,time_to_best_s,total_time_s,seed,upper_bound,cpu,shots,shots_at_target
+heavyhex-d3-pm1-s1,10,,,1,,AMD EPYC 9V74 80-Core Processor,1000,368
+heavyhex-d3-pm1-s1,10,,,2,,AMD EPYC 9V74 80-Core Processor,1000,371
+heavyhex-d3-pm1-s1,10,,,3,,AMD EPYC 9V74 80-Core Processor,1000,362
+heavyhex-d3-pm1-s1,10,,,4,,AMD EPYC 9V74 80-Core Processor,1000,365
+heavyhex-d3-pm1-s1,10,,,5,,AMD EPYC 9V74 80-Core Processor,1000,357
+heavyhex-d3-pm1-s1,10,,,6,,AMD EPYC 9V74 80-Core Processor,1000,347
+heavyhex-d3-pm1-s1,10,,,7,,AMD EPYC 9V74 80-Core Processor,1000,363
+heavyhex-d3-pm1-s1,10,,,8,,AMD EPYC 9V74 80-Core Processor,1000,343
+heavyhex-d3-pm1-s1,10,,,9,,AMD EPYC 9V74 80-Core Processor,1000,357
+heavyhex-d3-pm1-s1,10,,,10,,AMD EPYC 9V74 80-Core Processor,1000,327
+heavyhex-d3-pm1-s2,7,,,1,,AMD EPYC 9V74 80-Core Processor,1000,174
+heavyhex-d3-pm1-s2,7,,,2,,AMD EPYC 9V74 80-Core Processor,1000,150
+heavyhex-d3-pm1-s2,7,,,3,,AMD EPYC 9V74 80-Core Processor,1000,180
+heavyhex-d3-pm1-s2,7,,,4,,AMD EPYC 9V74 80-Core Processor,1000,161
+heavyhex-d3-pm1-s2,7,,,5,,AMD EPYC 9V74 80-Core Processor,1000,160
+heavyhex-d3-pm1-s2,7,,,6,,AMD EPYC 9V74 80-Core Processor,1000,180
+heavyhex-d3-pm1-s2,7,,,7,,AMD EPYC 9V74 80-Core Processor,1000,141
+heavyhex-d3-pm1-s2,7,,,8,,AMD EPYC 9V74 80-Core Processor,1000,176
+heavyhex-d3-pm1-s2,7,,,9,,AMD EPYC 9V74 80-Core Processor,1000,152
+heavyhex-d3-pm1-s2,7,,,10,,AMD EPYC 9V74 80-Core Processor,1000,160

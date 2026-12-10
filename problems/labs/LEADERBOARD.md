@@ -27,6 +27,8 @@
 |--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
 | 1 | Memetic tabu search | classical | verified, re-run | 66/126 | 126/126 | 4–16 | 12.56% [9.91, 15.29] | 0.228 [0.00926, 3.2] | 4800 s per run | GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run | [2026-11-30_mts_qvsc-baselines](submissions/2026-11-30_mts_qvsc-baselines) |
 | 2 | Steepest descent with restarts | classical | verified, re-run | 53/126 | 64/126 | 10 | 2.36% [0.90, 4.14] | 0.0177 [0.000846, 0.233] | 60 s per run | INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run (seeds 1–4); AMD EPYC 9V74 80-Core Processor, 1 thread per run (seeds 5–10) | [2026-11-30_ls_qvsc-baselines](submissions/2026-11-30_ls_qvsc-baselines) |
+| 3 | QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | quantum (simulator) | verified, re-run | 17/126 | 17/126 | 10 | 0% | – | 10 runs × 1,000 shots | no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread | [2026-12-10_qaoa-p12-sim_qvsc-baselines](submissions/2026-12-10_qaoa-p12-sim_qvsc-baselines) |
+| 4 | QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | quantum (simulator) | verified, re-run | 14/126 | 17/126 | 10 | 6.78% [0, 15.69] | – | 10 runs × 1,000 shots | no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread | [2026-12-10_qaoa-p1-sim_qvsc-baselines](submissions/2026-12-10_qaoa-p1-sim_qvsc-baselines) |
 
 **Specific to LABS**
 
@@ -36,6 +38,8 @@ Merit ratio = mean over the attempted lengths of F / F_best = E_best / E (higher
 |:--|--:|--:|--:|
 | Memetic tabu search | 90.37% | 1.546 [1.445, 1.642] (N 28–40, evals) | 1.399 [1.365, 1.420] (N 28–60, evals) |
 | Steepest descent with restarts | 98.04% | 1.510 [1.428, 1.639] (N 28–40, s) | 1.444 [1.397, 1.491] (N 28–50, s) |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | 100.00% | – | – |
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | 95.38% | – | – |
 
 **Robustness over the runs**
 
@@ -45,6 +49,26 @@ Rows with more than one run per instance. The main table counts an instance at t
 |:--|--:|--:|--:|--:|--:|--:|
 | Memetic tabu search | 4–16 | 66/126 [44%, 61%] | 60/126 [39%, 56%] | 55/126 | 48% | 0.000418 – 9.58 |
 | Steepest descent with restarts | 10 | 53/126 [34%, 51%] | 49/126 [31%, 48%] | 44/126 | 76% | 5.98e-05 – 1.02 |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | 10 | 17/126 [9%, 21%] | 17/126 [9%, 21%] | 15/126 | 98% | – |
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | 10 | 14/126 [7%, 18%] | 9/126 [4%, 13%] | 7/126 | 54% | – |
+
+**Simulated quantum rows: probability of a shot at the target**
+
+Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 − p) (median; ∞ when p = 0); instances with p ≥ 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.
+
+| Method | Instances | p, median | p, range | Gain over random | Shots for 99%, median | Instances with p ≥ 0.001 |
+|:--|--:|--:|--:|--:|--:|--:|
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | 17 | 0.026 | 2.2e-03 – 0.229 | 635.7× | 176 | 17/17 |
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | 17 | 8.5e-04 | 1.8e-05 – 0.108 | 14.0× | 5,389 | 8/17 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
+
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 
 **Published scaling exponents of classical solvers (reported, not re-run)**
 
@@ -61,6 +85,8 @@ From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. 
 |--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
 | 1 | Memetic tabu search | classical | verified, re-run | 64/64 | 64/64 | 16 | 0% | 0.193 [0.00758, 2.34] | 4800 s per run | GitHub-hosted runners (AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon 8370C / 8573C; one CPU type per job, see notes), 1 thread per run | [2026-11-30_mts_qvsc-baselines](submissions/2026-11-30_mts_qvsc-baselines) |
 | 2 | Steepest descent with restarts | classical | verified, re-run | 53/64 | 64/64 | 10 | 2.36% [0.90, 4.14] | 0.0177 [0.000846, 0.233] | 60 s per run | INTEL(R) XEON(R) PLATINUM 8573C, 1 thread per run (seeds 1–4); AMD EPYC 9V74 80-Core Processor, 1 thread per run (seeds 5–10) | [2026-11-30_ls_qvsc-baselines](submissions/2026-11-30_ls_qvsc-baselines) |
+| 3 | QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | quantum (simulator) | verified, re-run | 17/64 | 17/64 | 10 | 0% | – | 10 runs × 1,000 shots | no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread | [2026-12-10_qaoa-p12-sim_qvsc-baselines](submissions/2026-12-10_qaoa-p12-sim_qvsc-baselines) |
+| 4 | QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | quantum (simulator) | verified, re-run | 14/64 | 17/64 | 10 | 6.78% [0, 15.69] | – | 10 runs × 1,000 shots | no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread | [2026-12-10_qaoa-p1-sim_qvsc-baselines](submissions/2026-12-10_qaoa-p1-sim_qvsc-baselines) |
 
 **Specific to LABS**
 
@@ -70,6 +96,8 @@ Merit ratio = mean over the attempted lengths of F / F_best = E_best / E (higher
 |:--|--:|--:|--:|
 | Memetic tabu search | 100.00% | 1.546 [1.445, 1.642] (N 28–40, evals) | 1.399 [1.365, 1.420] (N 28–60, evals) |
 | Steepest descent with restarts | 98.04% | 1.510 [1.428, 1.639] (N 28–40, s) | 1.444 [1.397, 1.491] (N 28–50, s) |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | 100.00% | – | – |
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | 95.38% | – | – |
 
 **Robustness over the runs**
 
@@ -79,6 +107,26 @@ Rows with more than one run per instance. The main table counts an instance at t
 |:--|--:|--:|--:|--:|--:|--:|
 | Memetic tabu search | 16 | 64/64 [94%, 100%] | 60/64 [85%, 98%] | 55/64 | 94% | 0.000417 – 9.48 |
 | Steepest descent with restarts | 10 | 53/64 [72%, 90%] | 49/64 [65%, 85%] | 44/64 | 76% | 5.98e-05 – 1.02 |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | 10 | 17/64 [17%, 38%] | 17/64 [17%, 38%] | 15/64 | 98% | – |
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | 10 | 14/64 [14%, 33%] | 9/64 [8%, 25%] | 7/64 | 54% | – |
+
+**Simulated quantum rows: probability of a shot at the target**
+
+Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 − p) (median; ∞ when p = 0); instances with p ≥ 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.
+
+| Method | Instances | p, median | p, range | Gain over random | Shots for 99%, median | Instances with p ≥ 0.001 |
+|:--|--:|--:|--:|--:|--:|--:|
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | 17 | 0.026 | 2.2e-03 – 0.229 | 635.7× | 176 | 17/17 |
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | 17 | 8.5e-04 | 1.8e-05 – 0.108 | 14.0× | 5,389 | 8/17 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
+
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 
 **Published scaling exponents of classical solvers (reported, not re-run)**
 
@@ -149,6 +197,15 @@ Rows with more than one run per instance. The main table counts an instance at t
 |:--|--:|--:|--:|--:|--:|--:|
 | Memetic tabu search | 4 | 2/62 [1%, 11%] | 0/62 [0%, 6%] | 0/62 | 1% | 410 – 424 |
 
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
+
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
+
 ## Skew-symmetric (odd N = 3–127)
 
 | # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
@@ -170,6 +227,15 @@ Rows with more than one run per instance. The main table counts an instance at t
 | Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
 |:--|--:|--:|--:|--:|--:|--:|
 | Memetic tabu search (skew-symmetric subspace) | 4 | 56/63 [79%, 95%] | 49/63 [66%, 86%] | 46/63 | 79% | 0.000396 – 3.06 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
+
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 
 **Published scaling exponents of classical solvers (reported, not re-run)**
 
@@ -205,194 +271,194 @@ limit (column *Stopped at*): the median time to solution there is only known to 
 
 Energy of the best verified sequence of each submission (bold: at the target). Lower is better.
 
-| Instance | N | Target E | F | Status | Steepest descent with restarts | Memetic tabu search (skew-symmetric subspace) | Memetic tabu search |
-|:--|--:|--:|--:|:--|--:|--:|--:|
-| labs-3 | 3 | 1 | 4.500 | optimal | **1** |  | **1** |
-| labs-4 | 4 | 2 | 4.000 | optimal | **2** |  | **2** |
-| labs-5 | 5 | 2 | 6.250 | optimal | **2** |  | **2** |
-| labs-6 | 6 | 7 | 2.571 | optimal | **7** |  | **7** |
-| labs-7 | 7 | 3 | 8.167 | optimal | **3** |  | **3** |
-| labs-8 | 8 | 8 | 4.000 | optimal | **8** |  | **8** |
-| labs-9 | 9 | 12 | 3.375 | optimal | **12** |  | **12** |
-| labs-10 | 10 | 13 | 3.846 | optimal | **13** |  | **13** |
-| labs-11 | 11 | 5 | 12.100 | optimal | **5** |  | **5** |
-| labs-12 | 12 | 10 | 7.200 | optimal | **10** |  | **10** |
-| labs-13 | 13 | 6 | 14.083 | optimal | **6** |  | **6** |
-| labs-14 | 14 | 19 | 5.158 | optimal | **19** |  | **19** |
-| labs-15 | 15 | 15 | 7.500 | optimal | **15** |  | **15** |
-| labs-16 | 16 | 24 | 5.333 | optimal | **24** |  | **24** |
-| labs-17 | 17 | 32 | 4.516 | optimal | **32** |  | **32** |
-| labs-18 | 18 | 25 | 6.480 | optimal | **25** |  | **25** |
-| labs-19 | 19 | 29 | 6.224 | optimal | **29** |  | **29** |
-| labs-20 | 20 | 26 | 7.692 | optimal | **26** |  | **26** |
-| labs-21 | 21 | 26 | 8.481 | optimal | **26** |  | **26** |
-| labs-22 | 22 | 39 | 6.205 | optimal | **39** |  | **39** |
-| labs-23 | 23 | 47 | 5.628 | optimal | **47** |  | **47** |
-| labs-24 | 24 | 36 | 8.000 | optimal | **36** |  | **36** |
-| labs-25 | 25 | 36 | 8.681 | optimal | **36** |  | **36** |
-| labs-26 | 26 | 45 | 7.511 | optimal | **45** |  | **45** |
-| labs-27 | 27 | 37 | 9.851 | optimal | **37** |  | **37** |
-| labs-28 | 28 | 50 | 7.840 | optimal | **50** |  | **50** |
-| labs-29 | 29 | 62 | 6.782 | optimal | **62** |  | **62** |
-| labs-30 | 30 | 59 | 7.627 | optimal | **59** |  | **59** |
-| labs-31 | 31 | 67 | 7.172 | optimal | **67** |  | **67** |
-| labs-32 | 32 | 64 | 8.000 | optimal | **64** |  | **64** |
-| labs-33 | 33 | 64 | 8.508 | optimal | **64** |  | **64** |
-| labs-34 | 34 | 65 | 8.892 | optimal | **65** |  | **65** |
-| labs-35 | 35 | 73 | 8.390 | optimal | **73** |  | **73** |
-| labs-36 | 36 | 82 | 7.902 | optimal | **82** |  | **82** |
-| labs-37 | 37 | 86 | 7.959 | optimal | **86** |  | **86** |
-| labs-38 | 38 | 87 | 8.299 | optimal | **87** |  | **87** |
-| labs-39 | 39 | 99 | 7.682 | optimal | **99** |  | **99** |
-| labs-40 | 40 | 108 | 7.407 | optimal | **108** |  | **108** |
-| labs-41 | 41 | 108 | 7.782 | optimal | **108** |  | **108** |
-| labs-42 | 42 | 101 | 8.733 | optimal | **101** |  | **101** |
-| labs-43 | 43 | 109 | 8.482 | optimal | **109** |  | **109** |
-| labs-44 | 44 | 122 | 7.934 | optimal | **122** |  | **122** |
-| labs-45 | 45 | 118 | 8.581 | optimal | **118** |  | **118** |
-| labs-46 | 46 | 131 | 8.076 | optimal | **131** |  | **131** |
-| labs-47 | 47 | 135 | 8.181 | optimal | **135** |  | **135** |
-| labs-48 | 48 | 140 | 8.229 | optimal | **140** |  | **140** |
-| labs-49 | 49 | 136 | 8.827 | optimal | **136** |  | **136** |
-| labs-50 | 50 | 153 | 8.170 | optimal | **153** |  | **153** |
-| labs-51 | 51 | 153 | 8.500 | optimal | **153** |  | **153** |
-| labs-52 | 52 | 166 | 8.145 | optimal | **166** |  | **166** |
-| labs-53 | 53 | 170 | 8.262 | optimal | 178 |  | **170** |
-| labs-54 | 54 | 175 | 8.331 | optimal | **175** |  | **175** |
-| labs-55 | 55 | 171 | 8.845 | optimal | **171** |  | **171** |
-| labs-56 | 56 | 192 | 8.167 | optimal | **192** |  | **192** |
-| labs-57 | 57 | 188 | 8.641 | optimal | 220 |  | **188** |
-| labs-58 | 58 | 197 | 8.538 | optimal | 213 |  | **197** |
-| labs-59 | 59 | 205 | 8.490 | optimal | 213 |  | **205** |
-| labs-60 | 60 | 218 | 8.257 | optimal | 222 |  | **218** |
-| labs-61 | 61 | 226 | 8.232 | optimal | 230 |  | **226** |
-| labs-62 | 62 | 235 | 8.179 | optimal | 267 |  | **235** |
-| labs-63 | 63 | 207 | 9.587 | optimal | 271 |  | **207** |
-| labs-64 | 64 | 208 | 9.846 | optimal | 268 |  | **208** |
-| labs-65 | 65 | 240 | 8.802 | optimal | 284 |  | **240** |
-| labs-66 | 66 | 257 | 8.475 | optimal | 313 |  | **257** |
-| labs-67 | 67 | 241 | 9.313 | best-known |  |  | **241** |
-| labs-68 | 68 | 250 | 9.248 | best-known |  |  | 274 |
-| labs-69 | 69 | 274 | 8.688 | best-known |  |  | **274** |
-| labs-70 | 70 | 295 | 8.305 | best-known |  |  | 311 |
-| labs-71 | 71 | 275 | 9.165 | best-known |  |  | 323 |
-| labs-72 | 72 | 300 | 8.640 | best-known |  |  | 324 |
-| labs-73 | 73 | 308 | 8.651 | best-known |  |  | 340 |
-| labs-74 | 74 | 341 | 8.029 | best-known |  |  | 349 |
-| labs-75 | 75 | 329 | 8.549 | best-known |  |  | 341 |
-| labs-76 | 76 | 334 | 8.647 | best-known |  |  | 374 |
-| labs-77 | 77 | 358 | 8.281 | best-known |  |  | 410 |
-| labs-78 | 78 | 347 | 8.767 | best-known |  |  | 395 |
-| labs-79 | 79 | 339 | 9.205 | best-known |  |  | 423 |
-| labs-80 | 80 | 352 | 9.091 | best-known |  |  | 408 |
-| labs-81 | 81 | 372 | 8.819 | best-known |  |  | 416 |
-| labs-82 | 82 | 377 | 8.918 | best-known |  |  | 441 |
-| labs-83 | 83 | 377 | 9.137 | best-known |  |  | 493 |
-| labs-84 | 84 | 430 | 8.205 | best-known |  |  | 502 |
-| labs-85 | 85 | 414 | 8.726 | best-known |  |  | 482 |
-| labs-86 | 86 | 439 | 8.424 | best-known |  |  | 511 |
-| labs-87 | 87 | 431 | 8.781 | best-known |  |  | 531 |
-| labs-88 | 88 | 448 | 8.643 | best-known |  |  | 544 |
-| labs-89 | 89 | 432 | 9.168 | best-known |  |  | 584 |
-| labs-90 | 90 | 453 | 8.940 | best-known |  |  | 509 |
-| labs-91 | 91 | 477 | 8.680 | best-known |  |  | 577 |
-| labs-92 | 92 | 490 | 8.637 | best-known |  |  | 586 |
-| labs-93 | 93 | 486 | 8.898 | best-known |  |  | 618 |
-| labs-94 | 94 | 499 | 8.854 | best-known |  |  | 619 |
-| labs-95 | 95 | 479 | 9.421 | best-known |  |  | 683 |
-| labs-96 | 96 | 520 | 8.862 | best-known |  |  | 656 |
-| labs-97 | 97 | 536 | 8.777 | best-known |  |  | 680 |
-| labs-98 | 98 | 529 | 9.078 | best-known |  |  | 721 |
-| labs-99 | 99 | 553 | 8.862 | best-known |  |  | 725 |
-| labs-100 | 100 | 578 | 8.651 | best-known |  |  | 714 |
-| labs-101 | 101 | 578 | 8.824 | best-known |  |  | 746 |
-| labs-102 | 102 | 567 | 9.175 | best-known |  |  | 799 |
-| labs-103 | 103 | 555 | 9.558 | best-known |  |  | 799 |
-| labs-104 | 104 | 600 | 9.013 | best-known |  |  | 820 |
-| labs-105 | 105 | 620 | 8.891 | best-known |  |  | 804 |
-| labs-106 | 106 | 645 | 8.710 | best-known |  |  | 845 |
-| labs-107 | 107 | 673 | 8.506 | best-known |  |  | 849 |
-| labs-108 | 108 | 670 | 8.704 | best-known |  |  | 854 |
-| labs-109 | 109 | 662 | 8.974 | best-known |  |  | 894 |
-| labs-110 | 110 | 707 | 8.557 | best-known |  |  | 923 |
-| labs-111 | 111 | 687 | 8.967 | best-known |  |  | 955 |
-| labs-112 | 112 | 728 | 8.615 | best-known |  |  | 988 |
-| labs-113 | 113 | 752 | 8.490 | best-known |  |  | 960 |
-| labs-114 | 114 | 777 | 8.363 | best-known |  |  | 1009 |
-| labs-115 | 115 | 745 | 8.876 | best-known |  |  | 1065 |
-| labs-116 | 116 | 802 | 8.389 | best-known |  |  | 958 |
-| labs-117 | 117 | 786 | 8.708 | best-known |  |  | 1062 |
-| labs-118 | 118 | 807 | 8.627 | best-known |  |  | 1079 |
-| labs-119 | 119 | 835 | 8.480 | best-known |  |  | 1119 |
-| labs-120 | 120 | 872 | 8.257 | best-known |  |  | 1164 |
-| labs-121 | 121 | 844 | 8.674 | best-known |  |  | 1152 |
-| labs-122 | 122 | 885 | 8.409 | best-known |  |  | 1125 |
-| labs-123 | 123 | 893 | 8.471 | best-known |  |  | 1217 |
-| labs-124 | 124 | 922 | 8.338 | best-known |  |  | 1198 |
-| labs-125 | 125 | 846 | 9.235 | best-known |  |  | 1230 |
-| labs-126 | 126 | 875 | 9.072 | best-known |  |  | 1243 |
-| labs-127 | 127 | 887 | 9.092 | best-known |  |  | 1275 |
-| labs-128 | 128 | 932 | 8.790 | best-known |  |  | 1324 |
-| labs-skew-3 | 3 | 1 | 4.500 | optimal |  | **1** |  |
-| labs-skew-5 | 5 | 2 | 6.250 | optimal |  | **2** |  |
-| labs-skew-7 | 7 | 3 | 8.167 | optimal |  | **3** |  |
-| labs-skew-9 | 9 | 12 | 3.375 | optimal |  | **12** |  |
-| labs-skew-11 | 11 | 5 | 12.100 | optimal |  | **5** |  |
-| labs-skew-13 | 13 | 6 | 14.083 | optimal |  | **6** |  |
-| labs-skew-15 | 15 | 15 | 7.500 | optimal |  | **15** |  |
-| labs-skew-17 | 17 | 32 | 4.516 | optimal |  | **32** |  |
-| labs-skew-19 | 19 | 33 | 5.470 | optimal |  | **33** |  |
-| labs-skew-21 | 21 | 26 | 8.481 | optimal |  | **26** |  |
-| labs-skew-23 | 23 | 51 | 5.186 | optimal |  | **51** |  |
-| labs-skew-25 | 25 | 52 | 6.010 | optimal |  | **52** |  |
-| labs-skew-27 | 27 | 37 | 9.851 | optimal |  | **37** |  |
-| labs-skew-29 | 29 | 62 | 6.782 | optimal |  | **62** |  |
-| labs-skew-31 | 31 | 79 | 6.082 | optimal |  | **79** |  |
-| labs-skew-33 | 33 | 88 | 6.188 | optimal |  | **88** |  |
-| labs-skew-35 | 35 | 89 | 6.882 | optimal |  | **89** |  |
-| labs-skew-37 | 37 | 106 | 6.458 | optimal |  | **106** |  |
-| labs-skew-39 | 39 | 99 | 7.682 | optimal |  | **99** |  |
-| labs-skew-41 | 41 | 108 | 7.782 | optimal |  | **108** |  |
-| labs-skew-43 | 43 | 109 | 8.482 | optimal |  | **109** |  |
-| labs-skew-45 | 45 | 118 | 8.581 | optimal |  | **118** |  |
-| labs-skew-47 | 47 | 135 | 8.181 | optimal |  | **135** |  |
-| labs-skew-49 | 49 | 136 | 8.827 | optimal |  | **136** |  |
-| labs-skew-51 | 51 | 153 | 8.500 | optimal |  | **153** |  |
-| labs-skew-53 | 53 | 170 | 8.262 | optimal |  | **170** |  |
-| labs-skew-55 | 55 | 171 | 8.845 | optimal |  | **171** |  |
-| labs-skew-57 | 57 | 188 | 8.641 | optimal |  | **188** |  |
-| labs-skew-59 | 59 | 205 | 8.490 | optimal |  | **205** |  |
-| labs-skew-61 | 61 | 230 | 8.089 | optimal |  | **230** |  |
-| labs-skew-63 | 63 | 271 | 7.323 | optimal |  | **271** |  |
-| labs-skew-65 | 65 | 272 | 7.767 | optimal |  | **272** |  |
-| labs-skew-67 | 67 | 241 | 9.313 | optimal |  | **241** |  |
-| labs-skew-69 | 69 | 282 | 8.441 | optimal |  | **282** |  |
-| labs-skew-71 | 71 | 275 | 9.165 | optimal |  | **275** |  |
-| labs-skew-73 | 73 | 348 | 7.657 | optimal |  | **348** |  |
-| labs-skew-75 | 75 | 341 | 8.248 | optimal |  | **341** |  |
-| labs-skew-77 | 77 | 358 | 8.281 | optimal |  | **358** |  |
-| labs-skew-79 | 79 | 407 | 7.667 | optimal |  | **407** |  |
-| labs-skew-81 | 81 | 400 | 8.201 | optimal |  | **400** |  |
-| labs-skew-83 | 83 | 377 | 9.137 | optimal |  | **377** |  |
-| labs-skew-85 | 85 | 442 | 8.173 | optimal |  | **442** |  |
-| labs-skew-87 | 87 | 451 | 8.391 | optimal |  | **451** |  |
-| labs-skew-89 | 89 | 484 | 8.183 | optimal |  | **484** |  |
-| labs-skew-91 | 91 | 477 | 8.680 | optimal |  | **477** |  |
-| labs-skew-93 | 93 | 502 | 8.615 | optimal |  | **502** |  |
-| labs-skew-95 | 95 | 479 | 9.421 | optimal |  | **479** |  |
-| labs-skew-97 | 97 | 536 | 8.777 | optimal |  | **536** |  |
-| labs-skew-99 | 99 | 577 | 8.493 | optimal |  | **577** |  |
-| labs-skew-101 | 101 | 578 | 8.824 | optimal |  | **578** |  |
-| labs-skew-103 | 103 | 555 | 9.558 | optimal |  | **555** |  |
-| labs-skew-105 | 105 | 620 | 8.891 | optimal |  | **620** |  |
-| labs-skew-107 | 107 | 677 | 8.456 | optimal |  | 685 |  |
-| labs-skew-109 | 109 | 662 | 8.974 | optimal |  | 758 |  |
-| labs-skew-111 | 111 | 687 | 8.967 | optimal |  | **687** |  |
-| labs-skew-113 | 113 | 752 | 8.490 | optimal |  | **752** |  |
-| labs-skew-115 | 115 | 745 | 8.876 | optimal |  | **745** |  |
-| labs-skew-117 | 117 | 786 | 8.708 | optimal |  | 834 |  |
-| labs-skew-119 | 119 | 835 | 8.480 | optimal |  | **835** |  |
-| labs-skew-121 | 121 | 844 | 8.674 | best-known |  | 916 |  |
-| labs-skew-123 | 123 | 893 | 8.471 | best-known |  | 909 |  |
-| labs-skew-125 | 125 | 846 | 9.235 | best-known |  | 942 |  |
-| labs-skew-127 | 127 | 887 | 9.092 | best-known |  | 1079 |  |
+| Instance | N | Target E | F | Status | Steepest descent with restarts | Memetic tabu search (skew-symmetric subspace) | Memetic tabu search | QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) |
+|:--|--:|--:|--:|:--|--:|--:|--:|--:|--:|
+| labs-3 | 3 | 1 | 4.500 | optimal | **1** |  | **1** |  |  |
+| labs-4 | 4 | 2 | 4.000 | optimal | **2** |  | **2** |  |  |
+| labs-5 | 5 | 2 | 6.250 | optimal | **2** |  | **2** |  |  |
+| labs-6 | 6 | 7 | 2.571 | optimal | **7** |  | **7** |  |  |
+| labs-7 | 7 | 3 | 8.167 | optimal | **3** |  | **3** |  |  |
+| labs-8 | 8 | 8 | 4.000 | optimal | **8** |  | **8** |  |  |
+| labs-9 | 9 | 12 | 3.375 | optimal | **12** |  | **12** |  |  |
+| labs-10 | 10 | 13 | 3.846 | optimal | **13** |  | **13** | **13** | **13** |
+| labs-11 | 11 | 5 | 12.100 | optimal | **5** |  | **5** | **5** | **5** |
+| labs-12 | 12 | 10 | 7.200 | optimal | **10** |  | **10** | **10** | **10** |
+| labs-13 | 13 | 6 | 14.083 | optimal | **6** |  | **6** | **6** | **6** |
+| labs-14 | 14 | 19 | 5.158 | optimal | **19** |  | **19** | **19** | **19** |
+| labs-15 | 15 | 15 | 7.500 | optimal | **15** |  | **15** | **15** | **15** |
+| labs-16 | 16 | 24 | 5.333 | optimal | **24** |  | **24** | **24** | **24** |
+| labs-17 | 17 | 32 | 4.516 | optimal | **32** |  | **32** | **32** | **32** |
+| labs-18 | 18 | 25 | 6.480 | optimal | **25** |  | **25** | **25** | **25** |
+| labs-19 | 19 | 29 | 6.224 | optimal | **29** |  | **29** | **29** | **29** |
+| labs-20 | 20 | 26 | 7.692 | optimal | **26** |  | **26** | **26** | **26** |
+| labs-21 | 21 | 26 | 8.481 | optimal | **26** |  | **26** | 34 | **26** |
+| labs-22 | 22 | 39 | 6.205 | optimal | **39** |  | **39** | **39** | **39** |
+| labs-23 | 23 | 47 | 5.628 | optimal | **47** |  | **47** | **47** | **47** |
+| labs-24 | 24 | 36 | 8.000 | optimal | **36** |  | **36** | **36** | **36** |
+| labs-25 | 25 | 36 | 8.681 | optimal | **36** |  | **36** | 60 | **36** |
+| labs-26 | 26 | 45 | 7.511 | optimal | **45** |  | **45** | 53 | **45** |
+| labs-27 | 27 | 37 | 9.851 | optimal | **37** |  | **37** |  |  |
+| labs-28 | 28 | 50 | 7.840 | optimal | **50** |  | **50** |  |  |
+| labs-29 | 29 | 62 | 6.782 | optimal | **62** |  | **62** |  |  |
+| labs-30 | 30 | 59 | 7.627 | optimal | **59** |  | **59** |  |  |
+| labs-31 | 31 | 67 | 7.172 | optimal | **67** |  | **67** |  |  |
+| labs-32 | 32 | 64 | 8.000 | optimal | **64** |  | **64** |  |  |
+| labs-33 | 33 | 64 | 8.508 | optimal | **64** |  | **64** |  |  |
+| labs-34 | 34 | 65 | 8.892 | optimal | **65** |  | **65** |  |  |
+| labs-35 | 35 | 73 | 8.390 | optimal | **73** |  | **73** |  |  |
+| labs-36 | 36 | 82 | 7.902 | optimal | **82** |  | **82** |  |  |
+| labs-37 | 37 | 86 | 7.959 | optimal | **86** |  | **86** |  |  |
+| labs-38 | 38 | 87 | 8.299 | optimal | **87** |  | **87** |  |  |
+| labs-39 | 39 | 99 | 7.682 | optimal | **99** |  | **99** |  |  |
+| labs-40 | 40 | 108 | 7.407 | optimal | **108** |  | **108** |  |  |
+| labs-41 | 41 | 108 | 7.782 | optimal | **108** |  | **108** |  |  |
+| labs-42 | 42 | 101 | 8.733 | optimal | **101** |  | **101** |  |  |
+| labs-43 | 43 | 109 | 8.482 | optimal | **109** |  | **109** |  |  |
+| labs-44 | 44 | 122 | 7.934 | optimal | **122** |  | **122** |  |  |
+| labs-45 | 45 | 118 | 8.581 | optimal | **118** |  | **118** |  |  |
+| labs-46 | 46 | 131 | 8.076 | optimal | **131** |  | **131** |  |  |
+| labs-47 | 47 | 135 | 8.181 | optimal | **135** |  | **135** |  |  |
+| labs-48 | 48 | 140 | 8.229 | optimal | **140** |  | **140** |  |  |
+| labs-49 | 49 | 136 | 8.827 | optimal | **136** |  | **136** |  |  |
+| labs-50 | 50 | 153 | 8.170 | optimal | **153** |  | **153** |  |  |
+| labs-51 | 51 | 153 | 8.500 | optimal | **153** |  | **153** |  |  |
+| labs-52 | 52 | 166 | 8.145 | optimal | **166** |  | **166** |  |  |
+| labs-53 | 53 | 170 | 8.262 | optimal | 178 |  | **170** |  |  |
+| labs-54 | 54 | 175 | 8.331 | optimal | **175** |  | **175** |  |  |
+| labs-55 | 55 | 171 | 8.845 | optimal | **171** |  | **171** |  |  |
+| labs-56 | 56 | 192 | 8.167 | optimal | **192** |  | **192** |  |  |
+| labs-57 | 57 | 188 | 8.641 | optimal | 220 |  | **188** |  |  |
+| labs-58 | 58 | 197 | 8.538 | optimal | 213 |  | **197** |  |  |
+| labs-59 | 59 | 205 | 8.490 | optimal | 213 |  | **205** |  |  |
+| labs-60 | 60 | 218 | 8.257 | optimal | 222 |  | **218** |  |  |
+| labs-61 | 61 | 226 | 8.232 | optimal | 230 |  | **226** |  |  |
+| labs-62 | 62 | 235 | 8.179 | optimal | 267 |  | **235** |  |  |
+| labs-63 | 63 | 207 | 9.587 | optimal | 271 |  | **207** |  |  |
+| labs-64 | 64 | 208 | 9.846 | optimal | 268 |  | **208** |  |  |
+| labs-65 | 65 | 240 | 8.802 | optimal | 284 |  | **240** |  |  |
+| labs-66 | 66 | 257 | 8.475 | optimal | 313 |  | **257** |  |  |
+| labs-67 | 67 | 241 | 9.313 | best-known |  |  | **241** |  |  |
+| labs-68 | 68 | 250 | 9.248 | best-known |  |  | 274 |  |  |
+| labs-69 | 69 | 274 | 8.688 | best-known |  |  | **274** |  |  |
+| labs-70 | 70 | 295 | 8.305 | best-known |  |  | 311 |  |  |
+| labs-71 | 71 | 275 | 9.165 | best-known |  |  | 323 |  |  |
+| labs-72 | 72 | 300 | 8.640 | best-known |  |  | 324 |  |  |
+| labs-73 | 73 | 308 | 8.651 | best-known |  |  | 340 |  |  |
+| labs-74 | 74 | 341 | 8.029 | best-known |  |  | 349 |  |  |
+| labs-75 | 75 | 329 | 8.549 | best-known |  |  | 341 |  |  |
+| labs-76 | 76 | 334 | 8.647 | best-known |  |  | 374 |  |  |
+| labs-77 | 77 | 358 | 8.281 | best-known |  |  | 410 |  |  |
+| labs-78 | 78 | 347 | 8.767 | best-known |  |  | 395 |  |  |
+| labs-79 | 79 | 339 | 9.205 | best-known |  |  | 423 |  |  |
+| labs-80 | 80 | 352 | 9.091 | best-known |  |  | 408 |  |  |
+| labs-81 | 81 | 372 | 8.819 | best-known |  |  | 416 |  |  |
+| labs-82 | 82 | 377 | 8.918 | best-known |  |  | 441 |  |  |
+| labs-83 | 83 | 377 | 9.137 | best-known |  |  | 493 |  |  |
+| labs-84 | 84 | 430 | 8.205 | best-known |  |  | 502 |  |  |
+| labs-85 | 85 | 414 | 8.726 | best-known |  |  | 482 |  |  |
+| labs-86 | 86 | 439 | 8.424 | best-known |  |  | 511 |  |  |
+| labs-87 | 87 | 431 | 8.781 | best-known |  |  | 531 |  |  |
+| labs-88 | 88 | 448 | 8.643 | best-known |  |  | 544 |  |  |
+| labs-89 | 89 | 432 | 9.168 | best-known |  |  | 584 |  |  |
+| labs-90 | 90 | 453 | 8.940 | best-known |  |  | 509 |  |  |
+| labs-91 | 91 | 477 | 8.680 | best-known |  |  | 577 |  |  |
+| labs-92 | 92 | 490 | 8.637 | best-known |  |  | 586 |  |  |
+| labs-93 | 93 | 486 | 8.898 | best-known |  |  | 618 |  |  |
+| labs-94 | 94 | 499 | 8.854 | best-known |  |  | 619 |  |  |
+| labs-95 | 95 | 479 | 9.421 | best-known |  |  | 683 |  |  |
+| labs-96 | 96 | 520 | 8.862 | best-known |  |  | 656 |  |  |
+| labs-97 | 97 | 536 | 8.777 | best-known |  |  | 680 |  |  |
+| labs-98 | 98 | 529 | 9.078 | best-known |  |  | 721 |  |  |
+| labs-99 | 99 | 553 | 8.862 | best-known |  |  | 725 |  |  |
+| labs-100 | 100 | 578 | 8.651 | best-known |  |  | 714 |  |  |
+| labs-101 | 101 | 578 | 8.824 | best-known |  |  | 746 |  |  |
+| labs-102 | 102 | 567 | 9.175 | best-known |  |  | 799 |  |  |
+| labs-103 | 103 | 555 | 9.558 | best-known |  |  | 799 |  |  |
+| labs-104 | 104 | 600 | 9.013 | best-known |  |  | 820 |  |  |
+| labs-105 | 105 | 620 | 8.891 | best-known |  |  | 804 |  |  |
+| labs-106 | 106 | 645 | 8.710 | best-known |  |  | 845 |  |  |
+| labs-107 | 107 | 673 | 8.506 | best-known |  |  | 849 |  |  |
+| labs-108 | 108 | 670 | 8.704 | best-known |  |  | 854 |  |  |
+| labs-109 | 109 | 662 | 8.974 | best-known |  |  | 894 |  |  |
+| labs-110 | 110 | 707 | 8.557 | best-known |  |  | 923 |  |  |
+| labs-111 | 111 | 687 | 8.967 | best-known |  |  | 955 |  |  |
+| labs-112 | 112 | 728 | 8.615 | best-known |  |  | 988 |  |  |
+| labs-113 | 113 | 752 | 8.490 | best-known |  |  | 960 |  |  |
+| labs-114 | 114 | 777 | 8.363 | best-known |  |  | 1009 |  |  |
+| labs-115 | 115 | 745 | 8.876 | best-known |  |  | 1065 |  |  |
+| labs-116 | 116 | 802 | 8.389 | best-known |  |  | 958 |  |  |
+| labs-117 | 117 | 786 | 8.708 | best-known |  |  | 1062 |  |  |
+| labs-118 | 118 | 807 | 8.627 | best-known |  |  | 1079 |  |  |
+| labs-119 | 119 | 835 | 8.480 | best-known |  |  | 1119 |  |  |
+| labs-120 | 120 | 872 | 8.257 | best-known |  |  | 1164 |  |  |
+| labs-121 | 121 | 844 | 8.674 | best-known |  |  | 1152 |  |  |
+| labs-122 | 122 | 885 | 8.409 | best-known |  |  | 1125 |  |  |
+| labs-123 | 123 | 893 | 8.471 | best-known |  |  | 1217 |  |  |
+| labs-124 | 124 | 922 | 8.338 | best-known |  |  | 1198 |  |  |
+| labs-125 | 125 | 846 | 9.235 | best-known |  |  | 1230 |  |  |
+| labs-126 | 126 | 875 | 9.072 | best-known |  |  | 1243 |  |  |
+| labs-127 | 127 | 887 | 9.092 | best-known |  |  | 1275 |  |  |
+| labs-128 | 128 | 932 | 8.790 | best-known |  |  | 1324 |  |  |
+| labs-skew-3 | 3 | 1 | 4.500 | optimal |  | **1** |  |  |  |
+| labs-skew-5 | 5 | 2 | 6.250 | optimal |  | **2** |  |  |  |
+| labs-skew-7 | 7 | 3 | 8.167 | optimal |  | **3** |  |  |  |
+| labs-skew-9 | 9 | 12 | 3.375 | optimal |  | **12** |  |  |  |
+| labs-skew-11 | 11 | 5 | 12.100 | optimal |  | **5** |  |  |  |
+| labs-skew-13 | 13 | 6 | 14.083 | optimal |  | **6** |  |  |  |
+| labs-skew-15 | 15 | 15 | 7.500 | optimal |  | **15** |  |  |  |
+| labs-skew-17 | 17 | 32 | 4.516 | optimal |  | **32** |  |  |  |
+| labs-skew-19 | 19 | 33 | 5.470 | optimal |  | **33** |  |  |  |
+| labs-skew-21 | 21 | 26 | 8.481 | optimal |  | **26** |  |  |  |
+| labs-skew-23 | 23 | 51 | 5.186 | optimal |  | **51** |  |  |  |
+| labs-skew-25 | 25 | 52 | 6.010 | optimal |  | **52** |  |  |  |
+| labs-skew-27 | 27 | 37 | 9.851 | optimal |  | **37** |  |  |  |
+| labs-skew-29 | 29 | 62 | 6.782 | optimal |  | **62** |  |  |  |
+| labs-skew-31 | 31 | 79 | 6.082 | optimal |  | **79** |  |  |  |
+| labs-skew-33 | 33 | 88 | 6.188 | optimal |  | **88** |  |  |  |
+| labs-skew-35 | 35 | 89 | 6.882 | optimal |  | **89** |  |  |  |
+| labs-skew-37 | 37 | 106 | 6.458 | optimal |  | **106** |  |  |  |
+| labs-skew-39 | 39 | 99 | 7.682 | optimal |  | **99** |  |  |  |
+| labs-skew-41 | 41 | 108 | 7.782 | optimal |  | **108** |  |  |  |
+| labs-skew-43 | 43 | 109 | 8.482 | optimal |  | **109** |  |  |  |
+| labs-skew-45 | 45 | 118 | 8.581 | optimal |  | **118** |  |  |  |
+| labs-skew-47 | 47 | 135 | 8.181 | optimal |  | **135** |  |  |  |
+| labs-skew-49 | 49 | 136 | 8.827 | optimal |  | **136** |  |  |  |
+| labs-skew-51 | 51 | 153 | 8.500 | optimal |  | **153** |  |  |  |
+| labs-skew-53 | 53 | 170 | 8.262 | optimal |  | **170** |  |  |  |
+| labs-skew-55 | 55 | 171 | 8.845 | optimal |  | **171** |  |  |  |
+| labs-skew-57 | 57 | 188 | 8.641 | optimal |  | **188** |  |  |  |
+| labs-skew-59 | 59 | 205 | 8.490 | optimal |  | **205** |  |  |  |
+| labs-skew-61 | 61 | 230 | 8.089 | optimal |  | **230** |  |  |  |
+| labs-skew-63 | 63 | 271 | 7.323 | optimal |  | **271** |  |  |  |
+| labs-skew-65 | 65 | 272 | 7.767 | optimal |  | **272** |  |  |  |
+| labs-skew-67 | 67 | 241 | 9.313 | optimal |  | **241** |  |  |  |
+| labs-skew-69 | 69 | 282 | 8.441 | optimal |  | **282** |  |  |  |
+| labs-skew-71 | 71 | 275 | 9.165 | optimal |  | **275** |  |  |  |
+| labs-skew-73 | 73 | 348 | 7.657 | optimal |  | **348** |  |  |  |
+| labs-skew-75 | 75 | 341 | 8.248 | optimal |  | **341** |  |  |  |
+| labs-skew-77 | 77 | 358 | 8.281 | optimal |  | **358** |  |  |  |
+| labs-skew-79 | 79 | 407 | 7.667 | optimal |  | **407** |  |  |  |
+| labs-skew-81 | 81 | 400 | 8.201 | optimal |  | **400** |  |  |  |
+| labs-skew-83 | 83 | 377 | 9.137 | optimal |  | **377** |  |  |  |
+| labs-skew-85 | 85 | 442 | 8.173 | optimal |  | **442** |  |  |  |
+| labs-skew-87 | 87 | 451 | 8.391 | optimal |  | **451** |  |  |  |
+| labs-skew-89 | 89 | 484 | 8.183 | optimal |  | **484** |  |  |  |
+| labs-skew-91 | 91 | 477 | 8.680 | optimal |  | **477** |  |  |  |
+| labs-skew-93 | 93 | 502 | 8.615 | optimal |  | **502** |  |  |  |
+| labs-skew-95 | 95 | 479 | 9.421 | optimal |  | **479** |  |  |  |
+| labs-skew-97 | 97 | 536 | 8.777 | optimal |  | **536** |  |  |  |
+| labs-skew-99 | 99 | 577 | 8.493 | optimal |  | **577** |  |  |  |
+| labs-skew-101 | 101 | 578 | 8.824 | optimal |  | **578** |  |  |  |
+| labs-skew-103 | 103 | 555 | 9.558 | optimal |  | **555** |  |  |  |
+| labs-skew-105 | 105 | 620 | 8.891 | optimal |  | **620** |  |  |  |
+| labs-skew-107 | 107 | 677 | 8.456 | optimal |  | 685 |  |  |  |
+| labs-skew-109 | 109 | 662 | 8.974 | optimal |  | 758 |  |  |  |
+| labs-skew-111 | 111 | 687 | 8.967 | optimal |  | **687** |  |  |  |
+| labs-skew-113 | 113 | 752 | 8.490 | optimal |  | **752** |  |  |  |
+| labs-skew-115 | 115 | 745 | 8.876 | optimal |  | **745** |  |  |  |
+| labs-skew-117 | 117 | 786 | 8.708 | optimal |  | 834 |  |  |  |
+| labs-skew-119 | 119 | 835 | 8.480 | optimal |  | **835** |  |  |  |
+| labs-skew-121 | 121 | 844 | 8.674 | best-known |  | 916 |  |  |  |
+| labs-skew-123 | 123 | 893 | 8.471 | best-known |  | 909 |  |  |  |
+| labs-skew-125 | 125 | 846 | 9.235 | best-known |  | 942 |  |  |  |
+| labs-skew-127 | 127 | 887 | 9.092 | best-known |  | 1079 |  |  |  |

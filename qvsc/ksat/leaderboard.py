@@ -9,10 +9,12 @@ Two kinds of rows:
   RandCSPBench into problems/ksat/reference/. The paper did not publish assignments, so QvsC
   cannot check them; they are shown as reported.
 * **Verified (QvsC)**: submissions in problems/ksat/submissions/<YYYY-MM-DD>_<method>_<team>/ with
-  submission.toml and assignments in solutions.txt.gz (one line "<instance> <bit string>") and/or
-  solutions/<instance>.sol. The number of unsatisfied clauses is always recomputed here from the
-  assignment and the CNF file (downloaded with `python -m qvsc.ksat.fetch`). Optional results.csv
-  (instance,time_to_solution_s,total_time_s) gives the self-reported times.
+  submission.toml and assignments in solutions.txt.gz (one line "<instance> <bit string>", or
+  "<instance> <run> <bit string>" for several runs per instance) and/or solutions/<instance>.sol. The
+  number of unsatisfied clauses is always recomputed here from the assignment and the CNF file
+  (downloaded with `python -m qvsc.ksat.fetch`); with several runs the best one counts (best of R, METRICS.md)
+  and the others feed the robustness table. Optional results.csv (instance,time_to_solution_s,total_time_s,
+  plus run for several runs) gives the self-reported times.
 
 Metrics, per track (definitions of the paper, Sec. 2.3)
     solved             instances where the assignment satisfies every clause
@@ -53,6 +55,7 @@ class Entry:
     source: str = ""
     unsat: dict[str, int] = field(default_factory=dict)       # instance -> unsatisfied clauses
     tts: dict[str, float] = field(default_factory=dict)       # instance -> time to solution (s)
+    runs: dict[str, list] = field(default_factory=dict)       # instance -> [(solved, time)] of every run (R > 1)
     total: dict[str, float] = field(default_factory=dict)     # instance -> total run time (s)
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -122,14 +125,19 @@ def load_pelofske(idx: dict) -> list[Entry]:
 # ---------------------------------------------------------------- submissions
 
 def read_bulk(path: Path):
+    """(instance, run or None, bit string) of every line of solutions.txt.gz."""
     with gzip.open(path, "rt", encoding="ascii") as fh:
         for ln, line in enumerate(fh, 1):
             s = line.split("#", 1)[0].split()
             if not s:
                 continue
-            if len(s) != 2:
-                raise ValueError(f"{path.name}:{ln}: expected '<instance> <bit string>'")
-            yield s[0], s[1]
+            if len(s) == 2:
+                yield s[0], None, s[1]
+            elif len(s) == 3 and s[1].isdigit() and int(s[1]) >= 1:
+                yield s[0], int(s[1]), s[2]
+            else:
+                raise ValueError(f"{path.name}:{ln}: expected '<instance> <bit string>' or "
+                                 "'<instance> <run> <bit string>' (run = 1, 2, ...)")
 
 
 def load_submission(folder: Path, idx: dict, instances: Path, cache: dict) -> Entry:
@@ -147,38 +155,58 @@ def load_submission(folder: Path, idx: dict, instances: Path, cache: dict) -> En
     e.errors += err
     e.warnings += warn
     e.source = protocol.source(e.meta)
-    items: list[tuple[str, str]] = []
+    items: list[tuple[str, int | None, str]] = []
     if (folder / "solutions.txt.gz").exists():
         try:
             items += list(read_bulk(folder / "solutions.txt.gz"))
         except (ValueError, OSError) as err:
             e.errors.append(str(err))
     for p in sorted((folder / "solutions").glob("*.sol")):
-        items.append((p.stem, p.read_text(encoding="ascii")))
+        items.append((p.stem, None, p.read_text(encoding="ascii")))
     if not items:
         e.errors.append("no assignments (solutions.txt.gz or solutions/*.sol)")
-    for name, text in items:
+    per_run: dict[str, dict[int | None, int]] = {}
+    for name, run, text in items:
         if name not in idx:
             e.errors.append(f"unknown instance '{name}'")
             continue
-        if name in e.unsat:
-            e.errors.append(f"{name}: assignment given twice")
+        seen = per_run.setdefault(name, {})
+        if run in seen or (seen and (run is None) != (None in seen)):
+            e.errors.append(f"{name}: assignment given twice, or runs mixed with a single assignment")
             continue
         if name not in cache:
             cache[name] = read_cnf(instance_file(instances, idx[name]))
         f = cache[name]
         try:
-            e.unsat[name] = unsat_clauses(f, parse_assignment(text, f.n))
+            seen[run] = unsat_clauses(f, parse_assignment(text, f.n))
         except ValueError as err:
             e.errors.append(f"{name}: {err}")
+    times: dict[tuple[str, int | None], dict] = {}
     res = folder / "results.csv"
     if res.exists():
         for r in csv.DictReader(open(res, encoding="utf-8")):
-            n, t = r.get("instance"), r.get("time_to_solution_s")
-            if n in e.unsat and e.unsat[n] <= target_unsat(idx[n]) and t not in (None, ""):
-                e.tts[n] = float(t)
-            if n in e.unsat and r.get("total_time_s") not in (None, ""):
-                e.total[n] = float(r["total_time_s"])
+            run = int(r["run"]) if (r.get("run") or "").strip() else None
+            times[(r.get("instance"), run)] = r
+    R = e.meta.get("runs_per_instance")
+    for name, by_run in per_run.items():
+        if not by_run:
+            continue
+        tgt = target_unsat(idx[name])
+
+        def t_of(run, col):
+            v = times.get((name, run), {}).get(col)
+            return float(v) if v not in (None, "") else None
+        best = min(by_run, key=lambda k: (by_run[k], t_of(k, "time_to_solution_s") or 0.0))
+        e.unsat[name] = by_run[best]
+        if e.unsat[name] <= tgt and (t := t_of(best, "time_to_solution_s")) is not None:
+            e.tts[name] = t
+        if (t := t_of(best, "total_time_s")) is not None:
+            e.total[name] = t
+        if None not in by_run:
+            e.runs[name] = [(u <= tgt, t_of(k, "time_to_solution_s") if u <= tgt else None)
+                            for k, u in sorted(by_run.items())]
+            if isinstance(R, int) and len(by_run) > R:
+                e.errors.append(f"{name}: {len(by_run)} runs, runs_per_instance = {R}")
     return e
 
 
@@ -200,6 +228,10 @@ def update_records(subs: list[Entry], idx: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------- metrics
+
+def track_names(idx: dict, track: str) -> list[str]:
+    return [n for n, r in idx.items() if track in r["tracks"]]
+
 
 def known_sat(idx: dict) -> set[str]:
     return {n for n, r in idx.items() if target_known(r)}
@@ -231,20 +263,24 @@ def summarize(entries: list[Entry], idx: dict, track: str, ks: set[str], by_n: b
                 kn = [n for n in known if idx[n]["n"] == N]
                 sv = [n for n in solved if idx[n]["n"] == N]
                 extra["by_n"][N] = 100 * len(sv) / len(kn) if kn else None
+        runs = {n: e.runs[n] for n in att if n in e.runs}
         rows.append(table.row(id=e.id, meta=e.meta, attempted=att, total=len(names), with_target=with_target,
                               hit=solved, gaps=gaps, times=times, source=e.source or "verified",
-                              verified=e.verified,
-                              runs_label=e.meta.get("runs_label") or protocol.runs_label(e.meta, [1]),
+                              verified=e.verified, runs=runs or None,
+                              runs_label=e.meta.get("runs_label") or protocol.runs_label(
+                                  e.meta, [len(v) for v in runs.values()] or [1]),
                               timing={"total": [t for n in att if (t := e.total.get(n)) is not None]}, **extra))
     return table.rank(rows)
 
 
-def specific(rows: list[dict], entries=()) -> list[dict]:
+def specific(rows: list[dict], entries=(), names=()) -> list[dict]:
     """K-SAT-specific table of a track: the metrics of Skenderi et al. (2026), Sec. 2.3, then the
-    tables common to every problem (robustness, time breakdown, protocol of the quantum rows)."""
+    tables common to every problem (robustness, time breakdown, simulated rows, protocol of the quantum
+    rows). names: the instances of the track (for the simulated rows)."""
     if not rows:
         return []
-    common = table.common_specific(rows) + protocol.quantum_protocol_table(
+    common = table.common_specific(rows) + table.simulator_specific(rows, names, PROBLEM_DIR / "submissions") + \
+        protocol.quantum_protocol_table(
         (e.meta.get("method", e.id), e.meta) for e in entries if any(r["id"] == e.id for r in rows))
     Ns = sorted({N for r in rows for N in r.get("by_n", {})})
     return [{"title": "Specific to K-SAT (metrics of the RandCSPBench paper)",
@@ -288,7 +324,7 @@ def write_markdown(entries, idx, ks, path: Path):
         L += [f"## {title}", "", f"{len(names)} instances, {nk} {what}.", ""]
         L += table.markdown(rows, lambda r: f"[{r['id']}](submissions/{r['id']})" if r["verified"]
                             else "Pelofske et al." if r["id"].startswith("pelofske") else "RandCSPBench") + [""]
-        for spec in specific(rows, entries) + (pelofske_vs_ideal() if track == "qaoa-hardware" else []):
+        for spec in specific(rows, entries, track_names(idx, track)) + (pelofske_vs_ideal() if track == "qaoa-hardware" else []):
             L += table.specific_markdown(spec) + [""]
     L += pelofske_detail(idx)
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -398,7 +434,7 @@ def write_site(entries, idx, ks, folder: Path):
             "source": "RandCSPBench, Skenderi et al. (2026), arXiv:2602.18419",
             "track_titles": dict(TRACKS), "track_counts": counts,
             "tracks": {t: summarize(entries, idx, t, ks, by_n=True) for t, _ in TRACKS}}
-    data["specific"] = {t: specific(rows, entries) + (pelofske_vs_ideal() if t == "qaoa-hardware" else [])
+    data["specific"] = {t: specific(rows, entries, track_names(idx, t)) + (pelofske_vs_ideal() if t == "qaoa-hardware" else [])
                         for t, rows in data["tracks"].items()}
     (folder / "ksat.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
 

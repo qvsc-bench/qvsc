@@ -51,9 +51,11 @@ samplers: their time is the median time to target.
 
 from __future__ import annotations
 
+import csv
 import math
 import random
 import statistics
+from pathlib import Path
 
 from qvsc import protocol
 
@@ -305,6 +307,61 @@ def common_specific(rows: list[dict]) -> list[dict]:
             "rows": [[r["method"]] + [fmt_time(r["timing"].get(k)) if k in r["timing"] else "–" for k in keys]
                      for r in tb]})
     return out
+
+
+def _shots(x) -> str:
+    if x is None or math.isinf(x):
+        return "∞"
+    return f"{x:,.0f}" if x < 1e7 else f"{x:.1e}"
+
+
+def _prob(x: float) -> str:
+    return "0" if x == 0 else f"{x:.3f}" if x >= 0.01 else f"{x:.1e}"
+
+
+def simulator_specific(rows: list[dict], names, submissions: Path) -> list[dict]:
+    """Table of the simulated quantum rows (platform = "simulator") that publish quantum.csv: from the exact
+    output distribution of the circuit, the probability p that one shot is at the target, the same for a
+    uniformly random bit string, and the shots needed for a 99% chance of one at the target, ln(0.01) /
+    ln(1 - p), each as the median over the attempted instances of the track. Where quantum.csv has several
+    rows for an instance (one per depth p: noiseless twins of hardware runs), the best p counts."""
+    names = set(names)
+    out = []
+    for r in rows:
+        f = Path(submissions) / r["id"] / "quantum.csv"
+        if r.get("platform") != "simulator" or not f.exists():
+            continue
+        best: dict[str, tuple[float, float]] = {}
+        with open(f, encoding="utf-8") as fh:
+            for q in csv.DictReader(fh):
+                n = q["instance"]
+                if n in names:
+                    p, u = float(q["p_target"]), float(q["p_target_uniform"])
+                    if n not in best or p > best[n][0]:
+                        best[n] = (p, u)
+        if not best:
+            continue
+        ps = sorted(p for p, _ in best.values())
+        gain = statistics.median(p / u for p, u in best.values() if u > 0)
+        s99 = statistics.median(math.log(0.01) / math.log1p(-p) if 0 < p < 1 else (1.0 if p >= 1 else math.inf)
+                                for p in ps)
+        out.append([r["method"], len(best), _prob(statistics.median(ps)), f"{_prob(ps[0])} – {_prob(ps[-1])}",
+                    f"{gain:,.1f}×" if gain < 1e4 else f"{gain:.1e}×", _shots(s99),
+                    f"{sum(p >= 1e-3 for p in ps)}/{len(ps)}"])
+    if not out:
+        return []
+    return [{"title": "Simulated quantum rows: probability of a shot at the target",
+             "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from "
+                     "the sampled runs: p = probability that one shot is at the target, median and range over the "
+                     "attempted instances; gain = p divided by the same probability for a uniformly random bit "
+                     "string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / "
+                     "ln(1 − p) (median; ∞ when p = 0); instances with p ≥ 0.001, where a run of 1,000 shots expects "
+                     "at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each "
+                     "instance. No noise: on hardware these probabilities are lower.",
+             "head": ["Method", "Instances", "p, median", "p, range", "Gain over random", "Shots for 99%, median",
+                      "Instances with p ≥ 0.001"],
+             "align": [":--", "--:", "--:", "--:", "--:", "--:", "--:"],
+             "rows": out}]
 
 
 def specific_markdown(spec: dict) -> list[str]:

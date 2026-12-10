@@ -106,7 +106,17 @@ solves 13 of those 16 on its own within the hour. Full tables:
 [problems/marketsplit/LEADERBOARD.md](problems/marketsplit/LEADERBOARD.md); how to read them:
 [problems/marketsplit/README.md](problems/marketsplit/README.md#how-the-leaderboard-works).
 
-No quantum submission yet on Max-Cut and LABS, and none on MIS, K-SAT and Market Split beyond the published runs on quantum hardware.
+**Simulated quantum rows.** Every track also has rows of noiseless QAOA, simulated exactly on a classical computer
+and labelled "quantum (simulator)", on the instances with at most 26 qubits: depth 1 and the linear-ramp LR-QAOA at
+depth 10 (MIS 13 instances, Max-Cut 8, the 1,000 SATLIB uf20-91 K-SAT instances, LABS 17, Market Split 12), the
+published depths for LABS (p = 12) and Max-Cut (p = 10), and a noiseless twin of every K-SAT hardware run of
+Pelofske et al. (2023). With 10 runs of 1,000 shots, LR-QAOA satisfies all 1,000 uf20 formulas and QAOA at p = 12
+finds the optimal LABS sequence at all 17 lengths N = 10–26, but no shot of either Market Split row is feasible:
+without noise a shot solves A x = b with probability 3–21 in a million. Over the 53 (instance, device) pairs of that
+experiment, the twins reach the optimum on 49, the hardware on 35. These rows bound from above what the same circuits
+can do on a device, and they have no times: [notebooks/quantum-sim.ipynb](notebooks/quantum-sim.ipynb).
+
+No quantum hardware submission yet on Max-Cut and LABS, and none on MIS, K-SAT and Market Split beyond the published runs on quantum hardware.
 **Teams with quantum hardware:** [QUANTUM.md](QUANTUM.md) lists the instances that fit each kind of device, what to
 send and how it is checked. Results can come as a pull request ([CONTRIBUTING.md](CONTRIBUTING.md)) or through the
 [Quantum results](https://github.com/qvsc-bench/qvsc/issues/new?template=quantum-results.yml) issue form.

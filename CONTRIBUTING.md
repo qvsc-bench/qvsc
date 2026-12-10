@@ -167,7 +167,9 @@ The instances are not in the repository: download them first with
 
 * **Assignments**, in either form (both may be used in one submission):
   * `solutions.txt.gz`: one line `<instance> <bit string>` per instance, where character i of the bit
-    string is the value of variable i+1. This is the practical choice for many instances.
+    string is the value of variable i+1. This is the practical choice for many instances. With several runs
+    per instance, one line `<instance> <run> <bit string>` per run (run = 1, 2, ...); the leaderboard counts
+    the best run and shows the others in the robustness table.
   * `solutions/<instance>.sol`: a bit string, or literals in SAT Competition style (`v 1 -2 3 ... 0`,
     every variable exactly once).
 
@@ -178,7 +180,7 @@ The instances are not in the repository: download them first with
   Instance names are in `problems/ksat/instances/index.csv.gz` (`name` column; `path` is the file
   below `data/ksat`). Assignments that do not satisfy the formula are accepted: they count toward the
   residual energy, not toward the score.
-* **`results.csv`** (optional): `instance,time_to_solution_s,total_time_s`, plus `qpu_time_s` and
+* **`results.csv`** (optional): `instance,time_to_solution_s,total_time_s` (plus `run` with several runs), plus `qpu_time_s` and
   `shots` if you have them.
 * Validate with `python -m qvsc.ksat.leaderboard --check --instances data/ksat`. Do not edit
   `problems/ksat/LEADERBOARD.md`, `docs/data/` or `problems/ksat/instances/index.csv.gz`.
@@ -244,14 +246,15 @@ Same folder layout, under `problems/marketsplit/submissions/<YYYY-MM-DD>_<method
 
 * **`solutions/<instance>.sol`**: the best x you found, as n characters `0`/`1` on one line (spaces
   allowed), one value per line, or QOBLIB/Gurobi `x#j v` lines. Send it also when A x = b is not reached:
-  the checker recomputes the residual and the gap.
+  the checker recomputes the residual and the gap. With several runs per instance, one file per run:
+  `solutions/<instance>/run-<k>.sol`; the best run (A x = b, or else the smallest residual) counts.
 
   ```bash
   python -m qvsc.marketsplit.verify problems/marketsplit/instances/qoblib/ms_08_050_000.dat.gz solutions/ms_08_050_000.sol
   ```
 
 * **`results.csv`** (recommended): `instance,time_to_target_s,total_time_s` (plus `qpu_time_s` for
-  quantum runs), one row per instance you attempted (one run per instance for now on this problem); leave `time_to_target_s` empty if A x = b was not reached. An instance listed here without a
+  quantum runs), one row per instance you attempted, or one row per run with a column `seed` = k when there are several runs; leave `time_to_target_s` empty if A x = b was not reached. An instance listed here without a
   solution file counts as attempted and not solved (exact solvers that stop without an x).
 * The instance files of QOBLIB with m ≥ 8 end with a comment that contains the planted solution: strip
   comments before giving the instance to your solver, and say in `description` that you did. On the

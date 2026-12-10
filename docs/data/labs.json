@@ -174,6 +174,104 @@
      "censored_at": 51,
      "unit": "s"
     }
+   },
+   {
+    "id": "2026-12-10_qaoa-p12-sim_qvsc-baselines",
+    "method": "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 17,
+    "with_target": 126,
+    "attempted": 17,
+    "total": 126,
+    "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 17,
+     "mean_p": 0.9823529411764705,
+     "median_run_hits": 17,
+     "best_hits": 17,
+     "with_target": 126,
+     "wilson_best": [
+      0.08597374699160215,
+      0.20546982740547476
+     ],
+     "wilson_median": [
+      0.08597374699160215,
+      0.20546982740547476
+     ],
+     "all_runs_hits": 15,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "ratio": 100.0,
+    "b_28_40": null,
+    "b_28_66": null
+   },
+   {
+    "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+    "method": "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 14,
+    "with_target": 126,
+    "attempted": 17,
+    "total": 126,
+    "gap": 6.77727501256913,
+    "gap_ci": [
+     0.0,
+     15.686274509803921
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 17,
+     "mean_p": 0.5352941176470588,
+     "median_run_hits": 9,
+     "best_hits": 14,
+     "with_target": 126,
+     "wilson_best": [
+      0.06734979645946551,
+      0.17788357626785556
+     ],
+     "wilson_median": [
+      0.03803114358202022,
+      0.13018522636237442
+     ],
+     "all_runs_hits": 7,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "ratio": 95.3750734478031,
+    "b_28_40": null,
+    "b_28_66": null
    }
   ],
   "optimum-known": [
@@ -342,6 +440,104 @@
      "censored_at": 51,
      "unit": "s"
     }
+   },
+   {
+    "id": "2026-12-10_qaoa-p12-sim_qvsc-baselines",
+    "method": "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 17,
+    "with_target": 64,
+    "attempted": 17,
+    "total": 64,
+    "gap": 0.0,
+    "gap_ci": [
+     0.0,
+     0.0
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 17,
+     "mean_p": 0.9823529411764705,
+     "median_run_hits": 17,
+     "best_hits": 17,
+     "with_target": 64,
+     "wilson_best": [
+      0.17296379013909535,
+      0.38482873828380015
+     ],
+     "wilson_median": [
+      0.17296379013909535,
+      0.38482873828380015
+     ],
+     "all_runs_hits": 15,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "ratio": 100.0,
+    "b_28_40": null,
+    "b_28_66": null
+   },
+   {
+    "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+    "method": "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 14,
+    "with_target": 64,
+    "attempted": 17,
+    "total": 64,
+    "gap": 6.77727501256913,
+    "gap_ci": [
+     0.0,
+     15.686274509803921
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 17,
+     "mean_p": 0.5352941176470588,
+     "median_run_hits": 9,
+     "best_hits": 14,
+     "with_target": 64,
+     "wilson_best": [
+      0.13502319354373135,
+      0.3343278405637433
+     ],
+     "wilson_median": [
+      0.07578572519307722,
+      0.24616281838869594
+     ],
+     "all_runs_hits": 7,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "ratio": 95.3750734478031,
+    "b_28_40": null,
+    "b_28_66": null
    }
   ],
   "open": [
@@ -478,6 +674,18 @@
       "98.04%",
       "1.510 [1.428, 1.639] (N 28\u201340, s)",
       "1.444 [1.397, 1.491] (N 28\u201350, s)"
+     ],
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "100.00%",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "95.38%",
+      "\u2013",
+      "\u2013"
      ]
     ]
    },
@@ -520,6 +728,120 @@
       "44/126",
       "76%",
       "5.98e-05 \u2013 1.02"
+     ],
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "10",
+      "17/126 [9%, 21%]",
+      "17/126 [9%, 21%]",
+      "15/126",
+      "98%",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "10",
+      "14/126 [7%, 18%]",
+      "9/126 [4%, 13%]",
+      "7/126",
+      "54%",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Simulated quantum rows: probability of a shot at the target",
+    "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 \u2212 p) (median; \u221e when p = 0); instances with p \u2265 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.",
+    "head": [
+     "Method",
+     "Instances",
+     "p, median",
+     "p, range",
+     "Gain over random",
+     "Shots for 99%, median",
+     "Instances with p \u2265 0.001"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      17,
+      "0.026",
+      "2.2e-03 \u2013 0.229",
+      "635.7\u00d7",
+      "176",
+      "17/17"
+     ],
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      17,
+      "8.5e-04",
+      "1.8e-05 \u2013 0.108",
+      "14.0\u00d7",
+      "5,389",
+      "8/17"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): \"not stated\" when the source was read and does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).",
+    "head": [
+     "Method",
+     "Platform",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing",
+     "Source"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
      ]
     ]
    },
@@ -588,6 +910,18 @@
       "98.04%",
       "1.510 [1.428, 1.639] (N 28\u201340, s)",
       "1.444 [1.397, 1.491] (N 28\u201350, s)"
+     ],
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "100.00%",
+      "\u2013",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "95.38%",
+      "\u2013",
+      "\u2013"
      ]
     ]
    },
@@ -630,6 +964,120 @@
       "44/64",
       "76%",
       "5.98e-05 \u2013 1.02"
+     ],
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "10",
+      "17/64 [17%, 38%]",
+      "17/64 [17%, 38%]",
+      "15/64",
+      "98%",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "10",
+      "14/64 [14%, 33%]",
+      "9/64 [8%, 25%]",
+      "7/64",
+      "54%",
+      "\u2013"
+     ]
+    ]
+   },
+   {
+    "title": "Simulated quantum rows: probability of a shot at the target",
+    "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 \u2212 p) (median; \u221e when p = 0); instances with p \u2265 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.",
+    "head": [
+     "Method",
+     "Instances",
+     "p, median",
+     "p, range",
+     "Gain over random",
+     "Shots for 99%, median",
+     "Instances with p \u2265 0.001"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      17,
+      "0.026",
+      "2.2e-03 \u2013 0.229",
+      "635.7\u00d7",
+      "176",
+      "17/17"
+     ],
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      17,
+      "8.5e-04",
+      "1.8e-05 \u2013 0.108",
+      "14.0\u00d7",
+      "5,389",
+      "8/17"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): \"not stated\" when the source was read and does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).",
+    "head": [
+     "Method",
+     "Platform",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing",
+     "Source"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
      ]
     ]
    },
@@ -960,6 +1408,60 @@
       "410 \u2013 424"
      ]
     ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): \"not stated\" when the source was read and does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).",
+    "head": [
+     "Method",
+     "Platform",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing",
+     "Source"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
+     ]
+    ]
    }
   ],
   "skew": [
@@ -1007,6 +1509,60 @@
       "46/63",
       "79%",
       "0.000396 \u2013 3.06"
+     ]
+    ]
+   },
+   {
+    "title": "Protocol of the quantum and hybrid rows",
+    "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): \"not stated\" when the source was read and does not say, \u2013 when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).",
+    "head": [
+     "Method",
+     "Platform",
+     "Device",
+     "Shots per run",
+     "Schedule",
+     "Error mitigation",
+     "Parameter training",
+     "Classical pre-processing",
+     "Classical post-processing",
+     "Source"
+    ],
+    "align": [
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--",
+     ":--"
+    ],
+    "rows": [
+     [
+      "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+      "none",
+      "transferred",
+      "none",
+      "none: the best measured shot of each run, as measured",
+      "submission.toml"
      ]
     ]
    },
@@ -1167,6 +1723,18 @@
     "skipped": 8,
     "censored_at": 61
    }
+  },
+  "2026-12-10_qaoa-p1-sim_qvsc-baselines": {
+   "28-40/s": null,
+   "28-40/evals": null,
+   "28-66/s": null,
+   "28-66/evals": null
+  },
+  "2026-12-10_qaoa-p12-sim_qvsc-baselines": {
+   "28-40/s": null,
+   "28-40/evals": null,
+   "28-66/s": null,
+   "28-66/evals": null
   }
  },
  "instances": {
@@ -4100,6 +4668,116 @@
     "labs-97": 680,
     "labs-98": 721,
     "labs-99": 725
+   }
+  },
+  "2026-12-10_qaoa-p1-sim_qvsc-baselines": {
+   "meta": {
+    "method": "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+    "authors": [
+     "QvsC maintainers"
+    ],
+    "paradigm": "quantum",
+    "date": "2026-12-10",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread",
+    "time_limit_s": "10 runs \u00d7 1,000 shots",
+    "runs_per_instance": 10,
+    "technology": "simulator (noiseless state vector, classical CPU)",
+    "deterministic": false,
+    "rerun_by_qvsc": true,
+    "tuning": "literature",
+    "tuning_budget": "none",
+    "parameters": "p = 1; the fixed parameters of Shaydulin et al. (2024) for each N (QOKit, commit a00cc72, Apache-2.0), not trained on these runs; 10 runs \u00d7 1,000 shots",
+    "code": "https://github.com/qvsc-bench/qvsc/blob/main/qvsc/quantum/campaign.py",
+    "description": "QAOA with the fixed parameters published by Shaydulin et al. (Sci. Adv. 2024) for LABS, at depth 1; each run keeps its lowest measured energy. The exact probability of an optimal shot equals the published one (quantum.csv).",
+    "reference": "https://doi.org/10.1126/sciadv.adm6761",
+    "quantum": {
+     "platform": "simulator",
+     "device": "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+     "shots_per_run": 1000,
+     "schedule": "QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+     "error_mitigation": "none",
+     "parameter_training": "transferred",
+     "classical_preprocessing": "none",
+     "classical_postprocessing": "none: the best measured shot of each run, as measured"
+    },
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "threads": 1
+    }
+   },
+   "energies": {
+    "labs-10": 13,
+    "labs-11": 5,
+    "labs-12": 10,
+    "labs-13": 6,
+    "labs-14": 19,
+    "labs-15": 15,
+    "labs-16": 24,
+    "labs-17": 32,
+    "labs-18": 25,
+    "labs-19": 29,
+    "labs-20": 26,
+    "labs-21": 34,
+    "labs-22": 39,
+    "labs-23": 47,
+    "labs-24": 36,
+    "labs-25": 60,
+    "labs-26": 53
+   }
+  },
+  "2026-12-10_qaoa-p12-sim_qvsc-baselines": {
+   "meta": {
+    "method": "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+    "authors": [
+     "QvsC maintainers"
+    ],
+    "paradigm": "quantum",
+    "date": "2026-12-10",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread",
+    "time_limit_s": "10 runs \u00d7 1,000 shots",
+    "runs_per_instance": 10,
+    "technology": "simulator (noiseless state vector, classical CPU)",
+    "deterministic": false,
+    "rerun_by_qvsc": true,
+    "tuning": "literature",
+    "tuning_budget": "none",
+    "parameters": "p = 12; the fixed parameters of Shaydulin et al. (2024) for each N (QOKit, commit a00cc72, Apache-2.0), not trained on these runs; 10 runs \u00d7 1,000 shots",
+    "code": "https://github.com/qvsc-bench/qvsc/blob/main/qvsc/quantum/campaign.py",
+    "description": "QAOA with the fixed parameters published by Shaydulin et al. (Sci. Adv. 2024) for LABS, at depth 12; each run keeps its lowest measured energy. The exact probability of an optimal shot equals the published one (quantum.csv).",
+    "reference": "https://doi.org/10.1126/sciadv.adm6761",
+    "quantum": {
+     "platform": "simulator",
+     "device": "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+     "shots_per_run": 1000,
+     "schedule": "QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit",
+     "error_mitigation": "none",
+     "parameter_training": "transferred",
+     "classical_preprocessing": "none",
+     "classical_postprocessing": "none: the best measured shot of each run, as measured"
+    },
+    "environment": {
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "threads": 1
+    }
+   },
+   "energies": {
+    "labs-10": 13,
+    "labs-11": 5,
+    "labs-12": 10,
+    "labs-13": 6,
+    "labs-14": 19,
+    "labs-15": 15,
+    "labs-16": 24,
+    "labs-17": 32,
+    "labs-18": 25,
+    "labs-19": 29,
+    "labs-20": 26,
+    "labs-21": 26,
+    "labs-22": 39,
+    "labs-23": 47,
+    "labs-24": 36,
+    "labs-25": 36,
+    "labs-26": 45
    }
   }
  }
