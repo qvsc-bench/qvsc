@@ -213,7 +213,7 @@ Same folder layout as the other tracks, under `problems/ksat/submissions/<YYYY-M
 with `submission.toml` and the assignments, in either form:
 
 * `solutions.txt.gz`: one line `<instance> <bit string>` per instance (convenient for thousands of
-  instances);
+  instances), or one line `<instance> <run> <bit string>` per run when there are several runs;
 * `solutions/<instance>.sol`: one file per instance, a bit string or `v` literals.
 
 Optionally, `results.csv` with columns `instance,time_to_solution_s,total_time_s`. You may submit

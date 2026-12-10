@@ -188,6 +188,24 @@ number of shots, shown in the problem's own tables. The website never counts a s
 quantum entry of a track. Everything else is the same as for any row: its certificates are checked, its
 runs counted, its protocol fields shown.
 
+Simulated rows that publish `quantum.csv` (the exact output distribution of each circuit, before sampling)
+get a second table in the problem's own section, "Simulated quantum rows: probability of a shot at the
+target": the probability p that one shot is at the target (median and range over the attempted instances),
+the gain over a uniformly random bit string, the shots for a 99% chance of one shot at the target,
+ln(0.01) / ln(1 − p), and the instances with p ≥ 0.001. These are exact values, not estimates from the runs.
+
+**QvsC's own simulated rows.** Every track has noiseless QAOA rows run by the maintainers on the instances
+with at most 26 qubits (`*-sim_qvsc-baselines` folders; code `qvsc/quantum/campaign.py`, analysis
+[notebooks/quantum-sim.ipynb](notebooks/quantum-sim.ipynb)): depth 1 with angles optimised per instance,
+transferred or published; the linear ramp LR-QAOA at depth 10, untrained; the published depths for LABS
+(p = 12, fixed parameters of Shaydulin et al.) and Max-Cut (p = 10, published angles). Each has 10 runs of
+1,000 shots per instance, drawn from the exact distribution with seed `[k, crc32(instance)]` for run k, and
+each run keeps its best shot (MIS: shots that are not independent sets are discarded, not repaired;
+Market Split: the smallest residual ‖A x − b‖₁, as in the QOBLIB hardware rows). On K-SAT, every
+hardware run of Pelofske et al. (2023) also has a noiseless twin: the same circuit, sampled with the same
+number of shots; like the hardware row it mirrors, the twin counts the best shot of all its runs. These rows
+are an upper bound for the same circuits on a device, not a hardware result.
+
 ## Confidence intervals
 
 * Mean gap and median time to target: percentile bootstrap over the instances, 10,000 resamples, fixed seed

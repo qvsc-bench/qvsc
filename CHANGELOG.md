@@ -47,6 +47,37 @@ changing between releases as submissions are merged.
     0.03–0.05 above it up to p = 8 and 0.00–0.02 above it from p = 9 to 20; the noiseless circuits are
     0.06–0.12 above it.
 
+### Simulated quantum rows on every track (Phase C)
+
+* 16 new rows, `platform = "simulator"`, shown as "quantum (simulator)", without times: noiseless QAOA on the
+  instances with at most 26 qubits, 10 runs × 1,000 shots per instance (run k: seed `[k, crc32(instance)]`).
+  * MIS (13 instances, 7–25 qubits) and Market Split (12 instances with m = 3, n = 20): QAOA p = 1 with angles
+    optimised per instance, and LR-QAOA p = 10 (linear ramp, no training).
+  * Max-Cut: four rows, so that each row has one kind of angles: p = 1 and p = 10 with the published angles
+    (Wurtz–Lykov for 3-regular graphs, QOKit for SK graphs; 6 instances); p = 1 optimised per instance and
+    LR-QAOA p = 10 on the two heavy-hex graphs with 19 qubits.
+  * K-SAT: the 1,000 SATLIB uf20-91 instances, QAOA p = 1 with one pair of angles trained on 10 other random
+    3-SAT instances, and LR-QAOA p = 10; RandCSPBench is not simulated. Four noiseless twins of the hardware
+    rows of Pelofske et al. (2023), one per device: every published run, same circuit, same number of shots.
+  * LABS (N = 10–26): QAOA p = 1 and p = 12 with the fixed parameters of Shaydulin et al.; the exact
+    probabilities match QOKit's to 4e-7.
+* Results (best of 10 at target / median run): MIS 12/13 and 7 (p = 1), 12/13 and 10 (LR); Max-Cut 6/6 and 5
+  (published p = 1), 6/6 and 6 (p = 10), 2/2 on heavy-hex for both; K-SAT uf20 985/1000 and 715 (p = 1),
+  1000/1000 and 973 (LR); LABS 14/17 and 9 (p = 1), 17/17 and 17 (p = 12); Market Split 0/12 for both (a
+  shot is feasible with probability 3–21 × 10⁻⁶). Twins against hardware, instances at the optimum: IonQ
+  Aria 1 11 vs 5 of 15, IonQ Forte 17 vs 14 of 17, IonQ Harmony 6 vs 5 of 6, Quantinuum H1-1 15 vs 11 of 15.
+* New table in each problem section, "Simulated quantum rows: probability of a shot at the target", from the
+  exact output distribution (`quantum.csv` in the submission folder), not from the runs.
+* Multi-run submissions on K-SAT (`solutions.txt.gz` lines `<instance> <run> <bits>`, `run` column in
+  `results.csv`) and Market Split (`solutions/<instance>/run-<k>.sol`, `seed` column; the best run is the
+  feasible one, else the smallest residual), with the robustness table as on the other tracks.
+* Simulator: `linear_ramp` (LR-QAOA, not used by any row before) returned the mixer angles with the wrong sign
+  for the convention of `qaoa_state` (the authors' code applies exp(+iβX)); the mixer is applied to 5 qubits at a time (about 8× faster at 24 qubits, same
+  result to machine precision, unit test).
+* Runs: GitHub Actions workflow `quantum-sim.yml` on the service branch `quantum-sim-runs`, smoke test
+  48552463455 and full campaign 48553127780 (11 jobs, about 25 CPU-minutes of simulation); raw output on the
+  branch `quantum-sim-results`. Analysis: [`notebooks/quantum-sim.ipynb`](notebooks/quantum-sim.ipynb).
+
 ### Reproducibility (Phase B)
 
 * Container image ([`Dockerfile`](Dockerfile), published as `ghcr.io/qvsc-bench/qvsc`): Ubuntu 24.04 by digest,
