@@ -70,14 +70,21 @@ As declared in submission.toml, or as stated by the authors for published rows (
 | QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 | QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 
-**Published scaling exponents of classical solvers (reported, not re-run)**
+**Published scaling exponents (reported, not re-run)**
 
-From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.
+Exponents b of the cost to the optimum, as published (reference/published_scaling.toml lists the sources). Evaluations = energy (or cost-function) evaluations, the unit of QvsC's evals, unless another unit is written next to b. Each paper fits its own statistic on its own lengths: compare exponents only on the same lengths, which is what the column *QvsC, same N* does (QvsC's memetic tabu search, median, evaluations). Simulated quantum rows ran on classical computers. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published ones'.
 
-| Solver | b, evaluations | b, seconds | Lengths of the fit | Statistic | Hardware | Where |
-|:--|--:|--:|:--|:--|:--|:--|
-| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), odd N | 1.3421 | 1.3421 | odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6) |
-| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), even N | 1.3464 | 1.3464 | even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6) |
+| Method | Paradigm | b, evaluations [interval] | b, seconds | Lengths of the fit | Statistic | QvsC, same N | Hardware | Where |
+|:--|:--|--:|--:|:--|:--|:--|:--|:--|
+| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), odd N | classical | 1.3421 | 1.3421 | odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57 | mean over 100 runs per N | – | cluster of 22 processors, one run per processor at a time | [Eqs. 22, 24, 25; Fig. 8; Table 3a](https://arxiv.org/pdf/1406.5301v6) |
+| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), even N | classical | 1.3464 | 1.3464 | even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64 | mean over 100 runs per N | – | cluster of 22 processors, one run per processor at a time | [Eqs. 23, 24, 25; Fig. 8; Table 3b](https://arxiv.org/pdf/1406.5301v6) |
+| Memetic tabu search, run by Cadavid et al. as the classical reference of QE-MTS | classical | 1.37 [1.36, 1.37] | – | every N 27–37; the paper notes that extending the fit beyond N = 37 lowers the base to 1.34 | median over seeds (100 per replicate), two-stage bootstrap | 1.483 [1.377, 1.599] (N 27–37) | CPU, single thread (machine not stated) | [Table 1; Sec. III.1](https://arxiv.org/abs/2511.04553) |
+| QE-MTS: memetic tabu search seeded with samples of digitized counterdiabatic quantum optimization (DCQO) | hybrid (simulator) | 1.24 [1.23, 1.25] | – | every N 27–37 | median over seeds, two-stage bootstrap | 1.483 [1.377, 1.599] (N 27–37) | DCQO circuits simulated with CUDA-Q on GPUs (AWS P6-b200.48xlarge), 10^5 shots per circuit; no quantum device; the evaluations count the classical search only: the cost of the quantum sampling is left out of the fit | [Table 1; Sec. III.1; App. E](https://arxiv.org/abs/2511.04553) |
+| PCE (Pauli correlation encoding, a qubit-efficient variational circuit), classically simulated, even N | quantum (simulator) | 1.330 [1.276, 1.387] | – | even N 20–44 | median over 50 runs per N | – | local classical simulation (simulator not named) | [Table I](https://arxiv.org/abs/2506.17391) |
+| PCE (Pauli correlation encoding, a qubit-efficient variational circuit), classically simulated, odd N | quantum (simulator) | 1.325 [1.273, 1.380] | – | odd N 13, 21, 27, 41, 43, 45 | median over 50 runs per N | – | local classical simulation (simulator not named) | [Table I](https://arxiv.org/abs/2506.17391) |
+| Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4) | classical | 1.333 [1.300, 1.366] | – | every N 27–60 | median over 20 seeds per N | 1.393 [1.362, 1.414] (N 27–60) | not stated | [Table II; abstract](https://arxiv.org/abs/2610.14361) |
+| Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4), on N = 28–40 | classical | 1.433 [1.320, 1.555] | – | every N 28–40 | median over 20 seeds per N | 1.546 [1.446, 1.641] (N 28–40) | not stated | [Table II](https://arxiv.org/abs/2610.14361) |
+| QAOA p = 12 with fixed parameters, combined with quantum minimum finding (QAOA+QMF) | quantum (simulator); projection, not a measurement | 1.21 (projected runs of the QAOA circuit, not energy evaluations) | – | N 28–40 (the fit of 1 / p_opt it is derived from) | one instance per N; exact probabilities of noiseless simulation, then the quantum minimum finding bound | – | noiseless state-vector simulation; the speed-up of quantum minimum finding assumes a fault-tolerant quantum computer | [Introduction; Results, 'Scaling of quantum TTS for LABS problem'; Methods, 'Quantum minimum finding enhanced with QAOA'](https://doi.org/10.1126/sciadv.adm6761) |
 
 ## Proven optimum (N = 3–66)
 
@@ -128,14 +135,21 @@ As declared in submission.toml, or as stated by the authors for published rows (
 | QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 | QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 
-**Published scaling exponents of classical solvers (reported, not re-run)**
+**Published scaling exponents (reported, not re-run)**
 
-From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.
+Exponents b of the cost to the optimum, as published (reference/published_scaling.toml lists the sources). Evaluations = energy (or cost-function) evaluations, the unit of QvsC's evals, unless another unit is written next to b. Each paper fits its own statistic on its own lengths: compare exponents only on the same lengths, which is what the column *QvsC, same N* does (QvsC's memetic tabu search, median, evaluations). Simulated quantum rows ran on classical computers. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published ones'.
 
-| Solver | b, evaluations | b, seconds | Lengths of the fit | Statistic | Hardware | Where |
-|:--|--:|--:|:--|:--|:--|:--|
-| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), odd N | 1.3421 | 1.3421 | odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6) |
-| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), even N | 1.3464 | 1.3464 | even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64 | mean over 100 runs per N | cluster of 22 processors, one run per processor at a time | Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6) |
+| Method | Paradigm | b, evaluations [interval] | b, seconds | Lengths of the fit | Statistic | QvsC, same N | Hardware | Where |
+|:--|:--|--:|--:|:--|:--|:--|:--|:--|
+| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), odd N | classical | 1.3421 | 1.3421 | odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57 | mean over 100 runs per N | – | cluster of 22 processors, one run per processor at a time | [Eqs. 22, 24, 25; Fig. 8; Table 3a](https://arxiv.org/pdf/1406.5301v6) |
+| lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), even N | classical | 1.3464 | 1.3464 | even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64 | mean over 100 runs per N | – | cluster of 22 processors, one run per processor at a time | [Eqs. 23, 24, 25; Fig. 8; Table 3b](https://arxiv.org/pdf/1406.5301v6) |
+| Memetic tabu search, run by Cadavid et al. as the classical reference of QE-MTS | classical | 1.37 [1.36, 1.37] | – | every N 27–37; the paper notes that extending the fit beyond N = 37 lowers the base to 1.34 | median over seeds (100 per replicate), two-stage bootstrap | 1.483 [1.377, 1.599] (N 27–37) | CPU, single thread (machine not stated) | [Table 1; Sec. III.1](https://arxiv.org/abs/2511.04553) |
+| QE-MTS: memetic tabu search seeded with samples of digitized counterdiabatic quantum optimization (DCQO) | hybrid (simulator) | 1.24 [1.23, 1.25] | – | every N 27–37 | median over seeds, two-stage bootstrap | 1.483 [1.377, 1.599] (N 27–37) | DCQO circuits simulated with CUDA-Q on GPUs (AWS P6-b200.48xlarge), 10^5 shots per circuit; no quantum device; the evaluations count the classical search only: the cost of the quantum sampling is left out of the fit | [Table 1; Sec. III.1; App. E](https://arxiv.org/abs/2511.04553) |
+| PCE (Pauli correlation encoding, a qubit-efficient variational circuit), classically simulated, even N | quantum (simulator) | 1.330 [1.276, 1.387] | – | even N 20–44 | median over 50 runs per N | – | local classical simulation (simulator not named) | [Table I](https://arxiv.org/abs/2506.17391) |
+| PCE (Pauli correlation encoding, a qubit-efficient variational circuit), classically simulated, odd N | quantum (simulator) | 1.325 [1.273, 1.380] | – | odd N 13, 21, 27, 41, 43, 45 | median over 50 runs per N | – | local classical simulation (simulator not named) | [Table I](https://arxiv.org/abs/2506.17391) |
+| Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4) | classical | 1.333 [1.300, 1.366] | – | every N 27–60 | median over 20 seeds per N | 1.393 [1.362, 1.414] (N 27–60) | not stated | [Table II; abstract](https://arxiv.org/abs/2610.14361) |
+| Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4), on N = 28–40 | classical | 1.433 [1.320, 1.555] | – | every N 28–40 | median over 20 seeds per N | 1.546 [1.446, 1.641] (N 28–40) | not stated | [Table II](https://arxiv.org/abs/2610.14361) |
+| QAOA p = 12 with fixed parameters, combined with quantum minimum finding (QAOA+QMF) | quantum (simulator); projection, not a measurement | 1.21 (projected runs of the QAOA circuit, not energy evaluations) | – | N 28–40 (the fit of 1 / p_opt it is derived from) | one instance per N; exact probabilities of noiseless simulation, then the quantum minimum finding bound | – | noiseless state-vector simulation; the speed-up of quantum minimum finding assumes a fault-tolerant quantum computer | [Introduction; Results, 'Scaling of quantum TTS for LABS problem'; Methods, 'Quantum minimum finding enhanced with QAOA'](https://doi.org/10.1126/sciadv.adm6761) |
 
 **Noiseless QAOA with fixed parameters: published simulation (reported, not a quantum device)**
 
@@ -237,39 +251,53 @@ As declared in submission.toml, or as stated by the authors for published rows (
 | QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1 on E(s) (terms of degree 2 and 4), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 | QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 12 on E(s), mixer sum X, phase exp(-i gamma E / 2) as in QOKit | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 
-**Published scaling exponents of classical solvers (reported, not re-run)**
+**Published scaling exponents (reported, not re-run)**
 
-From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.
+Exponents b of the cost to the optimum, as published (reference/published_scaling.toml lists the sources). Evaluations = energy (or cost-function) evaluations, the unit of QvsC's evals, unless another unit is written next to b. Each paper fits its own statistic on its own lengths: compare exponents only on the same lengths, which is what the column *QvsC, same N* does (QvsC's memetic tabu search, median, evaluations). Simulated quantum rows ran on classical computers. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published ones'.
 
-| Solver | b, evaluations | b, seconds | Lengths of the fit | Statistic | Hardware | Where |
-|:--|--:|--:|:--|:--|:--|:--|
-| lssOrel_8 (self-avoiding walk segments), skew-symmetric sequences | 1.1435 | 1.1504 | odd N 71–127, hardest skew-symmetric instances (Eq. 27) | mean over 100 runs per N | a PC, and a grid of 100 processors for the largest N (experimental setup of the paper) | Eqs. 27, 31; Fig. 9; abstract (https://arxiv.org/pdf/1406.5301v6) |
+| Method | Paradigm | b, evaluations [interval] | b, seconds | Lengths of the fit | Statistic | QvsC, same N | Hardware | Where |
+|:--|:--|--:|--:|:--|:--|:--|:--|:--|
+| lssOrel_8 (self-avoiding walk segments), skew-symmetric sequences | classical | 1.1435 | 1.1504 | odd N 71–127, hardest skew-symmetric instances (Eq. 27) | mean over 100 runs per N | – | a PC, and a grid of 100 processors for the largest N (experimental setup of the paper) | [Eqs. 27, 31; Fig. 9; abstract](https://arxiv.org/pdf/1406.5301v6) |
 
-## Scaling of the time to target
+## Scaling of the cost to target
 
-Fit of the median cost to reach the proven optimum, family `labs`, in two units: wall-clock seconds and
-energy evaluations (machine independent). Exponents in different units, or from different hardware, are not
-directly comparable: read the unit before comparing.
+![Median cost to the proven optimum against N, LABS](../../docs/figures/labs-scaling.svg)
 
-The fit stops at the first N where fewer than half of the runs reached the optimum within the time
-limit (column *Stopped at*): the median time to solution there is only known to exceed the limit.
-**k** = degree of the power-law fit TTS ∝ N^k on the same points, shown as a check of the exponential
-form. Intervals: bootstrap of the runs of each N, 10,000 resamples; *Failed* = resamples in which the
-median of some N of the window was not defined, left out of the interval: above 5% the interval is
-marked unstable. Method: [METRICS.md](../../METRICS.md#scaling-with-n).
+Median cost to reach the proven optimum against N, and its exponential fit cost ∝ b^N (method:
+[METRICS.md](../../METRICS.md#scaling-with-n)). Classical rows in two units, wall-clock seconds and energy
+evaluations (machine independent); quantum rows in shots, S99 = ln(0.01) / ln(1 − p), the shots needed to
+see an optimal sequence with probability 0.99. Exponents in different units, from different hardware or on
+different windows of N are not directly comparable: read the unit and the window before comparing.
 
-| Submission | Window | Unit | b | 95% interval | k [95% interval] | N covered | Points | Runs per N | Stopped at | Failed |
-|:--|:--|:--|--:|:--|:--|:--|--:|--:|--:|--:|
-| Steepest descent with restarts | 28–40 | s | 1.510 | [1.430, 1.634] | 13.9 [12.0, 16.6] | 28–40 | 13 | 10 | – | 0.0% |
-| Steepest descent with restarts | 28–40 | evals | 1.473 | [1.393, 1.597] | 13.0 [11.1, 15.8] | 28–40 | 13 | 10 | – | 0.0% |
-| Steepest descent with restarts | 28–66 | s | 1.444 | [1.396, 1.488] | 14.1 [12.8, 15.3] | 28–50 | 23 | 10 | 51 | 31.0% (unstable) |
-| Steepest descent with restarts | 28–66 | evals | 1.411 | [1.363, 1.455] | 13.2 [11.9, 14.4] | 28–50 | 23 | 10 | 51 | 31.0% (unstable) |
-| Memetic tabu search | 28–40 | s | 1.583 | [1.478, 1.674] | 15.5 [13.2, 17.4] | 28–40 | 13 | 16 | – | 0.0% |
-| Memetic tabu search | 28–40 | evals | 1.546 | [1.446, 1.641] | 14.7 [12.5, 16.7] | 28–40 | 13 | 16 | – | 0.0% |
-| Memetic tabu search | 28–66 | s | 1.416 | [1.384, 1.437] | 14.9 [13.9, 15.5] | 28–60 | 33 | 16 | 61 | 1.1% |
-| Memetic tabu search | 28–66 | evals | 1.399 | [1.368, 1.422] | 14.3 [13.4, 15.0] | 28–60 | 33 | 16 | 61 | 1.1% |
-| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; quantum (simulator), reported) | 28–40 | shots (1 / P(optimal)) | 1.461 | – | 12.8 | 28–40 | 13 | exact | – | – |
-| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; quantum (simulator), reported) | 10–26 | shots (1 / P(optimal)) | 1.361 | – | 5.2 | 10–26 | 17 | exact | – | – |
+The fit stops at the first N where the median is not usable (*Stopped at*): for runs, fewer than half of
+them reached the optimum within the time limit; for shots, fewer than 5 optimal shots (in at least half of
+the instances of that N: LABS has one per N). **k** = degree of
+the power-law fit cost ∝ N^k on the same points, a check of the exponential form. Intervals: bootstrap of
+the runs (or of the shots) of each N, 10,000 resamples; *Failed* = resamples in which the median of some N
+of the window was not defined, left out: above 5% the interval is marked unstable. *Binomial check*: for
+shots, a logistic fit of every shot of the window, zeros included; b_bin is the factor per unit of N of the
+odds of an optimal shot. The QOKit rows fit the exact probabilities of Shaydulin et al. (no sampling, no
+interval); the same fit in 1 / P, their unit, is in the table under the proven-optimum track. The figure
+(scripts/make_scaling_figures.py, drawn from docs/data/labs.json) shows the evaluations and the shots.
+
+| Method | Paradigm | Family | Window | Unit | b [95% interval] | k [95% interval] | N covered | Points | Runs or shots per N | Stopped at | Failed | Binomial check b_bin [95% interval] |
+|:--|:--|:--|:--|:--|:--|:--|:--|--:|--:|--:|--:|:--|
+| Steepest descent with restarts | classical | labs | 28–40 | s | 1.510 [1.430, 1.634] | 13.9 [12.0, 16.6] | 28–40 | 13 | 10 | – | 0.0% | – |
+| Steepest descent with restarts | classical | labs | 28–66 | s | 1.444 [1.396, 1.488] | 14.1 [12.8, 15.3] | 28–50 | 23 | 10 | 51 | 31.0% (unstable) | – |
+| Steepest descent with restarts | classical | labs | 28–40 | evals | 1.473 [1.393, 1.597] | 13.0 [11.1, 15.8] | 28–40 | 13 | 10 | – | 0.0% | – |
+| Steepest descent with restarts | classical | labs | 28–66 | evals | 1.411 [1.363, 1.455] | 13.2 [11.9, 14.4] | 28–50 | 23 | 10 | 51 | 31.0% (unstable) | – |
+| Memetic tabu search (skew-symmetric subspace) | classical | labs-skew | 29–119 | s | 1.187 [1.166, 1.200] | 9.6 [8.6, 10.1] | 29–93 | 33 | 4 | 95 | 25.8% (unstable) | – |
+| Memetic tabu search (skew-symmetric subspace) | classical | labs-skew | 29–119 | evals | 1.166 [1.146, 1.179] | 8.6 [7.6, 9.1] | 29–93 | 33 | 4 | 95 | 25.8% (unstable) | – |
+| Memetic tabu search | classical | labs | 28–40 | s | 1.583 [1.478, 1.674] | 15.5 [13.2, 17.4] | 28–40 | 13 | 16 | – | 0.0% | – |
+| Memetic tabu search | classical | labs | 28–66 | s | 1.416 [1.384, 1.437] | 14.9 [13.9, 15.5] | 28–60 | 33 | 16 | 61 | 1.1% | – |
+| Memetic tabu search | classical | labs | 28–40 | evals | 1.546 [1.446, 1.641] | 14.7 [12.5, 16.7] | 28–40 | 13 | 16 | – | 0.0% | – |
+| Memetic tabu search | classical | labs | 28–66 | evals | 1.399 [1.368, 1.422] | 14.3 [13.4, 15.0] | 28–60 | 33 | 16 | 61 | 1.1% | – |
+| QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | quantum (simulator) | labs | 10–26 | shots (S99) | 1.510 [1.451, 1.601] | 5.7 [5.2, 6.5] | 10–18 | 9 | 10,000 | 19 | 0.0% | 1.736 [1.687, 1.791] (N 10–26) |
+| QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | quantum (simulator) | labs | 10–26 | shots (S99) | 1.369 [1.355, 1.389] | 5.3 [5.2, 5.6] | 10–26 | 17 | 10,000 | – | 0.0% | 1.359 [1.351, 1.368] (N 10–26) |
+| QAOA p = 1, fixed parameters, noiseless (Shaydulin et al. 2024, exact probabilities published in QOKit) | quantum (simulator) | labs | 28–40 | shots (S99) | 1.676 – | 17.4 – | 28–40 | 13 | exact | – | – | – |
+| QAOA p = 1, fixed parameters, noiseless (Shaydulin et al. 2024, exact probabilities published in QOKit) | quantum (simulator) | labs | 10–26 | shots (S99) | 1.669 – | 8.6 – | 10–26 | 17 | exact | – | – | – |
+| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, exact probabilities published in QOKit) | quantum (simulator) | labs | 28–40 | shots (S99) | 1.461 – | 12.8 – | 28–40 | 13 | exact | – | – | – |
+| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, exact probabilities published in QOKit) | quantum (simulator) | labs | 10–26 | shots (S99) | 1.370 – | 5.4 – | 10–26 | 17 | exact | – | – | – |
 
 ## Per-instance results
 

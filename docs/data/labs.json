@@ -64,6 +64,7 @@
     "b_28_40": {
      "kind": "runs",
      "b": 1.5464107615367673,
+     "a": -0.8703552475567129,
      "k": 14.71314959164817,
      "ci": [
       1.4457248394187596,
@@ -88,6 +89,7 @@
     "b_28_66": {
      "kind": "runs",
      "b": 1.39926843430693,
+     "a": 2.558167093997344,
      "k": 14.325893971209426,
      "ci": [
       1.367541130058581,
@@ -165,6 +167,7 @@
     "b_28_40": {
      "kind": "runs",
      "b": 1.5100486845081504,
+     "a": -15.904609131013792,
      "k": 13.88982641074634,
      "ci": [
       1.4297119654566723,
@@ -189,6 +192,7 @@
     "b_28_66": {
      "kind": "runs",
      "b": 1.4439158165574526,
+     "a": -14.342009415388024,
      "k": 14.111120306661833,
      "ci": [
       1.3956744161662402,
@@ -366,6 +370,7 @@
     "b_28_40": {
      "kind": "runs",
      "b": 1.5464107615367673,
+     "a": -0.8703552475567129,
      "k": 14.71314959164817,
      "ci": [
       1.4457248394187596,
@@ -390,6 +395,7 @@
     "b_28_66": {
      "kind": "runs",
      "b": 1.39926843430693,
+     "a": 2.558167093997344,
      "k": 14.325893971209426,
      "ci": [
       1.367541130058581,
@@ -467,6 +473,7 @@
     "b_28_40": {
      "kind": "runs",
      "b": 1.5100486845081504,
+     "a": -15.904609131013792,
      "k": 13.88982641074634,
      "ci": [
       1.4297119654566723,
@@ -491,6 +498,7 @@
     "b_28_66": {
      "kind": "runs",
      "b": 1.4439158165574526,
+     "a": -14.342009415388024,
      "k": 14.111120306661833,
      "ci": [
       1.3956744161662402,
@@ -918,21 +926,25 @@
     ]
    },
    {
-    "title": "Published scaling exponents of classical solvers (reported, not re-run)",
-    "note": "From Bo\u0161kovi\u0107, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.",
+    "title": "Published scaling exponents (reported, not re-run)",
+    "note": "Exponents b of the cost to the optimum, as published (reference/published_scaling.toml lists the sources). Evaluations = energy (or cost-function) evaluations, the unit of QvsC's evals, unless another unit is written next to b. Each paper fits its own statistic on its own lengths: compare exponents only on the same lengths, which is what the column *QvsC, same N* does (QvsC's memetic tabu search, median, evaluations). Simulated quantum rows ran on classical computers. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published ones'.",
     "head": [
-     "Solver",
-     "b, evaluations",
+     "Method",
+     "Paradigm",
+     "b, evaluations [interval]",
      "b, seconds",
      "Lengths of the fit",
      "Statistic",
+     "QvsC, same N",
      "Hardware",
      "Where"
     ],
     "align": [
      ":--",
+     ":--",
      "--:",
      "--:",
+     ":--",
      ":--",
      ":--",
      ":--",
@@ -941,21 +953,102 @@
     "rows": [
      [
       "lMAts (memetic tabu search of Gallardo, Cotta & Fern\u00e1ndez, instrumented), odd N",
+      "classical",
       "1.3421",
       "1.3421",
       "odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57",
       "mean over 100 runs per N",
+      "\u2013",
       "cluster of 22 processors, one run per processor at a time",
-      "Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6)"
+      "[Eqs. 22, 24, 25; Fig. 8; Table 3a](https://arxiv.org/pdf/1406.5301v6)"
      ],
      [
       "lMAts (memetic tabu search of Gallardo, Cotta & Fern\u00e1ndez, instrumented), even N",
+      "classical",
       "1.3464",
       "1.3464",
       "even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64",
       "mean over 100 runs per N",
+      "\u2013",
       "cluster of 22 processors, one run per processor at a time",
-      "Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6)"
+      "[Eqs. 23, 24, 25; Fig. 8; Table 3b](https://arxiv.org/pdf/1406.5301v6)"
+     ],
+     [
+      "Memetic tabu search, run by Cadavid et al. as the classical reference of QE-MTS",
+      "classical",
+      "1.37 [1.36, 1.37]",
+      "\u2013",
+      "every N 27\u201337; the paper notes that extending the fit beyond N = 37 lowers the base to 1.34",
+      "median over seeds (100 per replicate), two-stage bootstrap",
+      "1.483 [1.377, 1.599] (N 27\u201337)",
+      "CPU, single thread (machine not stated)",
+      "[Table 1; Sec. III.1](https://arxiv.org/abs/2511.04553)"
+     ],
+     [
+      "QE-MTS: memetic tabu search seeded with samples of digitized counterdiabatic quantum optimization (DCQO)",
+      "hybrid (simulator)",
+      "1.24 [1.23, 1.25]",
+      "\u2013",
+      "every N 27\u201337",
+      "median over seeds, two-stage bootstrap",
+      "1.483 [1.377, 1.599] (N 27\u201337)",
+      "DCQO circuits simulated with CUDA-Q on GPUs (AWS P6-b200.48xlarge), 10^5 shots per circuit; no quantum device; the evaluations count the classical search only: the cost of the quantum sampling is left out of the fit",
+      "[Table 1; Sec. III.1; App. E](https://arxiv.org/abs/2511.04553)"
+     ],
+     [
+      "PCE (Pauli correlation encoding, a qubit-efficient variational circuit), classically simulated, even N",
+      "quantum (simulator)",
+      "1.330 [1.276, 1.387]",
+      "\u2013",
+      "even N 20\u201344",
+      "median over 50 runs per N",
+      "\u2013",
+      "local classical simulation (simulator not named)",
+      "[Table I](https://arxiv.org/abs/2506.17391)"
+     ],
+     [
+      "PCE (Pauli correlation encoding, a qubit-efficient variational circuit), classically simulated, odd N",
+      "quantum (simulator)",
+      "1.325 [1.273, 1.380]",
+      "\u2013",
+      "odd N 13, 21, 27, 41, 43, 45",
+      "median over 50 runs per N",
+      "\u2013",
+      "local classical simulation (simulator not named)",
+      "[Table I](https://arxiv.org/abs/2506.17391)"
+     ],
+     [
+      "Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4)",
+      "classical",
+      "1.333 [1.300, 1.366]",
+      "\u2013",
+      "every N 27\u201360",
+      "median over 20 seeds per N",
+      "1.393 [1.362, 1.414] (N 27\u201360)",
+      "not stated",
+      "[Table II; abstract](https://arxiv.org/abs/2610.14361)"
+     ],
+     [
+      "Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4), on N = 28\u201340",
+      "classical",
+      "1.433 [1.320, 1.555]",
+      "\u2013",
+      "every N 28\u201340",
+      "median over 20 seeds per N",
+      "1.546 [1.446, 1.641] (N 28\u201340)",
+      "not stated",
+      "[Table II](https://arxiv.org/abs/2610.14361)"
+     ],
+     [
+      "QAOA p = 12 with fixed parameters, combined with quantum minimum finding (QAOA+QMF)",
+      "quantum (simulator); projection, not a measurement",
+      "1.21 (projected runs of the QAOA circuit, not energy evaluations)",
+      "\u2013",
+      "N 28\u201340 (the fit of 1 / p_opt it is derived from)",
+      "one instance per N; exact probabilities of noiseless simulation, then the quantum minimum finding bound",
+      "\u2013",
+      "noiseless state-vector simulation; the speed-up of quantum minimum finding assumes a fault-tolerant quantum computer",
+      "[Introduction; Results, 'Scaling of quantum TTS for LABS problem'; Methods, 'Quantum minimum finding enhanced with QAOA'](https://doi.org/10.1126/sciadv.adm6761)"
      ]
     ]
    }
@@ -1154,21 +1247,25 @@
     ]
    },
    {
-    "title": "Published scaling exponents of classical solvers (reported, not re-run)",
-    "note": "From Bo\u0161kovi\u0107, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.",
+    "title": "Published scaling exponents (reported, not re-run)",
+    "note": "Exponents b of the cost to the optimum, as published (reference/published_scaling.toml lists the sources). Evaluations = energy (or cost-function) evaluations, the unit of QvsC's evals, unless another unit is written next to b. Each paper fits its own statistic on its own lengths: compare exponents only on the same lengths, which is what the column *QvsC, same N* does (QvsC's memetic tabu search, median, evaluations). Simulated quantum rows ran on classical computers. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published ones'.",
     "head": [
-     "Solver",
-     "b, evaluations",
+     "Method",
+     "Paradigm",
+     "b, evaluations [interval]",
      "b, seconds",
      "Lengths of the fit",
      "Statistic",
+     "QvsC, same N",
      "Hardware",
      "Where"
     ],
     "align": [
      ":--",
+     ":--",
      "--:",
      "--:",
+     ":--",
      ":--",
      ":--",
      ":--",
@@ -1177,21 +1274,102 @@
     "rows": [
      [
       "lMAts (memetic tabu search of Gallardo, Cotta & Fern\u00e1ndez, instrumented), odd N",
+      "classical",
       "1.3421",
       "1.3421",
       "odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57",
       "mean over 100 runs per N",
+      "\u2013",
       "cluster of 22 processors, one run per processor at a time",
-      "Eqs. 22, 24, 25; Fig. 8; Table 3a (https://arxiv.org/pdf/1406.5301v6)"
+      "[Eqs. 22, 24, 25; Fig. 8; Table 3a](https://arxiv.org/pdf/1406.5301v6)"
      ],
      [
       "lMAts (memetic tabu search of Gallardo, Cotta & Fern\u00e1ndez, instrumented), even N",
+      "classical",
       "1.3464",
       "1.3464",
       "even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64",
       "mean over 100 runs per N",
+      "\u2013",
       "cluster of 22 processors, one run per processor at a time",
-      "Eqs. 23, 24, 25; Fig. 8; Table 3b (https://arxiv.org/pdf/1406.5301v6)"
+      "[Eqs. 23, 24, 25; Fig. 8; Table 3b](https://arxiv.org/pdf/1406.5301v6)"
+     ],
+     [
+      "Memetic tabu search, run by Cadavid et al. as the classical reference of QE-MTS",
+      "classical",
+      "1.37 [1.36, 1.37]",
+      "\u2013",
+      "every N 27\u201337; the paper notes that extending the fit beyond N = 37 lowers the base to 1.34",
+      "median over seeds (100 per replicate), two-stage bootstrap",
+      "1.483 [1.377, 1.599] (N 27\u201337)",
+      "CPU, single thread (machine not stated)",
+      "[Table 1; Sec. III.1](https://arxiv.org/abs/2511.04553)"
+     ],
+     [
+      "QE-MTS: memetic tabu search seeded with samples of digitized counterdiabatic quantum optimization (DCQO)",
+      "hybrid (simulator)",
+      "1.24 [1.23, 1.25]",
+      "\u2013",
+      "every N 27\u201337",
+      "median over seeds, two-stage bootstrap",
+      "1.483 [1.377, 1.599] (N 27\u201337)",
+      "DCQO circuits simulated with CUDA-Q on GPUs (AWS P6-b200.48xlarge), 10^5 shots per circuit; no quantum device; the evaluations count the classical search only: the cost of the quantum sampling is left out of the fit",
+      "[Table 1; Sec. III.1; App. E](https://arxiv.org/abs/2511.04553)"
+     ],
+     [
+      "PCE (Pauli correlation encoding, a qubit-efficient variational circuit), classically simulated, even N",
+      "quantum (simulator)",
+      "1.330 [1.276, 1.387]",
+      "\u2013",
+      "even N 20\u201344",
+      "median over 50 runs per N",
+      "\u2013",
+      "local classical simulation (simulator not named)",
+      "[Table I](https://arxiv.org/abs/2506.17391)"
+     ],
+     [
+      "PCE (Pauli correlation encoding, a qubit-efficient variational circuit), classically simulated, odd N",
+      "quantum (simulator)",
+      "1.325 [1.273, 1.380]",
+      "\u2013",
+      "odd N 13, 21, 27, 41, 43, 45",
+      "median over 50 runs per N",
+      "\u2013",
+      "local classical simulation (simulator not named)",
+      "[Table I](https://arxiv.org/abs/2506.17391)"
+     ],
+     [
+      "Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4)",
+      "classical",
+      "1.333 [1.300, 1.366]",
+      "\u2013",
+      "every N 27\u201360",
+      "median over 20 seeds per N",
+      "1.393 [1.362, 1.414] (N 27\u201360)",
+      "not stated",
+      "[Table II; abstract](https://arxiv.org/abs/2610.14361)"
+     ],
+     [
+      "Isolated four-spin subsystems with exact enumeration (IsoSubsys_MS, n = 4), on N = 28\u201340",
+      "classical",
+      "1.433 [1.320, 1.555]",
+      "\u2013",
+      "every N 28\u201340",
+      "median over 20 seeds per N",
+      "1.546 [1.446, 1.641] (N 28\u201340)",
+      "not stated",
+      "[Table II](https://arxiv.org/abs/2610.14361)"
+     ],
+     [
+      "QAOA p = 12 with fixed parameters, combined with quantum minimum finding (QAOA+QMF)",
+      "quantum (simulator); projection, not a measurement",
+      "1.21 (projected runs of the QAOA circuit, not energy evaluations)",
+      "\u2013",
+      "N 28\u201340 (the fit of 1 / p_opt it is derived from)",
+      "one instance per N; exact probabilities of noiseless simulation, then the quantum minimum finding bound",
+      "\u2013",
+      "noiseless state-vector simulation; the speed-up of quantum minimum finding assumes a fault-tolerant quantum computer",
+      "[Introduction; Results, 'Scaling of quantum TTS for LABS problem'; Methods, 'Quantum minimum finding enhanced with QAOA'](https://doi.org/10.1126/sciadv.adm6761)"
      ]
     ]
    },
@@ -1639,21 +1817,25 @@
     ]
    },
    {
-    "title": "Published scaling exponents of classical solvers (reported, not re-run)",
-    "note": "From Bo\u0161kovi\u0107, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published one'.",
+    "title": "Published scaling exponents (reported, not re-run)",
+    "note": "Exponents b of the cost to the optimum, as published (reference/published_scaling.toml lists the sources). Evaluations = energy (or cost-function) evaluations, the unit of QvsC's evals, unless another unit is written next to b. Each paper fits its own statistic on its own lengths: compare exponents only on the same lengths, which is what the column *QvsC, same N* does (QvsC's memetic tabu search, median, evaluations). Simulated quantum rows ran on classical computers. Why QvsC's memetic tabu search gives a larger b: README.md, 'Our exponent and the published ones'.",
     "head": [
-     "Solver",
-     "b, evaluations",
+     "Method",
+     "Paradigm",
+     "b, evaluations [interval]",
      "b, seconds",
      "Lengths of the fit",
      "Statistic",
+     "QvsC, same N",
      "Hardware",
      "Where"
     ],
     "align": [
      ":--",
+     ":--",
      "--:",
      "--:",
+     ":--",
      ":--",
      ":--",
      ":--",
@@ -1662,12 +1844,14 @@
     "rows": [
      [
       "lssOrel_8 (self-avoiding walk segments), skew-symmetric sequences",
+      "classical",
       "1.1435",
       "1.1504",
       "odd N 71\u2013127, hardest skew-symmetric instances (Eq. 27)",
       "mean over 100 runs per N",
+      "\u2013",
       "a PC, and a grid of 100 processors for the largest N (experimental setup of the paper)",
-      "Eqs. 27, 31; Fig. 9; abstract (https://arxiv.org/pdf/1406.5301v6)"
+      "[Eqs. 27, 31; Fig. 9; abstract](https://arxiv.org/pdf/1406.5301v6)"
      ]
     ]
    }
@@ -1678,6 +1862,7 @@
    "28-40/s": {
     "kind": "runs",
     "b": 1.5100486845081504,
+    "a": -15.904609131013792,
     "k": 13.88982641074634,
     "ci": [
      1.4297119654566723,
@@ -1701,6 +1886,7 @@
    "28-40/evals": {
     "kind": "runs",
     "b": 1.4725312343648047,
+    "a": 1.4635361387006984,
     "k": 13.045717279512266,
     "ci": [
      1.3926395532227829,
@@ -1724,6 +1910,7 @@
    "28-66/s": {
     "kind": "runs",
     "b": 1.4439158165574526,
+    "a": -14.342009415388024,
     "k": 14.111120306661833,
     "ci": [
      1.3956744161662402,
@@ -1747,6 +1934,7 @@
    "28-66/evals": {
     "kind": "runs",
     "b": 1.4109758462047237,
+    "a": 2.9561521347542428,
     "k": 13.229596476367009,
     "ci": [
      1.3632500056968684,
@@ -1778,6 +1966,7 @@
    "28-40/s": {
     "kind": "runs",
     "b": 1.5829482657956586,
+    "a": -17.95509987751956,
     "k": 15.498195639989108,
     "ci": [
      1.4780271394057412,
@@ -1801,6 +1990,7 @@
    "28-40/evals": {
     "kind": "runs",
     "b": 1.5464107615367673,
+    "a": -0.8703552475567129,
     "k": 14.71314959164817,
     "ci": [
      1.4457248394187596,
@@ -1824,6 +2014,7 @@
    "28-66/s": {
     "kind": "runs",
     "b": 1.4162147341693736,
+    "a": -14.115021375265297,
     "k": 14.861895475224996,
     "ci": [
      1.3837091024663446,
@@ -1847,6 +2038,7 @@
    "28-66/evals": {
     "kind": "runs",
     "b": 1.39926843430693,
+    "a": 2.558167093997344,
     "k": 14.325893971209426,
     "ci": [
      1.367541130058581,
@@ -1881,6 +2073,4104 @@
    "28-66/evals": null
   }
  },
+ "curves": [
+  {
+   "id": "2026-11-30_ls_qvsc-baselines",
+   "method": "Steepest descent with restarts",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "family": "labs",
+   "unit": "s",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 9.5e-06,
+     "q1": 9.5e-06,
+     "q3": 9.5e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 3e-06,
+     "q1": 3e-06,
+     "q3": 3e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 1.8500000000000002e-05,
+     "q1": 1.8500000000000002e-05,
+     "q3": 1.8500000000000002e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 9.999999999999999e-06,
+     "q1": 9.999999999999999e-06,
+     "q3": 9.999999999999999e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 2.4e-05,
+     "q1": 2.4e-05,
+     "q3": 2.4e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 2.9999999999999997e-05,
+     "q1": 2.9999999999999997e-05,
+     "q3": 2.9999999999999997e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 2.6e-05,
+     "q1": 2.6e-05,
+     "q3": 2.6e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 2.6000000000000002e-05,
+     "q1": 2.6000000000000002e-05,
+     "q3": 2.6000000000000002e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 3.65e-05,
+     "q1": 3.65e-05,
+     "q3": 3.65e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 4.1500000000000006e-05,
+     "q1": 4.1500000000000006e-05,
+     "q3": 4.1500000000000006e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 9.05e-05,
+     "q1": 9.05e-05,
+     "q3": 9.05e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 3e-05,
+     "q1": 3e-05,
+     "q3": 3e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 7e-05,
+     "q1": 7e-05,
+     "q3": 7e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 6.549999999999999e-05,
+     "q1": 6.549999999999999e-05,
+     "q3": 6.549999999999999e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 4.9e-05,
+     "q1": 4.9e-05,
+     "q3": 4.9e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 9.300000000000001e-05,
+     "q1": 9.300000000000001e-05,
+     "q3": 9.300000000000001e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 0.0003365,
+     "q1": 0.0003365,
+     "q3": 0.0003365,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 0.0008389999999999999,
+     "q1": 0.0008389999999999999,
+     "q3": 0.0008389999999999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.0018505000000000001,
+     "q1": 0.0018505000000000001,
+     "q3": 0.0018505000000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 0.00044550000000000004,
+     "q1": 0.00044550000000000004,
+     "q3": 0.00044550000000000004,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 23,
+     "median": 0.0008460000000000001,
+     "q1": 0.0008460000000000001,
+     "q3": 0.0008460000000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 24,
+     "median": 0.00873,
+     "q1": 0.00873,
+     "q3": 0.00873,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 0.0091315,
+     "q1": 0.0091315,
+     "q3": 0.0091315,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 26,
+     "median": 0.0028655,
+     "q1": 0.0028655,
+     "q3": 0.0028655,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 27,
+     "median": 0.0176605,
+     "q1": 0.0176605,
+     "q3": 0.0176605,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 28,
+     "median": 0.012490999999999999,
+     "q1": 0.012490999999999999,
+     "q3": 0.012490999999999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 0.0131865,
+     "q1": 0.0131865,
+     "q3": 0.0131865,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 0.0288145,
+     "q1": 0.0288145,
+     "q3": 0.0288145,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 31,
+     "median": 0.051294,
+     "q1": 0.051294,
+     "q3": 0.051294,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 32,
+     "median": 0.1389515,
+     "q1": 0.1389515,
+     "q3": 0.1389515,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 33,
+     "median": 0.0727835,
+     "q1": 0.0727835,
+     "q3": 0.0727835,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 0.2146385,
+     "q1": 0.2146385,
+     "q3": 0.2146385,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 35,
+     "median": 0.232727,
+     "q1": 0.232727,
+     "q3": 0.232727,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 36,
+     "median": 0.1780445,
+     "q1": 0.1780445,
+     "q3": 0.1780445,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 37,
+     "median": 0.3772985,
+     "q1": 0.3772985,
+     "q3": 0.3772985,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 38,
+     "median": 0.8316885,
+     "q1": 0.8316885,
+     "q3": 0.8316885,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 1.988318,
+     "q1": 1.988318,
+     "q3": 1.988318,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 40,
+     "median": 1.526837,
+     "q1": 1.526837,
+     "q3": 1.526837,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 7.7193855000000005,
+     "q1": 7.7193855000000005,
+     "q3": 7.7193855000000005,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 42,
+     "median": 1.717889,
+     "q1": 1.717889,
+     "q3": 1.717889,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 43,
+     "median": 22.347198499999998,
+     "q1": 22.347198499999998,
+     "q3": 22.347198499999998,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 44,
+     "median": 6.0203575,
+     "q1": 6.0203575,
+     "q3": 6.0203575,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 45,
+     "median": 14.6280635,
+     "q1": 14.6280635,
+     "q3": 14.6280635,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 46,
+     "median": 5.665813,
+     "q1": 5.665813,
+     "q3": 5.665813,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 47,
+     "median": 11.012592999999999,
+     "q1": 11.012592999999999,
+     "q3": 11.012592999999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 48,
+     "median": 31.188361,
+     "q1": 31.188361,
+     "q3": 31.188361,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 49,
+     "median": 26.1653935,
+     "q1": 26.1653935,
+     "q3": 26.1653935,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 50,
+     "median": 25.538391500000003,
+     "q1": 25.538391500000003,
+     "q3": 25.538391500000003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 52,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 54,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 55,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 56,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "28-40": {
+     "kind": "runs",
+     "b": 1.5100486845081504,
+     "a": -15.904609131013792,
+     "k": 13.88982641074634,
+     "ci": [
+      1.4297119654566723,
+      1.6343312678365438
+     ],
+     "k_ci": [
+      11.989758184243522,
+      16.62888654396988
+     ],
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "instances": 13,
+     "runs": 10,
+     "window": "28-40",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    },
+    "28-66": {
+     "kind": "runs",
+     "b": 1.4439158165574526,
+     "a": -14.342009415388024,
+     "k": 14.111120306661833,
+     "ci": [
+      1.3956744161662402,
+      1.4880311584464023
+     ],
+     "k_ci": [
+      12.83354953323997,
+      15.280903295713792
+     ],
+     "n_min": 28,
+     "n_max": 50,
+     "points": 23,
+     "instances": 23,
+     "runs": 10,
+     "window": "28-66",
+     "closed_at": 51,
+     "resamples": 10000,
+     "failed": 3096,
+     "unstable": true
+    }
+   }
+  },
+  {
+   "id": "2026-11-30_ls_qvsc-baselines",
+   "method": "Steepest descent with restarts",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "family": "labs",
+   "unit": "evals",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 1.5,
+     "q1": 1.5,
+     "q3": 1.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 7.5,
+     "q1": 7.5,
+     "q3": 7.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 3.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 31.5,
+     "q1": 31.5,
+     "q3": 31.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 16.0,
+     "q1": 16.0,
+     "q3": 16.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 31.5,
+     "q1": 31.5,
+     "q3": 31.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 25.0,
+     "q1": 25.0,
+     "q3": 25.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 330.0,
+     "q1": 330.0,
+     "q3": 330.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 300.0,
+     "q1": 300.0,
+     "q3": 300.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 1105.0,
+     "q1": 1105.0,
+     "q3": 1105.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 189.0,
+     "q1": 189.0,
+     "q3": 189.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 1447.5,
+     "q1": 1447.5,
+     "q3": 1447.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 1064.0,
+     "q1": 1064.0,
+     "q3": 1064.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 739.5,
+     "q1": 739.5,
+     "q3": 739.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 1431.0,
+     "q1": 1431.0,
+     "q3": 1431.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 9785.0,
+     "q1": 9785.0,
+     "q3": 9785.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 23990.0,
+     "q1": 23990.0,
+     "q3": 23990.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 70119.0,
+     "q1": 70119.0,
+     "q3": 70119.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 10483.0,
+     "q1": 10483.0,
+     "q3": 10483.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 23,
+     "median": 16123.0,
+     "q1": 16123.0,
+     "q3": 16123.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 24,
+     "median": 190380.0,
+     "q1": 190380.0,
+     "q3": 190380.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 170662.5,
+     "q1": 170662.5,
+     "q3": 170662.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 26,
+     "median": 46371.0,
+     "q1": 46371.0,
+     "q3": 46371.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 27,
+     "median": 320530.5,
+     "q1": 320530.5,
+     "q3": 320530.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 28,
+     "median": 217616.0,
+     "q1": 217616.0,
+     "q3": 217616.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 226084.0,
+     "q1": 226084.0,
+     "q3": 226084.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 471285.0,
+     "q1": 471285.0,
+     "q3": 471285.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 31,
+     "median": 720471.0,
+     "q1": 720471.0,
+     "q3": 720471.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 32,
+     "median": 2179952.0,
+     "q1": 2179952.0,
+     "q3": 2179952.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 33,
+     "median": 1209631.5,
+     "q1": 1209631.5,
+     "q3": 1209631.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 3329127.0,
+     "q1": 3329127.0,
+     "q3": 3329127.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 35,
+     "median": 3311875.0,
+     "q1": 3311875.0,
+     "q3": 3311875.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 36,
+     "median": 2534778.0,
+     "q1": 2534778.0,
+     "q3": 2534778.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 37,
+     "median": 5218239.5,
+     "q1": 5218239.5,
+     "q3": 5218239.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 38,
+     "median": 11081427.0,
+     "q1": 11081427.0,
+     "q3": 11081427.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 26177658.0,
+     "q1": 26177658.0,
+     "q3": 26177658.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 40,
+     "median": 18924920.0,
+     "q1": 18924920.0,
+     "q3": 18924920.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 97096384.5,
+     "q1": 97096384.5,
+     "q3": 97096384.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 42,
+     "median": 20719230.0,
+     "q1": 20719230.0,
+     "q3": 20719230.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 43,
+     "median": 265150212.0,
+     "q1": 265150212.0,
+     "q3": 265150212.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 44,
+     "median": 70643342.0,
+     "q1": 70643342.0,
+     "q3": 70643342.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 45,
+     "median": 167843857.5,
+     "q1": 167843857.5,
+     "q3": 167843857.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 46,
+     "median": 66202602.0,
+     "q1": 66202602.0,
+     "q3": 66202602.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 47,
+     "median": 121491005.0,
+     "q1": 121491005.0,
+     "q3": 121491005.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 48,
+     "median": 338255040.0,
+     "q1": 338255040.0,
+     "q3": 338255040.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 49,
+     "median": 276827656.0,
+     "q1": 276827656.0,
+     "q3": 276827656.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 50,
+     "median": 264294250.0,
+     "q1": 264294250.0,
+     "q3": 264294250.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 52,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 54,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 55,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 56,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "28-40": {
+     "kind": "runs",
+     "b": 1.4725312343648047,
+     "a": 1.4635361387006984,
+     "k": 13.045717279512266,
+     "ci": [
+      1.3926395532227829,
+      1.596675275329324
+     ],
+     "k_ci": [
+      11.120301836464964,
+      15.845456945380606
+     ],
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "instances": 13,
+     "runs": 10,
+     "window": "28-40",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    },
+    "28-66": {
+     "kind": "runs",
+     "b": 1.4109758462047237,
+     "a": 2.9561521347542428,
+     "k": 13.229596476367009,
+     "ci": [
+      1.3632500056968684,
+      1.4545351409960412
+     ],
+     "k_ci": [
+      11.930911744713597,
+      14.407919309906873
+     ],
+     "n_min": 28,
+     "n_max": 50,
+     "points": 23,
+     "instances": 23,
+     "runs": 10,
+     "window": "28-66",
+     "closed_at": 51,
+     "resamples": 10000,
+     "failed": 3096,
+     "unstable": true
+    }
+   }
+  },
+  {
+   "id": "2026-11-30_mts-skew_qvsc-baselines",
+   "method": "Memetic tabu search (skew-symmetric subspace)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "family": "labs-skew",
+   "unit": "s",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 5e-06,
+     "q1": 5e-06,
+     "q3": 5e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 1.35e-05,
+     "q1": 1.35e-05,
+     "q3": 1.35e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 1.9999999999999998e-05,
+     "q1": 1.9999999999999998e-05,
+     "q3": 1.9999999999999998e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 1.4999999999999999e-05,
+     "q1": 1.4999999999999999e-05,
+     "q3": 1.4999999999999999e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 2.1000000000000002e-05,
+     "q1": 2.1000000000000002e-05,
+     "q3": 2.1000000000000002e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 2.65e-05,
+     "q1": 2.65e-05,
+     "q3": 2.65e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 2.3e-05,
+     "q1": 2.3e-05,
+     "q3": 2.3e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 5.25e-05,
+     "q1": 5.25e-05,
+     "q3": 5.25e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 7.35e-05,
+     "q1": 7.35e-05,
+     "q3": 7.35e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.000135,
+     "q1": 0.000135,
+     "q3": 0.000135,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 23,
+     "median": 6.15e-05,
+     "q1": 6.15e-05,
+     "q3": 6.15e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 0.000473,
+     "q1": 0.000473,
+     "q3": 0.000473,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 27,
+     "median": 0.0004345,
+     "q1": 0.0004345,
+     "q3": 0.0004345,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 0.000408,
+     "q1": 0.000408,
+     "q3": 0.000408,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 31,
+     "median": 0.0014065,
+     "q1": 0.0014065,
+     "q3": 0.0014065,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 33,
+     "median": 0.0025615,
+     "q1": 0.0025615,
+     "q3": 0.0025615,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 35,
+     "median": 0.0012975,
+     "q1": 0.0012975,
+     "q3": 0.0012975,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 37,
+     "median": 0.020545,
+     "q1": 0.020545,
+     "q3": 0.020545,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.0077815,
+     "q1": 0.0077815,
+     "q3": 0.0077815,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 0.003263,
+     "q1": 0.003263,
+     "q3": 0.003263,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 43,
+     "median": 0.214032,
+     "q1": 0.214032,
+     "q3": 0.214032,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 45,
+     "median": 0.023117,
+     "q1": 0.023117,
+     "q3": 0.023117,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 47,
+     "median": 0.014782,
+     "q1": 0.014782,
+     "q3": 0.014782,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 49,
+     "median": 0.064105,
+     "q1": 0.064105,
+     "q3": 0.064105,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.265273,
+     "q1": 0.265273,
+     "q3": 0.265273,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 53,
+     "median": 0.045811000000000004,
+     "q1": 0.045811000000000004,
+     "q3": 0.045811000000000004,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 55,
+     "median": 0.0124535,
+     "q1": 0.0124535,
+     "q3": 0.0124535,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 57,
+     "median": 0.37818949999999996,
+     "q1": 0.37818949999999996,
+     "q3": 0.37818949999999996,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 59,
+     "median": 0.135898,
+     "q1": 0.135898,
+     "q3": 0.135898,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 61,
+     "median": 0.0655805,
+     "q1": 0.0655805,
+     "q3": 0.0655805,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 63,
+     "median": 0.19520549999999998,
+     "q1": 0.19520549999999998,
+     "q3": 0.19520549999999998,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.14642300000000003,
+     "q1": 0.14642300000000003,
+     "q3": 0.14642300000000003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 67,
+     "median": 0.373716,
+     "q1": 0.373716,
+     "q3": 0.373716,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 69,
+     "median": 1.3571119999999999,
+     "q1": 1.3571119999999999,
+     "q3": 1.3571119999999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 71,
+     "median": 5.7442225,
+     "q1": 5.7442225,
+     "q3": 5.7442225,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 73,
+     "median": 1.1246745,
+     "q1": 1.1246745,
+     "q3": 1.1246745,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 75,
+     "median": 6.814535,
+     "q1": 6.814535,
+     "q3": 6.814535,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 77,
+     "median": 8.9392935,
+     "q1": 8.9392935,
+     "q3": 8.9392935,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 79,
+     "median": 3.6662925,
+     "q1": 3.6662925,
+     "q3": 3.6662925,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 81,
+     "median": 17.972755,
+     "q1": 17.972755,
+     "q3": 17.972755,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 83,
+     "median": 13.505024500000001,
+     "q1": 13.505024500000001,
+     "q3": 13.505024500000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 85,
+     "median": 7.3260060000000005,
+     "q1": 7.3260060000000005,
+     "q3": 7.3260060000000005,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 87,
+     "median": 7.6555550000000006,
+     "q1": 7.6555550000000006,
+     "q3": 7.6555550000000006,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 89,
+     "median": 67.4852635,
+     "q1": 67.4852635,
+     "q3": 67.4852635,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 91,
+     "median": 214.9949145,
+     "q1": 214.9949145,
+     "q3": 214.9949145,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 93,
+     "median": 40.661007,
+     "q1": 40.661007,
+     "q3": 40.661007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 95,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 97,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 99,
+     "median": 125.5943975,
+     "q1": 125.5943975,
+     "q3": 125.5943975,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 101,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 103,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 105,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 111,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 113,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 115,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 119,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "29-119": {
+     "kind": "runs",
+     "b": 1.1874801480012673,
+     "a": -11.765590984064819,
+     "k": 9.59453367368026,
+     "ci": [
+      1.1661782510969116,
+      1.199662656836008
+     ],
+     "k_ci": [
+      8.640848290942518,
+      10.126828794348084
+     ],
+     "n_min": 29,
+     "n_max": 93,
+     "points": 33,
+     "instances": 33,
+     "runs": 4,
+     "window": "29-119",
+     "closed_at": 95,
+     "resamples": 10000,
+     "failed": 2577,
+     "unstable": true
+    }
+   }
+  },
+  {
+   "id": "2026-11-30_mts-skew_qvsc-baselines",
+   "method": "Memetic tabu search (skew-symmetric subspace)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "family": "labs-skew",
+   "unit": "evals",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 121.5,
+     "q1": 121.5,
+     "q3": 121.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 30.0,
+     "q1": 30.0,
+     "q3": 30.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 935.0,
+     "q1": 935.0,
+     "q3": 935.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 23,
+     "median": 42.0,
+     "q1": 42.0,
+     "q3": 42.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 2236.0,
+     "q1": 2236.0,
+     "q3": 2236.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 27,
+     "median": 1939.0,
+     "q1": 1939.0,
+     "q3": 1939.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 1980.0,
+     "q1": 1980.0,
+     "q3": 1980.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 31,
+     "median": 6432.0,
+     "q1": 6432.0,
+     "q3": 6432.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 33,
+     "median": 10897.0,
+     "q1": 10897.0,
+     "q3": 10897.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 35,
+     "median": 5418.0,
+     "q1": 5418.0,
+     "q3": 5418.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 37,
+     "median": 83201.0,
+     "q1": 83201.0,
+     "q3": 83201.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 28850.0,
+     "q1": 28850.0,
+     "q3": 28850.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 11035.5,
+     "q1": 11035.5,
+     "q3": 11035.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 43,
+     "median": 719906.0,
+     "q1": 719906.0,
+     "q3": 719906.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 45,
+     "median": 73312.5,
+     "q1": 73312.5,
+     "q3": 73312.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 47,
+     "median": 44352.0,
+     "q1": 44352.0,
+     "q3": 44352.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 49,
+     "median": 187962.5,
+     "q1": 187962.5,
+     "q3": 187962.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 738478.0,
+     "q1": 738478.0,
+     "q3": 738478.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 53,
+     "median": 119313.0,
+     "q1": 119313.0,
+     "q3": 119313.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 55,
+     "median": 30982.0,
+     "q1": 30982.0,
+     "q3": 30982.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 57,
+     "median": 930059.0,
+     "q1": 930059.0,
+     "q3": 930059.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 59,
+     "median": 319080.0,
+     "q1": 319080.0,
+     "q3": 319080.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 61,
+     "median": 147296.5,
+     "q1": 147296.5,
+     "q3": 147296.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 63,
+     "median": 426720.0,
+     "q1": 426720.0,
+     "q3": 426720.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 312823.5,
+     "q1": 312823.5,
+     "q3": 312823.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 67,
+     "median": 768553.0,
+     "q1": 768553.0,
+     "q3": 768553.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 69,
+     "median": 2716157.5,
+     "q1": 2716157.5,
+     "q3": 2716157.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 71,
+     "median": 11160360.0,
+     "q1": 11160360.0,
+     "q3": 11160360.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 73,
+     "median": 2128702.5,
+     "q1": 2128702.5,
+     "q3": 2128702.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 75,
+     "median": 12611991.0,
+     "q1": 12611991.0,
+     "q3": 12611991.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 77,
+     "median": 16029682.5,
+     "q1": 16029682.5,
+     "q3": 16029682.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 79,
+     "median": 6471520.0,
+     "q1": 6471520.0,
+     "q3": 6471520.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 81,
+     "median": 30978862.0,
+     "q1": 30978862.0,
+     "q3": 30978862.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 83,
+     "median": 22800456.0,
+     "q1": 22800456.0,
+     "q3": 22800456.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 85,
+     "median": 12118625.5,
+     "q1": 12118625.5,
+     "q3": 12118625.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 87,
+     "median": 12321716.0,
+     "q1": 12321716.0,
+     "q3": 12321716.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 89,
+     "median": 106706452.5,
+     "q1": 106706452.5,
+     "q3": 106706452.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 91,
+     "median": 332057417.0,
+     "q1": 332057417.0,
+     "q3": 332057417.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 93,
+     "median": 61144673.5,
+     "q1": 61144673.5,
+     "q3": 61144673.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 95,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 97,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 99,
+     "median": 180646050.0,
+     "q1": 180646050.0,
+     "q3": 180646050.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 101,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 103,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 105,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 111,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 113,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 115,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 119,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "29-119": {
+     "kind": "runs",
+     "b": 1.1663256716155035,
+     "a": 4.03353925677477,
+     "k": 8.564846129711718,
+     "ci": [
+      1.145687500012401,
+      1.1790655965559806
+     ],
+     "k_ci": [
+      7.631137511154255,
+      9.124236052175265
+     ],
+     "n_min": 29,
+     "n_max": 93,
+     "points": 33,
+     "instances": 33,
+     "runs": 4,
+     "window": "29-119",
+     "closed_at": 95,
+     "resamples": 10000,
+     "failed": 2577,
+     "unstable": true
+    }
+   }
+  },
+  {
+   "id": "2026-11-30_mts_qvsc-baselines",
+   "method": "Memetic tabu search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "family": "labs",
+   "unit": "s",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 2.6e-05,
+     "q1": 2.6e-05,
+     "q3": 2.6e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 5e-06,
+     "q1": 5e-06,
+     "q3": 5e-06,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 2.9e-05,
+     "q1": 2.9e-05,
+     "q3": 2.9e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 2.05e-05,
+     "q1": 2.05e-05,
+     "q3": 2.05e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 3.85e-05,
+     "q1": 3.85e-05,
+     "q3": 3.85e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 3.5499999999999996e-05,
+     "q1": 3.5499999999999996e-05,
+     "q3": 3.5499999999999996e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 3.9e-05,
+     "q1": 3.9e-05,
+     "q3": 3.9e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 4.2000000000000004e-05,
+     "q1": 4.2000000000000004e-05,
+     "q3": 4.2000000000000004e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 9.549999999999999e-05,
+     "q1": 9.549999999999999e-05,
+     "q3": 9.549999999999999e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 0.00011750000000000001,
+     "q1": 0.00011750000000000001,
+     "q3": 0.00011750000000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 0.000239,
+     "q1": 0.000239,
+     "q3": 0.000239,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 8.7e-05,
+     "q1": 8.7e-05,
+     "q3": 8.7e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 0.0005690000000000001,
+     "q1": 0.0005690000000000001,
+     "q3": 0.0005690000000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 0.00019999999999999998,
+     "q1": 0.00019999999999999998,
+     "q3": 0.00019999999999999998,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 0.000146,
+     "q1": 0.000146,
+     "q3": 0.000146,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 0.000284,
+     "q1": 0.000284,
+     "q3": 0.000284,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 0.0010005,
+     "q1": 0.0010005,
+     "q3": 0.0010005,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 0.0024124999999999997,
+     "q1": 0.0024124999999999997,
+     "q3": 0.0024124999999999997,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.0026395,
+     "q1": 0.0026395,
+     "q3": 0.0026395,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 0.000824,
+     "q1": 0.000824,
+     "q3": 0.000824,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 23,
+     "median": 0.003793,
+     "q1": 0.003793,
+     "q3": 0.003793,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 24,
+     "median": 0.003065,
+     "q1": 0.003065,
+     "q3": 0.003065,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 0.0059015000000000005,
+     "q1": 0.0059015000000000005,
+     "q3": 0.0059015000000000005,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 26,
+     "median": 0.002144,
+     "q1": 0.002144,
+     "q3": 0.002144,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 27,
+     "median": 0.0195205,
+     "q1": 0.0195205,
+     "q3": 0.0195205,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 28,
+     "median": 0.0077545,
+     "q1": 0.0077545,
+     "q3": 0.0077545,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 0.009260000000000001,
+     "q1": 0.009260000000000001,
+     "q3": 0.009260000000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 0.0109365,
+     "q1": 0.0109365,
+     "q3": 0.0109365,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 31,
+     "median": 0.011716,
+     "q1": 0.011716,
+     "q3": 0.011716,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 32,
+     "median": 0.0417395,
+     "q1": 0.0417395,
+     "q3": 0.0417395,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 33,
+     "median": 0.08091100000000001,
+     "q1": 0.08091100000000001,
+     "q3": 0.08091100000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 0.185388,
+     "q1": 0.185388,
+     "q3": 0.185388,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 35,
+     "median": 0.1996395,
+     "q1": 0.1996395,
+     "q3": 0.1996395,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 36,
+     "median": 0.40122599999999997,
+     "q1": 0.40122599999999997,
+     "q3": 0.40122599999999997,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 37,
+     "median": 0.2735035,
+     "q1": 0.2735035,
+     "q3": 0.2735035,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 38,
+     "median": 0.25546800000000003,
+     "q1": 0.25546800000000003,
+     "q3": 0.25546800000000003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 1.4787824999999999,
+     "q1": 1.4787824999999999,
+     "q3": 1.4787824999999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 40,
+     "median": 1.301914,
+     "q1": 1.301914,
+     "q3": 1.301914,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 2.1520314999999997,
+     "q1": 2.1520314999999997,
+     "q3": 2.1520314999999997,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 42,
+     "median": 3.1969339999999997,
+     "q1": 3.1969339999999997,
+     "q3": 3.1969339999999997,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 43,
+     "median": 15.5586885,
+     "q1": 15.5586885,
+     "q3": 15.5586885,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 44,
+     "median": 6.425059,
+     "q1": 6.425059,
+     "q3": 6.425059,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 45,
+     "median": 4.0588885,
+     "q1": 4.0588885,
+     "q3": 4.0588885,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 46,
+     "median": 0.7368250000000001,
+     "q1": 0.7368250000000001,
+     "q3": 0.7368250000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 47,
+     "median": 3.81259,
+     "q1": 3.81259,
+     "q3": 3.81259,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 48,
+     "median": 39.9526985,
+     "q1": 39.9526985,
+     "q3": 39.9526985,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 49,
+     "median": 25.387997,
+     "q1": 25.387997,
+     "q3": 25.387997,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 50,
+     "median": 6.010080500000001,
+     "q1": 6.010080500000001,
+     "q3": 6.010080500000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 197.330398,
+     "q1": 197.330398,
+     "q3": 197.330398,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 52,
+     "median": 155.2124325,
+     "q1": 155.2124325,
+     "q3": 155.2124325,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 53,
+     "median": 45.1052315,
+     "q1": 45.1052315,
+     "q3": 45.1052315,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 54,
+     "median": 98.4619615,
+     "q1": 98.4619615,
+     "q3": 98.4619615,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 55,
+     "median": 96.18272,
+     "q1": 96.18272,
+     "q3": 96.18272,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 56,
+     "median": 81.64449,
+     "q1": 81.64449,
+     "q3": 81.64449,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 57,
+     "median": 608.92278,
+     "q1": 608.92278,
+     "q3": 608.92278,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 58,
+     "median": 1480.3789944999999,
+     "q1": 1480.3789944999999,
+     "q3": 1480.3789944999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 59,
+     "median": 99.519357,
+     "q1": 99.519357,
+     "q3": 99.519357,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 60,
+     "median": 493.309043,
+     "q1": 493.309043,
+     "q3": 493.309043,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 61,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 62,
+     "median": 2406.6598445,
+     "q1": 2406.6598445,
+     "q3": 2406.6598445,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 63,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 64,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 65,
+     "median": 2144.5221575,
+     "q1": 2144.5221575,
+     "q3": 2144.5221575,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 66,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "28-40": {
+     "kind": "runs",
+     "b": 1.5829482657956586,
+     "a": -17.95509987751956,
+     "k": 15.498195639989108,
+     "ci": [
+      1.4780271394057412,
+      1.6737077197388317
+     ],
+     "k_ci": [
+      13.216731541477795,
+      17.356284700225775
+     ],
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "instances": 13,
+     "runs": 16,
+     "window": "28-40",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    },
+    "28-66": {
+     "kind": "runs",
+     "b": 1.4162147341693736,
+     "a": -14.115021375265297,
+     "k": 14.861895475224996,
+     "ci": [
+      1.3837091024663446,
+      1.4374477571195476
+     ],
+     "k_ci": [
+      13.897579120309157,
+      15.469371327674377
+     ],
+     "n_min": 28,
+     "n_max": 60,
+     "points": 33,
+     "instances": 33,
+     "runs": 16,
+     "window": "28-66",
+     "closed_at": 61,
+     "resamples": 10000,
+     "failed": 114,
+     "unstable": false
+    }
+   }
+  },
+  {
+   "id": "2026-11-30_mts_qvsc-baselines",
+   "method": "Memetic tabu search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "family": "labs",
+   "unit": "evals",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 8,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 451.0,
+     "q1": 451.0,
+     "q3": 451.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 564.0,
+     "q1": 564.0,
+     "q3": 564.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 3581.5,
+     "q1": 3581.5,
+     "q3": 3581.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 14.0,
+     "q1": 14.0,
+     "q3": 14.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 9870.0,
+     "q1": 9870.0,
+     "q3": 9870.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 1456.0,
+     "q1": 1456.0,
+     "q3": 1456.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 850.0,
+     "q1": 850.0,
+     "q3": 850.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 2160.0,
+     "q1": 2160.0,
+     "q3": 2160.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 12274.0,
+     "q1": 12274.0,
+     "q3": 12274.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 47430.0,
+     "q1": 47430.0,
+     "q3": 47430.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 58810.5,
+     "q1": 58810.5,
+     "q3": 58810.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 10879.0,
+     "q1": 10879.0,
+     "q3": 10879.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 23,
+     "median": 53831.5,
+     "q1": 53831.5,
+     "q3": 53831.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 24,
+     "median": 44040.0,
+     "q1": 44040.0,
+     "q3": 44040.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 84537.5,
+     "q1": 84537.5,
+     "q3": 84537.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 26,
+     "median": 29601.0,
+     "q1": 29601.0,
+     "q3": 29601.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 27,
+     "median": 265477.5,
+     "q1": 265477.5,
+     "q3": 265477.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 28,
+     "median": 103418.0,
+     "q1": 103418.0,
+     "q3": 103418.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 127962.5,
+     "q1": 127962.5,
+     "q3": 127962.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 140955.0,
+     "q1": 140955.0,
+     "q3": 140955.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 31,
+     "median": 148877.5,
+     "q1": 148877.5,
+     "q3": 148877.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 32,
+     "median": 522752.0,
+     "q1": 522752.0,
+     "q3": 522752.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 33,
+     "median": 978384.0,
+     "q1": 978384.0,
+     "q3": 978384.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 2216970.0,
+     "q1": 2216970.0,
+     "q3": 2216970.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 35,
+     "median": 2339312.5,
+     "q1": 2339312.5,
+     "q3": 2339312.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 36,
+     "median": 4605642.0,
+     "q1": 4605642.0,
+     "q3": 4605642.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 37,
+     "median": 2954209.5,
+     "q1": 2954209.5,
+     "q3": 2954209.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 38,
+     "median": 2779795.0,
+     "q1": 2779795.0,
+     "q3": 2779795.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 15753738.0,
+     "q1": 15753738.0,
+     "q3": 15753738.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 40,
+     "median": 13345780.0,
+     "q1": 13345780.0,
+     "q3": 13345780.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 21769647.0,
+     "q1": 21769647.0,
+     "q3": 21769647.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 42,
+     "median": 31476690.0,
+     "q1": 31476690.0,
+     "q3": 31476690.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 43,
+     "median": 150603866.5,
+     "q1": 150603866.5,
+     "q3": 150603866.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 44,
+     "median": 60337992.0,
+     "q1": 60337992.0,
+     "q3": 60337992.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 45,
+     "median": 35664097.5,
+     "q1": 35664097.5,
+     "q3": 35664097.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 46,
+     "median": 6605117.0,
+     "q1": 6605117.0,
+     "q3": 6605117.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 47,
+     "median": 33286857.0,
+     "q1": 33286857.0,
+     "q3": 33286857.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 48,
+     "median": 336493440.0,
+     "q1": 336493440.0,
+     "q3": 336493440.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 49,
+     "median": 210875469.0,
+     "q1": 210875469.0,
+     "q3": 210875469.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 50,
+     "median": 48802050.0,
+     "q1": 48802050.0,
+     "q3": 48802050.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 2090585191.5,
+     "q1": 2090585191.5,
+     "q3": 2090585191.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 52,
+     "median": 1614948504.0,
+     "q1": 1614948504.0,
+     "q3": 1614948504.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 53,
+     "median": 460809798.5,
+     "q1": 460809798.5,
+     "q3": 460809798.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 54,
+     "median": 988580754.0,
+     "q1": 988580754.0,
+     "q3": 988580754.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 55,
+     "median": 948872980.0,
+     "q1": 948872980.0,
+     "q3": 948872980.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 56,
+     "median": 791984452.0,
+     "q1": 791984452.0,
+     "q3": 791984452.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 57,
+     "median": 5800820374.5,
+     "q1": 5800820374.5,
+     "q3": 5800820374.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 58,
+     "median": 8883756064.0,
+     "q1": 8883756064.0,
+     "q3": 8883756064.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 59,
+     "median": 1230514944.5,
+     "q1": 1230514944.5,
+     "q3": 1230514944.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 60,
+     "median": 4470652830.0,
+     "q1": 4470652830.0,
+     "q3": 4470652830.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 61,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 62,
+     "median": 19919665939.0,
+     "q1": 19919665939.0,
+     "q3": 19919665939.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 63,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 64,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 65,
+     "median": 24576768190.0,
+     "q1": 24576768190.0,
+     "q3": 24576768190.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 66,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "28-40": {
+     "kind": "runs",
+     "b": 1.5464107615367673,
+     "a": -0.8703552475567129,
+     "k": 14.71314959164817,
+     "ci": [
+      1.4457248394187596,
+      1.6409738341371525
+     ],
+     "k_ci": [
+      12.460002560603728,
+      16.6805119189771
+     ],
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "instances": 13,
+     "runs": 16,
+     "window": "28-40",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    },
+    "28-66": {
+     "kind": "runs",
+     "b": 1.39926843430693,
+     "a": 2.558167093997344,
+     "k": 14.325893971209426,
+     "ci": [
+      1.367541130058581,
+      1.4215445559891342
+     ],
+     "k_ci": [
+      13.3749823360158,
+      14.973697570896757
+     ],
+     "n_min": 28,
+     "n_max": 60,
+     "points": 33,
+     "instances": 33,
+     "runs": 16,
+     "window": "28-66",
+     "closed_at": 61,
+     "resamples": 10000,
+     "failed": 114,
+     "unstable": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+   "method": "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "family": "labs",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 10,
+     "median": 41.51361575214728,
+     "q1": 41.51361575214728,
+     "q3": 41.51361575214728,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 11,
+     "median": 521.0088167017994,
+     "q1": 521.0088167017994,
+     "q3": 521.0088167017994,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 12,
+     "median": 191.18271659299822,
+     "q1": 191.18271659299822,
+     "q3": 191.18271659299822,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 1393.2022633573195,
+     "q1": 1393.2022633573195,
+     "q3": 1393.2022633573195,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 14,
+     "median": 181.89450638245128,
+     "q1": 181.89450638245128,
+     "q3": 181.89450638245128,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 15,
+     "median": 2706.6204007692836,
+     "q1": 2706.6204007692836,
+     "q3": 2706.6204007692836,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 16,
+     "median": 900.6699989748192,
+     "q1": 900.6699989748192,
+     "q3": 900.6699989748192,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 17,
+     "median": 1209.5828448751477,
+     "q1": 1209.5828448751477,
+     "q3": 1209.5828448751477,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 18,
+     "median": 4184.215343432331,
+     "q1": 4184.215343432331,
+     "q3": 4184.215343432331,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 19,
+     "median": 15348.26458638745,
+     "q1": 15348.26458638745,
+     "q3": 15348.26458638745,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 20,
+     "median": 46049.399236409576,
+     "q1": 46049.399236409576,
+     "q3": 46049.399236409576,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 21,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 22,
+     "median": 46049.399236409576,
+     "q1": 46049.399236409576,
+     "q3": 46049.399236409576,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 23,
+     "median": 23023.548268086946,
+     "q1": 23023.548268086946,
+     "q3": 23023.548268086946,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 24,
+     "median": 46049.399236409576,
+     "q1": 46049.399236409576,
+     "q3": 46049.399236409576,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 25,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 26,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "10-26": {
+     "kind": "samples",
+     "b": 1.510411256796585,
+     "a": 0.6512641365790186,
+     "k": 5.706030454439767,
+     "ci": [
+      1.451070723455677,
+      1.6006277831252922
+     ],
+     "k_ci": [
+      5.185262786072922,
+      6.453051394027589
+     ],
+     "n_min": 10,
+     "n_max": 18,
+     "points": 9,
+     "instances": 9,
+     "runs": 10000,
+     "window": "10-26",
+     "closed_at": 19,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "binomial": {
+    "10-26": {
+     "kind": "binomial",
+     "b": 1.7357307051786797,
+     "ci": [
+      1.6874213251019055,
+      1.791148258073583
+     ],
+     "n_min": 10,
+     "n_max": 26,
+     "sizes": 17,
+     "instances": 17,
+     "window": "10-26",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-10_qaoa-p12-sim_qvsc-baselines",
+   "method": "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "family": "labs",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 10,
+     "median": 18.260989358606384,
+     "q1": 18.260989358606384,
+     "q3": 18.260989358606384,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 11,
+     "median": 21.14568789793524,
+     "q1": 21.14568789793524,
+     "q3": 21.14568789793524,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 12,
+     "median": 23.788910066771127,
+     "q1": 23.788910066771127,
+     "q3": 23.788910066771127,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 91.85343471246456,
+     "q1": 91.85343471246456,
+     "q3": 91.85343471246456,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 14,
+     "median": 20.40876539692568,
+     "q1": 20.40876539692568,
+     "q3": 20.40876539692568,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 15,
+     "median": 70.30903426296737,
+     "q1": 70.30903426296737,
+     "q3": 70.30903426296737,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 16,
+     "median": 107.06737421829123,
+     "q1": 107.06737421829123,
+     "q3": 107.06737421829123,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 17,
+     "median": 170.1653133739959,
+     "q1": 170.1653133739959,
+     "q3": 170.1653133739959,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 18,
+     "median": 102.58155822815245,
+     "q1": 102.58155822815245,
+     "q3": 102.58155822815245,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 19,
+     "median": 336.307614767006,
+     "q1": 336.307614767006,
+     "q3": 336.307614767006,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 20,
+     "median": 695.4479321529611,
+     "q1": 695.4479321529611,
+     "q3": 695.4479321529611,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 21,
+     "median": 1178.5087835030147,
+     "q1": 1178.5087835030147,
+     "q3": 1178.5087835030147,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 22,
+     "median": 509.3795216186537,
+     "q1": 509.3795216186537,
+     "q3": 509.3795216186537,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 23,
+     "median": 1916.5174035944165,
+     "q1": 1916.5174035944165,
+     "q3": 1916.5174035944165,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 24,
+     "median": 1483.234993064004,
+     "q1": 1483.234993064004,
+     "q3": 1483.234993064004,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 25,
+     "median": 2190.6347919587492,
+     "q1": 2190.6347919587492,
+     "q3": 2190.6347919587492,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 26,
+     "median": 778.2324636528502,
+     "q1": 778.2324636528502,
+     "q3": 778.2324636528502,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    }
+   ],
+   "fits": {
+    "10-26": {
+     "kind": "samples",
+     "b": 1.3693133640060535,
+     "a": -0.34978326433033935,
+     "k": 5.337233207594295,
+     "ci": [
+      1.3550076565002591,
+      1.388758803206976
+     ],
+     "k_ci": [
+      5.171252229573894,
+      5.559819393670375
+     ],
+     "n_min": 10,
+     "n_max": 26,
+     "points": 17,
+     "instances": 17,
+     "runs": 10000,
+     "window": "10-26",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "binomial": {
+    "10-26": {
+     "kind": "binomial",
+     "b": 1.359266191582869,
+     "ci": [
+      1.3511217721518864,
+      1.3677358604009715
+     ],
+     "n_min": 10,
+     "n_max": 26,
+     "sizes": 17,
+     "instances": 17,
+     "window": "10-26",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   }
+  },
+  {
+   "id": "qokit-p1",
+   "method": "QAOA p = 1, fixed parameters, noiseless (Shaydulin et al. 2024, exact probabilities published in QOKit)",
+   "paradigm": "quantum (simulator)",
+   "source": "reported",
+   "family": "labs",
+   "unit": "shots (S99)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 10,
+     "median": 40.42133813633281,
+     "q1": 40.42133813633281,
+     "q3": 40.42133813633281,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 442.77663862586815,
+     "q1": 442.77663862586815,
+     "q3": 442.77663862586815,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 196.41742574548203,
+     "q1": 196.41742574548203,
+     "q3": 196.41742574548203,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 1329.0986004375345,
+     "q1": 1329.0986004375345,
+     "q3": 1329.0986004375345,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 174.2003061027444,
+     "q1": 174.2003061027444,
+     "q3": 174.2003061027444,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 1860.1821503105489,
+     "q1": 1860.1821503105489,
+     "q3": 1860.1821503105489,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 875.9848940791143,
+     "q1": 875.9848940791143,
+     "q3": 875.9848940791143,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 1234.7102809257967,
+     "q1": 1234.7102809257967,
+     "q3": 1234.7102809257967,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 5388.623347280526,
+     "q1": 5388.623347280526,
+     "q3": 5388.623347280526,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 13338.360281581261,
+     "q1": 13338.360281581261,
+     "q3": 13338.360281581261,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 18157.637638402044,
+     "q1": 18157.637638402044,
+     "q3": 18157.637638402044,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 77153.67380187723,
+     "q1": 77153.67380187723,
+     "q3": 77153.67380187723,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 26514.025079033672,
+     "q1": 26514.025079033672,
+     "q3": 26514.025079033672,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 23,
+     "median": 43294.99814793863,
+     "q1": 43294.99814793863,
+     "q3": 43294.99814793863,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 24,
+     "median": 161362.93301260297,
+     "q1": 161362.93301260297,
+     "q3": 161362.93301260297,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 263142.76103426394,
+     "q1": 263142.76103426394,
+     "q3": 263142.76103426394,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 26,
+     "median": 174924.2987877589,
+     "q1": 174924.2987877589,
+     "q3": 174924.2987877589,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 27,
+     "median": 1668477.1677185798,
+     "q1": 1668477.1677185798,
+     "q3": 1668477.1677185798,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 28,
+     "median": 1391161.6964433594,
+     "q1": 1391161.6964433594,
+     "q3": 1391161.6964433594,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 2520478.34214525,
+     "q1": 2520478.34214525,
+     "q3": 2520478.34214525,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 2261758.0166460355,
+     "q1": 2261758.0166460355,
+     "q3": 2261758.0166460355,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 31,
+     "median": 8735146.001640977,
+     "q1": 8735146.001640977,
+     "q3": 8735146.001640977,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 32,
+     "median": 11646862.103049785,
+     "q1": 11646862.103049785,
+     "q3": 11646862.103049785,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 33,
+     "median": 15020122.244016519,
+     "q1": 15020122.244016519,
+     "q3": 15020122.244016519,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 25137389.542328,
+     "q1": 25137389.542328,
+     "q3": 25137389.542328,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 35,
+     "median": 39665546.24167059,
+     "q1": 39665546.24167059,
+     "q3": 39665546.24167059,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 36,
+     "median": 77009532.58015887,
+     "q1": 77009532.58015887,
+     "q3": 77009532.58015887,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 37,
+     "median": 135048976.75864923,
+     "q1": 135048976.75864923,
+     "q3": 135048976.75864923,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 38,
+     "median": 229112942.2739368,
+     "q1": 229112942.2739368,
+     "q3": 229112942.2739368,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 403962294.71391416,
+     "q1": 403962294.71391416,
+     "q3": 403962294.71391416,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 40,
+     "median": 687338831.4269807,
+     "q1": 687338831.4269807,
+     "q3": 687338831.4269807,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "28-40": {
+     "kind": "exact",
+     "b": 1.6764594846389105,
+     "a": -0.40365086650384896,
+     "k": 17.375600284414272,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "instances": 13,
+     "runs": 1,
+     "window": "28-40",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    },
+    "10-26": {
+     "kind": "exact",
+     "b": 1.6694493147757101,
+     "a": -0.6717395505325268,
+     "k": 8.648719177387406,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 10,
+     "n_max": 26,
+     "points": 17,
+     "instances": 17,
+     "runs": 1,
+     "window": "10-26",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   }
+  },
+  {
+   "id": "qokit-p12",
+   "method": "QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, exact probabilities published in QOKit)",
+   "paradigm": "quantum (simulator)",
+   "source": "reported",
+   "family": "labs",
+   "unit": "shots (S99)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 10,
+     "median": 17.748664826414423,
+     "q1": 17.748664826414423,
+     "q3": 17.748664826414423,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 21.62149820696835,
+     "q1": 21.62149820696835,
+     "q3": 21.62149820696835,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 12,
+     "median": 24.158096967090646,
+     "q1": 24.158096967090646,
+     "q3": 24.158096967090646,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 93.13249613959545,
+     "q1": 93.13249613959545,
+     "q3": 93.13249613959545,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 14,
+     "median": 20.09334228871577,
+     "q1": 20.09334228871577,
+     "q3": 20.09334228871577,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 15,
+     "median": 68.95787724004886,
+     "q1": 68.95787724004886,
+     "q3": 68.95787724004886,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 16,
+     "median": 104.29591167980591,
+     "q1": 104.29591167980591,
+     "q3": 104.29591167980591,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 176.48643336609706,
+     "q1": 176.48643336609706,
+     "q3": 176.48643336609706,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 18,
+     "median": 116.37552138617278,
+     "q1": 116.37552138617278,
+     "q3": 116.37552138617278,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 19,
+     "median": 343.66612820301106,
+     "q1": 343.66612820301106,
+     "q3": 343.66612820301106,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 676.7485830978562,
+     "q1": 676.7485830978562,
+     "q3": 676.7485830978562,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 1135.6517892909349,
+     "q1": 1135.6517892909349,
+     "q3": 1135.6517892909349,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 22,
+     "median": 513.9027396780023,
+     "q1": 513.9027396780023,
+     "q3": 513.9027396780023,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 23,
+     "median": 1781.6655467586925,
+     "q1": 1781.6655467586925,
+     "q3": 1781.6655467586925,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 24,
+     "median": 1442.7778475647654,
+     "q1": 1442.7778475647654,
+     "q3": 1442.7778475647654,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 2058.7071921704287,
+     "q1": 2058.7071921704287,
+     "q3": 2058.7071921704287,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 26,
+     "median": 922.8594690382807,
+     "q1": 922.8594690382807,
+     "q3": 922.8594690382807,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 27,
+     "median": 9029.918573178044,
+     "q1": 9029.918573178044,
+     "q3": 9029.918573178044,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 28,
+     "median": 6213.521732718882,
+     "q1": 6213.521732718882,
+     "q3": 6213.521732718882,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 9209.378815820977,
+     "q1": 9209.378815820977,
+     "q3": 9209.378815820977,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 8168.399095320271,
+     "q1": 8168.399095320271,
+     "q3": 8168.399095320271,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 31,
+     "median": 18268.83247508852,
+     "q1": 18268.83247508852,
+     "q3": 18268.83247508852,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 32,
+     "median": 21140.554803360286,
+     "q1": 21140.554803360286,
+     "q3": 21140.554803360286,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 33,
+     "median": 37094.31324973242,
+     "q1": 37094.31324973242,
+     "q3": 37094.31324973242,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 66333.11005689601,
+     "q1": 66333.11005689601,
+     "q3": 66333.11005689601,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 35,
+     "median": 83144.97522868984,
+     "q1": 83144.97522868984,
+     "q3": 83144.97522868984,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 36,
+     "median": 115286.04997583483,
+     "q1": 115286.04997583483,
+     "q3": 115286.04997583483,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 37,
+     "median": 140935.04720445286,
+     "q1": 140935.04720445286,
+     "q3": 140935.04720445286,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 38,
+     "median": 256361.75911059126,
+     "q1": 256361.75911059126,
+     "q3": 256361.75911059126,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 398169.0462136719,
+     "q1": 398169.0462136719,
+     "q3": 398169.0462136719,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 40,
+     "median": 481146.37113951147,
+     "q1": 481146.37113951147,
+     "q3": 481146.37113951147,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "28-40": {
+     "kind": "exact",
+     "b": 1.4613534942676476,
+     "a": -2.0107652175445008,
+     "k": 12.768766562837135,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 28,
+     "n_max": 40,
+     "points": 13,
+     "instances": 13,
+     "runs": 1,
+     "window": "28-40",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    },
+    "10-26": {
+     "kind": "exact",
+     "b": 1.3704424718518815,
+     "a": -0.3588335004038603,
+     "k": 5.350143776907162,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 10,
+     "n_max": 26,
+     "points": 17,
+     "instances": 17,
+     "runs": 1,
+     "window": "10-26",
+     "closed_at": null,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   }
+  }
+ ],
  "instances": {
   "labs-3": {
    "name": "labs-3",

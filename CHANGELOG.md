@@ -7,6 +7,30 @@ changing between releases as submissions are merged.
 
 ## Unreleased
 
+### LABS scaling curves and the published exponents (Phase D, second part)
+
+* LEADERBOARD.md of LABS has a new section, "Scaling of the cost to target": one curve per row, family and
+  unit, with its fits. Classical rows in seconds and in evaluations (all sequences, N 28–40 and 28–66;
+  skew-symmetric, N 29–119); QAOA rows in shots (S99): the two rows simulated by QvsC (N 10–26) and the exact
+  probabilities published with QOKit (N 10–40). The sampled p = 12 row gives b = 1.369 [1.355, 1.389] on
+  N 10–26 against 1.370 from the exact probabilities; the same exact curve gives 1.461 on N 28–40.
+* A figure, [`docs/figures/labs-scaling.svg`](docs/figures/labs-scaling.svg), drawn from `docs/data/labs.json`
+  by [`scripts/make_scaling_figures.py`](scripts/make_scaling_figures.py) (matplotlib, pinned in
+  docker/requirements.lock); CI redraws it on every push to main. One panel per family and unit, colours by
+  paradigm.
+* "Published scaling exponents" gains Cadavid et al. 2025 (memetic tabu search 1.37 and QE-MTS 1.24, both on
+  N 27–37; the hybrid one simulated and without the cost of the quantum samples), Sciorilli et al. 2025 (PCE,
+  simulated, 1.330 and 1.325), Lau & Gangat 2026 (1.333 on N 27–60, 1.433 on N 28–40) and the 1.21 of
+  Shaydulin et al. 2024 for QAOA with quantum minimum finding, marked as a projection, not a measurement.
+  Where a paper fits every N of a range, QvsC's memetic tabu search is refitted on the same N: 1.483
+  [1.377, 1.599] on 27–37, 1.393 [1.362, 1.414] on 27–60. In
+  `published_scaling.toml`, `paradigm` is now required; `decimals`, `unit` and `projection` are new optional
+  fields.
+* [`notebooks/scaling.ipynb`](notebooks/scaling.ipynb) redoes every step by hand (median, window, fit,
+  bootstrap, S99, same-N refits) and checks the result against `docs/data/labs.json`.
+* README of LABS: new sections "Scaling curves" and "Our exponent and the published ones"; the intervals
+  quoted in the READMEs updated to the 10,000-resample values.
+
 ### Scaling with N, one computation for every track (Phase D, first part)
 
 * [`qvsc/scaling.py`](qvsc/scaling.py): the cost to target as a function of N, common to every track. One

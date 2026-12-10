@@ -53,7 +53,7 @@ TRACKS = [
 WINDOWS = [(28, 40), (28, 66)]
 SCALING_TRACKS = ("all", "optimum-known")  # tracks whose rows carry the scaling exponent b
 UNITS = [("time_to_target_s", "s"), ("evals_to_target", "evals")]
-SCALING_FIELDS = ["method", "family", "b_evals", "b_seconds", "model", "lengths", "statistic", "hardware", "where", "link"]
+SCALING_FIELDS = ["method", "family", "paradigm", "b_evals", "model", "lengths", "statistic", "hardware", "where", "link"]
 
 
 @dataclass
@@ -161,14 +161,33 @@ def scaling(s: Submission, idx: dict, lo: int, hi: int, col: str) -> dict | None
     labs, computed by the common module qvsc/scaling.py: one instance per N, its runs resampled in the
     bootstrap. The fit closes at the first N where fewer than half of the runs reached the optimum
     (closed_at); cached on the submission, since every table asks for it."""
-    key = (lo, hi, col)
+    return _cached_fit(s, run_instances(s, idx, "labs", col, lo, hi), ("labs", lo, hi, col), lo, hi)
+
+
+def _cached_fit(s: Submission, insts: list, key: tuple, lo: int, hi: int) -> dict | None:
     if key not in s.cache:
-        insts = [scal.Instance(n=idx[name]["n"], name=name, runs=tuple(run_cost(x, col) for x in rows))
-                 for name, rows in s.runs.items()
-                 if idx[name]["family"] == "labs" and lo <= idx[name]["n"] <= hi
-                 and any(x.get(col) not in (None, "") for x in rows)]
         s.cache[key] = scal.fit(insts, lo, hi)
     return s.cache[key]
+
+
+def run_instances(s: Submission, idx: dict, family: str, col: str, lo: int = 0, hi: int = 10 ** 6) -> list:
+    """One instance per proven-optimal N of the family, with the cost to target of each run in column col."""
+    return [scal.Instance(n=idx[name]["n"], name=name, runs=tuple(run_cost(x, col) for x in rows))
+            for name, rows in s.runs.items()
+            if idx[name]["family"] == family and idx[name]["status"] == "optimal" and lo <= idx[name]["n"] <= hi
+            and any(x.get(col) not in (None, "") for x in rows)]
+
+
+def sampler_instances(s: Submission, idx: dict, family: str = "labs") -> list:
+    """One sampler instance per N from the shots of a quantum row, all its runs pooled (shots, shots_at_target)."""
+    out = []
+    for name, rows in s.runs.items():
+        r = idx[name]
+        shots = [x for x in rows if x.get("shots") not in (None, "")]
+        if r["family"] == family and r["status"] == "optimal" and shots:
+            out.append(scal.Instance(n=r["n"], name=name, hits=sum(int(x.get("shots_at_target") or 0) for x in shots),
+                                     shots=sum(int(x["shots"]) for x in shots)))
+    return out
 
 
 def headline_unit(s: Submission) -> tuple[str, str]:
@@ -204,6 +223,14 @@ def summarize(subs, idx, track):
     return table.rank(rows)
 
 
+REFERENCE_METHOD = "Memetic tabu search"   # QvsC's row compared with the published fits on the same N
+
+
+def _ours(subs, idx):
+    ref = next((s for s in subs if s.meta.get("method") == REFERENCE_METHOD), None)
+    return (lambda lo, hi: scaling(ref, idx, lo, hi, "evals_to_target")) if ref else None
+
+
 def specific(subs, idx, track) -> list[dict]:
     """LABS-specific table of a track: merit ratio and, on the tracks with proven optima, the exponent b."""
     rows = summarize(subs, idx, track)
@@ -214,7 +241,7 @@ def specific(subs, idx, track) -> list[dict]:
         protocol.quantum_protocol_table((s.meta.get("method", s.id), s.meta) for s in subs)
     pub, _ = load_published_scaling()
     fam = "labs" if track in SCALING_TRACKS else "labs-skew" if track == "skew" else None
-    common += published_scaling_table(pub, fam) if fam else []
+    common += published_scaling_table(pub, fam, _ours(subs, idx)) if fam else []
     common += qokit_table(idx) if track == "optimum-known" else []
     scal = track in SCALING_TRACKS
     head = ["Method", "Merit ratio"] + (["b, N 28–40", "b, N 28–66"] if scal else [])
@@ -228,8 +255,8 @@ def specific(subs, idx, track) -> list[dict]:
 
 
 def load_published_scaling(path=None) -> tuple[dict[str, dict], list[str]]:
-    """Scaling exponents published for classical solvers (reference/published_scaling.toml), shown next to
-    QvsC's fits and never used for anything else. Returns ({key: fields}, errors)."""
+    """Scaling exponents published for LABS solvers (reference/published_scaling.toml), shown next to QvsC's
+    fits and never used for anything else. Returns ({key: fields}, errors)."""
     path = Path(path or PROBLEM_DIR / "reference" / "published_scaling.toml")
     if not path.exists():
         return {}, []
@@ -247,26 +274,68 @@ def load_published_scaling(path=None) -> tuple[dict[str, dict], list[str]]:
             err.append(f"{path.name}: [{key}] missing fields {missing}")
         if q.get("family") not in ("labs", "labs-skew"):
             err.append(f"{path.name}: [{key}] family must be labs or labs-skew")
+        if q.get("paradigm") not in protocol.PARADIGMS:
+            err.append(f"{path.name}: [{key}] paradigm must be one of {sorted(protocol.PARADIGMS)}")
+        if "platform" in q and q["platform"] not in protocol.PLATFORMS:
+            err.append(f"{path.name}: [{key}] platform must be one of {sorted(protocol.PLATFORMS)}")
+        if q.get("paradigm") in ("quantum", "hybrid") and "platform" not in q:
+            err.append(f"{path.name}: [{key}] a quantum or hybrid row needs platform (hardware or simulator)")
+        num = lambda v: not isinstance(v, bool) and isinstance(v, (int, float)) and 1 < v < 3
         for k in ("b_evals", "b_seconds"):
-            v = q.get(k)
-            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not 1 < v < 3):
+            if k in q and not num(q[k]):
                 err.append(f"{path.name}: [{key}] {k} must be a number between 1 and 3")
+        ci = q.get("ci_evals")
+        if ci is not None and not (isinstance(ci, list) and len(ci) == 2 and all(map(num, ci))
+                                   and ci[0] <= q.get("b_evals", 0) <= ci[1]):
+            err.append(f"{path.name}: [{key}] ci_evals must be [lo, hi] around b_evals")
+        w = q.get("window")
+        if w is not None and not (isinstance(w, list) and len(w) == 2 and all(isinstance(x, int) for x in w) and w[0] < w[1]):
+            err.append(f"{path.name}: [{key}] window must be [N_min, N_max]")
+        d = q.get("decimals")
+        if d is not None and not (isinstance(d, int) and not isinstance(d, bool) and 1 <= d <= 6):
+            err.append(f"{path.name}: [{key}] decimals must be an integer from 1 to 6")
+        if "unit" in q and not (isinstance(q["unit"], str) and q["unit"].strip()):
+            err.append(f"{path.name}: [{key}] unit must be a non-empty string")
+        if "projection" in q and not isinstance(q["projection"], bool):
+            err.append(f"{path.name}: [{key}] projection must be true or false")
         out[key] = dict(q)
     return out, err
 
 
-def published_scaling_table(pub: dict[str, dict], family: str) -> list[dict]:
-    rows = [[q["method"], f"{q['b_evals']:.4f}", f"{q['b_seconds']:.4f}", q["lengths"], q["statistic"],
-             q["hardware"], f"{q['where']} ({q['link']})"] for q in pub.values() if q.get("family") == family]
+def published_scaling_table(pub: dict[str, dict], family: str, ours=None) -> list[dict]:
+    """Published exponents of one family. ours(lo, hi): QvsC's fit (memetic tabu search, evaluations) on the
+    same N, shown when the published fit uses every N of a range."""
+    rows = []
+    for q in pub.values():
+        if q.get("family") != family:
+            continue
+        par = q["paradigm"] + (f" ({q['platform']})" if q.get("platform") else "")
+        if q.get("projection"):
+            par += "; projection, not a measurement"
+        # as published: TOML drops trailing zeros (1.330 -> 1.33), so `decimals` restores the printed precision
+        v = (lambda x: f"{x:.{q['decimals']}f}") if q.get("decimals") else str
+        ci = f" [{v(q['ci_evals'][0])}, {v(q['ci_evals'][1])}]" if q.get("ci_evals") else ""
+        unit = f" ({q['unit']})" if q.get("unit") else ""
+        same = "–"
+        if q.get("window") and ours:
+            f = ours(*q["window"])
+            same = f"{f['b']:.3f} {_ci(f['ci'])} (N {f['n_min']}–{f['n_max']})" if f else "–"
+        hw = q["hardware"] + (f"; {q['note']}" if q.get("note") else "")
+        rows.append([q["method"], par, f"{v(q['b_evals'])}{ci}{unit}", v(q["b_seconds"]) if "b_seconds" in q else "–",
+                     q["lengths"], q["statistic"], same, hw, f"[{q['where']}]({q['link']})"])
     if not rows:
         return []
-    return [{"title": "Published scaling exponents of classical solvers (reported, not re-run)",
-             "note": "From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the "
-                     "mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N "
-                     "of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu "
-                     "search gives a larger b: README.md, 'Our exponent and the published one'.",
-             "head": ["Solver", "b, evaluations", "b, seconds", "Lengths of the fit", "Statistic", "Hardware", "Where"],
-             "align": [":--", "--:", "--:", ":--", ":--", ":--", ":--"],
+    return [{"title": "Published scaling exponents (reported, not re-run)",
+             "note": "Exponents b of the cost to the optimum, as published (reference/published_scaling.toml lists the "
+                     "sources). Evaluations = energy (or cost-function) evaluations, the unit of QvsC's evals, unless "
+                     "another unit is written next to b. Each "
+                     "paper fits its own statistic on its own lengths: compare exponents only on the same lengths, "
+                     "which is what the column *QvsC, same N* does (QvsC's memetic tabu search, median, evaluations). "
+                     "Simulated quantum rows ran on classical computers. Why QvsC's memetic tabu search gives a larger "
+                     "b: README.md, 'Our exponent and the published ones'.",
+             "head": ["Method", "Paradigm", "b, evaluations [interval]", "b, seconds", "Lengths of the fit", "Statistic",
+                      "QvsC, same N", "Hardware", "Where"],
+             "align": [":--", ":--", "--:", "--:", ":--", ":--", ":--", ":--", ":--"],
              "rows": rows}]
 
 
@@ -325,6 +394,80 @@ def qokit_table(idx: dict, q: dict | None = None) -> list[dict]:
              "rows": rows}]
 
 
+SKEW_WINDOWS = [(29, 119)]    # every odd N with a proven skew-symmetric optimum, from the first odd N of 28-66
+SIM_WINDOWS = [(10, 26)]      # every N that QvsC simulates (qvsc.quantum, at most 26 qubits)
+S99_UNIT = "shots (S99)"
+FIGURE = ROOT / "docs" / "figures" / "labs-scaling.svg"
+
+
+def _curve(base: dict, family: str, unit: str, insts: list, windows, fits: dict | None = None) -> dict:
+    kind = insts[0].kind
+    d = dict(base, family=family, unit=unit, kind=kind, points=scal.curve(insts),
+             fits=fits or {f"{lo}-{hi}": scal.fit(insts, lo, hi) for lo, hi in windows})
+    if kind == scal.SAMPLES:
+        d["binomial"] = {f"{lo}-{hi}": scal.binomial_fit(insts, lo, hi) for lo, hi in windows}
+    return d
+
+
+def scaling_curves(subs, idx, q: dict | None = None) -> list[dict]:
+    """Every scaling curve of LABS (LEADERBOARD.md, docs/data/labs.json, the figure FIGURE): the median cost
+    to the proven optimum against N, one curve per row, family and unit (method: qvsc/scaling.py).
+    Classical rows: runs, in seconds and in energy evaluations, family labs (windows WINDOWS) and labs-skew
+    (SKEW_WINDOWS). Quantum rows with shots: S99 in shots, all runs of an N pooled (SIM_WINDOWS). The
+    published noiseless QAOA probabilities (QOKit): S99 of the exact probability (QOKIT_WINDOWS)."""
+    q = load_qokit() if q is None else q
+    out = []
+    for s in subs:
+        base = dict(id=s.id, method=s.meta.get("method", s.id), paradigm=protocol.paradigm_label(s.meta),
+                    source=s.source)
+        samples = sampler_instances(s, idx)
+        if samples:
+            out.append(_curve(base, "labs", S99_UNIT, samples, SIM_WINDOWS))
+            continue
+        for col, unit in UNITS:
+            insts = run_instances(s, idx, "labs", col)
+            if insts:
+                out.append(_curve(base, "labs", unit, insts, WINDOWS,
+                                  {f"{lo}-{hi}": scaling(s, idx, lo, hi, col) for lo, hi in WINDOWS}))
+            insts = run_instances(s, idx, "labs-skew", col)
+            if insts:
+                out.append(_curve(base, "labs-skew", unit, insts, SKEW_WINDOWS,
+                                  {f"{lo}-{hi}": _cached_fit(s, insts, ("labs-skew", lo, hi, col), lo, hi)
+                                   for lo, hi in SKEW_WINDOWS}))
+    for p in QOKIT_P:
+        insts = [scal.Instance(n=n, name=f"labs-{n}", value=scal.s99_p(q[(n, p)]))
+                 for n in sorted({n for n, _ in q}) if (n, p) in q]
+        if insts:
+            out.append(_curve(dict(id=f"qokit-p{p}", method=f"QAOA p = {p}, fixed parameters, noiseless (Shaydulin et al. "
+                                   "2024, exact probabilities published in QOKit)", paradigm="quantum (simulator)",
+                                   source="reported"), "labs", S99_UNIT, insts, QOKIT_WINDOWS))
+    return out
+
+
+def _ci(c, fmt=".3f"):
+    return f"[{c[0]:{fmt}}, {c[1]:{fmt}}]" if c else "–"
+
+
+def scaling_table_markdown(curves: list[dict]) -> list[str]:
+    """One row per curve and fit window."""
+    L = ["| Method | Paradigm | Family | Window | Unit | b [95% interval] | k [95% interval] | N covered | Points | "
+         "Runs or shots per N | Stopped at | Failed | Binomial check b_bin [95% interval] |",
+         "|:--|:--|:--|:--|:--|:--|:--|:--|--:|--:|--:|--:|:--|"]
+    for c in curves:
+        for w, f in c["fits"].items():
+            if not f:
+                continue
+            fail = f"{100 * f['failed'] / f['resamples']:.1f}%" if f["resamples"] else "–"
+            fail += " (unstable)" if f["unstable"] else ""
+            bf = (c.get("binomial") or {}).get(w)
+            bin_txt = f"{bf['b']:.3f} {_ci(bf['ci'])} (N {bf['n_min']}–{bf['n_max']})" if bf else "–"
+            runs = "exact" if f["kind"] == scal.EXACT else f"{f['runs']:,}"
+            L.append(f"| {c['method']} | {c['paradigm']} | {c['family']} | {w.replace('-', '–')} | {c['unit']} | "
+                     f"{f['b']:.3f} {_ci(f['ci'])} | {f['k']:.1f} {_ci(f['k_ci'], '.1f')} | {f['n_min']}–{f['n_max']} | "
+                     f"{f['points']} | {runs} | {f['closed_at'] or '–'} | {fail} | {bin_txt} |")
+    return L
+
+
 def _fmt_b(sc):
     if not sc:
         return "–"
@@ -333,7 +476,7 @@ def _fmt_b(sc):
     return f"{sc['b']:.3f}{ci}{cov}"
 
 
-def write_markdown(subs, idx, path: Path):
+def write_markdown(subs, idx, path: Path, curves: list[dict] | None = None):
     L = ["# QvsC leaderboard: LABS", "",
          "> Auto-generated by `python -m qvsc.labs.leaderboard` — do not edit by hand.",
          "> **Target** = the best-known energy (proven optimal for N ≤ 66, and for skew-symmetric N ≤ 119).",
@@ -352,36 +495,25 @@ def write_markdown(subs, idx, path: Path):
         L += [f"## {title}", ""] + table.markdown(rows, lambda r: f"[{r['id']}](submissions/{r['id']})") + [""]
         for spec in specific(subs, idx, track):
             L += table.specific_markdown(spec) + [""]
-    L += ["## Scaling of the time to target", "",
-          "Fit of the median cost to reach the proven optimum, family `labs`, in two units: wall-clock seconds and",
-          "energy evaluations (machine independent). Exponents in different units, or from different hardware, are not",
-          "directly comparable: read the unit before comparing.", "",
-          "The fit stops at the first N where fewer than half of the runs reached the optimum within the time",
-          "limit (column *Stopped at*): the median time to solution there is only known to exceed the limit.",
-          "**k** = degree of the power-law fit TTS ∝ N^k on the same points, shown as a check of the exponential",
-          "form. Intervals: bootstrap of the runs of each N, 10,000 resamples; *Failed* = resamples in which the",
-          "median of some N of the window was not defined, left out of the interval: above 5% the interval is",
-          "marked unstable. Method: [METRICS.md](../../METRICS.md#scaling-with-n).", "",
-          "| Submission | Window | Unit | b | 95% interval | k [95% interval] | N covered | Points | Runs per N | Stopped at | Failed |",
-          "|:--|:--|:--|--:|:--|:--|:--|--:|--:|--:|--:|"]
-    for s in subs:
-        for lo, hi in WINDOWS:
-            for col, unit in UNITS:
-                sc = scaling(s, idx, lo, hi, col)
-                if sc:
-                    ci = f"[{sc['ci'][0]:.3f}, {sc['ci'][1]:.3f}]" if sc["ci"] else "–"
-                    kci = f" [{sc['k_ci'][0]:.1f}, {sc['k_ci'][1]:.1f}]" if sc["k_ci"] else ""
-                    fail = f"{100 * sc['failed'] / sc['resamples']:.1f}%" if sc["resamples"] else "–"
-                    fail += " (unstable)" if sc["unstable"] else ""
-                    L.append(f"| {s.meta.get('method', s.id)} | {lo}–{hi} | {unit} | {sc['b']:.3f} | {ci} | {sc['k']:.1f}{kci} | "
-                             f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | {sc['runs']} | {sc['closed_at'] or '–'} | {fail} |")
-    q = load_qokit()
-    for lo, hi in QOKIT_WINDOWS:
-        sc = qokit_scaling(q, 12, lo, hi)
-        if sc:
-            L.append(f"| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; "
-                     f"quantum (simulator), reported) | {lo}–{hi} | shots (1 / P(optimal)) | {sc['b']:.3f} | – | "
-                     f"{sc['k']:.1f} | {sc['n_min']}–{sc['n_max']} | {sc['points']} | exact | – | – |")
+    curves = scaling_curves(subs, idx) if curves is None else curves
+    L += ["## Scaling of the cost to target", "",
+          f"![Median cost to the proven optimum against N, LABS](../../docs/figures/{FIGURE.name})", "",
+          "Median cost to reach the proven optimum against N, and its exponential fit cost ∝ b^N (method:",
+          "[METRICS.md](../../METRICS.md#scaling-with-n)). Classical rows in two units, wall-clock seconds and energy",
+          "evaluations (machine independent); quantum rows in shots, S99 = ln(0.01) / ln(1 − p), the shots needed to",
+          "see an optimal sequence with probability 0.99. Exponents in different units, from different hardware or on",
+          "different windows of N are not directly comparable: read the unit and the window before comparing.", "",
+          "The fit stops at the first N where the median is not usable (*Stopped at*): for runs, fewer than half of",
+          "them reached the optimum within the time limit; for shots, fewer than 5 optimal shots (in at least half of",
+          "the instances of that N: LABS has one per N). **k** = degree of",
+          "the power-law fit cost ∝ N^k on the same points, a check of the exponential form. Intervals: bootstrap of",
+          "the runs (or of the shots) of each N, 10,000 resamples; *Failed* = resamples in which the median of some N",
+          "of the window was not defined, left out: above 5% the interval is marked unstable. *Binomial check*: for",
+          "shots, a logistic fit of every shot of the window, zeros included; b_bin is the factor per unit of N of the",
+          "odds of an optimal shot. The QOKit rows fit the exact probabilities of Shaydulin et al. (no sampling, no",
+          "interval); the same fit in 1 / P, their unit, is in the table under the proven-optimum track. The figure",
+          "(scripts/make_scaling_figures.py, drawn from docs/data/labs.json) shows the evaluations and the shots.", ""]
+    L += scaling_table_markdown(curves)
     L += ["", "## Per-instance results", "",
           "Energy of the best verified sequence of each submission (bold: at the target). Lower is better.", "",
           "| Instance | N | Target E | F | Status | " + " | ".join(s.meta.get("method", s.id) for s in subs) + " |",
@@ -397,7 +529,7 @@ def write_markdown(subs, idx, path: Path):
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-def write_site(subs, idx, folder: Path):
+def write_site(subs, idx, folder: Path, curves: list[dict] | None = None):
     folder.mkdir(parents=True, exist_ok=True)
     data = {"problem": "labs", "title": "LABS",
             "track_titles": dict(TRACKS),
@@ -405,6 +537,7 @@ def write_site(subs, idx, folder: Path):
             "specific": {t: specific(subs, idx, t) for t, _ in TRACKS},
             "scaling": {s.id: {f"{lo}-{hi}/{unit}": scaling(s, idx, lo, hi, col)
                                for lo, hi in WINDOWS for col, unit in UNITS} for s in subs},
+            "curves": scaling_curves(subs, idx) if curves is None else curves,
             "instances": idx,
             "submissions": {s.id: {"meta": s.meta, "energies": s.energies} for s in subs}}
     (folder / "labs.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
@@ -435,8 +568,9 @@ def main(argv=None) -> int:
     if a.check:
         return 0
     save_index(idx, INDEX)
-    write_markdown(subs, idx, PROBLEM_DIR / "LEADERBOARD.md")
-    write_site(subs, idx, ROOT / "docs" / "data")
+    curves = scaling_curves(subs, idx)
+    write_markdown(subs, idx, PROBLEM_DIR / "LEADERBOARD.md", curves)
+    write_site(subs, idx, ROOT / "docs" / "data", curves)
     print("wrote problems/labs/LEADERBOARD.md and docs/data/labs.json")
     return 0
 

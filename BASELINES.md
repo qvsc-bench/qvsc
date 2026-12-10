@@ -87,7 +87,7 @@ QvsC's runs miss 60 instances with N 67–128, whose records come from very long
 skew track. QvsC's memetic tabu scales as 1.40^N in evaluations against 1.34^N reported for the same method.
 Re-fitting QvsC's existing runs with the paper's conventions (mean instead of median, odd and even N apart,
 only the hardest lengths) still gives 1.389–1.412, so the difference lies in the code or in the range of N
-(the paper goes up to N = 87); problems/labs/README.md, "Our exponent and the published one". Both exponents
+(the paper goes up to N = 87); problems/labs/README.md, "Our exponent and the published ones". Both exponents
 are shown in the leaderboard.
 
 ## Market Split (156 QOBLIB + 72 hidden)
