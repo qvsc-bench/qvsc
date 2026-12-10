@@ -135,10 +135,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 | # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
 | 1 | Exhaustive search (Gray code) | classical | verified, re-run | 17/17 | 17/17 | 1 (deterministic) | 0% | 6.2e-05 [1.3e-05, 0.000276] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
-| 2 | QAOA on IonQ Forte | quantum | published samples, rechecked | 14/17 | 17/17 | best of all shots | 0.24% [0, 0.49] | – | best of all measured shots, all depths p | IonQ Forte | Pelofske et al. |
-| 3 | QAOA on Quantinuum H1-1 | quantum | published samples, rechecked | 11/17 | 15/17 | best of all shots | 0.43% [0.10, 0.82] | – | best of all measured shots, all depths p | Quantinuum H1-1 | Pelofske et al. |
-| 4 | QAOA on IonQ Harmony | quantum | published samples, rechecked | 5/17 | 6/17 | best of all shots | 0.38% [0, 1.14] | – | best of all measured shots, all depths p | IonQ Harmony | Pelofske et al. |
-| 5 | QAOA on IonQ Aria 1 | quantum | published samples, rechecked | 5/17 | 15/17 | best of all shots | 2.39% [1.38, 3.45] | – | best of all measured shots, all depths p | IonQ Aria 1 | Pelofske et al. |
+| 2 | QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | quantum (simulator) | verified, re-run | 17/17 | 17/17 | best of all shots | 0% | – | the shots of every published hardware run, all depths p | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread | [2026-12-10_qaoa-twin-ionq-forte-sim_qvsc-baselines](submissions/2026-12-10_qaoa-twin-ionq-forte-sim_qvsc-baselines) |
+| 3 | QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | quantum (simulator) | verified, re-run | 15/17 | 15/17 | best of all shots | 0% | – | the shots of every published hardware run, all depths p | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread | [2026-12-10_qaoa-twin-quantinuum-h1-1-sim_qvsc-baselines](submissions/2026-12-10_qaoa-twin-quantinuum-h1-1-sim_qvsc-baselines) |
+| 4 | QAOA on IonQ Forte | quantum | published samples, rechecked | 14/17 | 17/17 | best of all shots | 0.24% [0, 0.49] | – | best of all measured shots, all depths p | IonQ Forte | Pelofske et al. |
+| 5 | QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | quantum (simulator) | verified, re-run | 11/17 | 15/17 | best of all shots | 0.40% [0.09, 0.76] | – | the shots of every published hardware run, all depths p | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread | [2026-12-10_qaoa-twin-ionq-aria-1-sim_qvsc-baselines](submissions/2026-12-10_qaoa-twin-ionq-aria-1-sim_qvsc-baselines) |
+| 6 | QAOA on Quantinuum H1-1 | quantum | published samples, rechecked | 11/17 | 15/17 | best of all shots | 0.43% [0.10, 0.82] | – | best of all measured shots, all depths p | Quantinuum H1-1 | Pelofske et al. |
+| 7 | QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | quantum (simulator) | verified, re-run | 6/17 | 6/17 | best of all shots | 0% | – | the shots of every published hardware run, all depths p | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 7763 64-Core Processor, 1 thread | [2026-12-10_qaoa-twin-ionq-harmony-sim_qvsc-baselines](submissions/2026-12-10_qaoa-twin-ionq-harmony-sim_qvsc-baselines) |
+| 8 | QAOA on IonQ Harmony | quantum | published samples, rechecked | 5/17 | 6/17 | best of all shots | 0.38% [0, 1.14] | – | best of all measured shots, all depths p | IonQ Harmony | Pelofske et al. |
+| 9 | QAOA on IonQ Aria 1 | quantum | published samples, rechecked | 5/17 | 15/17 | best of all shots | 2.39% [1.38, 3.45] | – | best of all measured shots, all depths p | IonQ Aria 1 | Pelofske et al. |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -147,10 +151,36 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 | Method | Kind | Score S | Residual energy | N=6 | N=7 | N=8 | N=9 | N=10 | N=11 | N=12 | N=13 | N=14 | N=15 | N=16 | N=17 | N=18 | N=19 | N=20 | N=21 | N=22 |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Exhaustive search (Gray code) | exact | 100.00% | – | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | quantum (simulator) | 100.00% | – | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | quantum (simulator) | 100.00% | – | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | – | – |
 | QAOA on IonQ Forte | QAOA (hardware) | 82.35% | 0.0133 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | 0.0 | 100.0 | 100.0 | 100.0 | 0.0 |
+| QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | quantum (simulator) | 73.33% | 0.0182 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | 100.0 | 100.0 | 0.0 | 0.0 | 0.0 | 100.0 | – | – |
 | QAOA on Quantinuum H1-1 | QAOA (hardware) | 73.33% | 0.0192 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | 0.0 | 100.0 | 100.0 | 0.0 | 100.0 | 100.0 | 0.0 | – | – |
+| QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | quantum (simulator) | 100.00% | – | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | – | – | – | – | – | – | – | – | – | – | – |
 | QAOA on IonQ Harmony | QAOA (hardware) | 83.33% | 0.0227 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0 | – | – | – | – | – | – | – | – | – | – | – |
 | QAOA on IonQ Aria 1 | QAOA (hardware) | 33.33% | 0.0384 | 100.0 | 100.0 | 100.0 | 0.0 | 100.0 | 100.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | – | – |
+
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | best of all shots | 17/17 [82%, 100%] | 17/17 [82%, 100%] | 16/17 | 97% | – |
+| QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | best of all shots | 15/17 [66%, 97%] | 14/17 [59%, 94%] | 9/17 | 83% | – |
+| QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | best of all shots | 11/17 [41%, 83%] | 11/17 [41%, 83%] | 8/17 | 66% | – |
+| QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | best of all shots | 6/17 [17%, 59%] | 6/17 [17%, 59%] | 6/17 | 100% | – |
+
+**Simulated quantum rows: probability of a shot at the target**
+
+Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 − p) (median; ∞ when p = 0); instances with p ≥ 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.
+
+| Method | Instances | p, median | p, range | Gain over random | Shots for 99%, median | Instances with p ≥ 0.001 |
+|:--|--:|--:|--:|--:|--:|--:|
+| QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | 17 | 0.067 | 4.9e-03 – 0.677 | 170.3× | 66 | 17/17 |
+| QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | 15 | 0.543 | 0.037 – 0.987 | 543.8× | 6 | 15/15 |
+| QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | 15 | 0.067 | 4.9e-03 – 0.987 | 170.3× | 66 | 15/15 |
+| QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | 6 | 0.959 | 0.470 – 0.987 | 118.5× | 1 | 6/6 |
 
 **Protocol of the quantum and hybrid rows**
 
@@ -162,6 +192,10 @@ As declared in submission.toml, or as stated by the authors for published rows (
 | QAOA on IonQ Forte | hardware | IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files | 2,500 per circuit; QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
 | QAOA on IonQ Harmony | hardware | IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
 | QAOA on Quantinuum H1-1 | hardware | Quantinuum H1-1 (20 qubits) | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (default backend settings; pytket optimisation level 2 applied server side, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set rzz, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA circuits of Pelofske et al. on IonQ Aria 1, without noise (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | as many as the hardware run it mirrors | the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses | none | per-instance | none | none: the best measured shot of all runs (as in the hardware row) | submission.toml |
+| QAOA circuits of Pelofske et al. on IonQ Forte, without noise (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | as many as the hardware run it mirrors | the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses | none | per-instance | none | none: the best measured shot of all runs (as in the hardware row) | submission.toml |
+| QAOA circuits of Pelofske et al. on IonQ Harmony, without noise (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | as many as the hardware run it mirrors | the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses | none | per-instance | none | none: the best measured shot of all runs (as in the hardware row) | submission.toml |
+| QAOA circuits of Pelofske et al. on Quantinuum H1-1, without noise (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | as many as the hardware run it mirrors | the circuits of Pelofske et al. (2023): QAOA p = 1-20 with the authors' angles for each p, phase exp(-i gamma C), C = satisfied clauses | none | per-instance | none | none: the best measured shot of all runs (as in the hardware row) | submission.toml |
 
 **QAOA hardware against the noiseless simulation of the same circuits: approximation ratio**
 
@@ -224,6 +258,8 @@ Mean over the instances run at depth p on each device of the fraction of shots t
 | # | Method | Paradigm | Source | At target | Attempted | Runs | Mean gap [95% CI] | Median time to target (s) [95% CI] | Budget | Hardware | Submission |
 |--:|:--|:--|:--|--:|--:|--:|--:|--:|:--|:--|:--|
 | 1 | Exhaustive search (Gray code) | classical | verified, re-run | 1000/1000 | 1000/1000 | 1 (deterministic) | 0% | 0.00788 [0.00713, 0.00861] | none (runs to completion) | Intel(R) Xeon(R) Processor @ 2.30GHz, 1 thread | [2026-11-27_exhaustive_qvsc-baselines](submissions/2026-11-27_exhaustive_qvsc-baselines) |
+| 2 | LR-QAOA p = 10, linear ramp (noiseless simulator) | quantum (simulator) | verified, re-run | 1000/1000 | 1000/1000 | 10 | 0% | – | 10 runs × 1,000 shots | no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V45 96-Core Processor; AMD EPYC 9V74 80-Core Processor; Intel(R) Xeon(R) 6975P-C, 1 thread | [2026-12-10_lr-qaoa-p10-sim_qvsc-baselines](submissions/2026-12-10_lr-qaoa-p10-sim_qvsc-baselines) |
+| 3 | QAOA p = 1, transferred angles (noiseless simulator) | quantum (simulator) | verified, re-run | 985/1000 | 1000/1000 | 10 | 0.02% [0.0088, 0.03] | – | 10 runs × 1,000 shots | no quantum device: noiseless state-vector simulation on a classical computer, Intel(R) Xeon(R) 6975P-C, 1 thread | [2026-12-10_qaoa-p1-sim_qvsc-baselines](submissions/2026-12-10_qaoa-p1-sim_qvsc-baselines) |
 
 **Specific to K-SAT (metrics of the RandCSPBench paper)**
 
@@ -232,6 +268,35 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 | Method | Kind | Score S | Residual energy | N=20 |
 |:--|:--|--:|--:|--:|
 | Exhaustive search (Gray code) | exact | 100.00% | – | 100.0 |
+| LR-QAOA p = 10, linear ramp (noiseless simulator) | quantum (simulator) | 100.00% | – | 100.0 |
+| QAOA p = 1, transferred angles (noiseless simulator) | quantum (simulator) | 98.50% | 0.0110 | 98.5 |
+
+**Robustness over the runs**
+
+Rows with more than one run per instance. The main table counts an instance at target when the best of the R runs reaches it; here: when the median run reaches it (at least half of the runs), when every run does, the mean over the attempted instances of p (runs at target / runs of the instance), with Wilson 95% intervals of the fraction of instances, and the interquartile range of the times to target of all successful runs.
+
+| Method | Runs | At target, best run | At target, median run | At target, every run | Mean p | Times to target, IQR (s) |
+|:--|--:|--:|--:|--:|--:|--:|
+| LR-QAOA p = 10, linear ramp (noiseless simulator) | 10 | 1000/1000 [100%, 100%] | 973/1000 [96%, 98%] | 805/1000 | 95% | – |
+| QAOA p = 1, transferred angles (noiseless simulator) | 10 | 985/1000 [98%, 99%] | 715/1000 [69%, 74%] | 226/1000 | 65% | – |
+
+**Simulated quantum rows: probability of a shot at the target**
+
+Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 − p) (median; ∞ when p = 0); instances with p ≥ 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.
+
+| Method | Instances | p, median | p, range | Gain over random | Shots for 99%, median | Instances with p ≥ 0.001 |
+|:--|--:|--:|--:|--:|--:|--:|
+| LR-QAOA p = 10, linear ramp (noiseless simulator) | 1000 | 9.0e-03 | 3.4e-04 – 0.122 | 1,513.2× | 511 | 955/1000 |
+| QAOA p = 1, transferred angles (noiseless simulator) | 1000 | 1.1e-03 | 1.0e-04 – 0.018 | 203.5× | 4,121 | 538/1000 |
+
+**Protocol of the quantum and hybrid rows**
+
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
+
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| LR-QAOA p = 10, linear ramp (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided by its largest spin coefficient | none | none | none | none: the best measured shot of each run, as measured | submission.toml |
+| QAOA p = 1, transferred angles (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1, cost = number of unsatisfied clauses (terms up to degree 3), mixer sum X | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 
 ## QAOA hardware runs in detail (Pelofske et al. 2023)
 
