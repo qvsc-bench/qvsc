@@ -298,6 +298,30 @@ As declared in submission.toml, or as stated by the authors for published rows (
 | LR-QAOA p = 10, linear ramp (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided by its largest spin coefficient | none | none | none | none: the best measured shot of each run, as measured | submission.toml |
 | QAOA p = 1, transferred angles (noiseless simulator) | simulator | none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution | 1000 | QAOA p = 1, cost = number of unsatisfied clauses (terms up to degree 3), mixer sum X | none | transferred | none | none: the best measured shot of each run, as measured | submission.toml |
 
+## Scaling of the cost to target (instances of Pelofske et al. 2023)
+
+![Cost to the optimum against n, K-SAT](../../docs/figures/ksat-scaling.svg)
+
+Cost to reach the optimum (the maximum number of satisfied clauses) against the number of variables n, with its exponential fit cost ∝ b^n (b per variable; method: [METRICS.md](../../METRICS.md#scaling-with-n), code: `qvsc/ksat/curves.py`). **One instance per n**: the intervals reflect the noise of the shots, not the spread between instances, and a single easy or hard formula moves a point. Hardware rows: S99 = ln(0.01) / ln(1 − p) shots, p = share of the published shots of that device and depth that are optimal, one curve per device and depth p with at least 5 sizes. The angles of each instance were optimized in noiseless simulation, not on the device, and the depth p does not grow with n: the curve is that protocol's, not the best QAOA can do (Rønnow et al., Science 345, 420 (2014), Sec. IV A). Noiseless rows: the same circuits (published angles) simulated exactly by QvsC; the fit stops before the first n where the simulation does not reproduce the approximation ratio published by the authors (n = 21 and 22: see the tables of the QAOA hardware track). Exhaustive search: the time to enumerate all 2^n assignments, which proves the optimum; fitted only from 10 ms and 10 times its smallest time (below that the time is start-up and timer resolution). *Noiseless b, same n*: the fit of the noiseless row of the same depth over the same sizes as the hardware fit, so that the two differ only by the device. *Stopped at*: the first n where the instance has fewer than 5 optimal shots. *Binomial check*: a logistic fit of every shot over all n, the zero-hit sizes included. Shots and seconds are different units: compare b only within one unit.
+
+| Method | Paradigm | Unit | b per variable [95% interval] | n of the fit | Noiseless b, same n | Stopped at | Sizes | Largest finite cost | Binomial check b_bin [95% interval] |
+|:--|:--|:--|:--|:--|--:|--:|:--|--:|:--|
+| QAOA p = 1 on IonQ Aria 1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 15 (n 6–20) | 320 | 4.824 [2.781, 14.863] (n 6–20) |
+| QAOA p = 2 on IonQ Aria 1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 15 (n 6–20) | 642 | 5.044 [3.339, 12.570] (n 6–20) |
+| QAOA p = 10 on IonQ Aria 1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 5 (n 6–10) | 89.8 | 6.467 [3.569, 21.504] (n 6–10) |
+| QAOA p = 1 on IonQ Forte | quantum | shots (S99) | 1.745 [1.677, 1.847] | 6–13 | 1.547 | 14 | 17 (n 6–22) | 1.15e+04 | 2.021 [1.940, 2.113] (n 6–22) |
+| QAOA p = 2 on IonQ Forte | quantum | shots (S99) | 1.864 [1.783, 1.981] | 6–13 | 1.445 | 14 | 17 (n 6–22) | 1.15e+04 | 2.265 [2.171, 2.373] (n 6–22) |
+| QAOA p = 1 on IonQ Harmony | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 6 (n 6–11) | 642 | 3.671 [2.278, 12.939] (n 6–11) |
+| QAOA p = 2 on IonQ Harmony | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 6 (n 6–11) | 320 | 3.328 [1.961, 5.838] (n 6–11) |
+| QAOA p = 10 on IonQ Harmony | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 8 | 6 (n 6–11) | 182 | 2.705 [1.834, 5.326] (n 6–11) |
+| QAOA p = 1 on Quantinuum H1-1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 8 | 15 (n 6–20) | 182 | 2.040 [1.631, 2.990] (n 6–20) |
+| QAOA p = 2 on Quantinuum H1-1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 9 | 15 (n 6–20) | 182 | 1.630 [1.420, 2.032] (n 6–20) |
+| QAOA p = 10 on Quantinuum H1-1 | quantum | shots (S99) | – (fewer than 5 sizes in the window) | – | – | 7 | 14 (n 6–19) | 182 | 1.495 [1.244, 2.355] (n 6–19) |
+| QAOA p = 1, published angles, noiseless (exact probabilities computed by QvsC) | quantum (simulator) | shots (S99) | 1.358 | 6–20 | – | 21 (not reproduced) | 17 (n 6–22) | 5.78e+03 | – |
+| QAOA p = 2, published angles, noiseless (exact probabilities computed by QvsC) | quantum (simulator) | shots (S99) | 1.257 | 6–20 | – | 21 (not reproduced) | 17 (n 6–22) | 943 | – |
+| QAOA p = 10, published angles, noiseless (exact probabilities computed by QvsC) | quantum (simulator) | shots (S99) | 1.187 | 6–19 | – | – | 14 (n 6–19) | 42.7 | – |
+| Exhaustive search (Gray code) | classical | s (time to prove the optimum) | – (fewer than 5 sizes with a time of at least 10 ms) | – | – | – | 17 (n 6–22) | 76.5 ms | – |
+
 ## QAOA hardware runs in detail (Pelofske et al. 2023)
 
 For each instance and device: shots that reached the optimum / all shots, pooled over every published

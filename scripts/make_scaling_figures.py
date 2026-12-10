@@ -25,6 +25,8 @@ import matplotlib
 
 matplotlib.use("svg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.lines  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
@@ -58,17 +60,18 @@ def points(curve: dict, fit: dict | None) -> tuple[list, list, list, list]:
     return inside[0], inside[1], outside[0], outside[1]
 
 
-def fit_text(f: dict | None, exact: bool = False, digits: int = 3, none: str = "no fit (fewer than 5 sizes)") -> str:
+def fit_text(f: dict | None, exact: bool = False, digits: int = 3, none: str = "no fit (fewer than 5 sizes)",
+             var: str = "N") -> str:
     if not f:
         return none
     d = digits
     ci = f" [{f['ci'][0]:.{d}f}, {f['ci'][1]:.{d}f}]" if f.get("ci") else (", no sampling" if exact else "")
     tail = ", unstable interval" if f.get("unstable") else ""
-    return f"b = {f['b']:.{d}f}{ci}, N {f['n_min']}–{f['n_max']}{tail}"
+    return f"b = {f['b']:.{d}f}{ci}, {var} {f['n_min']}–{f['n_max']}{tail}"
 
 
 def draw(ax, curve: dict, window: str, marker: str, style: str, name: str, filled: bool = True, digits: int = 3,
-         none: str = "no fit (fewer than 5 sizes)"):
+         none: str = "no fit (fewer than 5 sizes)", var: str = "N"):
     """One method: its medians (markers) and its fit over the window (line); the legend carries b."""
     col = colour(curve["paradigm"])
     f = (curve.get("fits") or {}).get(window)
@@ -82,19 +85,20 @@ def draw(ax, curve: dict, window: str, marker: str, style: str, name: str, fille
         ax.plot(xs, [math.exp(f["a"] + n * math.log(f["b"])) for n in xs], style, color=col, zorder=4,
                 solid_capstyle="round")
     ax.plot([], [], marker=marker, ls=style if f else "none", color=col, mfc=face, mec=col, mew=1.2, ms=4.5,
-            label=f"{name}\n{fit_text(f, digits=digits, none=none)}" if none else name)
+            label=f"{name}\n{fit_text(f, digits=digits, none=none, var=var)}" if none else name)
 
 
-def exact_line(ax, curve: dict, window: str, style: str, name: str):
+def exact_line(ax, curve: dict, window: str, style: str, name: str, var: str = "N"):
     """A published exact curve (no sampling): a thin line through every N; the legend carries the fit's b."""
     col = colour(curve["paradigm"])
     pts = [(p["n"], p["median"]) for p in curve["points"] if p["median"] and p["median"] > 0]
     f = (curve.get("fits") or {}).get(window)
     ax.plot([n for n, _ in pts], [c for _, c in pts], style, color=col, lw=1.4, zorder=2,
-            label=f"{name}\n{fit_text(f, exact=True)}")
+            label=f"{name}\n{fit_text(f, exact=True, var=var)}")
 
 
-def style(ax, ylabel: str, title: str, xlabel: str = "N (sequence length)", ncol: int = 1, headroom: float = 0.38):
+def style(ax, ylabel: str, title: str, xlabel: str = "N (sequence length)", ncol: int = 1, headroom: float = 0.38,
+          legend: bool = True):
     ax.set_yscale("log")
     ax.grid(True, which="major", color=GRID, lw=0.6)
     ax.set_axisbelow(True)
@@ -103,6 +107,8 @@ def style(ax, ylabel: str, title: str, xlabel: str = "N (sequence length)", ncol
     ax.set_title(title, pad=8)
     lo, hi = ax.get_ylim()
     ax.set_ylim(lo, hi * (hi / lo) ** headroom)  # room for the legend above the data
+    if not legend:
+        return
     ax.legend(loc="upper left", fontsize=7.3 if ncol == 1 else 6.6, handlelength=2.6, borderaxespad=0.2,
               labelspacing=0.55, ncol=ncol, columnspacing=1.0)
 
@@ -230,7 +236,112 @@ def mis(data: dict) -> plt.Figure:
     return fig
 
 
-DRAW = {"labs": labs, "mis": mis}
+def ksat(data: dict) -> plt.Figure:
+    by = {c["id"]: c for c in data["curves"]}
+    n = "n (variables)"
+    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13.5, 4.6), facecolor="white")
+    fig.suptitle("K-SAT (MAX 3-SAT of Pelofske et al. 2023, one instance per n): cost to reach the optimum, against n",
+                 x=0.008, ha="left", fontsize=11, fontweight="bold", color=TEXT)
+
+    def ideal(ax, p, style_):
+        c = by.get(f"pelofske2023:ideal-p{p}")
+        if c:
+            exact_line(ax, c, "all", style_, f"p = {p}, noiseless (exact)", var="n")
+
+    for p, mk, ls in ((1, "o", "-"), (2, "s", "--")):
+        c = by.get(f"pelofske2023:IonQ Forte:p{p}")
+        if c:
+            draw(a1, c, "all", mk, ls, f"p = {p}, IonQ Forte (2,500 shots per circuit)", var="n")
+    ideal(a1, 1, "-")
+    ideal(a1, 2, "--")
+    style(a1, "shots for the optimum at 99% (S99)", "QAOA on IonQ Forte and noiselessly, p = 1 and 2", n,
+          headroom=0.9)
+
+    for p, mk, ls in ((1, "o", "-"), (2, "s", "--"), (10, "D", ":")):
+        c = by.get(f"pelofske2023:Quantinuum H1-1:p{p}")
+        if c:
+            draw(a2, c, "all", mk, ls, f"p = {p}, Quantinuum H1-1 (40 shots per circuit)", filled=p == 1,
+                 none="no fit (fewer than 5 optimal shots from n = "
+                      f"{c['closed_at']})" if c.get("closed_at") else "no fit")
+    ideal(a2, 10, ":")
+    style(a2, "shots for the optimum at 99% (S99)", "QAOA on Quantinuum H1-1, and p = 10 noiselessly", n,
+          headroom=0.9)
+
+    c = by.get("2026-11-27_exhaustive_qvsc-baselines")
+    if c:
+        draw(a3, c, "all", "o", "-", "Exhaustive search, all 2ⁿ assignments (one run)",
+             none="no fit (fewer than 5 sizes above the floor)", var="n")
+        a3.axhline(c["floor"], color=AXIS, lw=1, ls=":")
+        a3.annotate(f"fit floor {c['floor'] * 1000:g} ms", (a3.get_xlim()[0], c["floor"]), xytext=(2, 3),
+                    textcoords="offset points", ha="left", fontsize=7.5, color=TEXT2)
+    style(a3, "seconds to prove the optimum", "Classical: exhaustive search (QvsC, 1 thread)", n)
+
+    fig.text(0.008, 0.012,
+             "Points: S99 or seconds per n (faded: outside the fitted window). Lines through points: fits of log cost "
+             "against n, b = growth factor per variable [95% bootstrap interval, shot noise only: one instance per n]. "
+             "Noiseless lines: exact probabilities of the same circuits,\nfitted up to n = 20 (QvsC does not reproduce "
+             "the published ratios at n = 21, 22). Angles optimized per instance in simulation, p fixed. Shots and "
+             "seconds are different units. Data: problems/ksat/LEADERBOARD.md.",
+             fontsize=7.2, color=TEXT2, ha="left", va="bottom", linespacing=1.3)
+    fig.tight_layout(rect=(0, 0.07, 1, 0.95), w_pad=1.5)
+    return fig
+
+
+def marketsplit(data: dict) -> plt.Figure:
+    fams = [("qoblib/random", "QOBLIB random, m = 3–7", (2.6, 7.4)),
+            ("qoblib/planted", "QOBLIB planted, m = 8–15", (7.6, 15.4)),
+            ("hidden", "Hidden planted, m = 10–15", (9.6, 15.4))]
+    marks = ["o", "s", "D", "^", "v", "P", "X", "<"]
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 6.4), facecolor="white")
+    fig.suptitle("Market Split: median time to a solution of A x = b, against the number of rows m", x=0.008,
+                 ha="left", fontsize=11, fontweight="bold", color=TEXT)
+    order, fits = {}, {}
+    for c in data["curves"]:
+        order.setdefault(c["method"], len(order))
+        if c["fits"]["all"]:
+            fits.setdefault(c["method"], []).append(c)
+    col = colour("classical")
+    for ax, (fam, title, xlim) in zip(axes, fams):
+        for c in (c for c in data["curves"] if c["family"] == fam):
+            mk, mine = marks[order[c["method"]] % len(marks)], c["source"] == "verified, re-run"
+            ls = "-" if mine else "--"
+            pts = [(p["n"], p["median"]) for p in c["points"] if p["median"] and p["median"] > 0]
+            ax.plot([m for m, _ in pts], [t for _, t in pts], ls, color=colour(c["paradigm"]), lw=1, alpha=0.5,
+                    zorder=2)
+            draw(ax, c, "all", mk, ls, "", filled=mine, none="")
+        ax.axhline(3600, color=AXIS, lw=1, ls=":")
+        ax.annotate("QvsC time limit 3,600 s", (xlim[0], 3600), xytext=(2, 3), textcoords="offset points",
+                    ha="left", fontsize=7.5, color=TEXT2)
+        style(ax, "seconds (median over the 12 instances of m)", title, "m (rows); n = 10 (m − 1) variables",
+              headroom=0, legend=False)
+        ax.set_xlim(*xlim)
+        ax.set_ylim(1e-3, 1e5)
+        ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(1))
+    handles = []
+    for method, k in order.items():
+        c = next(c for c in data["curves"] if c["method"] == method)
+        mine = c["source"] == "verified, re-run"
+        label = method.replace(", QvsC rerun", "") + (" (QvsC run)" if mine else " (QOBLIB)")
+        for f in fits.get(method, []):
+            label += f"\n{fit_text(f['fits']['all'], var='m')} ({f['family_title'].split(' (')[0]})"
+        handles.append(matplotlib.lines.Line2D([], [], marker=marks[k % len(marks)], ls="-" if mine else "--",
+                                               color=col, mfc=col if mine else "white", mec=col, mew=1.2, ms=4.5,
+                                               label=label))
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.008, 0.075), ncol=3, fontsize=7.3,
+               frameon=False, handlelength=2.6, columnspacing=1.5, labelspacing=0.6)
+    fig.text(0.008, 0.012,
+             "Points: median time per m over 12 instances, an unsolved instance counting as infinite; a curve ends at "
+             "the first m where half of the instances or more are unsolved, or where a published row stops reporting "
+             "every instance. Solid, filled:\nQvsC runs (1 thread); dashed, hollow: times published in QOBLIB, on "
+             "the authors' hardware. Medians below 1 ms or below the row's timer resolution are not drawn.\nOnly one "
+             "row has 5 values of m above its fit floor (b per row m). Hybrid QOBLIB rows ran 1 to 4 instances per m: "
+             "no median. Data: problems/marketsplit/LEADERBOARD.md.",
+             fontsize=7.2, color=TEXT2, ha="left", va="bottom", linespacing=1.3)
+    fig.tight_layout(rect=(0, 0.2, 1, 0.95), w_pad=1.5)
+    return fig
+
+
+DRAW = {"labs": labs, "mis": mis, "ksat": ksat, "marketsplit": marketsplit}
 
 
 def main(argv: list[str] | None = None) -> int:

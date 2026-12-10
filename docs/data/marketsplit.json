@@ -84,7 +84,7 @@
     "qpu": null,
     "note": "Time = 'Total Runtime' of the QOBLIB summary files (no separate time to the first solution is given); for the instances where the solver enumerated all solutions it includes that enumeration.",
     "reference": "arXiv:2508.08702; QOBLIB submission 2025-07-15",
-    "time_resolution": null
+    "time_resolution": 1
    },
    {
     "id": "2026-12-04_solvediophant_qvsc-baselines",
@@ -140,7 +140,7 @@
     "qpu": null,
     "note": "",
     "reference": "",
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    {
     "id": "qoblib:20250715_SchroeppelShamir_Kempke",
@@ -999,7 +999,7 @@
     "qpu": null,
     "note": "Time = 'Total Runtime' of the QOBLIB summary files (no separate time to the first solution is given); for the instances where the solver enumerated all solutions it includes that enumeration.",
     "reference": "arXiv:2508.08702; QOBLIB submission 2025-07-15",
-    "time_resolution": null
+    "time_resolution": 1
    },
    {
     "id": "2026-12-04_solvediophant_qvsc-baselines",
@@ -1055,7 +1055,7 @@
     "qpu": null,
     "note": "",
     "reference": "",
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    {
     "id": "qoblib:20250715_SchroeppelShamir_Kempke",
@@ -1883,7 +1883,7 @@
     "qpu": null,
     "note": "",
     "reference": "",
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    {
     "id": "2026-12-04_sa-qubo_qvsc-baselines",
@@ -2071,7 +2071,7 @@
     "qpu": null,
     "note": "",
     "reference": "",
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    {
     "id": "2026-12-04_cpsat_qvsc-baselines",
@@ -3080,7 +3080,7 @@
     "tts_n": 19,
     "runs": "1 (deterministic)",
     "n_runs": 1,
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    "reported": null,
    "classical_rows": 4,
@@ -3112,7 +3112,7 @@
     "tts_n": 42,
     "runs": "1 (deterministic)",
     "n_runs": 1,
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    "reported": {
     "id": "qoblib:20250715_Lattice_Wassermann",
@@ -3128,7 +3128,7 @@
     "tts_n": 55,
     "runs": "1 run",
     "n_runs": 1,
-    "time_resolution": null
+    "time_resolution": 1
    },
    "classical_rows": 4,
    "classical_all": 0,
@@ -3191,7 +3191,7 @@
     "tts_n": 60,
     "runs": "1 (deterministic)",
     "n_runs": 1,
-    "time_resolution": null
+    "time_resolution": 0.05
    },
    "reported": {
     "id": "qoblib:20241224_MIP_Schicker",
@@ -3280,6 +3280,903 @@
    "proof": null
   }
  },
+ "curves": [
+  {
+   "id": "qoblib:20241222_Abs2_Schicker",
+   "method": "ABS2 (GPU QUBO solver)",
+   "paradigm": "classical",
+   "source": "published solutions, rechecked",
+   "hardware": "4\u00d7 NVIDIA Tesla V100",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.003294,
+     "q1": 0.0022275,
+     "q3": 0.004349250000000001,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.0335795,
+     "q1": 0.02205025,
+     "q3": 0.2025465,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 39.1008,
+     "q1": 7.107654999999999,
+     "q3": 161.60325,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": null,
+     "q1": 393.68050000000005,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 6
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 6,
+   "fit_sizes": 2,
+   "floor": 0.01,
+   "fit_from": 4,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20241224_MIP_Schicker",
+   "method": "Gurobi 11 (binary linear program)",
+   "paradigm": "classical",
+   "source": "reported (QOBLIB)",
+   "hardware": "AMD EPYC 7542 (32 cores)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.25,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 26.5,
+     "q1": 14.5,
+     "q3": 49.0,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 1018.5,
+     "q1": 236.0,
+     "q3": 2366.5,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 10.0,
+   "fit_from": 6,
+   "time_resolution": 1.0
+  },
+  {
+   "id": "2026-12-04_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (slack minimisation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C (per-instance CPU in results.csv)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.0765,
+     "q1": 0.06075,
+     "q3": 0.13775,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 16.0635,
+     "q1": 6.23775,
+     "q3": 30.75575,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": null,
+     "q1": 2098.28675,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 8
+    },
+    {
+     "n": 6,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 5,
+   "fit_sizes": 1,
+   "floor": 0.14,
+   "fit_from": 4,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+   "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.2255,
+     "q1": 0.1255,
+     "q3": 0.5325,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.8785000000000001,
+     "q1": 0.4185,
+     "q3": 1.0985,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 1.996,
+     "q1": 0.48774999999999996,
+     "q3": 2.6427500000000004,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 2.8815,
+     "q1": 1.4609999999999999,
+     "q3": 4.58175,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 34.8725,
+     "q1": 8.51925,
+     "q3": 90.22675,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "runs",
+     "b": 3.08641977697494,
+     "a": -4.898622808373697,
+     "k": 5.21556653371843,
+     "ci": [
+      2.231781984025593,
+      4.198287774880897
+     ],
+     "k_ci": [
+      3.6959124532485834,
+      6.614436377793016
+     ],
+     "n_min": 3,
+     "n_max": 7,
+     "points": 5,
+     "instances": 60,
+     "runs": 1,
+     "window": "3-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 5,
+   "floor": 0.04,
+   "fit_from": 3,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20250715_SchroeppelShamir_Kempke",
+   "method": "Schroeppel\u2013Shamir, CPU+GPU",
+   "paradigm": "classical",
+   "source": "reported (QOBLIB)",
+   "hardware": "NVIDIA GH200 (H200 GPU + 72-core Grace CPU)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.17,
+     "q1": 0.17,
+     "q3": 0.18,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.20500000000000002,
+     "q1": 0.1875,
+     "q3": 0.2125,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 0.22,
+     "q1": 0.195,
+     "q3": 0.2675,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 0.28500000000000003,
+     "q1": 0.2275,
+     "q3": 0.3425,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 1.035,
+     "q1": 0.385,
+     "q3": 1.7625,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 5,
+   "floor": 1.6,
+   "fit_from": null,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "2026-12-04_sa-qubo_qvsc-baselines",
+   "method": "Simulated annealing on the QUBO model",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 9V74 80-Core Processor / AMD EPYC 7763 64-Core Processor / Intel(R) Xeon(R) 6975P-C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.053,
+     "q1": 0.03175,
+     "q3": 0.059750000000000004,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 25.8555,
+     "q1": 6.1507499999999995,
+     "q3": 48.450500000000005,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": null,
+     "q1": 332.55,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 6
+    },
+    {
+     "n": 6,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 7,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 5,
+   "fit_sizes": 2,
+   "floor": 0.01,
+   "fit_from": 3,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20250715_Lattice_Wassermann",
+   "method": "solvediophant (BKZ-40 + enumeration)",
+   "paradigm": "classical",
+   "source": "published solutions, rechecked",
+   "hardware": "Intel Xeon E-2288G, 1 core",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 0,
+   "floor": 10.0,
+   "fit_from": null,
+   "time_resolution": 1.0
+  },
+  {
+   "id": "2026-12-04_solvediophant_qvsc-baselines",
+   "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+   "family": "qoblib/random",
+   "family_title": "QOBLIB random (m 3\u20137)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 3,
+     "median": 0.051,
+     "q1": 0.039,
+     "q3": 0.052,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 4,
+     "median": 0.052,
+     "q1": 0.051,
+     "q3": 0.052,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 5,
+     "median": 0.0525,
+     "q1": 0.052,
+     "q3": 0.05325,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 6,
+     "median": 2.6135,
+     "q1": 1.37,
+     "q3": 3.276,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 7,
+     "median": 4.2165,
+     "q1": 3.0759999999999996,
+     "q3": 5.331,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 0.5,
+   "fit_from": 6,
+   "time_resolution": 0.05
+  },
+  {
+   "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+   "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor / Intel(R) Xeon(R) 6975P-C (per-instance CPU in results.csv)",
+   "family": "qoblib/planted",
+   "family_title": "QOBLIB planted (m 8\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 8,
+     "median": 1429.349,
+     "q1": 144.6225,
+     "q3": 2532.50375,
+     "instances": 12,
+     "not_reached": 2
+    },
+    {
+     "n": 9,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 11
+    },
+    {
+     "n": 10,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 9,
+   "fit_sizes": 1,
+   "floor": 0.04,
+   "fit_from": 8,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20250715_SchroeppelShamir_Kempke",
+   "method": "Schroeppel\u2013Shamir, CPU+GPU",
+   "paradigm": "classical",
+   "source": "reported (QOBLIB)",
+   "hardware": "NVIDIA GH200 (H200 GPU + 72-core Grace CPU)",
+   "family": "qoblib/planted",
+   "family_title": "QOBLIB planted (m 8\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 8,
+     "median": 8.175,
+     "q1": 1.4675,
+     "q3": 10.7925,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 200.945,
+     "q1": 21.2875,
+     "q3": 491.58750000000003,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 1.6,
+   "fit_from": 8,
+   "time_resolution": 0.0
+  },
+  {
+   "id": "qoblib:20250715_Lattice_Wassermann",
+   "method": "solvediophant (BKZ-40 + enumeration)",
+   "paradigm": "classical",
+   "source": "published solutions, rechecked",
+   "hardware": "Intel Xeon E-2288G, 1 core",
+   "family": "qoblib/planted",
+   "family_title": "QOBLIB planted (m 8\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 8,
+     "median": 6.0,
+     "q1": 3.75,
+     "q3": 7.25,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 3.5,
+     "q1": 0.0,
+     "q3": 17.75,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 819.0,
+     "q1": 8.5,
+     "q3": 3544.25,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 11,
+     "median": 10936.5,
+     "q1": 42.75,
+     "q3": 189799.5,
+     "instances": 12,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 10.0,
+   "fit_from": 10,
+   "time_resolution": 1.0
+  },
+  {
+   "id": "2026-12-04_solvediophant_qvsc-baselines",
+   "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+   "family": "qoblib/planted",
+   "family_title": "QOBLIB planted (m 8\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 8,
+     "median": 10.381499999999999,
+     "q1": 7.491750000000001,
+     "q3": 12.157,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 9,
+     "median": 15.296,
+     "q1": 4.8557500000000005,
+     "q3": 44.74425,
+     "instances": 12,
+     "not_reached": 0
+    },
+    {
+     "n": 10,
+     "median": 1406.317,
+     "q1": 12.5435,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 4
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": 59.0805,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 8
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": 1911.0269999999998,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 8
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 10
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 11,
+   "fit_sizes": 3,
+   "floor": 0.5,
+   "fit_from": 8,
+   "time_resolution": 0.05
+  },
+  {
+   "id": "2026-12-04_solvediophant_qvsc-baselines",
+   "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "hardware": "GitHub-hosted runner (4 vCPU): AMD EPYC 7763 64-Core Processor / AMD EPYC 9V74 80-Core Processor / Intel(R) Xeon(R) 6975P-C / INTEL(R) XEON(R) PLATINUM 8573C / AMD EPYC 9V45 96-Core Processor (per-instance CPU in results.csv)",
+   "family": "hidden",
+   "family_title": "Hidden planted (m 10\u201315)",
+   "unit": "s (time to a solution)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 10,
+     "median": 615.6555,
+     "q1": 16.84125,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 3
+    },
+    {
+     "n": 11,
+     "median": null,
+     "q1": 79.98025000000001,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 6
+    },
+    {
+     "n": 12,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 9
+    },
+    {
+     "n": 13,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 11
+    },
+    {
+     "n": 14,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    },
+    {
+     "n": 15,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 12,
+     "not_reached": 12
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 11,
+   "fit_sizes": 1,
+   "floor": 0.5,
+   "fit_from": 10,
+   "time_resolution": 0.05
+  }
+ ],
+ "curves_left_out": [
+  {
+   "id": "qoblib:20260709_SA_QBridge",
+   "method": "GPU-parallel simulated annealing (penalty QUBO, proprietary)",
+   "paradigm": "classical",
+   "family": "qoblib/random",
+   "reason": "attempted 4 of the 12 instances at m = 3"
+  },
+  {
+   "id": "qoblib:20260728_Parity_Twine_Optimizer",
+   "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+   "paradigm": "hybrid",
+   "family": "qoblib/random",
+   "reason": "attempted 3 of the 12 instances at m = 3"
+  },
+  {
+   "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+   "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "family": "qoblib/random",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+   "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "family": "qoblib/random",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-04_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (slack minimisation)",
+   "paradigm": "classical",
+   "family": "qoblib/planted",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-04_sa-qubo_qvsc-baselines",
+   "method": "Simulated annealing on the QUBO model",
+   "paradigm": "classical",
+   "family": "qoblib/planted",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "qoblib:20260826_QHybrid_Verma",
+   "method": "Lattice pre-conditioning + variational quantum sampling (IBM)",
+   "paradigm": "hybrid",
+   "family": "qoblib/planted",
+   "reason": "attempted 4 of the 12 instances at m = 8"
+  },
+  {
+   "id": "qoblib:20260728_Parity_Twine_Optimizer",
+   "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+   "paradigm": "hybrid",
+   "family": "qoblib/planted",
+   "reason": "attempted 1 of the 12 instances at m = 8"
+  },
+  {
+   "id": "2026-12-04_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (slack minimisation)",
+   "paradigm": "classical",
+   "family": "hidden",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines",
+   "method": "Schroeppel\u2013Shamir (Kempke & Koch), CPU build, QvsC rerun",
+   "paradigm": "classical",
+   "family": "hidden",
+   "reason": "no instance solved"
+  },
+  {
+   "id": "2026-12-04_sa-qubo_qvsc-baselines",
+   "method": "Simulated annealing on the QUBO model",
+   "paradigm": "classical",
+   "family": "hidden",
+   "reason": "no instance solved"
+  }
+ ],
  "instances": {
   "ms_03_050_002": {
    "name": "ms_03_050_002",

@@ -7,6 +7,35 @@ changing between releases as submissions are merged.
 
 ## Unreleased
 
+### K-SAT and Market Split scaling curves (Phase D, fifth part)
+
+* LEADERBOARD.md of K-SAT has a new section, "Scaling of the cost to target", on the MAX 3-SAT instances of
+  Pelofske et al. 2023 (one per n, n = 6–22): one curve per device and depth p with 5 sizes or more (11
+  curves, S99 in shots from every published shot), the same circuits without noise at the depths the devices
+  ran (exact probabilities, fitted up to n = 20 because QvsC does not reproduce the published ratios at
+  n = 21 and 22), and the exhaustive search. Only IonQ Forte (2,500 shots per circuit) gives a hardware fit:
+  b = 1.745 per variable at p = 1 and 1.864 at p = 2 on n = 6–13, against 1.547 and 1.445 for the noiseless
+  circuits on the same n. Code: [`qvsc/ksat/curves.py`](qvsc/ksat/curves.py); key `curves` of
+  `docs/data/ksat.json`.
+* LEADERBOARD.md of Market Split has a new section, "Scaling of the time to a solution with m": one curve per
+  row and family (QOBLIB random, QOBLIB planted, hidden), 12 instances per m, and the rows without a curve
+  with the reason (hybrid rows ran 1 to 4 instances per m). One row has a fit: Schroeppel–Shamir on CPU, run
+  by QvsC, b = 3.09 [2.23, 4.20] per row on QOBLIB random (m = 3–7). Code:
+  [`qvsc/marketsplit/curves.py`](qvsc/marketsplit/curves.py); keys `curves` and `curves_left_out` of
+  `docs/data/marketsplit.json`.
+* The floor of classical times moves to `qvsc/scaling.py` (`classical_floor`, `floor_window`), shared by MIS,
+  K-SAT and Market Split; MIS curves are unchanged. Market Split also applies 10 times the timer resolution
+  that a row states: QvsC's solvediophant submission now states `time_resolution = 0.05` (its runner checks the
+  solver every 50 ms) and Wassermann's QOBLIB row `time_resolution = 1` (whole seconds). In the main tables
+  this changes only how a time of 0 is printed (Wassermann's interval now reads `[< 1, 4]`).
+* Figures [`docs/figures/ksat-scaling.svg`](docs/figures/ksat-scaling.svg) and
+  [`docs/figures/marketsplit-scaling.svg`](docs/figures/marketsplit-scaling.svg); parts 3 and 4 of
+  [`notebooks/scaling.ipynb`](notebooks/scaling.ipynb); sections "Scaling with n" and "Scaling with m" in
+  the READMEs of the two tracks; METRICS.md lists the tracks with curves.
+* Not imported: the hardware data of Shaydulin et al. 2024 (Zenodo 10.5281/zenodo.8190275, CC BY 4.0; its
+  content is not yet checked) and the KAIST Rydberg dataset of Kim et al. 2024 (figshare, no licence stated;
+  3.2 GB of Python pickles).
+
 ### The instances: why these, how hard, what they cannot show (Phase D, fourth part)
 
 * New page [INSTANCES.md](INSTANCES.md), one for the five tracks: six selection criteria (same instances as a

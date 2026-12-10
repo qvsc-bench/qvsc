@@ -46,7 +46,7 @@ SUBMISSIONS = {
         method="solvediophant (BKZ-40 + enumeration)", paradigm="classical",
         authors=["A. Wassermann (Univ. Bayreuth)"], hardware="Intel Xeon E-2288G, 1 core",
         budget="until solved (QOBLIB)", reference="arXiv:2508.08702; QOBLIB submission 2025-07-15",
-        time_field="Total Runtime", source="published solutions, rechecked",
+        time_field="Total Runtime", source="published solutions, rechecked", time_resolution=1,
         note="Time = 'Total Runtime' of the QOBLIB summary files (no separate time to the first solution is "
              "given); for the instances where the solver enumerated all solutions it includes that enumeration."),
     "20250715_SchroeppelShamir_Kempke": dict(

@@ -58,6 +58,8 @@ MIN_HITS = 5
 UNSTABLE = 0.05
 LEVEL = 0.95
 RUNS, SAMPLES, EXACT = "runs", "samples", "exact"
+FLOOR_S = 0.01            # seconds: below this a classical time is start-up and timer resolution, not search
+OVERHEAD_FACTOR = 10      # and a fitted time is at least 10 x the row's smallest finite cost (its start-up cost)
 _LN_001 = math.log(0.01)
 
 
@@ -340,3 +342,29 @@ def binomial_fit(instances, lo: int, hi: int, n_boot: int = BOOT_N, seed: int = 
     return dict(kind="binomial", b=math.exp(-s), ci=percentile_interval(bs), n_min=ns[0], n_max=ns[-1],
                 sizes=len(ns), instances=len(data), window=f"{lo}-{hi}", resamples=n_boot, failed=failed,
                 unstable=failed > UNSTABLE * n_boot)
+
+
+def floor_window(instances, floor: float, lo: int = 0, hi: int = 10 ** 6) -> tuple[int, int] | None:
+    """Fit window of a curve in seconds: from the first N after which every median, up to where the window of
+    [lo, hi] closes, is at least `floor`, to hi. None if no N qualifies."""
+    kind, groups = by_size(instances)
+    pts, _ = window(kind, groups, lo, hi)
+    start = None
+    for n, c in pts:
+        if c < floor:
+            start = None
+        elif start is None:
+            start = n
+    return (start, hi) if start is not None else None
+
+
+def overhead(instances) -> float:
+    """Smallest finite cost of a row over all its instances: its start-up cost (0 below timer resolution)."""
+    costs = [c for i in instances if math.isfinite(c := cost(i))]
+    return min(costs) if costs else 0.0
+
+
+def classical_floor(instances) -> float:
+    """The smallest median a classical curve in seconds may fit: FLOOR_S, and OVERHEAD_FACTOR times the
+    row's start-up cost, so that the fixed cost is under a tenth of every fitted point."""
+    return max(FLOOR_S, OVERHEAD_FACTOR * overhead(instances))
