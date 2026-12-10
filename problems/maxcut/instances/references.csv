@@ -214,26 +214,26 @@ sg3dl056000,mqlib,g002038.zip,125,375,110,"MQLib best of 37 heuristics (Dunning,
 sg3dl057000,mqlib,g002691.zip,125,375,112,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,112
 sg3dl058000,mqlib,g002902.zip,125,375,108,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,108
 sg3dl059000,mqlib,g001202.zip,125,375,110,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,110
-sg3dl101000,mqlib,g002388.zip,1000,3000,882,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,882
-sg3dl1010000,mqlib,g003185.zip,1000,3000,886,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,886
-sg3dl102000,mqlib,g001715.zip,1000,3000,894,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,894
-sg3dl103000,mqlib,g002646.zip,1000,3000,880,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,880
-sg3dl104000,mqlib,g002626.zip,1000,3000,892,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,892
-sg3dl105000,mqlib,g003014.zip,1000,3000,882,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,882
-sg3dl106000,mqlib,g002487.zip,1000,3000,880,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,880
-sg3dl107000,mqlib,g000707.zip,1000,3000,890,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,890
-sg3dl108000,mqlib,g003171.zip,1000,3000,878,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,878
-sg3dl109000,mqlib,g000090.zip,1000,3000,890,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,890
-sg3dl141000,mqlib,g002878.zip,2744,8232,2406,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2406
-sg3dl1410000,mqlib,g002192.zip,2744,8232,2412,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2412
-sg3dl142000,mqlib,g000201.zip,2744,8232,2430,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2430
-sg3dl143000,mqlib,g003176.zip,2744,8232,2410,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2410
-sg3dl144000,mqlib,g003144.zip,2744,8232,2412,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2412
-sg3dl145000,mqlib,g001766.zip,2744,8232,2404,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2404
-sg3dl146000,mqlib,g001927.zip,2744,8232,2416,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2416
-sg3dl147000,mqlib,g000949.zip,2744,8232,2408,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2408
-sg3dl148000,mqlib,g002893.zip,2744,8232,2406,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2406
-sg3dl149000,mqlib,g002507.zip,2744,8232,2388,"MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",,2388
+sg3dl101000,mqlib,g002388.zip,1000,3000,896,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,882
+sg3dl1010000,mqlib,g003185.zip,1000,3000,894,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,886
+sg3dl102000,mqlib,g001715.zip,1000,3000,900,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,894
+sg3dl103000,mqlib,g002646.zip,1000,3000,892,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,880
+sg3dl104000,mqlib,g002626.zip,1000,3000,898,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,892
+sg3dl105000,mqlib,g003014.zip,1000,3000,886,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,882
+sg3dl106000,mqlib,g002487.zip,1000,3000,888,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,880
+sg3dl107000,mqlib,g000707.zip,1000,3000,900,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,890
+sg3dl108000,mqlib,g003171.zip,1000,3000,882,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,878
+sg3dl109000,mqlib,g000090.zip,1000,3000,902,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,890
+sg3dl141000,mqlib,g002878.zip,2744,8232,2446,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2406
+sg3dl1410000,mqlib,g002192.zip,2744,8232,2458,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2412
+sg3dl142000,mqlib,g000201.zip,2744,8232,2458,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2430
+sg3dl143000,mqlib,g003176.zip,2744,8232,2444,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2410
+sg3dl144000,mqlib,g003144.zip,2744,8232,2450,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2412
+sg3dl145000,mqlib,g001766.zip,2744,8232,2446,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2404
+sg3dl146000,mqlib,g001927.zip,2744,8232,2452,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2416
+sg3dl147000,mqlib,g000949.zip,2744,8232,2444,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2408
+sg3dl148000,mqlib,g002893.zip,2744,8232,2448,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2406
+sg3dl149000,mqlib,g002507.zip,2744,8232,2428,"Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",,2388
 t2g10_5555,biqmac,g002807.zip,100,200,6049461,"Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",yes,6049461
 t2g10_6666,biqmac,g001783.zip,100,200,5757868,"Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",yes,5757868
 t2g10_7777,biqmac,g001015.zip,100,200,6509837,"Biq Mac library (Wiegele 2007), optimal values tabulated by KULeuven-MICAS/openising",yes,6509837

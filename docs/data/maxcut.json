@@ -21,48 +21,51 @@
     "budget": "10 s per run",
     "source": "verified, re-run",
     "verified": true,
-    "hits": 322,
+    "hits": 312,
     "with_target": 401,
     "attempted": 401,
     "total": 401,
-    "gap": 0.13032581083481504,
+    "gap": 0.1381749017857547,
     "gap_ci": [
-     0.08076700899261255,
-     0.18707223433628123
+     0.0888009242395418,
+     0.19550414200291305
     ],
-    "tts": 0.012777,
-    "tts_n": 322,
+    "tts": 0.011196000000000001,
+    "tts_n": 312,
     "tts_ci": [
-     0.0078685,
-     0.023252500000000002
+     0.007010499999999999,
+     0.0185245
     ],
     "measured": true,
     "runs": "10",
     "n_runs": 10,
     "robust": {
      "instances": 401,
-     "mean_p": 0.6503740648379053,
-     "median_run_hits": 258,
-     "best_hits": 322,
+     "mean_p": 0.6453865336658354,
+     "median_run_hits": 257,
+     "best_hits": 312,
      "with_target": 401,
      "wilson_best": [
-      0.7612671130705083,
-      0.8389678546412601
+      0.7348512129359961,
+      0.8159816998200713
      ],
      "wilson_median": [
-      0.5953516791435937,
-      0.6887101368516878
+      0.5928102580276939,
+      0.6863113524720175
      ],
      "all_runs_hits": 228,
      "time_iqr": [
-      0.0010202499999999999,
-      0.0827485
+      0.00100675,
+      0.0744185
      ],
      "tts99": null
     },
     "timing": {
      "total": 10.000093
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
@@ -74,48 +77,51 @@
     "budget": "10 s per run",
     "source": "verified, re-run",
     "verified": true,
-    "hits": 276,
+    "hits": 267,
     "with_target": 401,
     "attempted": 401,
     "total": 401,
-    "gap": 0.3288908635990686,
+    "gap": 0.33673825071069813,
     "gap_ci": [
-     0.24413932437281904,
-     0.4197920505843068
+     0.252771433887255,
+     0.4277318289664284
     ],
-    "tts": 0.000389,
-    "tts_n": 276,
+    "tts": 0.00033299999999999996,
+    "tts_n": 267,
     "tts_ci": [
-     0.00026675,
-     0.000571
+     0.000248,
+     0.0005025
     ],
     "measured": true,
     "runs": "10",
     "n_runs": 10,
     "robust": {
      "instances": 401,
-     "mean_p": 0.5815461346633416,
-     "median_run_hits": 231,
-     "best_hits": 276,
+     "mean_p": 0.5765586034912717,
+     "median_run_hits": 230,
+     "best_hits": 267,
      "with_target": 401,
      "wilson_best": [
-      0.641337226633919,
-      0.7316482882816244
+      0.6182866154233748,
+      0.7102370500320376
      ],
      "wilson_median": [
-      0.5271943205467455,
-      0.6234819470681428
+      0.5246878096634482,
+      0.6210482524558703
      ],
      "all_runs_hits": 215,
      "time_iqr": [
-      8.6e-05,
-      0.00163775
+      8.5e-05,
+      0.001524
      ],
      "tts99": null
     },
     "timing": {
      "total": 10.000092
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_bm_qvsc-baselines",
@@ -131,10 +137,10 @@
     "with_target": 401,
     "attempted": 401,
     "total": 401,
-    "gap": 0.776375043854288,
+    "gap": 0.7838985277537727,
     "gap_ci": [
-     0.6362228780588284,
-     0.9230713786600144
+     0.6421093240047142,
+     0.9322710495113375
     ],
     "tts": 0.0024904999999999997,
     "tts_n": 247,
@@ -168,7 +174,100 @@
     },
     "timing": {
      "total": 10.000034
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
+   },
+   {
+    "id": "ref:literature/mqlib-best",
+    "method": "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)",
+    "paradigm": "classical",
+    "authors": "I. Dunning, S. Gupta, J. Silberholz",
+    "hardware": "Amazon EC2 m3.medium (Intel Xeon E5-2670)",
+    "time_limit": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds \u00d7 37 heuristics",
+    "budget": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds \u00d7 37 heuristics",
+    "source": "reported (MQLib)",
+    "verified": false,
+    "hits": 172,
+    "with_target": 401,
+    "attempted": 283,
+    "total": 401,
+    "gap": 0.28740641982534365,
+    "gap_ci": [
+     0.22776802327667234,
+     0.3498216850904277
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 185 runs",
+    "n_runs": 1,
+    "link": "https://github.com/MQLib/MQLib/tree/master/data",
+    "where": "data/results.zip (results.csv: graphname, heuristic, seed, limit, objective)",
+    "note": "Per instance, the best final objective over the 37 heuristics and 5 seeds of MQLib's study, with its short per-instance time limit. MQLib records no time to target. A record of the standard heuristics at short budgets, not of the state of the art: see BASELINES.md."
+   },
+   {
+    "id": "ref:literature/mqlib-burer2002",
+    "method": "MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic)",
+    "paradigm": "classical",
+    "authors": "I. Dunning, S. Gupta, J. Silberholz (implementation of Burer, Monteiro & Zhang 2002)",
+    "hardware": "Amazon EC2 m3.medium (Intel Xeon E5-2670)",
+    "time_limit": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds",
+    "budget": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds",
+    "source": "reported (MQLib)",
+    "verified": false,
+    "hits": 153,
+    "with_target": 401,
+    "attempted": 283,
+    "total": 401,
+    "gap": 0.37754467533228114,
+    "gap_ci": [
+     0.3086539896872036,
+     0.4480060045267061
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "link": "https://github.com/MQLib/MQLib/tree/master/data",
+    "where": "data/results.zip, heuristic BURER2002",
+    "note": "Best final objective of BURER2002 over 5 seeds with MQLib's per-instance limit; results.csv also gives the mean. No time to target."
+   },
+   {
+    "id": "ref:literature/ma-hao-moh",
+    "method": "MOH, multiple search operator heuristic (Ma & Hao)",
+    "paradigm": "classical",
+    "authors": "F. Ma, J.-K. Hao",
+    "hardware": "Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core",
+    "time_limit": "20 runs per instance; 30 min per run (n < 5000), 120 min (5000 \u2264 n < 10000), 240 min (n \u2265 10000)",
+    "budget": "20 runs per instance; 30 min per run (n < 5000), 120 min (5000 \u2264 n < 10000), 240 min (n \u2265 10000)",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 77,
+    "with_target": 401,
+    "attempted": 91,
+    "total": 401,
+    "gap": 0.015965122747818708,
+    "gap_ci": [
+     0.0055091718031397355,
+     0.031489190396616316
+    ],
+    "tts": 112.6,
+    "tts_n": 77,
+    "tts_ci": [
+     43.7,
+     223.3
+    ],
+    "measured": false,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "link": "https://arxiv.org/pdf/1510.09156v1",
+    "where": "arXiv:1510.09156v1 (2015), Table 1 (max-2-cut), pp. 17\u201318; time limits Sec. 3.5",
+    "note": "Best cut over 20 runs (f_best); results.csv also gives f_avg, std and the average time to reach f_best, which QvsC uses as time to target only when f_best reaches the target (italic: declared by the authors). Transcribed from the arXiv preprint; the journal version (Ann. Oper. Res. 248, 2017) may differ. Instances 3dl* of the paper are sg3dl* here (same name and size; assumed to be the same graphs). No solutions published, so not rechecked; reported values never set a best-known value."
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -215,7 +314,42 @@
     },
     "timing": {
      "total": 10.0145
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
+   },
+   {
+    "id": "ref:literature/benlic-hao-bls",
+    "method": "BLS, breakout local search (Benlic & Hao)",
+    "paradigm": "classical",
+    "authors": "U. Benlic, J.-K. Hao",
+    "hardware": "Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core",
+    "time_limit": "20 runs per instance, 200,000 n iterations per run",
+    "budget": "20 runs per instance, 200,000 n iterations per run",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 48,
+    "with_target": 401,
+    "attempted": 71,
+    "total": 401,
+    "gap": 0.03918407552186469,
+    "gap_ci": [
+     0.02169115303244424,
+     0.06141560253232928
+    ],
+    "tts": 96.5,
+    "tts_n": 48,
+    "tts_ci": [
+     70.0,
+     131.0
+    ],
+    "measured": false,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "link": "https://leria-info.univ-angers.fr/~jinkao.hao/papers/BenlicHaoMaxCut2012.pdf",
+    "where": "Table 2 (71 G-set graphs), pp. 13\u201314 of the authors' manuscript; settings Sec. 3.1",
+    "note": "Best cut over 20 runs (f_best; runs_at_value = how many of the 20 reached it); results.csv also gives f_avg, sigma, f_prev and the average time to reach f_best, used as time to target only when f_best reaches the target. As printed: G72 has the same f_avg and sigma as G67, and G64 has f_avg = f_best with sigma 9.6 (probably typos in the paper; transcribed unchanged). Parameters chosen on 15 of G1\u2013G54 (Sec. 3.1). No solutions published, so not rechecked."
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -268,7 +402,10 @@
     },
     "timing": {
      "total": 1.2472500000000002
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -284,10 +421,10 @@
     "with_target": 401,
     "attempted": 401,
     "total": 401,
-    "gap": 10.656290194105814,
+    "gap": 10.66294928859869,
     "gap_ci": [
-     9.913642123141145,
-     11.414294377318267
+     9.92008089548313,
+     11.42100560174387
     ],
     "tts": 0.0008,
     "tts_n": 8,
@@ -321,7 +458,10 @@
     },
     "timing": {
      "total": 0.0029
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    }
   ],
   "literature": [
@@ -335,48 +475,51 @@
     "budget": "10 s per run",
     "source": "verified, re-run",
     "verified": true,
-    "hits": 215,
+    "hits": 205,
     "with_target": 283,
     "attempted": 283,
     "total": 283,
-    "gap": 0.08487543163459856,
+    "gap": 0.09599728842373913,
     "gap_ci": [
-     0.06132058190386579,
-     0.11047160551674619
+     0.07202868757976098,
+     0.12165047483954519
     ],
-    "tts": 0.008757000000000001,
-    "tts_n": 215,
+    "tts": 0.0077365,
+    "tts_n": 205,
     "tts_ci": [
-     0.006311499999999999,
-     0.014266499999999998
+     0.0052745,
+     0.0117435
     ],
     "measured": true,
     "runs": "10",
     "n_runs": 10,
     "robust": {
      "instances": 283,
-     "mean_p": 0.6367491166077738,
-     "median_run_hits": 179,
-     "best_hits": 215,
+     "mean_p": 0.6296819787985866,
+     "median_run_hits": 178,
+     "best_hits": 205,
      "with_target": 283,
      "wilson_best": [
-      0.7066728317150853,
-      0.8058053873447096
+      0.6695805483952999,
+      0.7731727429012578
      ],
      "wilson_median": [
-      0.5749124893814015,
-      0.686555989730739
+      0.5713169985315683,
+      0.6831789878042485
      ],
      "all_runs_hits": 159,
      "time_iqr": [
-      0.0012492500000000001,
-      0.0588115
+      0.0012235,
+      0.049430749999999996
      ],
      "tts99": null
     },
     "timing": {
      "total": 10.000098
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
@@ -388,48 +531,51 @@
     "budget": "10 s per run",
     "source": "verified, re-run",
     "verified": true,
-    "hits": 200,
+    "hits": 191,
     "with_target": 283,
     "attempted": 283,
     "total": 283,
-    "gap": 0.1775728634279512,
+    "gap": 0.1886923059430164,
     "gap_ci": [
-     0.12141808464990464,
-     0.23964432509212996
+     0.13232044520266445,
+     0.2510804866726639
     ],
-    "tts": 0.000345,
-    "tts_n": 200,
+    "tts": 0.0003045,
+    "tts_n": 191,
     "tts_ci": [
-     0.00024675,
-     0.0005025
+     0.0002385,
+     0.00045950000000000006
     ],
     "measured": true,
     "runs": "10",
     "n_runs": 10,
     "robust": {
      "instances": 283,
-     "mean_p": 0.5848056537102474,
-     "median_run_hits": 163,
-     "best_hits": 200,
+     "mean_p": 0.5777385159010601,
+     "median_run_hits": 162,
+     "best_hits": 191,
      "with_target": 283,
      "wilson_best": [
-      0.6511867912713848,
-      0.7567040361435541
+      0.618312115471619,
+      0.7268262769564063
      ],
      "wilson_median": [
-      0.5177545859892092,
-      0.6321540087017512
+      0.5142078025014807,
+      0.628728299413156
      ],
      "all_runs_hits": 152,
      "time_iqr": [
-      0.000104,
-      0.0009780000000000001
+      0.0001025,
+      0.0009135
      ],
      "tts99": null
     },
     "timing": {
      "total": 10.000092
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_bm_qvsc-baselines",
@@ -445,10 +591,10 @@
     "with_target": 283,
     "attempted": 283,
     "total": 283,
-    "gap": 0.8080514536762654,
+    "gap": 0.8187119379295986,
     "gap_ci": [
-     0.6387158686774984,
-     0.987502619995659
+     0.6469352252355189,
+     1.001319935772064
     ],
     "tts": 0.00334,
     "tts_n": 175,
@@ -482,7 +628,132 @@
     },
     "timing": {
      "total": 10.000043
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
+   },
+   {
+    "id": "ref:literature/mqlib-best",
+    "method": "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)",
+    "paradigm": "classical",
+    "authors": "I. Dunning, S. Gupta, J. Silberholz",
+    "hardware": "Amazon EC2 m3.medium (Intel Xeon E5-2670)",
+    "time_limit": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds \u00d7 37 heuristics",
+    "budget": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds \u00d7 37 heuristics",
+    "source": "reported (MQLib)",
+    "verified": false,
+    "hits": 172,
+    "with_target": 283,
+    "attempted": 283,
+    "total": 283,
+    "gap": 0.28740641982534365,
+    "gap_ci": [
+     0.22776802327667234,
+     0.3498216850904277
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 185 runs",
+    "n_runs": 1,
+    "link": "https://github.com/MQLib/MQLib/tree/master/data",
+    "where": "data/results.zip (results.csv: graphname, heuristic, seed, limit, objective)",
+    "note": "Per instance, the best final objective over the 37 heuristics and 5 seeds of MQLib's study, with its short per-instance time limit. MQLib records no time to target. A record of the standard heuristics at short budgets, not of the state of the art: see BASELINES.md."
+   },
+   {
+    "id": "ref:literature/mqlib-burer2002",
+    "method": "MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic)",
+    "paradigm": "classical",
+    "authors": "I. Dunning, S. Gupta, J. Silberholz (implementation of Burer, Monteiro & Zhang 2002)",
+    "hardware": "Amazon EC2 m3.medium (Intel Xeon E5-2670)",
+    "time_limit": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds",
+    "budget": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds",
+    "source": "reported (MQLib)",
+    "verified": false,
+    "hits": 153,
+    "with_target": 283,
+    "attempted": 283,
+    "total": 283,
+    "gap": 0.37754467533228114,
+    "gap_ci": [
+     0.3086539896872036,
+     0.4480060045267061
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "link": "https://github.com/MQLib/MQLib/tree/master/data",
+    "where": "data/results.zip, heuristic BURER2002",
+    "note": "Best final objective of BURER2002 over 5 seeds with MQLib's per-instance limit; results.csv also gives the mean. No time to target."
+   },
+   {
+    "id": "ref:literature/ma-hao-moh",
+    "method": "MOH, multiple search operator heuristic (Ma & Hao)",
+    "paradigm": "classical",
+    "authors": "F. Ma, J.-K. Hao",
+    "hardware": "Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core",
+    "time_limit": "20 runs per instance; 30 min per run (n < 5000), 120 min (5000 \u2264 n < 10000), 240 min (n \u2265 10000)",
+    "budget": "20 runs per instance; 30 min per run (n < 5000), 120 min (5000 \u2264 n < 10000), 240 min (n \u2265 10000)",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 77,
+    "with_target": 283,
+    "attempted": 91,
+    "total": 283,
+    "gap": 0.015965122747818708,
+    "gap_ci": [
+     0.0055091718031397355,
+     0.031489190396616316
+    ],
+    "tts": 112.6,
+    "tts_n": 77,
+    "tts_ci": [
+     43.7,
+     223.3
+    ],
+    "measured": false,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "link": "https://arxiv.org/pdf/1510.09156v1",
+    "where": "arXiv:1510.09156v1 (2015), Table 1 (max-2-cut), pp. 17\u201318; time limits Sec. 3.5",
+    "note": "Best cut over 20 runs (f_best); results.csv also gives f_avg, std and the average time to reach f_best, which QvsC uses as time to target only when f_best reaches the target (italic: declared by the authors). Transcribed from the arXiv preprint; the journal version (Ann. Oper. Res. 248, 2017) may differ. Instances 3dl* of the paper are sg3dl* here (same name and size; assumed to be the same graphs). No solutions published, so not rechecked; reported values never set a best-known value."
+   },
+   {
+    "id": "ref:literature/benlic-hao-bls",
+    "method": "BLS, breakout local search (Benlic & Hao)",
+    "paradigm": "classical",
+    "authors": "U. Benlic, J.-K. Hao",
+    "hardware": "Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core",
+    "time_limit": "20 runs per instance, 200,000 n iterations per run",
+    "budget": "20 runs per instance, 200,000 n iterations per run",
+    "source": "reported (paper)",
+    "verified": false,
+    "hits": 48,
+    "with_target": 283,
+    "attempted": 71,
+    "total": 283,
+    "gap": 0.03918407552186469,
+    "gap_ci": [
+     0.02169115303244424,
+     0.06141560253232928
+    ],
+    "tts": 96.5,
+    "tts_n": 48,
+    "tts_ci": [
+     70.0,
+     131.0
+    ],
+    "measured": false,
+    "runs": "best of 20 runs",
+    "n_runs": 1,
+    "link": "https://leria-info.univ-angers.fr/~jinkao.hao/papers/BenlicHaoMaxCut2012.pdf",
+    "where": "Table 2 (71 G-set graphs), pp. 13\u201314 of the authors' manuscript; settings Sec. 3.1",
+    "note": "Best cut over 20 runs (f_best; runs_at_value = how many of the 20 reached it); results.csv also gives f_avg, sigma, f_prev and the average time to reach f_best, used as time to target only when f_best reaches the target. As printed: G72 has the same f_avg and sigma as G67, and G64 has f_avg = f_best with sigma 9.6 (probably typos in the paper; transcribed unchanged). Parameters chosen on 15 of G1\u2013G54 (Sec. 3.1). No solutions published, so not rechecked."
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -529,7 +800,10 @@
     },
     "timing": {
      "total": 10.015
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -545,10 +819,10 @@
     "with_target": 283,
     "attempted": 283,
     "total": 283,
-    "gap": 9.375537708548464,
+    "gap": 9.384973386610806,
     "gap_ci": [
-     8.604660681591586,
-     10.128860907424967
+     8.612431114801787,
+     10.141407099545258
     ],
     "tts": 0.0066,
     "tts_n": 4,
@@ -582,7 +856,10 @@
     },
     "timing": {
      "total": 0.003
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    }
   ],
   "hardware-native": [
@@ -637,7 +914,10 @@
     },
     "timing": {
      "total": 10.000077
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
@@ -690,7 +970,10 @@
     },
     "timing": {
      "total": 10.000074
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_bm_qvsc-baselines",
@@ -743,7 +1026,10 @@
     },
     "timing": {
      "total": 10.00003
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -790,7 +1076,10 @@
     },
     "timing": {
      "total": 0.034499999999999996
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -843,7 +1132,10 @@
     },
     "timing": {
      "total": 0.001147
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -890,7 +1182,10 @@
     },
     "timing": {
      "total": 0.0014
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    }
   ],
   "qaoa": [
@@ -945,7 +1240,10 @@
     },
     "timing": {
      "total": 10.0000415
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_bm_qvsc-baselines",
@@ -998,7 +1296,10 @@
     },
     "timing": {
      "total": 10.0000135
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
@@ -1051,7 +1352,10 @@
     },
     "timing": {
      "total": 10.000097
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -1098,7 +1402,10 @@
     },
     "timing": {
      "total": 2.8729999999999998
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -1151,7 +1458,10 @@
     },
     "timing": {
      "total": 1.2472500000000002
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -1204,7 +1514,10 @@
     },
     "timing": {
      "total": 0.0026
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    }
   ],
   "planted": [
@@ -1259,7 +1572,10 @@
     },
     "timing": {
      "total": 10.0001415
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_bm_qvsc-baselines",
@@ -1312,7 +1628,10 @@
     },
     "timing": {
      "total": 10.0000275
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
@@ -1365,7 +1684,10 @@
     },
     "timing": {
      "total": 10.000111
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -1412,7 +1734,10 @@
     },
     "timing": {
      "total": 10.0175
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -1465,7 +1790,10 @@
     },
     "timing": {
      "total": 191.55661
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -1512,7 +1840,10 @@
     },
     "timing": {
      "total": 0.0055
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    }
   ],
   "gate-scale": [
@@ -1567,7 +1898,10 @@
     },
     "timing": {
      "total": 10.000011
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_tabu_qvsc-baselines",
@@ -1620,7 +1954,10 @@
     },
     "timing": {
      "total": 10.000056
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_sa_qvsc-baselines",
@@ -1673,7 +2010,68 @@
     },
     "timing": {
      "total": 10.000039
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
+   },
+   {
+    "id": "ref:literature/mqlib-best",
+    "method": "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)",
+    "paradigm": "classical",
+    "authors": "I. Dunning, S. Gupta, J. Silberholz",
+    "hardware": "Amazon EC2 m3.medium (Intel Xeon E5-2670)",
+    "time_limit": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds \u00d7 37 heuristics",
+    "budget": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds \u00d7 37 heuristics",
+    "source": "reported (MQLib)",
+    "verified": false,
+    "hits": 152,
+    "with_target": 210,
+    "attempted": 158,
+    "total": 210,
+    "gap": 0.003653577493317517,
+    "gap_ci": [
+     0.0007459090127367017,
+     0.007381933223413523
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 185 runs",
+    "n_runs": 1,
+    "link": "https://github.com/MQLib/MQLib/tree/master/data",
+    "where": "data/results.zip (results.csv: graphname, heuristic, seed, limit, objective)",
+    "note": "Per instance, the best final objective over the 37 heuristics and 5 seeds of MQLib's study, with its short per-instance time limit. MQLib records no time to target. A record of the standard heuristics at short budgets, not of the state of the art: see BASELINES.md."
+   },
+   {
+    "id": "ref:literature/mqlib-burer2002",
+    "method": "MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic)",
+    "paradigm": "classical",
+    "authors": "I. Dunning, S. Gupta, J. Silberholz (implementation of Burer, Monteiro & Zhang 2002)",
+    "hardware": "Amazon EC2 m3.medium (Intel Xeon E5-2670)",
+    "time_limit": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds",
+    "budget": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds",
+    "source": "reported (MQLib)",
+    "verified": false,
+    "hits": 146,
+    "with_target": 210,
+    "attempted": 158,
+    "total": 210,
+    "gap": 0.023139761430833298,
+    "gap_ci": [
+     0.009308186793541713,
+     0.040101023596651186
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": false,
+    "runs": "best of 5 runs",
+    "n_runs": 1,
+    "link": "https://github.com/MQLib/MQLib/tree/master/data",
+    "where": "data/results.zip, heuristic BURER2002",
+    "note": "Best final objective of BURER2002 over 5 seeds with MQLib's per-instance limit; results.csv also gives the mean. No time to target."
    },
    {
     "id": "2026-11-27_cpsat_qvsc-baselines",
@@ -1720,7 +2118,10 @@
     },
     "timing": {
      "total": 10.014
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_exact_qvsc-baselines",
@@ -1773,7 +2174,10 @@
     },
     "timing": {
      "total": 1.2472500000000002
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    },
    {
     "id": "2026-11-27_greedy-ls_qvsc-baselines",
@@ -1826,7 +2230,10 @@
     },
     "timing": {
      "total": 0.0009
-    }
+    },
+    "link": "",
+    "where": "",
+    "note": ""
    }
   ]
  },
@@ -1857,20 +2264,20 @@
      [
       "Simulated annealing",
       "10",
-      "322/401 [76%, 84%]",
-      "258/401 [60%, 69%]",
+      "312/401 [73%, 82%]",
+      "257/401 [59%, 69%]",
       "228/401",
       "65%",
-      "0.00102 \u2013 0.0827"
+      "0.00101 \u2013 0.0744"
      ],
      [
       "Tabu search (1-flip)",
       "10",
-      "276/401 [64%, 73%]",
-      "231/401 [53%, 62%]",
+      "267/401 [62%, 71%]",
+      "230/401 [52%, 62%]",
       "215/401",
       "58%",
-      "8.6e-05 \u2013 0.00164"
+      "8.5e-05 \u2013 0.00152"
      ],
      [
       "Burer-Monteiro SDP + rounding",
@@ -1880,6 +2287,52 @@
       "232/401",
       "60%",
       "0.000603 \u2013 0.0109"
+     ]
+    ]
+   },
+   {
+    "title": "Published methods against QvsC's own runs, on the instances each publication reports",
+    "note": "QvsC = the best run of all QvsC submissions on that instance (mostly 10 s per run). The budgets of the published methods differ, from fractions of a second (MQLib) to hours (MOH, BLS): see the Budget column. Published values are taken as printed, not rechecked.",
+    "head": [
+     "Published method",
+     "Instances",
+     "Published at target",
+     "QvsC at target",
+     "Published higher",
+     "QvsC higher"
+    ],
+    "rows": [
+     [
+      "BLS, breakout local search (Benlic & Hao)",
+      71,
+      "48/71",
+      "34/71",
+      34,
+      1
+     ],
+     [
+      "MOH, multiple search operator heuristic (Ma & Hao)",
+      91,
+      "77/91",
+      "42/91",
+      48,
+      1
+     ],
+     [
+      "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)",
+      283,
+      "172/283",
+      "225/283",
+      0,
+      111
+     ],
+     [
+      "MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic)",
+      283,
+      "153/283",
+      "225/283",
+      0,
+      130
      ]
     ]
    }
@@ -1910,20 +2363,20 @@
      [
       "Simulated annealing",
       "10",
-      "215/283 [71%, 81%]",
-      "179/283 [57%, 69%]",
+      "205/283 [67%, 77%]",
+      "178/283 [57%, 68%]",
       "159/283",
-      "64%",
-      "0.00125 \u2013 0.0588"
+      "63%",
+      "0.00122 \u2013 0.0494"
      ],
      [
       "Tabu search (1-flip)",
       "10",
-      "200/283 [65%, 76%]",
-      "163/283 [52%, 63%]",
+      "191/283 [62%, 73%]",
+      "162/283 [51%, 63%]",
       "152/283",
       "58%",
-      "0.000104 \u2013 0.000978"
+      "0.000102 \u2013 0.000914"
      ],
      [
       "Burer-Monteiro SDP + rounding",
@@ -1933,6 +2386,52 @@
       "166/283",
       "60%",
       "0.00105 \u2013 0.0134"
+     ]
+    ]
+   },
+   {
+    "title": "Published methods against QvsC's own runs, on the instances each publication reports",
+    "note": "QvsC = the best run of all QvsC submissions on that instance (mostly 10 s per run). The budgets of the published methods differ, from fractions of a second (MQLib) to hours (MOH, BLS): see the Budget column. Published values are taken as printed, not rechecked.",
+    "head": [
+     "Published method",
+     "Instances",
+     "Published at target",
+     "QvsC at target",
+     "Published higher",
+     "QvsC higher"
+    ],
+    "rows": [
+     [
+      "BLS, breakout local search (Benlic & Hao)",
+      71,
+      "48/71",
+      "34/71",
+      34,
+      1
+     ],
+     [
+      "MOH, multiple search operator heuristic (Ma & Hao)",
+      91,
+      "77/91",
+      "42/91",
+      48,
+      1
+     ],
+     [
+      "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)",
+      283,
+      "172/283",
+      "225/283",
+      0,
+      111
+     ],
+     [
+      "MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic)",
+      283,
+      "153/283",
+      "225/283",
+      0,
+      130
      ]
     ]
    }
@@ -2145,6 +2644,36 @@
       "191/210",
       "92%",
       "0.000635 \u2013 0.00985"
+     ]
+    ]
+   },
+   {
+    "title": "Published methods against QvsC's own runs, on the instances each publication reports",
+    "note": "QvsC = the best run of all QvsC submissions on that instance (mostly 10 s per run). The budgets of the published methods differ, from fractions of a second (MQLib) to hours (MOH, BLS): see the Budget column. Published values are taken as printed, not rechecked.",
+    "head": [
+     "Published method",
+     "Instances",
+     "Published at target",
+     "QvsC at target",
+     "Published higher",
+     "QvsC higher"
+    ],
+    "rows": [
+     [
+      "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)",
+      158,
+      "152/158",
+      "158/158",
+      0,
+      6
+     ],
+     [
+      "MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic)",
+      158,
+      "146/158",
+      "158/158",
+      0,
+      12
      ]
     ]
    }
@@ -8191,15 +8720,15 @@
    "m": 3000,
    "weights": "pm1",
    "best_known": 894,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 882,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 896,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "5c9a04666155311c1db18c5562295add8135c8a15be8be6b47f1f1d3d0b047b4",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 894
+   "target": 896
   },
   "sg3dl1010000": {
    "name": "sg3dl1010000",
@@ -8214,8 +8743,8 @@
    "best_known": 894,
    "status": "best-known",
    "upper_bound": null,
-   "reference_value": 886,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 894,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "0131e9e759208a5081423228a7ac600556db15fa5e16fb84537818cdf1ac160e",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
@@ -8235,8 +8764,8 @@
    "best_known": 900,
    "status": "best-known",
    "upper_bound": null,
-   "reference_value": 894,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 900,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "3a88f64d95703afefa5c3315bef1e8031cedd86a7f680fc36028ef7ca994539c",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
@@ -8256,8 +8785,8 @@
    "best_known": 892,
    "status": "best-known",
    "upper_bound": null,
-   "reference_value": 880,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 892,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "a6d0f54444e6089aad300cc17bfaa4f7b844cb22fe81f3f8e8d2ea32f5f9df86",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
@@ -8277,8 +8806,8 @@
    "best_known": 898,
    "status": "best-known",
    "upper_bound": null,
-   "reference_value": 892,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 898,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "e9734afa482a0ef3c2d88c06898175a0c70a2b07ae59e57a280e461743992771",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
@@ -8298,8 +8827,8 @@
    "best_known": 886,
    "status": "best-known",
    "upper_bound": null,
-   "reference_value": 882,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 886,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "0113f2b61bed879ec1a002720b2dabcd5b349e79c09b979a0b6ae71cd57a723d",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
@@ -8319,8 +8848,8 @@
    "best_known": 888,
    "status": "best-known",
    "upper_bound": null,
-   "reference_value": 880,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 888,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "4e89ccf365d4ecec79ea2ea17155a08e9593cca5ab06a4eccaa809617b11b638",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
@@ -8340,8 +8869,8 @@
    "best_known": 900,
    "status": "best-known",
    "upper_bound": null,
-   "reference_value": 890,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 900,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "2452db94c2305840f38cd01eb813c9fdc2fb893d998e480c0105bcc083e30c21",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
@@ -8359,15 +8888,15 @@
    "m": 3000,
    "weights": "pm1",
    "best_known": 880,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 878,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 882,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "0cd31827567d3c5b98010ed6358073cd69b3d46bcb591099afee3892aa38eec5",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 880
+   "target": 882
   },
   "sg3dl109000": {
    "name": "sg3dl109000",
@@ -8382,8 +8911,8 @@
    "best_known": 902,
    "status": "best-known",
    "upper_bound": null,
-   "reference_value": 890,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 902,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "2dd60d336fd3c2a41f27e97b8260a46963bc58388aad1d57a86d7e3deb541a47",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
@@ -8401,15 +8930,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2438,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2406,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2446,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "95ae3a25cdceb4edfc903ecc7f19204cf45a58b52e740d4b9acacd6194020855",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2438
+   "target": 2446
   },
   "sg3dl1410000": {
    "name": "sg3dl1410000",
@@ -8422,15 +8951,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2452,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2412,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2458,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "d20273287670f948b5c16320c7fd54615378a56e65624b7b3f10624f3b2367fd",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2452
+   "target": 2458
   },
   "sg3dl142000": {
    "name": "sg3dl142000",
@@ -8443,15 +8972,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2454,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2430,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2458,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "2a2835d0205ccc2af081bc5a91de37fc3b47b97eb3e77ad6e64f78b2ca9bfbf2",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2454
+   "target": 2458
   },
   "sg3dl143000": {
    "name": "sg3dl143000",
@@ -8464,15 +8993,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2434,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2410,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2444,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "4d4264eed25db09291bae7191c254617bee2b8e95e4e18ed55200c59c4fb9a14",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2434
+   "target": 2444
   },
   "sg3dl144000": {
    "name": "sg3dl144000",
@@ -8485,15 +9014,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2444,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2412,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2450,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "751c7c258debb6366e6847e9dbd3e78ffc11f5e0e0e0f83d5dd9dbdc344d8d3e",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2444
+   "target": 2450
   },
   "sg3dl145000": {
    "name": "sg3dl145000",
@@ -8506,15 +9035,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2442,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2404,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2446,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "34b73c3b859168c55b26a85b0c806fd31214127f6c64a1804db5b9f21d7b8366",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2442
+   "target": 2446
   },
   "sg3dl146000": {
    "name": "sg3dl146000",
@@ -8527,15 +9056,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2446,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2416,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2452,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "cd7dd946b2d8144c102be9de97b4ce977ddc0cdf06b597031b4da9bd6246196a",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2446
+   "target": 2452
   },
   "sg3dl147000": {
    "name": "sg3dl147000",
@@ -8548,15 +9077,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2436,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2408,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2444,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "3bfc8f928b1c24898fa1af6688bd69bd87bc89e82668fb475b4dc4177d6a039c",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2436
+   "target": 2444
   },
   "sg3dl148000": {
    "name": "sg3dl148000",
@@ -8569,15 +9098,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2442,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2406,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2448,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_tabu_qvsc-baselines",
    "sha256": "5a21b7fbeb89235759116dcd133bc8bfbf6102d0f60070318d1be13794345dae",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2442
+   "target": 2448
   },
   "sg3dl149000": {
    "name": "sg3dl149000",
@@ -8590,15 +9119,15 @@
    "m": 8232,
    "weights": "pm1",
    "best_known": 2420,
-   "status": "best-known",
+   "status": "below-reference",
    "upper_bound": null,
-   "reference_value": 2388,
-   "reference_source": "MQLib best of 37 heuristics (Dunning, Gupta & Silberholz 2018)",
+   "reference_value": 2428,
+   "reference_source": "Ma & Hao, MOH, arXiv:1510.09156v1 (2015), Table 1 (f_best over 20 runs); Ann. Oper. Res. 248:365 (2017)",
    "record_source": "2026-11-27_sa_qvsc-baselines",
    "sha256": "c48518e834a86fd91b2fb93a4088d4284cc570651d6ff336c9b87f5bf51e9894",
    "origin": "https://github.com/MQLib/MQLib (S3 bucket mqlibinstances)",
    "license": "see upstream",
-   "target": 2420
+   "target": 2428
   },
   "Torus_3_15_50": {
    "name": "Torus_3_15_50",
@@ -11221,7 +11750,9 @@
     "zephyr-Z4-pm1-s2": 823,
     "zephyr-Z6-pm1-s1": 2012,
     "zephyr-Z6-pm1-s2": 1997
-   }
+   },
+   "reported": {},
+   "source": "verified, re-run"
   },
   "2026-11-27_cpsat_qvsc-baselines": {
    "meta": {
@@ -11498,7 +12029,9 @@
     "zephyr-Z2-pm1-s2": 205,
     "zephyr-Z3-pm1-s1": 419,
     "zephyr-Z3-pm1-s2": 387
-   }
+   },
+   "reported": {},
+   "source": "verified, re-run"
   },
   "2026-11-27_exact_qvsc-baselines": {
    "meta": {
@@ -11541,7 +12074,9 @@
     "sk-n30-s1": 55,
     "sk-n30-s2": 71,
     "sk-n30-s3": 56
-   }
+   },
+   "reported": {},
+   "source": "verified, re-run"
   },
   "2026-11-27_greedy-ls_qvsc-baselines": {
    "meta": {
@@ -11968,7 +12503,9 @@
     "zephyr-Z4-pm1-s2": 690,
     "zephyr-Z6-pm1-s1": 1711,
     "zephyr-Z6-pm1-s2": 1741
-   }
+   },
+   "reported": {},
+   "source": "verified, re-run"
   },
   "2026-11-27_sa_qvsc-baselines": {
    "meta": {
@@ -12396,7 +12933,9 @@
     "zephyr-Z4-pm1-s2": 832,
     "zephyr-Z6-pm1-s1": 2081,
     "zephyr-Z6-pm1-s2": 2059
-   }
+   },
+   "reported": {},
+   "source": "verified, re-run"
   },
   "2026-11-27_tabu_qvsc-baselines": {
    "meta": {
@@ -12824,7 +13363,825 @@
     "zephyr-Z4-pm1-s2": 831,
     "zephyr-Z6-pm1-s1": 2081,
     "zephyr-Z6-pm1-s2": 2058
-   }
+   },
+   "reported": {},
+   "source": "verified, re-run"
+  },
+  "ref:literature/benlic-hao-bls": {
+   "meta": {
+    "method": "BLS, breakout local search (Benlic & Hao)",
+    "paradigm": "classical",
+    "authors": [
+     "U. Benlic, J.-K. Hao"
+    ],
+    "hardware": "Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core",
+    "budget": "20 runs per instance, 200,000 n iterations per run",
+    "runs_label": "best of 20 runs",
+    "source": "reported (paper)",
+    "link": "https://leria-info.univ-angers.fr/~jinkao.hao/papers/BenlicHaoMaxCut2012.pdf",
+    "where": "Table 2 (71 G-set graphs), pp. 13\u201314 of the authors' manuscript; settings Sec. 3.1",
+    "reference": "Benlic & Hao, Breakout local search for the max-cut problem, Eng. Appl. Artif. Intell. (2013); authors manuscript linked",
+    "note": "Best cut over 20 runs (f_best; runs_at_value = how many of the 20 reached it); results.csv also gives f_avg, sigma, f_prev and the average time to reach f_best, used as time to target only when f_best reaches the target. As printed: G72 has the same f_avg and sigma as G67, and G64 has f_avg = f_best with sigma 9.6 (probably typos in the paper; transcribed unchanged). Parameters chosen on 15 of G1\u2013G54 (Sec. 3.1). No solutions published, so not rechecked.",
+    "time_limit_s": "20 runs per instance, 200,000 n iterations per run"
+   },
+   "cuts": {},
+   "reported": {
+    "G1": 11624,
+    "G2": 11620,
+    "G3": 11622,
+    "G4": 11646,
+    "G5": 11631,
+    "G6": 2178,
+    "G7": 2006,
+    "G8": 2005,
+    "G9": 2054,
+    "G10": 2000,
+    "G11": 564,
+    "G12": 556,
+    "G13": 582,
+    "G14": 3064,
+    "G15": 3050,
+    "G16": 3052,
+    "G17": 3047,
+    "G18": 992,
+    "G19": 906,
+    "G20": 941,
+    "G21": 931,
+    "G22": 13359,
+    "G23": 13344,
+    "G24": 13337,
+    "G25": 13340,
+    "G26": 13328,
+    "G27": 3341,
+    "G28": 3298,
+    "G29": 3405,
+    "G30": 3412,
+    "G31": 3309,
+    "G32": 1410,
+    "G33": 1382,
+    "G34": 1384,
+    "G35": 7684,
+    "G36": 7678,
+    "G37": 7689,
+    "G38": 7687,
+    "G39": 2408,
+    "G40": 2400,
+    "G41": 2405,
+    "G42": 2481,
+    "G43": 6660,
+    "G44": 6650,
+    "G45": 6654,
+    "G46": 6649,
+    "G47": 6657,
+    "G48": 6000,
+    "G49": 6000,
+    "G50": 5880,
+    "G51": 3848,
+    "G52": 3851,
+    "G53": 3850,
+    "G54": 3852,
+    "G55": 10294,
+    "G56": 4012,
+    "G57": 3492,
+    "G58": 19263,
+    "G59": 6078,
+    "G60": 14176,
+    "G61": 5789,
+    "G62": 4868,
+    "G63": 26997,
+    "G64": 8735,
+    "G65": 5558,
+    "G66": 6360,
+    "G67": 6940,
+    "G70": 9541,
+    "G72": 6998,
+    "G77": 9926,
+    "G81": 14030
+   },
+   "source": "reported (paper)"
+  },
+  "ref:literature/ma-hao-moh": {
+   "meta": {
+    "method": "MOH, multiple search operator heuristic (Ma & Hao)",
+    "paradigm": "classical",
+    "authors": [
+     "F. Ma, J.-K. Hao"
+    ],
+    "hardware": "Intel Xeon E5440 2.83 GHz, 2 GB RAM, one core",
+    "budget": "20 runs per instance; 30 min per run (n < 5000), 120 min (5000 \u2264 n < 10000), 240 min (n \u2265 10000)",
+    "runs_label": "best of 20 runs",
+    "source": "reported (paper)",
+    "link": "https://arxiv.org/pdf/1510.09156v1",
+    "where": "arXiv:1510.09156v1 (2015), Table 1 (max-2-cut), pp. 17\u201318; time limits Sec. 3.5",
+    "reference": "https://doi.org/10.1007/s10479-016-2234-0",
+    "note": "Best cut over 20 runs (f_best); results.csv also gives f_avg, std and the average time to reach f_best, which QvsC uses as time to target only when f_best reaches the target (italic: declared by the authors). Transcribed from the arXiv preprint; the journal version (Ann. Oper. Res. 248, 2017) may differ. Instances 3dl* of the paper are sg3dl* here (same name and size; assumed to be the same graphs). No solutions published, so not rechecked; reported values never set a best-known value.",
+    "time_limit_s": "20 runs per instance; 30 min per run (n < 5000), 120 min (5000 \u2264 n < 10000), 240 min (n \u2265 10000)"
+   },
+   "cuts": {},
+   "reported": {
+    "G1": 11624,
+    "G2": 11620,
+    "G3": 11622,
+    "G4": 11646,
+    "G5": 11631,
+    "G6": 2178,
+    "G7": 2006,
+    "G8": 2005,
+    "G9": 2054,
+    "G10": 2000,
+    "G11": 564,
+    "G12": 556,
+    "G13": 582,
+    "G14": 3064,
+    "G15": 3050,
+    "G16": 3052,
+    "G17": 3047,
+    "G18": 992,
+    "G19": 906,
+    "G20": 941,
+    "G21": 931,
+    "G22": 13359,
+    "G23": 13344,
+    "G24": 13337,
+    "G25": 13340,
+    "G26": 13328,
+    "G27": 3341,
+    "G28": 3298,
+    "G29": 3405,
+    "G30": 3413,
+    "G31": 3310,
+    "G32": 1410,
+    "G33": 1382,
+    "G34": 1384,
+    "G35": 7687,
+    "G36": 7680,
+    "G37": 7691,
+    "G38": 7688,
+    "G39": 2408,
+    "G40": 2400,
+    "G41": 2405,
+    "G42": 2481,
+    "G43": 6660,
+    "G44": 6650,
+    "G45": 6654,
+    "G46": 6649,
+    "G47": 6657,
+    "G48": 6000,
+    "G49": 6000,
+    "G50": 5880,
+    "G51": 3848,
+    "G52": 3851,
+    "G53": 3850,
+    "G54": 3852,
+    "G55": 10299,
+    "G56": 4016,
+    "G57": 3494,
+    "G58": 19288,
+    "G59": 6087,
+    "G60": 14190,
+    "G61": 5798,
+    "G62": 4868,
+    "G63": 27033,
+    "G64": 8747,
+    "G65": 5560,
+    "G66": 6360,
+    "G67": 6942,
+    "G70": 9544,
+    "G72": 6998,
+    "G77": 9928,
+    "G81": 14036,
+    "sg3dl101000": 896,
+    "sg3dl102000": 900,
+    "sg3dl103000": 892,
+    "sg3dl104000": 898,
+    "sg3dl105000": 886,
+    "sg3dl106000": 888,
+    "sg3dl107000": 900,
+    "sg3dl108000": 882,
+    "sg3dl109000": 902,
+    "sg3dl1010000": 894,
+    "sg3dl141000": 2446,
+    "sg3dl142000": 2458,
+    "sg3dl143000": 2444,
+    "sg3dl144000": 2450,
+    "sg3dl145000": 2446,
+    "sg3dl146000": 2452,
+    "sg3dl147000": 2444,
+    "sg3dl148000": 2448,
+    "sg3dl149000": 2428,
+    "sg3dl1410000": 2458
+   },
+   "source": "reported (paper)"
+  },
+  "ref:literature/mqlib-best": {
+   "meta": {
+    "method": "MQLib: best of 37 Max-Cut/QUBO heuristics (Dunning, Gupta & Silberholz)",
+    "paradigm": "classical",
+    "authors": [
+     "I. Dunning, S. Gupta, J. Silberholz"
+    ],
+    "hardware": "Amazon EC2 m3.medium (Intel Xeon E5-2670)",
+    "budget": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds \u00d7 37 heuristics",
+    "runs_label": "best of 185 runs",
+    "source": "reported (MQLib)",
+    "link": "https://github.com/MQLib/MQLib/tree/master/data",
+    "where": "data/results.zip (results.csv: graphname, heuristic, seed, limit, objective)",
+    "reference": "https://doi.org/10.1287/ijoc.2017.0798",
+    "note": "Per instance, the best final objective over the 37 heuristics and 5 seeds of MQLib's study, with its short per-instance time limit. MQLib records no time to target. A record of the standard heuristics at short budgets, not of the state of the art: see BASELINES.md.",
+    "time_limit_s": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds \u00d7 37 heuristics"
+   },
+   "cuts": {},
+   "reported": {
+    "G1": 11624,
+    "G10": 2000,
+    "G11": 560,
+    "G12": 554,
+    "G13": 578,
+    "G14": 3055,
+    "G15": 3038,
+    "G16": 3042,
+    "G17": 3032,
+    "G18": 987,
+    "G19": 903,
+    "G2": 11620,
+    "G20": 941,
+    "G21": 928,
+    "G22": 13333,
+    "G23": 13330,
+    "G24": 13311,
+    "G25": 13316,
+    "G26": 13296,
+    "G27": 3319,
+    "G28": 3279,
+    "G29": 3378,
+    "G3": 11622,
+    "G30": 3393,
+    "G31": 3287,
+    "G32": 1388,
+    "G33": 1362,
+    "G34": 1366,
+    "G35": 7645,
+    "G36": 7630,
+    "G37": 7645,
+    "G38": 7646,
+    "G39": 2378,
+    "G4": 11646,
+    "G40": 2359,
+    "G41": 2381,
+    "G42": 2458,
+    "G43": 6654,
+    "G44": 6642,
+    "G45": 6646,
+    "G46": 6639,
+    "G47": 6656,
+    "G48": 6000,
+    "G49": 6000,
+    "G5": 11631,
+    "G50": 5880,
+    "G51": 3832,
+    "G52": 3831,
+    "G53": 3835,
+    "G54": 3837,
+    "G55": 10249,
+    "G56": 3982,
+    "G57": 3424,
+    "G58": 19139,
+    "G59": 5959,
+    "G6": 2178,
+    "G60": 14130,
+    "G61": 5744,
+    "G62": 4772,
+    "G63": 26835,
+    "G64": 8567,
+    "G65": 5458,
+    "G66": 6234,
+    "G67": 6818,
+    "G7": 2006,
+    "G70": 9515,
+    "G72": 6866,
+    "G77": 9738,
+    "G8": 2005,
+    "G81": 13772,
+    "G9": 2054,
+    "Torus_3_15_50": 2968,
+    "Torus_3_8_50": 456,
+    "Torusg_3_15": 282534518,
+    "Torusg_3_8": 41528502,
+    "g05_100.0": 1430,
+    "g05_100.1": 1425,
+    "g05_100.2": 1432,
+    "g05_100.3": 1424,
+    "g05_100.4": 1440,
+    "g05_100.5": 1436,
+    "g05_100.6": 1434,
+    "g05_100.7": 1431,
+    "g05_100.8": 1432,
+    "g05_100.9": 1430,
+    "g05_60.0": 536,
+    "g05_60.1": 532,
+    "g05_60.2": 529,
+    "g05_60.3": 538,
+    "g05_60.4": 527,
+    "g05_60.5": 533,
+    "g05_60.6": 531,
+    "g05_60.7": 535,
+    "g05_60.8": 530,
+    "g05_60.9": 533,
+    "g05_80.0": 929,
+    "g05_80.1": 941,
+    "g05_80.2": 934,
+    "g05_80.3": 923,
+    "g05_80.4": 932,
+    "g05_80.5": 926,
+    "g05_80.6": 929,
+    "g05_80.7": 929,
+    "g05_80.8": 925,
+    "g05_80.9": 923,
+    "ising2.5-100_5555": 2460049,
+    "ising2.5-100_6666": 2031217,
+    "ising2.5-100_7777": 3363230,
+    "ising2.5-150_5555": 4359245,
+    "ising2.5-150_6666": 4050542,
+    "ising2.5-150_7777": 4242853,
+    "ising2.5-200_5555": 6285225,
+    "ising2.5-200_6666": 6781441,
+    "ising2.5-200_7777": 5562539,
+    "ising2.5-250_5555": 7910058,
+    "ising2.5-250_6666": 6915337,
+    "ising2.5-250_7777": 6591062,
+    "ising2.5-300_5555": 8549875,
+    "ising2.5-300_6666": 9079972,
+    "ising2.5-300_7777": 8309186,
+    "ising3.0-100_5555": 2448189,
+    "ising3.0-100_6666": 1984099,
+    "ising3.0-100_7777": 3335814,
+    "ising3.0-150_5555": 4275237,
+    "ising3.0-150_6666": 3947394,
+    "ising3.0-150_7777": 4204271,
+    "ising3.0-200_5555": 6201911,
+    "ising3.0-200_6666": 6756263,
+    "ising3.0-200_7777": 5558932,
+    "ising3.0-250_5555": 7812107,
+    "ising3.0-250_6666": 6893641,
+    "ising3.0-250_7777": 6404854,
+    "ising3.0-300_5555": 8483948,
+    "ising3.0-300_6666": 8904290,
+    "ising3.0-300_7777": 8233706,
+    "pm1d_100.0": 340,
+    "pm1d_100.1": 324,
+    "pm1d_100.2": 389,
+    "pm1d_100.3": 400,
+    "pm1d_100.4": 363,
+    "pm1d_100.5": 441,
+    "pm1d_100.6": 367,
+    "pm1d_100.7": 361,
+    "pm1d_100.8": 385,
+    "pm1d_100.9": 405,
+    "pm1d_80.0": 227,
+    "pm1d_80.1": 245,
+    "pm1d_80.2": 284,
+    "pm1d_80.3": 291,
+    "pm1d_80.4": 251,
+    "pm1d_80.5": 242,
+    "pm1d_80.6": 205,
+    "pm1d_80.7": 249,
+    "pm1d_80.8": 293,
+    "pm1d_80.9": 258,
+    "pm1s_100.0": 127,
+    "pm1s_100.1": 126,
+    "pm1s_100.2": 125,
+    "pm1s_100.3": 111,
+    "pm1s_100.4": 128,
+    "pm1s_100.5": 128,
+    "pm1s_100.6": 122,
+    "pm1s_100.7": 112,
+    "pm1s_100.8": 120,
+    "pm1s_100.9": 127,
+    "pm1s_80.0": 79,
+    "pm1s_80.1": 85,
+    "pm1s_80.2": 82,
+    "pm1s_80.3": 81,
+    "pm1s_80.4": 70,
+    "pm1s_80.5": 87,
+    "pm1s_80.6": 73,
+    "pm1s_80.7": 83,
+    "pm1s_80.8": 81,
+    "pm1s_80.9": 70,
+    "pw01_100.0": 2019,
+    "pw01_100.1": 2060,
+    "pw01_100.2": 2032,
+    "pw01_100.3": 2067,
+    "pw01_100.4": 2039,
+    "pw01_100.5": 2108,
+    "pw01_100.6": 2032,
+    "pw01_100.7": 2074,
+    "pw01_100.8": 2022,
+    "pw01_100.9": 2005,
+    "pw05_100.0": 8190,
+    "pw05_100.1": 8045,
+    "pw05_100.2": 8039,
+    "pw05_100.3": 8139,
+    "pw05_100.4": 8125,
+    "pw05_100.5": 8169,
+    "pw05_100.6": 8217,
+    "pw05_100.7": 8249,
+    "pw05_100.8": 8199,
+    "pw05_100.9": 8099,
+    "pw09_100.0": 13585,
+    "pw09_100.1": 13417,
+    "pw09_100.2": 13461,
+    "pw09_100.3": 13656,
+    "pw09_100.4": 13514,
+    "pw09_100.5": 13574,
+    "pw09_100.6": 13640,
+    "pw09_100.7": 13501,
+    "pw09_100.8": 13593,
+    "pw09_100.9": 13658,
+    "sg3dl051000": 110,
+    "sg3dl0510000": 112,
+    "sg3dl052000": 112,
+    "sg3dl053000": 106,
+    "sg3dl054000": 114,
+    "sg3dl055000": 112,
+    "sg3dl056000": 110,
+    "sg3dl057000": 112,
+    "sg3dl058000": 108,
+    "sg3dl059000": 110,
+    "sg3dl101000": 882,
+    "sg3dl1010000": 886,
+    "sg3dl102000": 894,
+    "sg3dl103000": 880,
+    "sg3dl104000": 892,
+    "sg3dl105000": 882,
+    "sg3dl106000": 880,
+    "sg3dl107000": 890,
+    "sg3dl108000": 878,
+    "sg3dl109000": 890,
+    "sg3dl141000": 2406,
+    "sg3dl1410000": 2412,
+    "sg3dl142000": 2430,
+    "sg3dl143000": 2410,
+    "sg3dl144000": 2412,
+    "sg3dl145000": 2404,
+    "sg3dl146000": 2416,
+    "sg3dl147000": 2408,
+    "sg3dl148000": 2406,
+    "sg3dl149000": 2388,
+    "t2g10_5555": 6049461,
+    "t2g10_6666": 5757868,
+    "t2g10_7777": 6509837,
+    "t2g15_5555": 15051133,
+    "t2g15_6666": 15763716,
+    "t2g15_7777": 15249886,
+    "t2g20_5555": 24722559,
+    "t2g20_6666": 29126258,
+    "t2g20_7777": 28169770,
+    "t3g5_5555": 10933215,
+    "t3g5_6666": 11582216,
+    "t3g5_7777": 11552046,
+    "t3g6_5555": 17434469,
+    "t3g6_6666": 20217380,
+    "t3g6_7777": 19475011,
+    "t3g7_5555": 28110893,
+    "t3g7_6666": 33587997,
+    "t3g7_7777": 29031662,
+    "w01_100.0": 651,
+    "w01_100.1": 719,
+    "w01_100.2": 676,
+    "w01_100.3": 813,
+    "w01_100.4": 668,
+    "w01_100.5": 643,
+    "w01_100.6": 654,
+    "w01_100.7": 725,
+    "w01_100.8": 721,
+    "w01_100.9": 729,
+    "w05_100.0": 1646,
+    "w05_100.1": 1606,
+    "w05_100.2": 1902,
+    "w05_100.3": 1627,
+    "w05_100.4": 1546,
+    "w05_100.5": 1581,
+    "w05_100.6": 1479,
+    "w05_100.7": 1987,
+    "w05_100.8": 1311,
+    "w05_100.9": 1752,
+    "w09_100.0": 2121,
+    "w09_100.1": 2096,
+    "w09_100.2": 2738,
+    "w09_100.3": 1990,
+    "w09_100.4": 2033,
+    "w09_100.5": 2433,
+    "w09_100.6": 2220,
+    "w09_100.7": 2252,
+    "w09_100.8": 1843,
+    "w09_100.9": 2043
+   },
+   "source": "reported (MQLib)"
+  },
+  "ref:literature/mqlib-burer2002": {
+   "meta": {
+    "method": "MQLib: BURER2002 (Burer, Monteiro & Zhang rank-2 relaxation heuristic)",
+    "paradigm": "classical",
+    "authors": [
+     "I. Dunning, S. Gupta, J. Silberholz (implementation of Burer, Monteiro & Zhang 2002)"
+    ],
+    "hardware": "Amazon EC2 m3.medium (Intel Xeon E5-2670)",
+    "budget": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds",
+    "runs_label": "best of 5 runs",
+    "source": "reported (MQLib)",
+    "link": "https://github.com/MQLib/MQLib/tree/master/data",
+    "where": "data/results.zip, heuristic BURER2002",
+    "reference": "https://doi.org/10.1287/ijoc.2017.0798",
+    "note": "Best final objective of BURER2002 over 5 seeds with MQLib's per-instance limit; results.csv also gives the mean. No time to target.",
+    "time_limit_s": "per-instance limit (median 0.27 s, at most 491 s) \u00d7 5 seeds"
+   },
+   "cuts": {},
+   "reported": {
+    "G1": 11611,
+    "G10": 1994,
+    "G11": 554,
+    "G12": 552,
+    "G13": 574,
+    "G14": 3055,
+    "G15": 3034,
+    "G16": 3039,
+    "G17": 3032,
+    "G18": 983,
+    "G19": 903,
+    "G2": 11597,
+    "G20": 941,
+    "G21": 928,
+    "G22": 13333,
+    "G23": 13330,
+    "G24": 13311,
+    "G25": 13316,
+    "G26": 13296,
+    "G27": 3319,
+    "G28": 3279,
+    "G29": 3378,
+    "G3": 11617,
+    "G30": 3393,
+    "G31": 3287,
+    "G32": 1382,
+    "G33": 1360,
+    "G34": 1366,
+    "G35": 7645,
+    "G36": 7627,
+    "G37": 7645,
+    "G38": 7632,
+    "G39": 2378,
+    "G4": 11639,
+    "G40": 2354,
+    "G41": 2354,
+    "G42": 2452,
+    "G43": 6654,
+    "G44": 6641,
+    "G45": 6645,
+    "G46": 6639,
+    "G47": 6656,
+    "G48": 6000,
+    "G49": 6000,
+    "G5": 11620,
+    "G50": 5876,
+    "G51": 3832,
+    "G52": 3828,
+    "G53": 3830,
+    "G54": 3833,
+    "G55": 10249,
+    "G56": 3982,
+    "G57": 3424,
+    "G58": 19092,
+    "G59": 5915,
+    "G6": 2172,
+    "G60": 14130,
+    "G61": 5744,
+    "G62": 4772,
+    "G63": 26756,
+    "G64": 8494,
+    "G65": 5452,
+    "G66": 6226,
+    "G67": 6818,
+    "G7": 1997,
+    "G70": 9515,
+    "G72": 6866,
+    "G77": 9738,
+    "G8": 1997,
+    "G81": 13772,
+    "G9": 2044,
+    "Torus_3_15_50": 2968,
+    "Torus_3_8_50": 454,
+    "Torusg_3_15": 282534518,
+    "Torusg_3_8": 41528502,
+    "g05_100.0": 1430,
+    "g05_100.1": 1425,
+    "g05_100.2": 1432,
+    "g05_100.3": 1424,
+    "g05_100.4": 1440,
+    "g05_100.5": 1436,
+    "g05_100.6": 1434,
+    "g05_100.7": 1431,
+    "g05_100.8": 1432,
+    "g05_100.9": 1430,
+    "g05_60.0": 536,
+    "g05_60.1": 532,
+    "g05_60.2": 529,
+    "g05_60.3": 538,
+    "g05_60.4": 527,
+    "g05_60.5": 533,
+    "g05_60.6": 531,
+    "g05_60.7": 535,
+    "g05_60.8": 530,
+    "g05_60.9": 533,
+    "g05_80.0": 929,
+    "g05_80.1": 941,
+    "g05_80.2": 934,
+    "g05_80.3": 923,
+    "g05_80.4": 932,
+    "g05_80.5": 926,
+    "g05_80.6": 929,
+    "g05_80.7": 929,
+    "g05_80.8": 925,
+    "g05_80.9": 923,
+    "ising2.5-100_5555": 2457741,
+    "ising2.5-100_6666": 2031217,
+    "ising2.5-100_7777": 3348093,
+    "ising2.5-150_5555": 4346579,
+    "ising2.5-150_6666": 4023438,
+    "ising2.5-150_7777": 4242853,
+    "ising2.5-200_5555": 6257808,
+    "ising2.5-200_6666": 6772529,
+    "ising2.5-200_7777": 5516862,
+    "ising2.5-250_5555": 7815830,
+    "ising2.5-250_6666": 6875333,
+    "ising2.5-250_7777": 6537272,
+    "ising2.5-300_5555": 8502853,
+    "ising2.5-300_6666": 9061357,
+    "ising2.5-300_7777": 8257551,
+    "ising3.0-100_5555": 2443228,
+    "ising3.0-100_6666": 1980555,
+    "ising3.0-100_7777": 3323398,
+    "ising3.0-150_5555": 4272644,
+    "ising3.0-150_6666": 3930587,
+    "ising3.0-150_7777": 4202595,
+    "ising3.0-200_5555": 6201336,
+    "ising3.0-200_6666": 6726882,
+    "ising3.0-200_7777": 5538451,
+    "ising3.0-250_5555": 7786038,
+    "ising3.0-250_6666": 6868923,
+    "ising3.0-250_7777": 6365356,
+    "ising3.0-300_5555": 8449872,
+    "ising3.0-300_6666": 8836533,
+    "ising3.0-300_7777": 8201600,
+    "pm1d_100.0": 340,
+    "pm1d_100.1": 324,
+    "pm1d_100.2": 389,
+    "pm1d_100.3": 400,
+    "pm1d_100.4": 363,
+    "pm1d_100.5": 441,
+    "pm1d_100.6": 367,
+    "pm1d_100.7": 361,
+    "pm1d_100.8": 385,
+    "pm1d_100.9": 405,
+    "pm1d_80.0": 227,
+    "pm1d_80.1": 245,
+    "pm1d_80.2": 284,
+    "pm1d_80.3": 291,
+    "pm1d_80.4": 251,
+    "pm1d_80.5": 242,
+    "pm1d_80.6": 205,
+    "pm1d_80.7": 249,
+    "pm1d_80.8": 293,
+    "pm1d_80.9": 258,
+    "pm1s_100.0": 127,
+    "pm1s_100.1": 126,
+    "pm1s_100.2": 125,
+    "pm1s_100.3": 111,
+    "pm1s_100.4": 128,
+    "pm1s_100.5": 128,
+    "pm1s_100.6": 122,
+    "pm1s_100.7": 112,
+    "pm1s_100.8": 120,
+    "pm1s_100.9": 127,
+    "pm1s_80.0": 79,
+    "pm1s_80.1": 85,
+    "pm1s_80.2": 82,
+    "pm1s_80.3": 81,
+    "pm1s_80.4": 70,
+    "pm1s_80.5": 87,
+    "pm1s_80.6": 73,
+    "pm1s_80.7": 83,
+    "pm1s_80.8": 81,
+    "pm1s_80.9": 70,
+    "pw01_100.0": 2013,
+    "pw01_100.1": 2060,
+    "pw01_100.2": 2032,
+    "pw01_100.3": 2067,
+    "pw01_100.4": 2039,
+    "pw01_100.5": 2108,
+    "pw01_100.6": 2032,
+    "pw01_100.7": 2074,
+    "pw01_100.8": 2022,
+    "pw01_100.9": 2005,
+    "pw05_100.0": 8190,
+    "pw05_100.1": 8045,
+    "pw05_100.2": 8039,
+    "pw05_100.3": 8139,
+    "pw05_100.4": 8125,
+    "pw05_100.5": 8169,
+    "pw05_100.6": 8217,
+    "pw05_100.7": 8249,
+    "pw05_100.8": 8199,
+    "pw05_100.9": 8099,
+    "pw09_100.0": 13585,
+    "pw09_100.1": 13417,
+    "pw09_100.2": 13461,
+    "pw09_100.3": 13656,
+    "pw09_100.4": 13514,
+    "pw09_100.5": 13574,
+    "pw09_100.6": 13640,
+    "pw09_100.7": 13501,
+    "pw09_100.8": 13593,
+    "pw09_100.9": 13658,
+    "sg3dl051000": 110,
+    "sg3dl0510000": 112,
+    "sg3dl052000": 112,
+    "sg3dl053000": 106,
+    "sg3dl054000": 114,
+    "sg3dl055000": 112,
+    "sg3dl056000": 110,
+    "sg3dl057000": 112,
+    "sg3dl058000": 108,
+    "sg3dl059000": 110,
+    "sg3dl101000": 880,
+    "sg3dl1010000": 886,
+    "sg3dl102000": 894,
+    "sg3dl103000": 876,
+    "sg3dl104000": 892,
+    "sg3dl105000": 882,
+    "sg3dl106000": 880,
+    "sg3dl107000": 890,
+    "sg3dl108000": 870,
+    "sg3dl109000": 890,
+    "sg3dl141000": 2406,
+    "sg3dl1410000": 2412,
+    "sg3dl142000": 2430,
+    "sg3dl143000": 2410,
+    "sg3dl144000": 2412,
+    "sg3dl145000": 2404,
+    "sg3dl146000": 2416,
+    "sg3dl147000": 2408,
+    "sg3dl148000": 2406,
+    "sg3dl149000": 2388,
+    "t2g10_5555": 6049461,
+    "t2g10_6666": 5757868,
+    "t2g10_7777": 6509837,
+    "t2g15_5555": 15051133,
+    "t2g15_6666": 15763716,
+    "t2g15_7777": 15232515,
+    "t2g20_5555": 24722559,
+    "t2g20_6666": 29065053,
+    "t2g20_7777": 28138790,
+    "t3g5_5555": 10933215,
+    "t3g5_6666": 11582216,
+    "t3g5_7777": 11552046,
+    "t3g6_5555": 17434469,
+    "t3g6_6666": 20217380,
+    "t3g6_7777": 19407953,
+    "t3g7_5555": 28023174,
+    "t3g7_6666": 33587997,
+    "t3g7_7777": 29015632,
+    "w01_100.0": 651,
+    "w01_100.1": 719,
+    "w01_100.2": 676,
+    "w01_100.3": 813,
+    "w01_100.4": 668,
+    "w01_100.5": 643,
+    "w01_100.6": 654,
+    "w01_100.7": 725,
+    "w01_100.8": 721,
+    "w01_100.9": 729,
+    "w05_100.0": 1646,
+    "w05_100.1": 1606,
+    "w05_100.2": 1902,
+    "w05_100.3": 1627,
+    "w05_100.4": 1546,
+    "w05_100.5": 1581,
+    "w05_100.6": 1479,
+    "w05_100.7": 1987,
+    "w05_100.8": 1311,
+    "w05_100.9": 1752,
+    "w09_100.0": 2121,
+    "w09_100.1": 2096,
+    "w09_100.2": 2738,
+    "w09_100.3": 1990,
+    "w09_100.4": 2033,
+    "w09_100.5": 2433,
+    "w09_100.6": 2220,
+    "w09_100.7": 2252,
+    "w09_100.8": 1843,
+    "w09_100.9": 2043
+   },
+   "source": "reported (MQLib)"
   }
  }
 }

@@ -24,6 +24,15 @@ changing between releases as submissions are merged.
   their code (nothing re-run) and required on QvsC's own submissions. One baseline is tuned (Max-Cut tabu
   search, on a few G-set graphs, budget not recorded).
 
+### Max-Cut: published state of the art (Phase B)
+
+* Reported rows from the literature, taken as printed and never used as records
+  (`problems/maxcut/reference/literature/`): MOH (Ma & Hao, 71 G-set + 20 3D spin glasses), BLS (Benlic & Hao,
+  71 G-set), and MQLib's published results (best of 37 heuristics, and BURER2002) on the 283 literature
+  instances. A new table compares each published row with QvsC's runs on exactly the instances it reports.
+* Targets of 12 3D spin glasses (sg3dl) raised to the larger cuts published by MOH. QvsC's simulated
+  annealing goes from 322 to 312 of 401 instances at target, tabu search from 276 to 267.
+
 ## v0.2.0 (2026-12-07)
 
 Five problems are live, up from two. All main tables now share the same columns.
