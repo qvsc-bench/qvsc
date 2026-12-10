@@ -15,6 +15,7 @@ keywords = ["quantum computing", "benchmark", "combinatorial optimization", "max
 
 [project.optional-dependencies]
 cpsat = ["ortools>=9.10"]
+quantum = ["numpy>=2.0"]      # qvsc.quantum (noiseless QAOA simulation, Hamiltonian export)
 
 [project.urls]
 Homepage = "https://qvsc-bench.github.io/qvsc/"
