@@ -79,10 +79,11 @@ examples: [METRICS.md](../../METRICS.md)). For LABS:
 
 | Column | Meaning for LABS |
 |:--|:--|
-| **At target** | lengths where the verified sequence reaches the target energy / lengths in the track |
+| **At target** | lengths where the best of the R runs reaches the target energy (verified sequence) / lengths in the track |
 | **Attempted** | lengths with a solution file / lengths in the track |
+| **Runs** | R, the runs per instance: 16 (memetic tabu search, N ≤ 66), 4 (N 67–128 and skew-symmetric), 10 (steepest descent and the simulated rows) ([METRICS.md, Runs per instance](../../METRICS.md#runs-per-instance)) |
 | **Mean gap** | mean over the attempted lengths of (E − E_target) / E_target. 0% = every sequence at the target |
-| **Median time to target** | for each length at target, the median over runs of the wall-clock time to reach the target; then the median over those lengths |
+| **Median time to target** | for each length at target, the median wall-clock time to the target over the runs that reach it; then the median over those lengths |
 | **Budget** | the time limit declared by the submitter (see its `submission.toml`) |
 
 Below it, specific to LABS:
@@ -211,6 +212,8 @@ Run on GitHub-hosted runners, one thread per run
   N (the population of 100 is built before any search), which is why b is larger there: small-N exponents
   depend strongly on the implementation, for classical and quantum methods alike.
 * **Steepest descent with restarts**, 4 runs of 60 s per N: optimum on 50 of 64 lengths, mean merit ratio 97.3%.
+  Since v0.3 it has 10 runs per N (evaluation protocol, seeds 5–10 added): optimum on 53 of 64 lengths with the
+  best run and 49 with the median run, mean merit ratio 98.0%.
 * **N = 67–128** (memetic tabu search, 4 runs of 600 s per N): the best-known energy was matched at 2 of 62
   lengths; mean merit ratio 80.4%. These records come from long runs on many cores or GPUs (Zhang et al. used up
   to 48 hours on an A100), so a short single-thread run is not expected to reach them.

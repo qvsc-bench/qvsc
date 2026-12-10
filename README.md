@@ -14,7 +14,8 @@ QvsC is a small, transparent fix:
 * **reference classical baselines**, simple and open, that anyone can rerun; stronger classical
   solvers are welcome as submissions and raise the bar;
 * **a solution checker**: every solution value on the leaderboard is recomputed from the submitted
-  solution file (running times are reported by the submitter and cannot be checked the same way);
+  solution file (running times cannot be checked the same way: QvsC measures those of its own runs,
+  the other submitters declare theirs);
 * **a public leaderboard** that grows through pull requests. No accounts, no server, no fees.
 
 The question QvsC answers is simple: *on this instance, with this budget, does the quantum method
@@ -37,11 +38,15 @@ industrial instance): [INSTANCES.md](INSTANCES.md).
 
 ## How results are presented
 
-Every track of every problem opens with the same main table: instances **at target** (the best value
-known for each instance), instances **attempted**, **mean gap** from the target (0% = always at target,
-lower is better, for maximisation and minimisation alike), **median time to target**, budget and
-hardware. What only makes sense for one problem (proven optima for MIS, the paper's score S for K-SAT,
-the scaling exponent for LABS) is shown below it. Definitions and examples: [METRICS.md](METRICS.md).
+Every track of every problem opens with the same main table: instances **at target** (the best value known
+for each instance), instances **attempted**, **runs** per instance, **mean gap** from the target (0% =
+always at target, lower is better, for maximisation and minimisation alike), **median time to target**,
+budget and hardware. The protocol asks for at least 10 runs per instance of a stochastic method, and rows
+with fewer show how many they have; the main table counts an instance at target when the best of the R
+runs reaches it, as published quantum results count the best shot, and the robustness table below it shows
+the median run of the rows with several runs. Gap and time carry 95% bootstrap intervals. What only makes
+sense for one problem (proven optima for MIS, the paper's score S for K-SAT, the scaling exponent for
+LABS) is shown below the main table. Definitions and examples: [METRICS.md](METRICS.md).
 
 ## Current leaderboard (MIS)
 
@@ -59,11 +64,14 @@ optimum, most of them confirmed by two or three independent sources; 10 are stil
 
 ## Current leaderboard (Max-Cut)
 
-With 10 seconds per instance on one CPU core, simple simulated annealing reaches the best known value
-on 285 of 401 instances, and on average its cuts are 0.24% below it. The open cases are where quantum claims should aim: on 13 of the
-28 planted instances, whose optimum is known by construction, no baseline finds the optimum (this
-includes complete graphs with only 100–156 vertices), and on 51 G-set graphs the baselines stay below
-the best values published in the literature. Full tables: [web](https://qvsc-bench.github.io/qvsc/)
+With 10 runs of 10 seconds per instance on one CPU core, simple simulated annealing reaches the best
+known value on 312 of 401 instances with its best run (257 with its median run), and on average its best
+cuts are 0.14% below it. The published state of the art is shown beside it as reported rows: on the 71
+G-set graphs, MOH reaches the target on 57 and BLS on 48 (best of 20 runs per instance, as published),
+QvsC's runs on 34. The open cases are where quantum claims should aim: on 11 of the 28 planted instances,
+whose optimum is known by construction, no run of QvsC finds the optimum (this includes complete graphs
+with only 100–156 vertices), and on 37 G-set graphs QvsC's runs stay below the best values published in
+the literature. Full tables: [web](https://qvsc-bench.github.io/qvsc/)
 or [problems/maxcut/LEADERBOARD.md](problems/maxcut/LEADERBOARD.md); how to read them:
 [problems/maxcut/README.md](problems/maxcut/README.md#how-the-leaderboard-works).
 
@@ -175,7 +183,7 @@ CI verifies every solution; on merge the leaderboard and best-known values updat
 Quantum and hybrid submissions report device, shots, device time and any classical post-processing,
 so that comparisons stay fair. Details: [CONTRIBUTING.md](CONTRIBUTING.md); for teams with quantum hardware,
 [QUANTUM.md](QUANTUM.md).
-To rerun QvsC's own baselines in the pinned container used from Phase B on, see [REPRODUCE.md](REPRODUCE.md).
+To rerun QvsC's own baselines with pinned compilers and Python packages (the container image of Phase B), see [REPRODUCE.md](REPRODUCE.md).
 [BASELINES.md](BASELINES.md) states, for every track, the classical state of the art, whether QvsC has it, and how
 the parameters of each baseline were chosen.
 
@@ -194,7 +202,7 @@ notebooks/           notebooks that rebuild the analyses from the submission fol
 third_party/         external solvers copied at a fixed commit (KaMIS, solvediophant, MarketShareGpu), so that every result can be rerun
 qvsc/quantum/        noiseless QAOA simulation and export of instances as Hamiltonians (needs numpy: pip install qvsc[quantum])
 tests/               unit tests
-Dockerfile, docker/  the container image of QvsC's own runs (pinned toolchain and Python packages); REPRODUCE.md explains it
+Dockerfile, docker/  the container image for rerunning QvsC's baselines (pinned toolchain and Python packages); REPRODUCE.md explains it
 scripts/build_all.sh compile every baseline and third-party solver
 BASELINES.md         classical state of the art per track, budgets and tuning of QvsC's baselines
 INSTANCES.md         why each family of instances is there, how hard it is, what it cannot show (tables written by scripts/instances_report.py)
@@ -217,7 +225,7 @@ quantum track, and the instance sources listed in [`problems/mis/instances/SOURC
   title   = {{QvsC}: Quantum vs Classical Optimization Benchmark},
   author  = {Marino, Raffaele},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   doi     = {10.5281/zenodo.24590732},
   url     = {https://github.com/qvsc-bench/qvsc}
 }

@@ -44,11 +44,12 @@ examples: [METRICS.md](../../METRICS.md)). For MIS:
 
 | Column | Meaning for MIS |
 |:--|:--|
-| **At target** | instances where the submitted set is as large as the best-known value / instances in the track |
+| **At target** | instances where the largest set of the R runs is as large as the best-known value / instances in the track |
 | **Attempted** | instances with a solution file in the submission / instances in the track |
-| **Mean gap** | average of (best known − size) / best known over the attempted instances; 0% means best-known everywhere |
-| **Median time to target** | median of `time_to_best_s` (results.csv) over the instances at target |
-| **Budget** | the time limit per instance declared by the submitter |
+| **Runs** | R, the runs per instance: 10 for QvsC's cheap stochastic baselines and simulated rows, 1 for exact, deterministic or expensive ones (KaMIS OnlineMIS); published rows show what their source reports (runs, shots, or "best reported") ([METRICS.md, Runs per instance](../../METRICS.md#runs-per-instance)) |
+| **Mean gap** | average of (best known − size) / best known over the attempted instances, size of the best run; 0% means best-known everywhere |
+| **Median time to target** | per instance, the median of `time_to_best_s` (results.csv) over the runs that reach the target; then the median over the instances at target |
+| **Budget** | the time limit per run declared by the submitter |
 
 Rows are sorted by instances at target, then mean gap, then time. Example: if the best known on an
 instance is 50 and a submission finds 49, its gap there is 2%. Below the main table, specific to MIS:
@@ -61,7 +62,8 @@ per-instance table) lists every source that proves the upper bound: `constructio
 `qoblib` (reported optimal by QOBLIB) and the exact-solver submissions (CP-SAT, KaMIS branch-and-reduce)
 that reach the same bound. An optimum confirmed by several independent sources is more trustworthy
 than one resting on a single solver. When a submission finds a larger set, the best-known value moves to it and
-every other submission's gap on that instance grows. Running times are reported by the submitter.
+every other submission's gap on that instance grows. Running times cannot be recomputed: QvsC measures those of
+its own runs, the other submitters declare theirs.
 
 The Max-Cut track goes one step further and keeps literature values in a separate column, so that
 `best_known` there is always backed by a solution file in the repository.

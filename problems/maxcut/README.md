@@ -60,11 +60,12 @@ Each track shows the main table that every problem of QvsC shares (columns, defi
 
 | Column | Meaning for Max-Cut |
 |:--|:--|
-| **At target** | instances where the submitted cut is at least the target / instances in the track |
+| **At target** | instances where the best cut of the R runs is at least the target / instances in the track |
 | **Attempted** | instances with a solution file in the submission / instances in the track |
-| **Mean gap** | average of (target − cut) / target over the attempted instances (see below) |
-| **Median time to target** | median *time-to-target* over the instances at target: the wall-clock time at which the run first reached the target |
-| **Budget** | the time limit per instance declared by the submitter |
+| **Runs** | R, the runs per instance: 10 for QvsC's cheap stochastic baselines and simulated rows, 1 for exact or deterministic ones; published rows show what their source reports (runs, or "best reported") ([METRICS.md, Runs per instance](../../METRICS.md#runs-per-instance)) |
+| **Mean gap** | average of (target − cut) / target over the attempted instances, cut of the best run (see below) |
+| **Median time to target** | per instance, the median over the runs that reach the target of the wall-clock time at which the run first reached it; then the median over the instances at target |
+| **Budget** | the time limit per run declared by the submitter |
 
 Rows are sorted by instances at target, then mean gap, then time. There is no Max-Cut-specific table:
 the usual cut / target ratio is contained in the gap.
@@ -101,16 +102,19 @@ one: not "how good is the final answer" but "how long until the answer reaches t
 computed only on the instances the method hits; on the others it never reached the target.
 
 Why not a looser threshold such as 99% of the target? On Max-Cut it does not discriminate: the
-reference simulated annealing reaches 99% of the target on 368 of 401 instances, with a median time
-of about 0.01 s. Only reaching the target itself separates good methods from very good ones.
+reference simulated annealing reaches 99% of the target on 391 of 401 instances with the best of its
+10 runs (377 with the median run, 368 with run 1 alone), with a median time of about 0.01 s. Only
+reaching the target itself separates good methods from very good ones.
 
 * It is computed from the submission's trajectory files (`trajectories/<instance>.traj`, one line
   `time_s cut` per improvement), so it is recomputed against the current target whenever the target
   moves. Without trajectories, the `time_to_best_s` column of `results.csv` is used.
 * It is a median over the instances the method hits, which are not the same instances for every
   method: compare times between two methods only together with their hits.
-* Times are **reported by the submitter**, not measured by QvsC. Budgets and hardware are in each
-  `submission.toml`; the reference baselines are documented in [REPRODUCE.md](REPRODUCE.md).
+* Times of QvsC's own runs are **measured by QvsC** (upright in the tables); the times of other rows are
+  **declared** by the submitter or the paper (italics). Either way they come from different machines:
+  budgets and hardware are in each `submission.toml`, and the reference baselines are documented in
+  [REPRODUCE.md](REPRODUCE.md).
 
 ### Status of an instance
 

@@ -9,7 +9,8 @@ same software those runs used.
 
 ## The container image
 
-From Phase B (December 2026) on, QvsC's runs execute inside one container image:
+Since Phase B (December 2026), one container image fixes the software for rerunning QvsC's baselines, and new
+runs of QvsC's compiled baselines are to execute inside it:
 
 ```bash
 docker pull ghcr.io/qvsc-bench/qvsc:main        # or build it: docker build -t qvsc .
@@ -43,9 +44,17 @@ The [`container image`](.github/workflows/docker.yml) workflow builds the image 
 the run summary. The first publication creates the package as private: a maintainer makes it public once in
 the package settings on GitHub, after which `docker pull` works for anyone.
 
+**Which published runs used it: none so far.** The image was published on 10 December 2026, after the last
+campaign of compiled baselines. The only QvsC campaign since then, the noiseless QAOA simulations of Phase C
+([`quantum-sim.yml`](.github/workflows/quantum-sim.yml), Actions run 48553127780), needs no compiled solver and
+ran on GitHub-hosted runners outside the image, with Python 3.12 and numpy 2.5.5 (the version of the lock); its
+machines are recorded by `python -m qvsc.env` in `raw/48553127780/env-*.json` on the branch
+`quantum-sim-results`, and the CPU of each row is in its `submission.toml`.
+
 ## Runs made before the container
 
-Runs made before Phase B (QvsC v0.1 and v0.2) ran either on GitHub-hosted runners or on the maintainers'
+Runs made before Phase B (those of QvsC v0.1 and v0.2, and the extra seeds of Phase A, Actions run 48273037539)
+ran either on GitHub-hosted runners or on the maintainers'
 development machine (for example the Max-Cut CP-SAT, exhaustive and greedy runs, and seed 1 of SA, tabu and
 Burer-Monteiro), with the compile commands listed in each track's README. They are not rerun. Their processor
 is in `submission.toml` (`hardware` and `[submission.environment] cpu`) and, where present, in the column

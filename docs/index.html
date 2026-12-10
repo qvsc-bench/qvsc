@@ -76,9 +76,9 @@ footer a{color:var(--muted)}
   <h2>Why this exists</h2>
   <div class="grid">
     <div class="card"><h3>Same instances</h3><p>Fixed, versioned instance sets with hashes, sources and best-known values. No cherry-picking.</p></div>
-    <div class="card"><h3>Open classical baselines</h3><p>Simple classical solvers anyone can rerun. Stronger ones are welcome: a quantum claim has to beat the best classical entry, not a strawman.</p></div>
-    <div class="card"><h3>Verified, not reported</h3><p>CI recomputes the value of every solution file. A value appears only if the solution is valid. Running times are self-reported.</p></div>
-    <div class="card"><h3>Fair accounting</h3><p>Quantum entries state device, shots, device time and any classical post-processing.</p></div>
+    <div class="card"><h3>Open classical baselines</h3><p>Classical solvers anyone can rerun, from simple heuristics to exact solvers, with the published state of the art beside them. Stronger ones are welcome: a quantum claim has to beat the best classical entry, not a strawman.</p></div>
+    <div class="card"><h3>Verified, or marked as reported</h3><p>CI recomputes the value of every submitted solution file. Values taken from papers without solutions are marked as reported: they can serve as targets, but never count as verified. Times are measured by QvsC for its own runs and declared by the submitters or the papers otherwise.</p></div>
+    <div class="card"><h3>Fair accounting</h3><p>Quantum entries state device, shots, device time and any classical pre- or post-processing; samples repaired or improved by a classical step make a hybrid row, and simulated circuits are labelled as such. The tables show how many runs each method made, with the best and the median run.</p></div>
   </div>
 </div></section>
 
@@ -112,7 +112,7 @@ footer a{color:var(--muted)}
     <div class="card"><div class="status live">Live</div><h3>Max-Cut</h3><p>401 instances: G-set, Biq Mac, MQLib, D-Wave and IBM hardware graphs, QAOA families, and planted instances with a known optimum.</p></div>
     <div class="card"><div class="status live">Live</div><h3>K-SAT</h3><p>89,217 instances: random 3- and 4-SAT around the satisfiability threshold from RandCSPBench (Skenderi et al. 2026), SATLIB uf20-91, and the MAX 3-SAT instances run with QAOA on trapped-ion hardware.</p></div>
     <div class="card"><div class="status live">Live</div><h3>LABS</h3><p>Low-autocorrelation binary sequences, N = 3–128 (proven optima up to 66) plus a skew-symmetric track. Used in the QAOA scaling study of Shaydulin et al. (2024); the leaderboard reports the scaling exponent of the time to solution.</p></div>
-    <div class="card"><div class="status live">Live</div><h3>Market Split</h3><p>Find x ∈ {0,1}<sup>n</sup> with A x = b: the 156 QOBLIB instances (m = 3–15; 41 had no solution found by a published solver, 2 of them are now solved by the QvsC lattice baseline) plus 72 hidden ones. The classical reference is lattice reduction, the technique behind lattice cryptanalysis; quantum rows from IBM and ParityQC hardware.</p></div>
+    <div class="card"><div class="status live">Live</div><h3>Market Split</h3><p>Find x ∈ {0,1}<sup>n</sup> with A x = b: the 156 QOBLIB instances (m = 3–15; 41 had no solution found by a published solver, 2 of them are now solved by the QvsC lattice baseline) plus 72 hidden ones. The classical reference is lattice reduction, the technique behind lattice cryptanalysis; hybrid rows from IBM and ParityQC runs on IBM quantum processors.</p></div>
   </div>
 </div></section>
 

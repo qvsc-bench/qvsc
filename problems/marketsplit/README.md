@@ -95,8 +95,9 @@ For Market Split:
 
 | Column | Meaning for Market Split |
 |:--|:--|
-| **At target** | instances where the submitted x satisfies A x = b / instances of the track (all of them have a solution) |
+| **At target** | instances where some run's x satisfies A x = b (best of the R runs) / instances of the track (all of them have a solution) |
 | **Attempted** | instances with a result from this method / instances of the track |
+| **Runs** | R, the runs per instance: 1 for QvsC's baselines (exact solvers, and SA and CP-SAT for their cost), 10 for the simulated rows; published rows show what their source reports (runs, shots, or "best reported") ([METRICS.md, Runs per instance](../../METRICS.md#runs-per-instance)) |
 | **Mean gap** | mean over the attempted instances of Σ_i \|b_i − (Ax)_i\| / Σ_i b_i, in %. 0% = A x = b everywhere. `–` when some attempted instance has no x (an exact solver that did not finish, or a reported failure): its gap is unknown |
 | **Median time to target** | median over the instances at target of the time to the first x with A x = b, as reported |
 | **Budget**, **Hardware** | as declared |
