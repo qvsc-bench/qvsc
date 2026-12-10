@@ -779,6 +779,148 @@
     "note": "QOBLIB lists it as 'Quantum Hardware'; QvsC lists it as hybrid because, by the submission's own workflow, the QPU samples are classically post-processed before the reported solution is chosen (step 3 of the QOBLIB README); the post-processing is not described, so its effect cannot be separated, and most of the time to solution is CPU time (e.g. 115 s CPU vs 29 s QPU on ms_03_050_002).",
     "reference": "QOBLIB submission 2026-07-28",
     "time_resolution": null
+   },
+   {
+    "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+    "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 0,
+    "with_target": 156,
+    "attempted": 12,
+    "total": 156,
+    "gap": 0.3335351983493402,
+    "gap_ci": [
+     0.28198527502943593,
+     0.3878694292229662
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 156,
+     "wilson_best": [
+      0.0,
+      0.024032931807440552
+     ],
+     "wilson_median": [
+      0.0,
+      0.024032931807440552
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "bands": {
+     "3-7": [
+      0,
+      12,
+      60
+     ],
+     "8-11": [
+      0,
+      0,
+      48
+     ],
+     "12-15": [
+      0,
+      0,
+      48
+     ]
+    },
+    "miss_l2": 20.416666666666668,
+    "miss_rows": 2.5833333333333335,
+    "runs_ok": 0,
+    "runs_all": 120,
+    "qpu": null,
+    "note": "",
+    "reference": "https://arxiv.org/abs/2405.09169",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+    "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 0,
+    "with_target": 156,
+    "attempted": 12,
+    "total": 156,
+    "gap": 0.4285740821064854,
+    "gap_ci": [
+     0.3735551200661362,
+     0.47675784690931616
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 156,
+     "wilson_best": [
+      0.0,
+      0.024032931807440552
+     ],
+     "wilson_median": [
+      0.0,
+      0.024032931807440552
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "bands": {
+     "3-7": [
+      0,
+      12,
+      60
+     ],
+     "8-11": [
+      0,
+      0,
+      48
+     ],
+     "12-15": [
+      0,
+      0,
+      48
+     ]
+    },
+    "miss_l2": 39.916666666666664,
+    "miss_rows": 2.5833333333333335,
+    "runs_ok": 0,
+    "runs_all": 120,
+    "qpu": null,
+    "note": "",
+    "reference": "https://arxiv.org/abs/1411.4028",
+    "time_resolution": null
    }
   ],
   "solved": [
@@ -1552,6 +1694,148 @@
     "note": "QOBLIB lists it as 'Quantum Hardware'; QvsC lists it as hybrid because, by the submission's own workflow, the QPU samples are classically post-processed before the reported solution is chosen (step 3 of the QOBLIB README); the post-processing is not described, so its effect cannot be separated, and most of the time to solution is CPU time (e.g. 115 s CPU vs 29 s QPU on ms_03_050_002).",
     "reference": "QOBLIB submission 2026-07-28",
     "time_resolution": null
+   },
+   {
+    "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+    "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 0,
+    "with_target": 115,
+    "attempted": 12,
+    "total": 115,
+    "gap": 0.3335351983493402,
+    "gap_ci": [
+     0.28198527502943593,
+     0.3878694292229662
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 115,
+     "wilson_best": [
+      0.0,
+      0.032324231942768525
+     ],
+     "wilson_median": [
+      0.0,
+      0.032324231942768525
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "bands": {
+     "3-7": [
+      0,
+      12,
+      60
+     ],
+     "8-11": [
+      0,
+      0,
+      48
+     ],
+     "12-15": [
+      0,
+      0,
+      7
+     ]
+    },
+    "miss_l2": 20.416666666666668,
+    "miss_rows": 2.5833333333333335,
+    "runs_ok": 0,
+    "runs_all": 120,
+    "qpu": null,
+    "note": "",
+    "reference": "https://arxiv.org/abs/2405.09169",
+    "time_resolution": null
+   },
+   {
+    "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+    "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+    "paradigm": "quantum",
+    "paradigm_label": "quantum (simulator)",
+    "platform": "simulator",
+    "authors": "QvsC maintainers",
+    "hardware": "no quantum device: noiseless state-vector simulation on a classical computer, AMD EPYC 9V74 80-Core Processor, 1 thread",
+    "time_limit": "10 runs \u00d7 1,000 shots",
+    "budget": "10 runs \u00d7 1,000 shots",
+    "source": "verified, re-run",
+    "verified": true,
+    "hits": 0,
+    "with_target": 115,
+    "attempted": 12,
+    "total": 115,
+    "gap": 0.4285740821064854,
+    "gap_ci": [
+     0.3735551200661362,
+     0.47675784690931616
+    ],
+    "tts": null,
+    "tts_n": 0,
+    "tts_ci": null,
+    "measured": true,
+    "runs": "10",
+    "n_runs": 10,
+    "robust": {
+     "instances": 12,
+     "mean_p": 0.0,
+     "median_run_hits": 0,
+     "best_hits": 0,
+     "with_target": 115,
+     "wilson_best": [
+      0.0,
+      0.032324231942768525
+     ],
+     "wilson_median": [
+      0.0,
+      0.032324231942768525
+     ],
+     "all_runs_hits": 0,
+     "time_iqr": null,
+     "tts99": null
+    },
+    "bands": {
+     "3-7": [
+      0,
+      12,
+      60
+     ],
+     "8-11": [
+      0,
+      0,
+      48
+     ],
+     "12-15": [
+      0,
+      0,
+      7
+     ]
+    },
+    "miss_l2": 39.916666666666664,
+    "miss_rows": 2.5833333333333335,
+    "runs_ok": 0,
+    "runs_all": 120,
+    "qpu": null,
+    "note": "",
+    "reference": "https://arxiv.org/abs/1411.4028",
+    "time_resolution": null
    }
   ],
   "open": [
@@ -2066,6 +2350,26 @@
       "9.4",
       "15/50",
       "29"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "0/60 (12 attempted)",
+      "0/48 (0 attempted)",
+      "0/48 (0 attempted)",
+      "2.58",
+      "20.4",
+      "0/120",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "0/60 (12 attempted)",
+      "0/48 (0 attempted)",
+      "0/48 (0 attempted)",
+      "2.58",
+      "39.9",
+      "0/120",
+      "\u2013"
      ]
     ]
    },
@@ -2117,6 +2421,24 @@
       "3/156",
       "30%",
       "\u2013"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "10",
+      "0/156 [0%, 2%]",
+      "0/156 [0%, 2%]",
+      "0/156",
+      "0%",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "10",
+      "0/156 [0%, 2%]",
+      "0/156 [0%, 2%]",
+      "0/156",
+      "0%",
+      "\u2013"
      ]
     ]
    },
@@ -2144,6 +2466,48 @@
       "\u2013",
       "\u2013",
       "325"
+     ]
+    ]
+   },
+   {
+    "title": "Simulated quantum rows: probability of a shot at the target",
+    "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 \u2212 p) (median; \u221e when p = 0); instances with p \u2265 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.",
+    "head": [
+     "Method",
+     "Instances",
+     "p, median",
+     "p, range",
+     "Gain over random",
+     "Shots for 99%, median",
+     "Instances with p \u2265 0.001"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      12,
+      "7.4e-06",
+      "5.6e-06 \u2013 2.1e-05",
+      "7.4\u00d7",
+      "625,751",
+      "0/12"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      12,
+      "3.2e-06",
+      "2.9e-06 \u2013 9.3e-06",
+      "3.3\u00d7",
+      "1,460,752",
+      "0/12"
      ]
     ]
    },
@@ -2198,6 +2562,30 @@
       "lattice-based pre-conditioning",
       "stated, not described",
       "QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided by its largest spin coefficient",
+      "none",
+      "none",
+      "squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
+      "none: the measured x with the smallest residual of each run",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1 on the squared residual sum_i (b_i - (A x)_i)^2, mixer sum X",
+      "none",
+      "per-instance",
+      "squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
+      "none: the measured x with the smallest residual of each run",
+      "submission.toml"
      ]
     ]
    }
@@ -2326,6 +2714,26 @@
       "9.4",
       "15/50",
       "29"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "0/60 (12 attempted)",
+      "0/48 (0 attempted)",
+      "0/7 (0 attempted)",
+      "2.58",
+      "20.4",
+      "0/120",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "0/60 (12 attempted)",
+      "0/48 (0 attempted)",
+      "0/7 (0 attempted)",
+      "2.58",
+      "39.9",
+      "0/120",
+      "\u2013"
      ]
     ]
    },
@@ -2377,6 +2785,24 @@
       "3/115",
       "30%",
       "\u2013"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "10",
+      "0/115 [0%, 3%]",
+      "0/115 [0%, 3%]",
+      "0/115",
+      "0%",
+      "\u2013"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "10",
+      "0/115 [0%, 3%]",
+      "0/115 [0%, 3%]",
+      "0/115",
+      "0%",
+      "\u2013"
      ]
     ]
    },
@@ -2404,6 +2830,48 @@
       "\u2013",
       "\u2013",
       "325"
+     ]
+    ]
+   },
+   {
+    "title": "Simulated quantum rows: probability of a shot at the target",
+    "note": "Exact values from the simulated output distribution (quantum.csv of each submission), not from the sampled runs: p = probability that one shot is at the target, median and range over the attempted instances; gain = p divided by the same probability for a uniformly random bit string (median); shots for a 99% chance of at least one shot at the target, ln(0.01) / ln(1 \u2212 p) (median; \u221e when p = 0); instances with p \u2265 0.001, where a run of 1,000 shots expects at least one shot at the target. Noiseless twins of hardware runs: the best depth p of each instance. No noise: on hardware these probabilities are lower.",
+    "head": [
+     "Method",
+     "Instances",
+     "p, median",
+     "p, range",
+     "Gain over random",
+     "Shots for 99%, median",
+     "Instances with p \u2265 0.001"
+    ],
+    "align": [
+     ":--",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:",
+     "--:"
+    ],
+    "rows": [
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      12,
+      "7.4e-06",
+      "5.6e-06 \u2013 2.1e-05",
+      "7.4\u00d7",
+      "625,751",
+      "0/12"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      12,
+      "3.2e-06",
+      "2.9e-06 \u2013 9.3e-06",
+      "3.3\u00d7",
+      "1,460,752",
+      "0/12"
      ]
     ]
    },
@@ -2458,6 +2926,30 @@
       "lattice-based pre-conditioning",
       "stated, not described",
       "QOBLIB README (Approach, Runtime accounting, Hardware) and the per-instance READMEs"
+     ],
+     [
+      "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "LR-QAOA p = 10: gamma_k = k delta / p, beta_k = (p - k + 1) delta / p, delta = 0.3, cost divided by its largest spin coefficient",
+      "none",
+      "none",
+      "squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
+      "none: the measured x with the smallest residual of each run",
+      "submission.toml"
+     ],
+     [
+      "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+      "simulator",
+      "none: noiseless simulation, exact amplitudes (qvsc.quantum.statevector, numpy complex128), all-to-all connectivity, no noise model, shots drawn from the exact distribution",
+      "1000",
+      "QAOA p = 1 on the squared residual sum_i (b_i - (A x)_i)^2, mixer sum X",
+      "none",
+      "per-instance",
+      "squared residual sum_i (b_i - (A x)_i)^2, no slack variables",
+      "none: the measured x with the smallest residual of each run",
+      "submission.toml"
      ]
     ]
    }
