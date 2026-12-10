@@ -7,6 +7,21 @@ changing between releases as submissions are merged.
 
 ## Unreleased
 
+### Simulated quantum rows (Phase C, first part)
+
+* [`qvsc/quantum/`](qvsc/quantum): a noiseless QAOA simulator (exact state vector, numpy, up to about 28 qubits)
+  and the cost function of each problem as a polynomial over binary or spin variables. Nothing in it runs on
+  quantum hardware, and no leaderboard row changes yet.
+* The simulator reproduces published noiseless results: the probability of the optimal LABS sequence that
+  QOKit gives for the fixed parameters of Shaydulin et al. (2024), on all 297 (N, p) pairs with N <= 18
+  (largest relative difference 5e-8; three of them are unit tests), and the ideal approximation ratios of
+  Pelofske et al. (2023) for their MAX 3-SAT instances with n = 6-20, on all 259 (instance, p) pairs, to the
+  4 published decimals (checked in CI: `python -m qvsc.quantum.published`). For n = 21 and 22 the published
+  ratios (8 pairs) differ from the exact simulation by 4e-4 to 9e-3, although the formulas and their optima
+  match: the paper does not say how those were computed.
+* `python -m qvsc.quantum.export` writes instances as the Hamiltonian a quantum device would minimise (JSON:
+  binary and spin forms, target value, atom positions for the Rydberg graphs).
+
 ### Reproducibility (Phase B)
 
 * Container image ([`Dockerfile`](Dockerfile), published as `ghcr.io/qvsc-bench/qvsc`): Ubuntu 24.04 by digest,

@@ -175,6 +175,7 @@ hf/                  dataset card and setup of the Hugging Face copy (built by q
 docs/                landing page and leaderboard (GitHub Pages); docs/data/*.json is generated
 notebooks/           notebooks that rebuild the analyses from the submission folders
 third_party/         external solvers copied at a fixed commit (KaMIS, solvediophant, MarketShareGpu), so that every result can be rerun
+qvsc/quantum/        noiseless QAOA simulation and export of instances as Hamiltonians (needs numpy: pip install qvsc[quantum])
 tests/               unit tests
 Dockerfile, docker/  the container image of QvsC's own runs (pinned toolchain and Python packages); REPRODUCE.md explains it
 scripts/build_all.sh compile every baseline and third-party solver

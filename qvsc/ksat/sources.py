@@ -30,11 +30,13 @@ DEVICES = {"IonQ_Forte_samples": "IonQ Forte", "Quantinuum_H1_1_samples": "Quant
 
 
 def parse_pelofske_problems(text: str) -> dict[int, dict]:
-    """{n: {"cnf": CNF, "max_obj": int}} from problems.md."""
+    """{n: {"k": 3, "cnf": CNF, "max_obj": int, "angles": [...], "scores": [...]}} from problems.md.
+    angles[p-1] = [beta_1..beta_p, gamma_1..gamma_p] trained by the authors for depth p; scores[p-1] = the
+    ideal (noiseless) approximation ratio <satisfied clauses> / max_obj with those angles."""
     out = {}
     cur: dict = {}
     for line in text.splitlines():
-        m = re.match(r"^(variables|signs|max_obj)\s*=\s*(.+)$", line.strip())
+        m = re.match(r"^(variables|signs|max_obj|angles|scores)\s*=\s*(.+)$", line.strip())
         if m:
             cur[m.group(1)] = ast.literal_eval(m.group(2))
             continue
@@ -46,7 +48,8 @@ def parse_pelofske_problems(text: str) -> dict[int, dict]:
                 if len(vs) != k:
                     raise ValueError(f"(k={k}, n={n}): clause {vs} has {len(vs)} literals")
                 clauses.append(tuple((v + 1) if s else -(v + 1) for v, s in zip(vs, ss, strict=True)))
-            out[n] = {"k": k, "cnf": CNF(n, clauses), "max_obj": int(cur["max_obj"])}
+            out[n] = {"k": k, "cnf": CNF(n, clauses), "max_obj": int(cur["max_obj"]),
+                      "angles": cur.get("angles"), "scores": cur.get("scores")}
             cur = {}
     return out
 
