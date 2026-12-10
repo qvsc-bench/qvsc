@@ -137,9 +137,11 @@ seconds, energy evaluations and shots are never put on the same axis or compared
 
 **Fit window.** The fit takes the N of a window declared in advance, in increasing order, and stops at the
 first N where the median is not usable: for runs, where the median over the instances is infinite; for
-samplers, where fewer than half of the instances have at least 5 shots at target (with fewer, the bootstrap
+samplers, where half of the instances or more have fewer than 5 shots at target (with fewer, the bootstrap
 keeps drawing zero hits there). Skipping that N and fitting the larger ones would bias the exponent
-downwards, so the fit stops and the table reports where (*Stopped at*).
+downwards, so the fit stops and the table reports where (*Stopped at*). For times of classical solvers, a track can
+also start the window at the first N after which every median is above a floor, because below it the clock
+measures start-up and timer resolution, not search (MIS: 10 ms and 10 times the solver's smallest median).
 
 **Fit.** Least squares on the points of the window, at least 5 of them:
 
@@ -170,7 +172,7 @@ or a step, which weighs at small N.
 row per curve and window); the same curves are in `docs/data/<track>.json` (key `curves`), from which
 [`scripts/make_scaling_figures.py`](scripts/make_scaling_figures.py) draws `docs/figures/<track>-scaling.svg`
 (one panel per family and unit; colour = paradigm). [`notebooks/scaling.ipynb`](notebooks/scaling.ipynb)
-redoes the computation by hand and checks it against `qvsc/scaling.py`. Today: LABS.
+redoes the computation by hand and checks it against `qvsc/scaling.py`. Today: LABS and MIS.
 
 # The evaluation protocol
 

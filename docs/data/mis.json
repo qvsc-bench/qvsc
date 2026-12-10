@@ -7426,6 +7426,6270 @@
    }
   ]
  },
+ "curves": [
+  {
+   "id": "ref:literature/ebadi22-postprocessed",
+   "method": "Quantum annealing + the paper's classical post-processing (Harvard/QuEra)",
+   "paradigm": "hybrid",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "kings-ebadi",
+   "family_title": "King's lattice, 80% filled: graphs of Ebadi et al. 2022",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 80,
+     "median": 6.508791146911899,
+     "q1": 4.315714605984824,
+     "q3": 14.248981617910493,
+     "instances": 10,
+     "not_reached": 0,
+     "with_min_hits": 10
+    },
+    {
+     "n": 115,
+     "median": 16.0865982426495,
+     "q1": 6.0485820529618115,
+     "q3": 29.299909986955086,
+     "instances": 10,
+     "not_reached": 0,
+     "with_min_hits": 9
+    },
+    {
+     "n": 135,
+     "median": 21.91853343668114,
+     "q1": 15.505698143115882,
+     "q3": 41.988804501691774,
+     "instances": 15,
+     "not_reached": 0,
+     "with_min_hits": 15
+    },
+    {
+     "n": 157,
+     "median": 48.728153583807284,
+     "q1": 16.102661942162136,
+     "q3": 152.42771983410717,
+     "instances": 10,
+     "not_reached": 0,
+     "with_min_hits": 10
+    },
+    {
+     "n": 180,
+     "median": 195.2903419154316,
+     "q1": 48.85695193249552,
+     "q3": 721.3645128089335,
+     "instances": 40,
+     "not_reached": 1,
+     "with_min_hits": 33
+    },
+    {
+     "n": 231,
+     "median": 417.6745965554236,
+     "q1": 84.60677097787513,
+     "q3": 990.9674919151182,
+     "instances": 20,
+     "not_reached": 1,
+     "with_min_hits": 19
+    },
+    {
+     "n": 289,
+     "median": 2492.1637664590075,
+     "q1": 278.31812948233625,
+     "q3": 6329.806132705506,
+     "instances": 10,
+     "not_reached": 1,
+     "with_min_hits": 5
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.0298193040705037,
+     "a": -0.5753886649486692,
+     "k": 4.126233232816362,
+     "ci": [
+      1.0165866853675518,
+      1.0356050141654374
+     ],
+     "k_ci": [
+      2.0317204034958336,
+      4.927797724857252
+     ],
+     "n_min": 80,
+     "n_max": 231,
+     "points": 6,
+     "instances": 105,
+     "runs": 2000,
+     "window": "0-1000000",
+     "closed_at": 289,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 289,
+   "fit_sizes": 6,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.024200618908682,
+     "ci": [
+      1.0190637703164458,
+      1.0296343573524191
+     ],
+     "n_min": 80,
+     "n_max": 289,
+     "sizes": 7,
+     "instances": 115,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "ref:literature/ebadi22-raw",
+   "method": "Quantum annealing, raw shots (Harvard/QuEra Rydberg array)",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "kings-ebadi",
+   "family_title": "King's lattice, 80% filled: graphs of Ebadi et al. 2022",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 80,
+     "median": 31.67626617372144,
+     "q1": 25.19406766795583,
+     "q3": 49.6917870745515,
+     "instances": 10,
+     "not_reached": 0,
+     "with_min_hits": 10
+    },
+    {
+     "n": 115,
+     "median": 80.30483015291266,
+     "q1": 55.96657366076168,
+     "q3": 141.0212427024243,
+     "instances": 10,
+     "not_reached": 1,
+     "with_min_hits": 9
+    },
+    {
+     "n": 135,
+     "median": 127.40664771192623,
+     "q1": 105.30137141134588,
+     "q3": 193.74172971668537,
+     "instances": 15,
+     "not_reached": 0,
+     "with_min_hits": 15
+    },
+    {
+     "n": 157,
+     "median": 412.15838953305285,
+     "q1": 200.18865587645007,
+     "q3": 1214.7766168620296,
+     "instances": 10,
+     "not_reached": 0,
+     "with_min_hits": 9
+    },
+    {
+     "n": 180,
+     "median": 2684.0460178790836,
+     "q1": 918.7295284714162,
+     "q3": null,
+     "instances": 40,
+     "not_reached": 10,
+     "with_min_hits": 19
+    },
+    {
+     "n": 231,
+     "median": 10359.3301414448,
+     "q1": 1379.2471893529578,
+     "q3": null,
+     "instances": 20,
+     "not_reached": 8,
+     "with_min_hits": 7
+    },
+    {
+     "n": 289,
+     "median": null,
+     "q1": 13813.20784492856,
+     "q3": null,
+     "instances": 10,
+     "not_reached": 6,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 180,
+   "fit_sizes": 4,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.0322949140751194,
+     "ci": [
+      1.0275533196351352,
+      1.0364973165406932
+     ],
+     "n_min": 80,
+     "n_max": 289,
+     "sizes": 7,
+     "instances": 115,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+   "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "fixed schedule",
+   "family": "kings-ebadi",
+   "family_title": "King's lattice, 80% filled: graphs of Ebadi et al. 2022",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 20,
+     "median": 9208.03759495311,
+     "q1": 8440.509211422994,
+     "q3": null,
+     "instances": 3,
+     "not_reached": 1,
+     "with_min_hits": 2
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": null
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+   "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "tuned per instance",
+   "family": "kings-ebadi",
+   "family_title": "King's lattice, 80% filled: graphs of Ebadi et al. 2022",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 20,
+     "median": 46049.399236409576,
+     "q1": 30698.831911398513,
+     "q3": null,
+     "instances": 3,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 20,
+   "fit_sizes": 0,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": null
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "kings-ebadi",
+   "family_title": "King's lattice, 80% filled: graphs of Ebadi et al. 2022",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 20,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.0001,
+     "q1": 3.7500000000000003e-05,
+     "q3": 0.0001,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 5e-05,
+     "q1": 0.0,
+     "q3": 0.0002,
+     "instances": 13,
+     "not_reached": 0
+    },
+    {
+     "n": 97,
+     "median": 0.00039999999999999996,
+     "q1": 0.0003,
+     "q3": 0.0006,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.0001,
+     "q1": 1.25e-05,
+     "q3": 0.0001375,
+     "instances": 10,
+     "not_reached": 0
+    },
+    {
+     "n": 135,
+     "median": 0.00015000000000000001,
+     "q1": 0.0001,
+     "q3": 0.00017500000000000003,
+     "instances": 15,
+     "not_reached": 0
+    },
+    {
+     "n": 157,
+     "median": 0.000375,
+     "q1": 0.0002,
+     "q3": 0.0005,
+     "instances": 10,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.0003,
+     "q1": 0.0002,
+     "q3": 0.0006,
+     "instances": 40,
+     "not_reached": 0
+    },
+    {
+     "n": 231,
+     "median": 0.00075,
+     "q1": 0.0006000000000000001,
+     "q3": 0.0012125,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 289,
+     "median": 0.00115,
+     "q1": 0.00095,
+     "q3": 0.0021000000000000003,
+     "instances": 10,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 9,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "kings-ebadi",
+   "family_title": "King's lattice, 80% filled: graphs of Ebadi et al. 2022",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 20,
+     "median": 0.04,
+     "q1": 0.036250000000000004,
+     "q3": 0.0445,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 0.046,
+     "q1": 0.042249999999999996,
+     "q3": 0.047,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.040749999999999995,
+     "q1": 0.0395,
+     "q3": 0.042499999999999996,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.042499999999999996,
+     "q1": 0.040874999999999995,
+     "q3": 0.04425,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.041,
+     "q1": 0.039,
+     "q3": 0.045,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.0365,
+     "q1": 0.035500000000000004,
+     "q3": 0.0375,
+     "instances": 13,
+     "not_reached": 0
+    },
+    {
+     "n": 97,
+     "median": 0.034,
+     "q1": 0.0335,
+     "q3": 0.034,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.0375,
+     "q1": 0.03625,
+     "q3": 0.03875,
+     "instances": 10,
+     "not_reached": 0
+    },
+    {
+     "n": 135,
+     "median": 0.036000000000000004,
+     "q1": 0.03475,
+     "q3": 0.037,
+     "instances": 15,
+     "not_reached": 0
+    },
+    {
+     "n": 157,
+     "median": 0.0385,
+     "q1": 0.038,
+     "q3": 0.039875,
+     "instances": 10,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.038,
+     "q1": 0.036375,
+     "q3": 0.0385,
+     "instances": 40,
+     "not_reached": 0
+    },
+    {
+     "n": 231,
+     "median": 0.038,
+     "q1": 0.037375,
+     "q3": 0.038625,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 289,
+     "median": 0.0395,
+     "q1": 0.039,
+     "q3": 0.04,
+     "instances": 10,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 13,
+   "floor": 0.29000000000000004,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "kings-ebadi",
+   "family_title": "King's lattice, 80% filled: graphs of Ebadi et al. 2022",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 20,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.0025,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 0.001,
+     "q1": 0.001,
+     "q3": 0.0015,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.001,
+     "q1": 0.001,
+     "q3": 0.002,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.002,
+     "q1": 0.001,
+     "q3": 0.002,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.002,
+     "q1": 0.001,
+     "q3": 0.002,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.002,
+     "q1": 0.001,
+     "q3": 0.002,
+     "instances": 13,
+     "not_reached": 0
+    },
+    {
+     "n": 97,
+     "median": 0.002,
+     "q1": 0.0015,
+     "q3": 0.002,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.002,
+     "q1": 0.001,
+     "q3": 0.002,
+     "instances": 10,
+     "not_reached": 0
+    },
+    {
+     "n": 135,
+     "median": 0.002,
+     "q1": 0.001,
+     "q3": 0.002,
+     "instances": 15,
+     "not_reached": 0
+    },
+    {
+     "n": 157,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 10,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 40,
+     "not_reached": 0
+    },
+    {
+     "n": 231,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 289,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 10,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 13,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "kings-ebadi",
+   "family_title": "King's lattice, 80% filled: graphs of Ebadi et al. 2022",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 20,
+     "median": 0.006,
+     "q1": 0.006,
+     "q3": 0.006,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 29,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.008,
+     "instances": 13,
+     "not_reached": 0
+    },
+    {
+     "n": 97,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.0085,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.009,
+     "instances": 10,
+     "not_reached": 0
+    },
+    {
+     "n": 135,
+     "median": 0.009,
+     "q1": 0.009,
+     "q3": 0.009,
+     "instances": 15,
+     "not_reached": 0
+    },
+    {
+     "n": 157,
+     "median": 0.01,
+     "q1": 0.01,
+     "q3": 0.01,
+     "instances": 10,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.011,
+     "q1": 0.01,
+     "q3": 0.011,
+     "instances": 40,
+     "not_reached": 0
+    },
+    {
+     "n": 231,
+     "median": 0.012,
+     "q1": 0.01175,
+     "q3": 0.013,
+     "instances": 20,
+     "not_reached": 0
+    },
+    {
+     "n": 289,
+     "median": 0.015,
+     "q1": 0.014,
+     "q3": 0.015,
+     "instances": 10,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 13,
+   "floor": 0.06,
+   "fit_from": null
+  },
+  {
+   "id": "ref:literature/schuetz26-qaa-fixup",
+   "method": "QAA on QuEra Aquila + greedy fixup",
+   "paradigm": "hybrid",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "kings-schuetz",
+   "family_title": "King's lattice, 80% filled: graphs of Schuetz et al. 2026",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 7,
+     "median": 1.2533842198897378,
+     "q1": 1.2533842198897378,
+     "q3": 1.2533842198897378,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 20,
+     "median": 3.299117671238222,
+     "q1": 2.95284138779454,
+     "q3": 3.645393954681904,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 2
+    },
+    {
+     "n": 39,
+     "median": 6.474378819122106,
+     "q1": 6.474378819122106,
+     "q3": 6.474378819122106,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 51,
+     "median": 4.413205371554287,
+     "q1": 3.440658783186108,
+     "q3": 4.742870027607768,
+     "instances": 3,
+     "not_reached": 0,
+     "with_min_hits": 3
+    },
+    {
+     "n": 65,
+     "median": 8.772973922381334,
+     "q1": 7.5242237679738215,
+     "q3": 10.021724076788846,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 2
+    },
+    {
+     "n": 80,
+     "median": 41.65626953176286,
+     "q1": 24.898233385253207,
+     "q3": 58.414305678272505,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 2
+    },
+    {
+     "n": 97,
+     "median": 36.10164580149306,
+     "q1": 36.10164580149306,
+     "q3": 36.10164580149306,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 115,
+     "median": 172.31026553586852,
+     "q1": 18.758448152382357,
+     "q3": 1559.6704019119554,
+     "instances": 6,
+     "not_reached": 1,
+     "with_min_hits": 4
+    },
+    {
+     "n": 135,
+     "median": 80.20002970718357,
+     "q1": 35.341593617880164,
+     "q3": 90.65850071037822,
+     "instances": 5,
+     "not_reached": 0,
+     "with_min_hits": 5
+    },
+    {
+     "n": 157,
+     "median": 872.1405349588935,
+     "q1": 54.23749441774352,
+     "q3": 1650.952441103172,
+     "instances": 6,
+     "not_reached": 0,
+     "with_min_hits": 3
+    },
+    {
+     "n": 180,
+     "median": 730.1423581743779,
+     "q1": 430.9184030358864,
+     "q3": 1029.3663133128696,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 205,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 6,
+     "not_reached": 4,
+     "with_min_hits": 1
+    },
+    {
+     "n": 231,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 2,
+     "not_reached": 2,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.0367270212505517,
+     "a": 0.20304797223695648,
+     "k": 1.544135940665338,
+     "ci": [
+      1.0253027002889792,
+      1.045739914541392
+     ],
+     "k_ci": [
+      1.1200353560283898,
+      1.83884471926759
+     ],
+     "n_min": 7,
+     "n_max": 135,
+     "points": 9,
+     "instances": 23,
+     "runs": 406,
+     "window": "0-1000000",
+     "closed_at": 157,
+     "resamples": 10000,
+     "failed": 1375,
+     "unstable": true
+    }
+   },
+   "closed_at": 157,
+   "fit_sizes": 9,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.0358198050469354,
+     "ci": [
+      1.0306742518690746,
+      1.0431026212717092
+     ],
+     "n_min": 7,
+     "n_max": 231,
+     "sizes": 13,
+     "instances": 39,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "ref:literature/schuetz26-qaa-raw",
+   "method": "QAA on QuEra Aquila, raw shots",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "kings-schuetz",
+   "family_title": "King's lattice, 80% filled: graphs of Schuetz et al. 2026",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 7,
+     "median": 3.1967106202290334,
+     "q1": 3.1967106202290334,
+     "q3": 3.1967106202290334,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 20,
+     "median": 9.082811058221974,
+     "q1": 8.385528469258514,
+     "q3": 9.780093647185433,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 2
+    },
+    {
+     "n": 39,
+     "median": 24.476366413895764,
+     "q1": 24.476366413895764,
+     "q3": 24.476366413895764,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 51,
+     "median": 28.895616298092715,
+     "q1": 25.3488509825107,
+     "q3": 29.79067542515328,
+     "instances": 3,
+     "not_reached": 0,
+     "with_min_hits": 3
+    },
+    {
+     "n": 65,
+     "median": 50.52003613535407,
+     "q1": 45.00985014691274,
+     "q3": 56.0302221237954,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 2
+    },
+    {
+     "n": 80,
+     "median": 260.43356612509166,
+     "q1": 165.76650311533223,
+     "q3": 355.10062913485103,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 2
+    },
+    {
+     "n": 97,
+     "median": 207.43346451968554,
+     "q1": 207.43346451968554,
+     "q3": 207.43346451968554,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 115,
+     "median": null,
+     "q1": 381.73030810712703,
+     "q3": null,
+     "instances": 6,
+     "not_reached": 3,
+     "with_min_hits": 2
+    },
+    {
+     "n": 135,
+     "median": 1867.3955640202971,
+     "q1": 1015.4382855808575,
+     "q3": 1950.2886675928166,
+     "instances": 5,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 157,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 6,
+     "not_reached": 6,
+     "with_min_hits": 0
+    },
+    {
+     "n": 180,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 2,
+     "not_reached": 2,
+     "with_min_hits": 0
+    },
+    {
+     "n": 205,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 6,
+     "not_reached": 6,
+     "with_min_hits": 0
+    },
+    {
+     "n": 231,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 2,
+     "not_reached": 2,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.0490627429517911,
+     "a": 1.0791941810686243,
+     "k": 1.6178474418634878,
+     "ci": [
+      1.0400610584809082,
+      1.0580853528130543
+     ],
+     "k_ci": [
+      1.3628586368597013,
+      1.856709058537261
+     ],
+     "n_min": 7,
+     "n_max": 97,
+     "points": 7,
+     "instances": 12,
+     "runs": 501,
+     "window": "0-1000000",
+     "closed_at": 115,
+     "resamples": 10000,
+     "failed": 23,
+     "unstable": false
+    }
+   },
+   "closed_at": 115,
+   "fit_sizes": 7,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.0550858795678224,
+     "ci": [
+      1.0500630068102912,
+      1.0610916527073568
+     ],
+     "n_min": 7,
+     "n_max": 231,
+     "sizes": 13,
+     "instances": 39,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+   "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "fixed schedule",
+   "family": "kings-schuetz",
+   "family_title": "King's lattice, 80% filled: graphs of Schuetz et al. 2026",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 7,
+     "median": 17.912802120135574,
+     "q1": 17.912802120135574,
+     "q3": 17.912802120135574,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 20,
+     "median": 6018.823347165404,
+     "q1": 3272.9236575776795,
+     "q3": 8764.723036753127,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 1
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 20,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.3772366834704124,
+     "ci": [
+      1.3001835381857962,
+      1.7276541474348026
+     ],
+     "n_min": 7,
+     "n_max": 20,
+     "sizes": 2,
+     "instances": 3,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+   "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "tuned per instance",
+   "family": "kings-schuetz",
+   "family_title": "King's lattice, 80% filled: graphs of Schuetz et al. 2026",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 7,
+     "median": 49.17345080718841,
+     "q1": 49.17345080718841,
+     "q3": 49.17345080718841,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 20,
+     "median": 27628.718415681346,
+     "q1": 18418.378005317227,
+     "q3": 36839.05882604546,
+     "instances": 2,
+     "not_reached": 0,
+     "with_min_hits": 1
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 20,
+   "fit_sizes": 1,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.5611439377575846,
+     "ci": [
+      1.461199985937635,
+      1.794068850680277
+     ],
+     "n_min": 7,
+     "n_max": 20,
+     "sizes": 2,
+     "instances": 3,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 354,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "kings-schuetz",
+   "family_title": "King's lattice, 80% filled: graphs of Schuetz et al. 2026",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 7,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 5e-05,
+     "q1": 2.5e-05,
+     "q3": 7.500000000000001e-05,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 97,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.00039999999999999996,
+     "q1": 0.0001,
+     "q3": 0.0007375,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 135,
+     "median": 0.0002,
+     "q1": 0.00015000000000000001,
+     "q3": 0.0002,
+     "instances": 5,
+     "not_reached": 0
+    },
+    {
+     "n": 157,
+     "median": 0.0005,
+     "q1": 0.00017500000000000003,
+     "q3": 0.001575,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.00125,
+     "q1": 0.0007750000000000001,
+     "q3": 0.001725,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 205,
+     "median": 0.010700000000000001,
+     "q1": 0.0029,
+     "q3": 0.035487500000000005,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 231,
+     "median": 0.024125,
+     "q1": 0.017912499999999998,
+     "q3": 0.030337499999999996,
+     "instances": 2,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 0.01,
+   "fit_from": 205
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "kings-schuetz",
+   "family_title": "King's lattice, 80% filled: graphs of Schuetz et al. 2026",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 7,
+     "median": 0.036500000000000005,
+     "q1": 0.036500000000000005,
+     "q3": 0.036500000000000005,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 0.040999999999999995,
+     "q1": 0.0405,
+     "q3": 0.041499999999999995,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.04,
+     "q1": 0.04,
+     "q3": 0.04,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.041499999999999995,
+     "q1": 0.03924999999999999,
+     "q3": 0.041749999999999995,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.03975000000000001,
+     "q1": 0.03862500000000001,
+     "q3": 0.040875,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.0365,
+     "q1": 0.03625,
+     "q3": 0.03675,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 97,
+     "median": 0.0335,
+     "q1": 0.0335,
+     "q3": 0.0335,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.036000000000000004,
+     "q1": 0.035125,
+     "q3": 0.03725,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 135,
+     "median": 0.037,
+     "q1": 0.0365,
+     "q3": 0.0385,
+     "instances": 5,
+     "not_reached": 0
+    },
+    {
+     "n": 157,
+     "median": 0.0385,
+     "q1": 0.03775,
+     "q3": 0.038875,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.0375,
+     "q1": 0.03725,
+     "q3": 0.03775,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 205,
+     "median": 0.0375,
+     "q1": 0.0375,
+     "q3": 0.037875,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 231,
+     "median": 0.0385,
+     "q1": 0.0385,
+     "q3": 0.0385,
+     "instances": 2,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 13,
+   "floor": 0.29000000000000004,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "kings-schuetz",
+   "family_title": "King's lattice, 80% filled: graphs of Schuetz et al. 2026",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 7,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.0015,
+     "q1": 0.00125,
+     "q3": 0.00175,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.001,
+     "q1": 0.001,
+     "q3": 0.001,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 97,
+     "median": 0.001,
+     "q1": 0.001,
+     "q3": 0.001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.001,
+     "q1": 0.001,
+     "q3": 0.00175,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 135,
+     "median": 0.002,
+     "q1": 0.001,
+     "q3": 0.002,
+     "instances": 5,
+     "not_reached": 0
+    },
+    {
+     "n": 157,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.005,
+     "q1": 0.0035,
+     "q3": 0.006500000000000001,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 205,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 231,
+     "median": 0.0025,
+     "q1": 0.0022500000000000003,
+     "q3": 0.00275,
+     "instances": 2,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 13,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "kings-schuetz",
+   "family_title": "King's lattice, 80% filled: graphs of Schuetz et al. 2026",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 7,
+     "median": 0.006,
+     "q1": 0.006,
+     "q3": 0.006,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 20,
+     "median": 0.006,
+     "q1": 0.006,
+     "q3": 0.006,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 39,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 51,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 3,
+     "not_reached": 0
+    },
+    {
+     "n": 65,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.0075,
+     "q1": 0.00725,
+     "q3": 0.00775,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 97,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.008,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.0095,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 135,
+     "median": 0.009,
+     "q1": 0.009,
+     "q3": 0.009,
+     "instances": 5,
+     "not_reached": 0
+    },
+    {
+     "n": 157,
+     "median": 0.01,
+     "q1": 0.01,
+     "q3": 0.01,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.0115,
+     "q1": 0.01075,
+     "q3": 0.01225,
+     "instances": 2,
+     "not_reached": 0
+    },
+    {
+     "n": 205,
+     "median": 0.011,
+     "q1": 0.011,
+     "q3": 0.01175,
+     "instances": 6,
+     "not_reached": 0
+    },
+    {
+     "n": 231,
+     "median": 0.0125,
+     "q1": 0.01225,
+     "q3": 0.01275,
+     "instances": 2,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 13,
+   "floor": 0.06,
+   "fit_from": null
+  },
+  {
+   "id": "ref:literature/rava25-fresnel-qaa",
+   "method": "QAA on Pasqal Fresnel, raw samples",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 11,
+     "median": 12.483785469988533,
+     "q1": 12.483785469988533,
+     "q3": 12.483785469988533,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 12.648672875910172,
+     "q1": 12.648672875910172,
+     "q3": 12.648672875910172,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 17,
+     "median": 29.986440169894017,
+     "q1": 29.986440169894017,
+     "q3": 29.986440169894017,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 21,
+     "median": 34.00206127980729,
+     "q1": 34.00206127980729,
+     "q3": 34.00206127980729,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 25,
+     "median": 54.872294243838255,
+     "q1": 54.872294243838255,
+     "q3": 54.872294243838255,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 30,
+     "median": 53.0368848198882,
+     "q1": 53.0368848198882,
+     "q3": 53.0368848198882,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 34,
+     "median": 598.36883346688,
+     "q1": 598.36883346688,
+     "q3": 598.36883346688,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 41,
+     "median": 450.6610526202252,
+     "q1": 450.6610526202252,
+     "q3": 450.6610526202252,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 44,
+     "median": 1276.9099714157214,
+     "q1": 1276.9099714157214,
+     "q3": 1276.9099714157214,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 54,
+     "median": 1532.7529905469294,
+     "q1": 1532.7529905469294,
+     "q3": 1532.7529905469294,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 56,
+     "median": 13813.20784492856,
+     "q1": 13813.20784492856,
+     "q3": 13813.20784492856,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 68,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 70,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 84,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 85,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.1336723875828931,
+     "a": 1.0573031009552927,
+     "k": 3.287340577603437,
+     "ci": [
+      1.1237200374031853,
+      1.1503845623935927
+     ],
+     "k_ci": [
+      3.0853537471573427,
+      3.618829642391973
+     ],
+     "n_min": 11,
+     "n_max": 54,
+     "points": 10,
+     "instances": 10,
+     "runs": 2500,
+     "window": "0-1000000",
+     "closed_at": 56,
+     "resamples": 10000,
+     "failed": 2,
+     "unstable": false
+    }
+   },
+   "closed_at": 56,
+   "fit_sizes": 10,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.1302552147886176,
+     "ci": [
+      1.1262843993606395,
+      1.134365909671588
+     ],
+     "n_min": 11,
+     "n_max": 85,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "ref:literature/rava25-aquila-qaa",
+   "method": "QAA on QuEra Aquila, raw samples",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 11,
+     "median": 8.408172621281706,
+     "q1": 8.408172621281706,
+     "q3": 8.408172621281706,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 7.635588635540607,
+     "q1": 7.635588635540607,
+     "q3": 7.635588635540607,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 17,
+     "median": 18.359407948689842,
+     "q1": 18.359407948689842,
+     "q3": 18.359407948689842,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 21,
+     "median": 30.033262035848278,
+     "q1": 30.033262035848278,
+     "q3": 30.033262035848278,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 25,
+     "median": 37.0481672672524,
+     "q1": 37.0481672672524,
+     "q3": 37.0481672672524,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 30,
+     "median": 25.20876157297951,
+     "q1": 25.20876157297951,
+     "q3": 25.20876157297951,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 34,
+     "median": 3332.991391864693,
+     "q1": 3332.991391864693,
+     "q3": 3332.991391864693,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 41,
+     "median": 852.8178815129611,
+     "q1": 852.8178815129611,
+     "q3": 852.8178815129611,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 56,
+     "median": 6389.67335647167,
+     "q1": 6389.67335647167,
+     "q3": 6389.67335647167,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 70,
+     "median": 10520.511121903719,
+     "q1": 10520.511121903719,
+     "q3": 10520.511121903719,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 84,
+     "median": 8300.81904733691,
+     "q1": 8300.81904733691,
+     "q3": 8300.81904733691,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 85,
+     "median": 10331.69914120826,
+     "q1": 10331.69914120826,
+     "q3": 10331.69914120826,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 100,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 102,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.079959091064968,
+     "a": 1.3856454014055495,
+     "k": 1.5383835049992494,
+     "ci": [
+      1.0751220727270774,
+      1.084953132392341
+     ],
+     "k_ci": [
+      1.4557323001970233,
+      1.6227251206168616
+     ],
+     "n_min": 11,
+     "n_max": 30,
+     "points": 6,
+     "instances": 6,
+     "runs": 3251,
+     "window": "0-1000000",
+     "closed_at": 34,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 34,
+   "fit_sizes": 6,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.1338401119990849,
+     "ci": [
+      1.129061248010098,
+      1.138883362248737
+     ],
+     "n_min": 11,
+     "n_max": 102,
+     "sizes": 14,
+     "instances": 14,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "ref:literature/rava25-fresnel-qaoa",
+   "method": "QAOA on Pasqal Fresnel, raw samples",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 11,
+     "median": 15.525974404719044,
+     "q1": 15.525974404719044,
+     "q3": 15.525974404719044,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 18.158990887159597,
+     "q1": 18.158990887159597,
+     "q3": 18.158990887159597,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 17,
+     "median": 87.38829983832619,
+     "q1": 87.38829983832619,
+     "q3": 87.38829983832619,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 21,
+     "median": 491.10490764931257,
+     "q1": 491.10490764931257,
+     "q3": 491.10490764931257,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 25,
+     "median": 179.4706013807524,
+     "q1": 179.4706013807524,
+     "q3": 179.4706013807524,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 30,
+     "median": 343.0800275971618,
+     "q1": 343.0800275971618,
+     "q3": 343.0800275971618,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 34,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 41,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 44,
+     "median": 1379.2471893529578,
+     "q1": 1379.2471893529578,
+     "q3": 1379.2471893529578,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 54,
+     "median": 2300.281739604185,
+     "q1": 2300.281739604185,
+     "q3": 2300.281739604185,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 0
+    },
+    {
+     "n": 56,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 68,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 70,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 84,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 85,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.1898650597845253,
+     "a": 1.1662342607496754,
+     "k": 3.441044162732108,
+     "ci": [
+      1.1698414265153252,
+      1.218083720970425
+     ],
+     "k_ci": [
+      3.140783549135795,
+      3.8572388304621734
+     ],
+     "n_min": 11,
+     "n_max": 30,
+     "points": 6,
+     "instances": 6,
+     "runs": 1500,
+     "window": "0-1000000",
+     "closed_at": 34,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 34,
+   "fit_sizes": 6,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.243863504980509,
+     "ci": [
+      1.2192567153067364,
+      1.2739819825534453
+     ],
+     "n_min": 11,
+     "n_max": 85,
+     "sizes": 15,
+     "instances": 15,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "ref:literature/rava25-aquila-qaoa",
+   "method": "QAOA on QuEra Aquila, raw samples",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 11,
+     "median": 6.860196417669683,
+     "q1": 6.860196417669683,
+     "q3": 6.860196417669683,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 6.786372028877013,
+     "q1": 6.786372028877013,
+     "q3": 6.786372028877013,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 17,
+     "median": 20.13087564083484,
+     "q1": 20.13087564083484,
+     "q3": 20.13087564083484,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 21,
+     "median": 35.57644600370399,
+     "q1": 35.57644600370399,
+     "q3": 35.57644600370399,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 25,
+     "median": 35.06403509866347,
+     "q1": 35.06403509866347,
+     "q3": 35.06403509866347,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 30,
+     "median": 26.182004301742953,
+     "q1": 26.182004301742953,
+     "q3": 26.182004301742953,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 34,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 41,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 56,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 70,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 84,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 85,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 100,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 102,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.0907286165945476,
+     "a": 1.179310955522276,
+     "k": 1.7569946434312314,
+     "ci": [
+      1.0767445389833017,
+      1.1062720223079208
+     ],
+     "k_ci": [
+      1.5199653231904555,
+      2.014116644029078
+     ],
+     "n_min": 11,
+     "n_max": 30,
+     "points": 6,
+     "instances": 6,
+     "runs": 325,
+     "window": "0-1000000",
+     "closed_at": 34,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 34,
+   "fit_sizes": 6,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.1710891233136453,
+     "ci": [
+      1.1568315389162052,
+      1.187008270042844
+     ],
+     "n_min": 11,
+     "n_max": 102,
+     "sizes": 14,
+     "instances": 14,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+   "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "fixed schedule",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 11,
+     "median": 21.315908548747,
+     "q1": 21.315908548747,
+     "q3": 21.315908548747,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 32.85135881026829,
+     "q1": 32.85135881026829,
+     "q3": 32.85135881026829,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 17,
+     "median": 133.9318582942608,
+     "q1": 133.9318582942608,
+     "q3": 133.9318582942608,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 21,
+     "median": 2090.955745144932,
+     "q1": 2090.955745144932,
+     "q3": 2090.955745144932,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 25,
+     "median": 778.2324636528502,
+     "q1": 778.2324636528502,
+     "q3": 778.2324636528502,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.3690539920117275,
+     "a": -0.31545178235753024,
+     "k": 5.442911756312323,
+     "ci": [
+      1.3461513015827171,
+      1.3986297547944189
+     ],
+     "k_ci": [
+      5.157864281524146,
+      5.811119205290349
+     ],
+     "n_min": 11,
+     "n_max": 25,
+     "points": 5,
+     "instances": 5,
+     "runs": 10000,
+     "window": "0-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 5,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.3902069500827983,
+     "ci": [
+      1.3717408074924353,
+      1.4094368306106864
+     ],
+     "n_min": 11,
+     "n_max": 25,
+     "sizes": 5,
+     "instances": 5,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+   "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+   "paradigm": "quantum (simulator)",
+   "source": "verified, re-run",
+   "protocol": "tuned per instance",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 11,
+     "median": 45.9311683974452,
+     "q1": 45.9311683974452,
+     "q3": 45.9311683974452,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 13,
+     "median": 64.31494835479768,
+     "q1": 64.31494835479768,
+     "q3": 64.31494835479768,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 17,
+     "median": 752.6409989070534,
+     "q1": 752.6409989070534,
+     "q3": 752.6409989070534,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 21,
+     "median": 5754.159840257907,
+     "q1": 5754.159840257907,
+     "q3": 5754.159840257907,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    },
+    {
+     "n": 25,
+     "median": 5754.159840257907,
+     "q1": 5754.159840257907,
+     "q3": 5754.159840257907,
+     "instances": 1,
+     "not_reached": 0,
+     "with_min_hits": 1
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "samples",
+     "b": 1.480747335929435,
+     "a": -0.44434015292147855,
+     "k": 6.774869846363396,
+     "ci": [
+      1.427850430331498,
+      1.5792613872501517
+     ],
+     "k_ci": [
+      6.181866250868948,
+      7.8117490067572986
+     ],
+     "n_min": 11,
+     "n_max": 25,
+     "points": 5,
+     "instances": 5,
+     "runs": 10000,
+     "window": "0-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 11,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 5,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": {
+     "kind": "binomial",
+     "b": 1.4956277606488535,
+     "ci": [
+      1.4656339423798812,
+      1.5288080994608149
+     ],
+     "n_min": 11,
+     "n_max": 25,
+     "sizes": 5,
+     "instances": 5,
+     "window": "0-1000000",
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "bound": null
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 11,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 44,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 54,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 56,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 68,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 70,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 84,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 85,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 102,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 3,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 11,
+     "median": 0.041,
+     "q1": 0.041,
+     "q3": 0.041,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 0.03,
+     "q1": 0.03,
+     "q3": 0.03,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 0.035,
+     "q1": 0.035,
+     "q3": 0.035,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.0385,
+     "q1": 0.0385,
+     "q3": 0.0385,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 0.0385,
+     "q1": 0.0385,
+     "q3": 0.0385,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 0.0405,
+     "q1": 0.0405,
+     "q3": 0.0405,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 0.047,
+     "q1": 0.047,
+     "q3": 0.047,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 0.0465,
+     "q1": 0.0465,
+     "q3": 0.0465,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 44,
+     "median": 0.038,
+     "q1": 0.038,
+     "q3": 0.038,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 54,
+     "median": 0.042,
+     "q1": 0.042,
+     "q3": 0.042,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 56,
+     "median": 0.033,
+     "q1": 0.033,
+     "q3": 0.033,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 68,
+     "median": 0.0475,
+     "q1": 0.0475,
+     "q3": 0.0475,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 70,
+     "median": 0.039,
+     "q1": 0.039,
+     "q3": 0.039,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 84,
+     "median": 0.0365,
+     "q1": 0.0365,
+     "q3": 0.0365,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 85,
+     "median": 0.038,
+     "q1": 0.038,
+     "q3": 0.038,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.032,
+     "q1": 0.032,
+     "q3": 0.032,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 102,
+     "median": 0.0385,
+     "q1": 0.0385,
+     "q3": 0.0385,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 17,
+   "floor": 0.29000000000000004,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 11,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 44,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 54,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 56,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 68,
+     "median": 0.001,
+     "q1": 0.001,
+     "q3": 0.001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 70,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 84,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 85,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 102,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 17,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "dugg-rava",
+   "family_title": "dugg graphs of Rava et al. 2025",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 11,
+     "median": 0.006,
+     "q1": 0.006,
+     "q3": 0.006,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 13,
+     "median": 0.006,
+     "q1": 0.006,
+     "q3": 0.006,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 17,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 21,
+     "median": 0.006,
+     "q1": 0.006,
+     "q3": 0.006,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 25,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 30,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 34,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 41,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 44,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 54,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 56,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 68,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 70,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.008,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 84,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.008,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 85,
+     "median": 0.007,
+     "q1": 0.007,
+     "q3": 0.007,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.008,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 102,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.008,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 17,
+   "floor": 0.06,
+   "fit_from": null
+  },
+  {
+   "id": "ref:literature/pelofske26-aquila",
+   "method": "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
+   "paradigm": "quantum",
+   "source": "published samples, rechecked",
+   "protocol": "fixed schedule",
+   "family": "udg-pelofske",
+   "family_title": "unit-disk graphs of Pelofske 2026",
+   "unit": "shots (S99)",
+   "kind": "samples",
+   "points": [
+    {
+     "n": 128,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 141,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 154,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 166,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 179,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 192,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 205,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 218,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    },
+    {
+     "n": 243,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1,
+     "with_min_hits": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 128,
+   "fit_sizes": 0,
+   "floor": null,
+   "fit_from": null,
+   "binomial": {
+    "all": null
+   },
+   "bound": 61399.9665326315
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "udg-pelofske",
+   "family_title": "unit-disk graphs of Pelofske 2026",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 128,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 141,
+     "median": 0.0003,
+     "q1": 0.0003,
+     "q3": 0.0003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 154,
+     "median": 0.0002,
+     "q1": 0.0002,
+     "q3": 0.0002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 166,
+     "median": 0.0002,
+     "q1": 0.0002,
+     "q3": 0.0002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 179,
+     "median": 0.0002,
+     "q1": 0.0002,
+     "q3": 0.0002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 192,
+     "median": 0.0003,
+     "q1": 0.0003,
+     "q3": 0.0003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 205,
+     "median": 0.0005499999999999999,
+     "q1": 0.0005499999999999999,
+     "q3": 0.0005499999999999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 218,
+     "median": 0.0005499999999999999,
+     "q1": 0.0005499999999999999,
+     "q3": 0.0005499999999999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 243,
+     "median": 0.00035,
+     "q1": 0.00035,
+     "q3": 0.00035,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 9,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "udg-pelofske",
+   "family_title": "unit-disk graphs of Pelofske 2026",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 128,
+     "median": 0.029,
+     "q1": 0.029,
+     "q3": 0.029,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 141,
+     "median": 0.032,
+     "q1": 0.032,
+     "q3": 0.032,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 154,
+     "median": 0.036000000000000004,
+     "q1": 0.036000000000000004,
+     "q3": 0.036000000000000004,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 166,
+     "median": 0.033,
+     "q1": 0.033,
+     "q3": 0.033,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 179,
+     "median": 0.035,
+     "q1": 0.035,
+     "q3": 0.035,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 192,
+     "median": 0.0375,
+     "q1": 0.0375,
+     "q3": 0.0375,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 205,
+     "median": 0.040499999999999994,
+     "q1": 0.040499999999999994,
+     "q3": 0.040499999999999994,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 218,
+     "median": 0.04,
+     "q1": 0.04,
+     "q3": 0.04,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 243,
+     "median": 0.0415,
+     "q1": 0.0415,
+     "q3": 0.0415,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 9,
+   "floor": 0.29000000000000004,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "udg-pelofske",
+   "family_title": "unit-disk graphs of Pelofske 2026",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 128,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 141,
+     "median": 0.003,
+     "q1": 0.003,
+     "q3": 0.003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 154,
+     "median": 0.003,
+     "q1": 0.003,
+     "q3": 0.003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 166,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 179,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 192,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 205,
+     "median": 0.003,
+     "q1": 0.003,
+     "q3": 0.003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 218,
+     "median": 0.003,
+     "q1": 0.003,
+     "q3": 0.003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 243,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 9,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "udg-pelofske",
+   "family_title": "unit-disk graphs of Pelofske 2026",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 128,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.008,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 141,
+     "median": 0.009,
+     "q1": 0.009,
+     "q3": 0.009,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 154,
+     "median": 0.01,
+     "q1": 0.01,
+     "q3": 0.01,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 166,
+     "median": 0.01,
+     "q1": 0.01,
+     "q3": 0.01,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 179,
+     "median": 0.012,
+     "q1": 0.012,
+     "q3": 0.012,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 192,
+     "median": 0.012,
+     "q1": 0.012,
+     "q3": 0.012,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 205,
+     "median": 0.012,
+     "q1": 0.012,
+     "q3": 0.012,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 218,
+     "median": 0.02,
+     "q1": 0.02,
+     "q3": 0.02,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 243,
+     "median": 0.013,
+     "q1": 0.013,
+     "q3": 0.013,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 9,
+   "floor": 0.06,
+   "fit_from": null
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-chv12",
+   "family_title": "EVIL graphs, gadget chv12 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 60,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 72,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 84,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 96,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 108,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 120,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 240,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 360,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 480,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 720,
+     "median": 0.0021,
+     "q1": 0.0021,
+     "q3": 0.0021,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 2,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-chv12",
+   "family_title": "EVIL graphs, gadget chv12 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 60,
+     "median": 0.040999999999999995,
+     "q1": 0.040999999999999995,
+     "q3": 0.040999999999999995,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 72,
+     "median": 0.0435,
+     "q1": 0.0435,
+     "q3": 0.0435,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 84,
+     "median": 0.041499999999999995,
+     "q1": 0.041499999999999995,
+     "q3": 0.041499999999999995,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 96,
+     "median": 0.04,
+     "q1": 0.04,
+     "q3": 0.04,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 108,
+     "median": 2.3115,
+     "q1": 2.3115,
+     "q3": 2.3115,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 120,
+     "median": 8.095,
+     "q1": 8.095,
+     "q3": 8.095,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 12.5015,
+     "q1": 12.5015,
+     "q3": 12.5015,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 240,
+     "median": 13.593,
+     "q1": 13.593,
+     "q3": 13.593,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 360,
+     "median": 17.737000000000002,
+     "q1": 17.737000000000002,
+     "q3": 17.737000000000002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 480,
+     "median": 23.322,
+     "q1": 23.322,
+     "q3": 23.322,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 720,
+     "median": 33.83,
+     "q1": 33.83,
+     "q3": 33.83,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "runs",
+     "b": 1.0031920525476221,
+     "a": 1.510588252910508,
+     "k": 1.0968697870495199,
+     "ci": [
+      1.0022325632140332,
+      1.0046517265643735
+     ],
+     "k_ci": [
+      0.7135401822154738,
+      1.657954604992823
+     ],
+     "n_min": 108,
+     "n_max": 720,
+     "points": 7,
+     "instances": 7,
+     "runs": 10,
+     "window": "108-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 7,
+   "floor": 0.29000000000000004,
+   "fit_from": 108
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-chv12",
+   "family_title": "EVIL graphs, gadget chv12 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 60,
+     "median": 0.018,
+     "q1": 0.018,
+     "q3": 0.018,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 72,
+     "median": 0.031,
+     "q1": 0.031,
+     "q3": 0.031,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 84,
+     "median": 0.134,
+     "q1": 0.134,
+     "q3": 0.134,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 96,
+     "median": 0.287,
+     "q1": 0.287,
+     "q3": 0.287,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 108,
+     "median": 0.797,
+     "q1": 0.797,
+     "q3": 0.797,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 120,
+     "median": 3.904,
+     "q1": 3.904,
+     "q3": 3.904,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 240,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 360,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 480,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 720,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.0931305508372602,
+     "a": -9.616481204012299,
+     "k": 7.6229680487634885,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 60,
+     "n_max": 120,
+     "points": 6,
+     "instances": 6,
+     "runs": 1,
+     "window": "60-1000000",
+     "closed_at": 180,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 180,
+   "fit_sizes": 6,
+   "floor": 0.01,
+   "fit_from": 60
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-chv12",
+   "family_title": "EVIL graphs, gadget chv12 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 60,
+     "median": 0.011,
+     "q1": 0.011,
+     "q3": 0.011,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 72,
+     "median": 0.013,
+     "q1": 0.013,
+     "q3": 0.013,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 84,
+     "median": 0.014,
+     "q1": 0.014,
+     "q3": 0.014,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 96,
+     "median": 0.016,
+     "q1": 0.016,
+     "q3": 0.016,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 108,
+     "median": 0.022,
+     "q1": 0.022,
+     "q3": 0.022,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 120,
+     "median": 0.019,
+     "q1": 0.019,
+     "q3": 0.019,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.048,
+     "q1": 0.048,
+     "q3": 0.048,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 240,
+     "median": 12.786,
+     "q1": 12.786,
+     "q3": 12.786,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 360,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 480,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 720,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 360,
+   "fit_sizes": 1,
+   "floor": 0.06,
+   "fit_from": 240
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc5",
+   "family_title": "EVIL graphs, gadget myc5 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 60,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 120,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 150,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.0005,
+     "q1": 0.0005,
+     "q3": 0.0005,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 210,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 240,
+     "median": 0.0003,
+     "q1": 0.0003,
+     "q3": 0.0003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 300,
+     "median": 0.00035,
+     "q1": 0.00035,
+     "q3": 0.00035,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 400,
+     "median": 0.0003,
+     "q1": 0.0003,
+     "q3": 0.0003,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 500,
+     "median": 0.0004,
+     "q1": 0.0004,
+     "q3": 0.0004,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 600,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 700,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 10,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc5",
+   "family_title": "EVIL graphs, gadget myc5 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 60,
+     "median": 0.039999999999999994,
+     "q1": 0.039999999999999994,
+     "q3": 0.039999999999999994,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.036000000000000004,
+     "q1": 0.036000000000000004,
+     "q3": 0.036000000000000004,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.038,
+     "q1": 0.038,
+     "q3": 0.038,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 120,
+     "median": 7.163,
+     "q1": 7.163,
+     "q3": 7.163,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 150,
+     "median": 7.961500000000001,
+     "q1": 7.961500000000001,
+     "q3": 7.961500000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 8.6295,
+     "q1": 8.6295,
+     "q3": 8.6295,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 210,
+     "median": 8.8525,
+     "q1": 8.8525,
+     "q3": 8.8525,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 240,
+     "median": 8.8435,
+     "q1": 8.8435,
+     "q3": 8.8435,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 300,
+     "median": 10.149000000000001,
+     "q1": 10.149000000000001,
+     "q3": 10.149000000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 400,
+     "median": 12.373999999999999,
+     "q1": 12.373999999999999,
+     "q3": 12.373999999999999,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 500,
+     "median": 16.177500000000002,
+     "q1": 16.177500000000002,
+     "q3": 16.177500000000002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 600,
+     "median": 17.490000000000002,
+     "q1": 17.490000000000002,
+     "q3": 17.490000000000002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 700,
+     "median": 19.912,
+     "q1": 19.912,
+     "q3": 19.912,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "runs",
+     "b": 1.0017848491055377,
+     "a": 1.7965583698901009,
+     "k": 0.5853989181965136,
+     "ci": [
+      1.0015836393937256,
+      1.0020912234482189
+     ],
+     "k_ci": [
+      0.5208828458229431,
+      0.6786771625327608
+     ],
+     "n_min": 120,
+     "n_max": 700,
+     "points": 10,
+     "instances": 10,
+     "runs": 10,
+     "window": "120-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 10,
+   "floor": 0.29000000000000004,
+   "fit_from": 120
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc5",
+   "family_title": "EVIL graphs, gadget myc5 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 60,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.002,
+     "q1": 0.002,
+     "q3": 0.002,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 120,
+     "median": 0.008,
+     "q1": 0.008,
+     "q3": 0.008,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 150,
+     "median": 0.013,
+     "q1": 0.013,
+     "q3": 0.013,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 0.167,
+     "q1": 0.167,
+     "q3": 0.167,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 210,
+     "median": 0.387,
+     "q1": 0.387,
+     "q3": 0.387,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 240,
+     "median": 13.939,
+     "q1": 13.939,
+     "q3": 13.939,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 300,
+     "median": 736.834,
+     "q1": 736.834,
+     "q3": 736.834,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 400,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 500,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 600,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 700,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.0759101330042344,
+     "a": -15.373027703175785,
+     "k": 15.757607431167322,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 150,
+     "n_max": 300,
+     "points": 5,
+     "instances": 5,
+     "runs": 1,
+     "window": "150-1000000",
+     "closed_at": 400,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 400,
+   "fit_sizes": 5,
+   "floor": 0.01,
+   "fit_from": 150
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc5",
+   "family_title": "EVIL graphs, gadget myc5 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 60,
+     "median": 0.013,
+     "q1": 0.013,
+     "q3": 0.013,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 80,
+     "median": 0.012,
+     "q1": 0.012,
+     "q3": 0.012,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.02,
+     "q1": 0.02,
+     "q3": 0.02,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 120,
+     "median": 0.02,
+     "q1": 0.02,
+     "q3": 0.02,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 150,
+     "median": 0.128,
+     "q1": 0.128,
+     "q3": 0.128,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 180,
+     "median": 2.079,
+     "q1": 2.079,
+     "q3": 2.079,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 210,
+     "median": 2.869,
+     "q1": 2.869,
+     "q3": 2.869,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 240,
+     "median": 3.977,
+     "q1": 3.977,
+     "q3": 3.977,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 300,
+     "median": 17.132,
+     "q1": 17.132,
+     "q3": 17.132,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 400,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 500,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 600,
+     "median": 2.273,
+     "q1": 2.273,
+     "q3": 2.273,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 700,
+     "median": 2.444,
+     "q1": 2.444,
+     "q3": 2.444,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.0285360901564828,
+     "a": -5.287167958824589,
+     "k": 6.300328964366295,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 150,
+     "n_max": 300,
+     "points": 5,
+     "instances": 5,
+     "runs": 1,
+     "window": "150-1000000",
+     "closed_at": 400,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 400,
+   "fit_sizes": 5,
+   "floor": 0.06,
+   "fit_from": 150
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc11",
+   "family_title": "EVIL graphs, gadget myc11 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 55,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 77,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 99,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 121,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 154,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 187,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 220,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 253,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 330,
+     "median": 5e-05,
+     "q1": 5e-05,
+     "q3": 5e-05,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 440,
+     "median": 0.00015000000000000001,
+     "q1": 0.00015000000000000001,
+     "q3": 0.00015000000000000001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 550,
+     "median": 0.0005,
+     "q1": 0.0005,
+     "q3": 0.0005,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 660,
+     "median": 0.005299999999999999,
+     "q1": 0.005299999999999999,
+     "q3": 0.005299999999999999,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 4,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc11",
+   "family_title": "EVIL graphs, gadget myc11 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 55,
+     "median": 0.0395,
+     "q1": 0.0395,
+     "q3": 0.0395,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 77,
+     "median": 0.039,
+     "q1": 0.039,
+     "q3": 0.039,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 99,
+     "median": 0.0395,
+     "q1": 0.0395,
+     "q3": 0.0395,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 121,
+     "median": 0.039,
+     "q1": 0.039,
+     "q3": 0.039,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 154,
+     "median": 9.876,
+     "q1": 9.876,
+     "q3": 9.876,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 187,
+     "median": 11.1415,
+     "q1": 11.1415,
+     "q3": 11.1415,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 220,
+     "median": 12.8085,
+     "q1": 12.8085,
+     "q3": 12.8085,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 253,
+     "median": 15.3065,
+     "q1": 15.3065,
+     "q3": 15.3065,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 330,
+     "median": 17.2435,
+     "q1": 17.2435,
+     "q3": 17.2435,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 440,
+     "median": 21.816499999999998,
+     "q1": 21.816499999999998,
+     "q3": 21.816499999999998,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 550,
+     "median": 27.9785,
+     "q1": 27.9785,
+     "q3": 27.9785,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 660,
+     "median": 31.0325,
+     "q1": 31.0325,
+     "q3": 31.0325,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "runs",
+     "b": 1.0022522626796424,
+     "a": 2.0487497818430587,
+     "k": 0.7981985407954355,
+     "ci": [
+      1.0020300261004786,
+      1.0024715147445293
+     ],
+     "k_ci": [
+      0.7152287944894192,
+      0.870795532035521
+     ],
+     "n_min": 154,
+     "n_max": 660,
+     "points": 8,
+     "instances": 8,
+     "runs": 10,
+     "window": "154-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 8,
+   "floor": 0.29000000000000004,
+   "fit_from": 154
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc11",
+   "family_title": "EVIL graphs, gadget myc11 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 55,
+     "median": 0.012,
+     "q1": 0.012,
+     "q3": 0.012,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 77,
+     "median": 0.04,
+     "q1": 0.04,
+     "q3": 0.04,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 99,
+     "median": 0.399,
+     "q1": 0.399,
+     "q3": 0.399,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 121,
+     "median": 12.017,
+     "q1": 12.017,
+     "q3": 12.017,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 154,
+     "median": 262.528,
+     "q1": 262.528,
+     "q3": 262.528,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 187,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 220,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 253,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 330,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 440,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 550,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 660,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.1121399493668078,
+     "a": -10.856915067491192,
+     "k": 9.976210731498705,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 55,
+     "n_max": 154,
+     "points": 5,
+     "instances": 5,
+     "runs": 1,
+     "window": "55-1000000",
+     "closed_at": 187,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 187,
+   "fit_sizes": 5,
+   "floor": 0.01,
+   "fit_from": 55
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc11",
+   "family_title": "EVIL graphs, gadget myc11 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 55,
+     "median": 0.014,
+     "q1": 0.014,
+     "q3": 0.014,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 77,
+     "median": 0.017,
+     "q1": 0.017,
+     "q3": 0.017,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 99,
+     "median": 0.017,
+     "q1": 0.017,
+     "q3": 0.017,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 121,
+     "median": 0.021,
+     "q1": 0.021,
+     "q3": 0.021,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 154,
+     "median": 0.045,
+     "q1": 0.045,
+     "q3": 0.045,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 187,
+     "median": 0.41,
+     "q1": 0.41,
+     "q3": 0.41,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 220,
+     "median": 1.751,
+     "q1": 1.751,
+     "q3": 1.751,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 253,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 330,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 440,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 550,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 660,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 253,
+   "fit_sizes": 2,
+   "floor": 0.06,
+   "fit_from": 187
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc23",
+   "family_title": "EVIL graphs, gadget myc23 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 69,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 92,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 138,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 184,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 230,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 345,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 460,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 575,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 690,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 0,
+   "floor": 0.01,
+   "fit_from": null
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc23",
+   "family_title": "EVIL graphs, gadget myc23 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 69,
+     "median": 0.076,
+     "q1": 0.076,
+     "q3": 0.076,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 92,
+     "median": 0.073,
+     "q1": 0.073,
+     "q3": 0.073,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.078,
+     "q1": 0.078,
+     "q3": 0.078,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 138,
+     "median": 3.5305,
+     "q1": 3.5305,
+     "q3": 3.5305,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 184,
+     "median": 5.055,
+     "q1": 5.055,
+     "q3": 5.055,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 230,
+     "median": 6.702,
+     "q1": 6.702,
+     "q3": 6.702,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 345,
+     "median": 36.9195,
+     "q1": 36.9195,
+     "q3": 36.9195,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 460,
+     "median": 42.7415,
+     "q1": 42.7415,
+     "q3": 42.7415,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 575,
+     "median": 47.064,
+     "q1": 47.064,
+     "q3": 47.064,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 690,
+     "median": 48.4905,
+     "q1": 48.4905,
+     "q3": 48.4905,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "runs",
+     "b": 1.00510092512067,
+     "a": 0.9343400136097895,
+     "k": 1.8671565239863448,
+     "ci": [
+      1.0046019165745042,
+      1.0054539538561735
+     ],
+     "k_ci": [
+      1.7372987403149047,
+      1.9832436825190338
+     ],
+     "n_min": 138,
+     "n_max": 690,
+     "points": 7,
+     "instances": 7,
+     "runs": 10,
+     "window": "138-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 7,
+   "floor": 0.29000000000000004,
+   "fit_from": 138
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc23",
+   "family_title": "EVIL graphs, gadget myc23 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 69,
+     "median": 0.046,
+     "q1": 0.046,
+     "q3": 0.046,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 92,
+     "median": 0.233,
+     "q1": 0.233,
+     "q3": 0.233,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 2.7,
+     "q1": 2.7,
+     "q3": 2.7,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 138,
+     "median": 22.057,
+     "q1": 22.057,
+     "q3": 22.057,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 184,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 230,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 345,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 460,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 575,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 690,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 184,
+   "fit_sizes": 4,
+   "floor": 0.01,
+   "fit_from": 69
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-myc23",
+   "family_title": "EVIL graphs, gadget myc23 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 69,
+     "median": 0.012,
+     "q1": 0.012,
+     "q3": 0.012,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 92,
+     "median": 0.017,
+     "q1": 0.017,
+     "q3": 0.017,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 115,
+     "median": 0.021,
+     "q1": 0.021,
+     "q3": 0.021,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 138,
+     "median": 0.027,
+     "q1": 0.027,
+     "q3": 0.027,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 184,
+     "median": 0.034,
+     "q1": 0.034,
+     "q3": 0.034,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 230,
+     "median": 0.058,
+     "q1": 0.058,
+     "q3": 0.058,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 345,
+     "median": 0.074,
+     "q1": 0.074,
+     "q3": 0.074,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 460,
+     "median": 7.374,
+     "q1": 7.374,
+     "q3": 7.374,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 575,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 690,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 575,
+   "fit_sizes": 2,
+   "floor": 0.06,
+   "fit_from": 345
+  },
+  {
+   "id": "2026-11-25_arw_ils_qvsc-baselines",
+   "method": "ARW iterated local search",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-s3m25",
+   "family_title": "EVIL graphs, gadget s3m25 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 50,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 75,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 125,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 150,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 200,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 250,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 375,
+     "median": 0.0001,
+     "q1": 0.0001,
+     "q3": 0.0001,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 500,
+     "median": 0.0011,
+     "q1": 0.0011,
+     "q3": 0.0011,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 625,
+     "median": 0.0063,
+     "q1": 0.0063,
+     "q3": 0.0063,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 750,
+     "median": 0.20800000000000002,
+     "q1": 0.20800000000000002,
+     "q3": 0.20800000000000002,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": null,
+   "fit_sizes": 1,
+   "floor": 0.01,
+   "fit_from": 750
+  },
+  {
+   "id": "2026-12-03_kamis-redumis_qvsc-baselines",
+   "method": "KaMIS ReduMIS",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-s3m25",
+   "family_title": "EVIL graphs, gadget s3m25 (copies of one gadget)",
+   "unit": "s (time to the optimum)",
+   "kind": "runs",
+   "points": [
+    {
+     "n": 50,
+     "median": 0.4515,
+     "q1": 0.4515,
+     "q3": 0.4515,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 75,
+     "median": 0.383,
+     "q1": 0.383,
+     "q3": 0.383,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 7.8115,
+     "q1": 7.8115,
+     "q3": 7.8115,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 125,
+     "median": 12.863,
+     "q1": 12.863,
+     "q3": 12.863,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 150,
+     "median": 15.01,
+     "q1": 15.01,
+     "q3": 15.01,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 200,
+     "median": 16.4775,
+     "q1": 16.4775,
+     "q3": 16.4775,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 250,
+     "median": 19.9835,
+     "q1": 19.9835,
+     "q3": 19.9835,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 375,
+     "median": 27.5,
+     "q1": 27.5,
+     "q3": 27.5,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 500,
+     "median": 35.730999999999995,
+     "q1": 35.730999999999995,
+     "q3": 35.730999999999995,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 625,
+     "median": 36.582499999999996,
+     "q1": 36.582499999999996,
+     "q3": 36.582499999999996,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 750,
+     "median": 39.5625,
+     "q1": 39.5625,
+     "q3": 39.5625,
+     "instances": 1,
+     "not_reached": 0
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "runs",
+     "b": 1.0048070770865982,
+     "a": 0.9256850518040427,
+     "k": 1.5879311451329505,
+     "ci": [
+      1.0045914394674922,
+      1.0050260527634158
+     ],
+     "k_ci": [
+      1.5226646988437578,
+      1.6584699189158958
+     ],
+     "n_min": 50,
+     "n_max": 750,
+     "points": 11,
+     "instances": 11,
+     "runs": 10,
+     "window": "50-1000000",
+     "closed_at": null,
+     "resamples": 10000,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": null,
+   "fit_sizes": 11,
+   "floor": 0.29000000000000004,
+   "fit_from": 50
+  },
+  {
+   "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+   "method": "KaMIS branch-and-reduce (exact)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-s3m25",
+   "family_title": "EVIL graphs, gadget s3m25 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 50,
+     "median": 0.006,
+     "q1": 0.006,
+     "q3": 0.006,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 75,
+     "median": 0.02,
+     "q1": 0.02,
+     "q3": 0.02,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.09,
+     "q1": 0.09,
+     "q3": 0.09,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 125,
+     "median": 1.293,
+     "q1": 1.293,
+     "q3": 1.293,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 150,
+     "median": 28.426,
+     "q1": 28.426,
+     "q3": 28.426,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 200,
+     "median": 3413.89,
+     "q1": 3413.89,
+     "q3": 3413.89,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 250,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 375,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 500,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 625,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 750,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": {
+     "kind": "exact",
+     "b": 1.1048786456198612,
+     "a": -11.881634098618065,
+     "k": 12.52464677104398,
+     "ci": null,
+     "k_ci": null,
+     "n_min": 75,
+     "n_max": 200,
+     "points": 5,
+     "instances": 5,
+     "runs": 1,
+     "window": "75-1000000",
+     "closed_at": 250,
+     "resamples": 0,
+     "failed": 0,
+     "unstable": false
+    }
+   },
+   "closed_at": 250,
+   "fit_sizes": 5,
+   "floor": 0.01,
+   "fit_from": 75
+  },
+  {
+   "id": "2026-11-25_cpsat_qvsc-baselines",
+   "method": "OR-Tools CP-SAT (edge formulation)",
+   "paradigm": "classical",
+   "source": "verified, re-run",
+   "protocol": "\u2013",
+   "family": "evil-s3m25",
+   "family_title": "EVIL graphs, gadget s3m25 (copies of one gadget)",
+   "unit": "s (time to prove the optimum)",
+   "kind": "exact",
+   "points": [
+    {
+     "n": 50,
+     "median": 0.01,
+     "q1": 0.01,
+     "q3": 0.01,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 75,
+     "median": 0.019,
+     "q1": 0.019,
+     "q3": 0.019,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 100,
+     "median": 0.022,
+     "q1": 0.022,
+     "q3": 0.022,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 125,
+     "median": 0.211,
+     "q1": 0.211,
+     "q3": 0.211,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 150,
+     "median": 0.033,
+     "q1": 0.033,
+     "q3": 0.033,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 200,
+     "median": 0.203,
+     "q1": 0.203,
+     "q3": 0.203,
+     "instances": 1,
+     "not_reached": 0
+    },
+    {
+     "n": 250,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 375,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 500,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 625,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    },
+    {
+     "n": 750,
+     "median": null,
+     "q1": null,
+     "q3": null,
+     "instances": 1,
+     "not_reached": 1
+    }
+   ],
+   "fits": {
+    "all": null
+   },
+   "closed_at": 250,
+   "fit_sizes": 1,
+   "floor": 0.06,
+   "fit_from": 200
+  }
+ ],
  "instances": {
   "a265032_1et-128": {
    "name": "a265032_1et-128",
