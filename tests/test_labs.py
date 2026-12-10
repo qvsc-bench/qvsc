@@ -2,7 +2,8 @@ import itertools
 import math
 import unittest
 
-from qvsc.labs.leaderboard import _fit, check_references, scaling, Submission
+from qvsc.labs.leaderboard import check_references, scaling, Submission
+from qvsc.scaling import exp_base
 from qvsc.labs.registry import load_index, load_references, parse_name
 from qvsc.labs.sequence import (energy, from_run_lengths, is_skew_symmetric, merit_factor, parse,
                                 skew_form, symmetric_images)
@@ -74,7 +75,7 @@ class RegistryTest(unittest.TestCase):
 class ScalingTest(unittest.TestCase):
     def test_fit_recovers_base(self):
         pts = [(n, 3.0 * 1.34 ** n) for n in range(20, 40)]
-        self.assertAlmostEqual(_fit(pts), 1.34, places=6)
+        self.assertAlmostEqual(exp_base(pts), 1.34, places=6)
 
     def test_scaling_on_synthetic_runs(self):
         idx = load_index()

@@ -7,6 +7,19 @@ changing between releases as submissions are merged.
 
 ## Unreleased
 
+### Scaling with N, one computation for every track (Phase D, first part)
+
+* [`qvsc/scaling.py`](qvsc/scaling.py): the cost to target as a function of N, common to every track. One
+  curve per family of instances and per unit; cost of an instance = median over its runs, S99 in shots for a
+  sampler, or an exact value; median over the instances of each N; exponential fit (b) and power-law fit (k,
+  a check); two-level bootstrap (instances within N, then runs or shots), 10,000 resamples, fixed seed; the
+  window stops at the first N whose median is not usable; a maximum-likelihood binomial fit that also uses
+  the instances without any shot at target, as a check for samplers. METRICS.md, "Scaling with N", explains it.
+* LABS now uses it. Every exponent b is unchanged; the intervals move in the third decimal (10,000 resamples
+  instead of 1,000). New in the scaling table of LABS: k, and the share of bootstrap resamples left out
+  because the median of some N was no longer defined. For the steepest descent on N = 28–66 that share is
+  31%, so its interval is now marked *unstable* (it was computed the same way before, without saying so).
+
 ### Simulated quantum rows (Phase C, first part)
 
 * [`qvsc/quantum/`](qvsc/quantum): a noiseless QAOA simulator (exact state vector, numpy, up to about 28 qubits)

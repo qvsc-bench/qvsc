@@ -101,7 +101,13 @@ half of the runs succeeded. We then fit
   log TTS(N) = a + N · log b
 
 by least squares and report **b**: TTS grows as b^N. The 95% interval comes from a bootstrap that
-resamples the runs of each N 1,000 times and refits.
+resamples the runs of each N 10,000 times and refits. A resample in which the median of some N is no
+longer defined (half of the resampled runs or more missed the optimum) is left out and counted: when
+more than 5% are left out, the interval is marked *unstable*, because the resamples that remain are the
+lucky ones. [LEADERBOARD.md](LEADERBOARD.md) also gives **k**, the degree of a power-law fit
+log TTS = a' + k log N on the same points, as a check of the exponential form. The computation is the
+one shared by every track ([`qvsc/scaling.py`](../../qvsc/scaling.py), explained in
+[METRICS.md](../../METRICS.md#scaling-with-n)).
 
 Two windows are reported:
 

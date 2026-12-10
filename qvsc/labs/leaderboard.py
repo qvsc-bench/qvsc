@@ -17,8 +17,9 @@ Metrics, per track
                   that reached it (the robustness table shows how many did)
 Scaling (family labs, from results.csv)
     TTS(N)        median over runs of the time (or evaluations) to reach the best-known energy
-    b             fit of log TTS(N) = a + N log b over a window of N; 95% interval from a bootstrap
-                  that resamples the runs of each N. Windows: N = 28..40 (the range in which
+    b             fit of log TTS(N) = a + N log b over a window of N (and k of log TTS = a' + k log N, a
+                  check), by the common module qvsc/scaling.py; 95% interval from a bootstrap that
+                  resamples the runs of each N, 10,000 times. Windows: N = 28..40 (the range in which
                   Shaydulin et al., Sci. Adv. 10, eadm6761 (2024), reproduced the classical scaling)
                   and N = 28..66 (every N with a proven optimum).
 """
@@ -30,7 +31,6 @@ import csv
 import gzip
 import json
 import math
-import random
 import statistics
 import sys
 import tomllib
@@ -38,6 +38,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .. import protocol, table
+from .. import scaling as scal
 from .registry import INDEX, PROBLEM_DIR, REFERENCES, ROOT, load_index, load_references, save_index
 from .sequence import energy, parse, read_solution
 from .verify import verify
@@ -52,9 +53,7 @@ TRACKS = [
 WINDOWS = [(28, 40), (28, 66)]
 SCALING_TRACKS = ("all", "optimum-known")  # tracks whose rows carry the scaling exponent b
 UNITS = [("time_to_target_s", "s"), ("evals_to_target", "evals")]
-MIN_POINTS = 5
 SCALING_FIELDS = ["method", "family", "b_evals", "b_seconds", "model", "lengths", "statistic", "hardware", "where", "link"]
-BOOT = 1000
 
 
 @dataclass
@@ -66,6 +65,7 @@ class Submission:
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     source: str = "verified"
+    cache: dict = field(default_factory=dict, repr=False)   # scaling fits, computed once
 
 
 def check_references(idx: dict) -> list[str]:
@@ -156,60 +156,19 @@ def run_cost(row: dict, col: str) -> float:
     return float(row[col])
 
 
-def median_cost(rows: list[dict], col: str) -> float | None:
-    if not rows:
-        return None
-    m = statistics.median(sorted(run_cost(r, col) for r in rows))
-    return None if math.isinf(m) else m
-
-
-def _fit(points: list[tuple[int, float]]) -> float:
-    xs = [n for n, _ in points]
-    ys = [math.log(c) for _, c in points]
-    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
-    sxx = sum((x - mx) ** 2 for x in xs)
-    return math.exp(sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx)
-
-
-def scaling(s: Submission, idx: dict, lo: int, hi: int, col: str, seed: int = 0) -> dict | None:
-    """Exponential base b of the median cost to target over N in [lo, hi] (family labs)."""
-    per_n = {}
-    for name, rows in s.runs.items():
-        r = idx[name]
-        if r["family"] == "labs" and lo <= r["n"] <= hi and any(x.get(col) not in (None, "") for x in rows):
-            per_n[r["n"]] = rows
-    # Use N in increasing order and stop at the first N whose median is not defined (fewer than half of
-    # the runs reached the optimum): skipping such an N and fitting the larger, easier ones would bias b
-    # downwards. The N where the fit stops is reported as censored_at.
-    pts, censored_at = [], None
-    for n, rows in sorted(per_n.items()):
-        c = median_cost(rows, col)
-        if c is None:
-            censored_at = n
-            break
-        if c > 0:
-            pts.append((n, c))
-    if len(pts) < MIN_POINTS:
-        return None
-    b = _fit(pts)
-    rng = random.Random(seed)
-    boots, skipped = [], 0
-    for _ in range(BOOT):
-        bp = []
-        for n, _c in pts:
-            rows = per_n[n]
-            m = statistics.median(sorted(run_cost(rng.choice(rows), col) for _ in rows))
-            bp.append((n, m))
-        if any(math.isinf(m) or m <= 0 for _, m in bp):
-            skipped += 1
-            continue
-        boots.append(_fit(bp))
-    boots.sort()
-    ci = (boots[int(0.025 * len(boots))], boots[min(len(boots) - 1, int(0.975 * len(boots)))]) if len(boots) >= 100 else None
-    ns = [n for n, _ in pts]
-    return dict(b=b, ci=ci, n_min=min(ns), n_max=max(ns), points=len(pts),
-                runs=min(len(per_n[n]) for n in ns), window=f"{lo}-{hi}", skipped=skipped,
-                censored_at=censored_at)
+def scaling(s: Submission, idx: dict, lo: int, hi: int, col: str) -> dict | None:
+    """Exponential base b (and power-law degree k) of the median cost to target over N in [lo, hi], family
+    labs, computed by the common module qvsc/scaling.py: one instance per N, its runs resampled in the
+    bootstrap. The fit closes at the first N where fewer than half of the runs reached the optimum
+    (closed_at); cached on the submission, since every table asks for it."""
+    key = (lo, hi, col)
+    if key not in s.cache:
+        insts = [scal.Instance(n=idx[name]["n"], name=name, runs=tuple(run_cost(x, col) for x in rows))
+                 for name, rows in s.runs.items()
+                 if idx[name]["family"] == "labs" and lo <= idx[name]["n"] <= hi
+                 and any(x.get(col) not in (None, "") for x in rows)]
+        s.cache[key] = scal.fit(insts, lo, hi)
+    return s.cache[key]
 
 
 def headline_unit(s: Submission) -> tuple[str, str]:
@@ -333,10 +292,8 @@ def shots_to_99(p_opt: float) -> float:
 
 def qokit_scaling(q: dict, p: int, lo: int, hi: int) -> dict | None:
     """Base b of the fit 1 / P(optimal) = a * b^N at depth p over N in [lo, hi] (Shaydulin et al.'s TTS)."""
-    pts = [(n, 1 / q[(n, p)]) for n in range(lo, hi + 1) if q.get((n, p))]
-    if len(pts) < MIN_POINTS:
-        return None
-    return dict(b=_fit(pts), n_min=pts[0][0], n_max=pts[-1][0], points=len(pts))
+    insts = [scal.Instance(n=n, value=1 / q[(n, p)]) for n in range(lo, hi + 1) if q.get((n, p))]
+    return scal.fit(insts, lo, hi)
 
 
 def qokit_table(idx: dict, q: dict | None = None) -> list[dict]:
@@ -372,7 +329,7 @@ def _fmt_b(sc):
     if not sc:
         return "–"
     ci = f" [{sc['ci'][0]:.3f}, {sc['ci'][1]:.3f}]" if sc["ci"] else ""
-    cov = f" (N {sc['n_min']}–{sc['n_max']}, {sc.get('unit', 's')})"
+    cov = f" (N {sc['n_min']}–{sc['n_max']}, {sc.get('unit', 's')}{', unstable interval' if sc.get('unstable') else ''})"
     return f"{sc['b']:.3f}{ci}{cov}"
 
 
@@ -400,24 +357,31 @@ def write_markdown(subs, idx, path: Path):
           "energy evaluations (machine independent). Exponents in different units, or from different hardware, are not",
           "directly comparable: read the unit before comparing.", "",
           "The fit stops at the first N where fewer than half of the runs reached the optimum within the time",
-          "limit (column *Stopped at*): the median time to solution there is only known to exceed the limit.", "",
-          "| Submission | Window | Unit | b | 95% interval | N covered | Points | Runs per N | Stopped at |",
-          "|:--|:--|:--|--:|:--|:--|--:|--:|--:|"]
+          "limit (column *Stopped at*): the median time to solution there is only known to exceed the limit.",
+          "**k** = degree of the power-law fit TTS ∝ N^k on the same points, shown as a check of the exponential",
+          "form. Intervals: bootstrap of the runs of each N, 10,000 resamples; *Failed* = resamples in which the",
+          "median of some N of the window was not defined, left out of the interval: above 5% the interval is",
+          "marked unstable. Method: [METRICS.md](../../METRICS.md#scaling-with-n).", "",
+          "| Submission | Window | Unit | b | 95% interval | k [95% interval] | N covered | Points | Runs per N | Stopped at | Failed |",
+          "|:--|:--|:--|--:|:--|:--|:--|--:|--:|--:|--:|"]
     for s in subs:
         for lo, hi in WINDOWS:
             for col, unit in UNITS:
                 sc = scaling(s, idx, lo, hi, col)
                 if sc:
                     ci = f"[{sc['ci'][0]:.3f}, {sc['ci'][1]:.3f}]" if sc["ci"] else "–"
-                    L.append(f"| {s.meta.get('method', s.id)} | {lo}–{hi} | {unit} | {sc['b']:.3f} | {ci} | "
-                             f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | {sc['runs']} | {sc['censored_at'] or '–'} |")
+                    kci = f" [{sc['k_ci'][0]:.1f}, {sc['k_ci'][1]:.1f}]" if sc["k_ci"] else ""
+                    fail = f"{100 * sc['failed'] / sc['resamples']:.1f}%" if sc["resamples"] else "–"
+                    fail += " (unstable)" if sc["unstable"] else ""
+                    L.append(f"| {s.meta.get('method', s.id)} | {lo}–{hi} | {unit} | {sc['b']:.3f} | {ci} | {sc['k']:.1f}{kci} | "
+                             f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | {sc['runs']} | {sc['closed_at'] or '–'} | {fail} |")
     q = load_qokit()
     for lo, hi in QOKIT_WINDOWS:
         sc = qokit_scaling(q, 12, lo, hi)
         if sc:
             L.append(f"| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; "
                      f"quantum (simulator), reported) | {lo}–{hi} | shots (1 / P(optimal)) | {sc['b']:.3f} | – | "
-                     f"{sc['n_min']}–{sc['n_max']} | {sc['points']} | exact | – |")
+                     f"{sc['k']:.1f} | {sc['n_min']}–{sc['n_max']} | {sc['points']} | exact | – | – |")
     L += ["", "## Per-instance results", "",
           "Energy of the best verified sequence of each submission (bold: at the target). Lower is better.", "",
           "| Instance | N | Target E | F | Status | " + " | ".join(s.meta.get("method", s.id) for s in subs) + " |",

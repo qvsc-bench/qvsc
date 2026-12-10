@@ -115,6 +115,57 @@ Shown below the common tables of each track:
 | LABS | merit ratio F / F_best; scaling exponent b of the time to solution (fit TTS ∝ b^N); published scaling exponents; on the proven-optimum track, the published noiseless QAOA probabilities of an optimal shot (Shaydulin et al. 2024, N = 10–40) |
 | Market Split | instances at target per range of m; for the misses, violated rows and Σ r² (the QUBO objective); runs with A x = b out of all runs; QPU time |
 
+## Scaling with N
+
+How the cost of reaching the target grows with the size N of the instances. One computation serves every
+track: [`qvsc/scaling.py`](qvsc/scaling.py). The LABS leaderboard uses it; the other tracks use it as their
+curves are added.
+
+**One curve = one family, one unit.** N grows at fixed structure: the LABS lengths, the King's graphs of
+Ebadi et al., one gadget of the MIS `evil` family. Different families are never pooled in one curve, and
+seconds, energy evaluations and shots are never put on the same axis or compared as numbers.
+
+**Cost of one instance**, by the kind of data available:
+
+| Data | Cost of the instance | Unit |
+|:--|:--|:--|
+| R runs of a solver | median over the runs of the cost to target; a run that missed the target counts as infinite, so the median is defined only if more than half of the runs reached it | seconds, or energy evaluations where the run logs them |
+| a sampler (a quantum device, a simulated circuit): `hits` shots at target out of `shots` | S99 = ln(0.01) / ln(1 − p), p = hits / shots: the shots needed to see the target at least once with probability 0.99 (1 when p ≥ 0.99, infinite when p = 0) | shots |
+| one exact value per instance (an exact probability, a published number) | the value itself | as published |
+
+**Curve.** At each N, the median over the instances of that N, with the inclusive quartiles.
+
+**Fit window.** The fit takes the N of a window declared in advance, in increasing order, and stops at the
+first N where the median is not usable: for runs, where the median over the instances is infinite; for
+samplers, where fewer than half of the instances have at least 5 shots at target (with fewer, the bootstrap
+keeps drawing zero hits there). Skipping that N and fitting the larger ones would bias the exponent
+downwards, so the fit stops and the table reports where (*Stopped at*).
+
+**Fit.** Least squares on the points of the window, at least 5 of them:
+
+    ln C(N) = a + N ln b        (exponential: b is the headline)
+    ln C(N) = a' + k ln N       (power law: k is a check of the form)
+
+**Intervals.** Two-level percentile bootstrap, 10,000 resamples, fixed seed (20261209): inside each N the
+instances are resampled with replacement, then the runs of each instance, or its shots (the hits redrawn
+from Binomial(shots, hits / shots), which is what resampling the shots gives). Exact values have no
+interval. A resample in which the median of some N of the window is no longer defined is left out and
+counted; when more than 5% are left out the interval is marked *unstable*, because the resamples that
+remain are the lucky ones.
+
+**Binomial check (samplers).** A maximum-likelihood logistic fit of every shot of every instance of the
+window, the instances without any shot at target included: logit p(N) = a − N ln b_bin. b_bin is the
+factor per unit of N by which the odds of a shot at target fall, close to the factor of S99 when p is small.
+It also uses the N beyond the point where the median fit stops, so the two can differ; the tables show both.
+
+**How to read an exponent.** It describes a finite window of N and the protocol as it was run, not an
+asymptotic law: the window can move b by 0.1 (LABS: noiseless QAOA at p = 12 gives 1.36 on N = 10–26 and
+1.46 on N = 28–40). A quantum protocol with a fixed annealing time or circuit depth can look flatter at
+small N than its true scaling (Rønnow et al., *Defining and detecting quantum speedup*, Science (2014), doi:10.1126/science.1252319,
+Sec. IV A), so such curves are
+labelled *fixed protocol*. An exponent in shots and one in seconds differ by the polynomial cost of a shot
+or a step, which weighs at small N.
+
 # The evaluation protocol
 
 Decided on 2026-12-09 (QvsC v0.3). It applies to every problem and to every new submission; how the rows

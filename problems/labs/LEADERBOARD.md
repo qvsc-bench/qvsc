@@ -36,8 +36,8 @@ Merit ratio = mean over the attempted lengths of F / F_best = E_best / E (higher
 
 | Method | Merit ratio | b, N 28–40 | b, N 28–66 |
 |:--|--:|--:|--:|
-| Memetic tabu search | 90.37% | 1.546 [1.445, 1.642] (N 28–40, evals) | 1.399 [1.365, 1.420] (N 28–60, evals) |
-| Steepest descent with restarts | 98.04% | 1.510 [1.428, 1.639] (N 28–40, s) | 1.444 [1.397, 1.491] (N 28–50, s) |
+| Memetic tabu search | 90.37% | 1.546 [1.446, 1.641] (N 28–40, evals) | 1.399 [1.368, 1.422] (N 28–60, evals) |
+| Steepest descent with restarts | 98.04% | 1.510 [1.430, 1.634] (N 28–40, s) | 1.444 [1.396, 1.488] (N 28–50, s, unstable interval) |
 | QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | 100.00% | – | – |
 | QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | 95.38% | – | – |
 
@@ -94,8 +94,8 @@ Merit ratio = mean over the attempted lengths of F / F_best = E_best / E (higher
 
 | Method | Merit ratio | b, N 28–40 | b, N 28–66 |
 |:--|--:|--:|--:|
-| Memetic tabu search | 100.00% | 1.546 [1.445, 1.642] (N 28–40, evals) | 1.399 [1.365, 1.420] (N 28–60, evals) |
-| Steepest descent with restarts | 98.04% | 1.510 [1.428, 1.639] (N 28–40, s) | 1.444 [1.397, 1.491] (N 28–50, s) |
+| Memetic tabu search | 100.00% | 1.546 [1.446, 1.641] (N 28–40, evals) | 1.399 [1.368, 1.422] (N 28–60, evals) |
+| Steepest descent with restarts | 98.04% | 1.510 [1.430, 1.634] (N 28–40, s) | 1.444 [1.396, 1.488] (N 28–50, s, unstable interval) |
 | QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator) | 100.00% | – | – |
 | QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator) | 95.38% | – | – |
 
@@ -253,19 +253,23 @@ directly comparable: read the unit before comparing.
 
 The fit stops at the first N where fewer than half of the runs reached the optimum within the time
 limit (column *Stopped at*): the median time to solution there is only known to exceed the limit.
+**k** = degree of the power-law fit TTS ∝ N^k on the same points, shown as a check of the exponential
+form. Intervals: bootstrap of the runs of each N, 10,000 resamples; *Failed* = resamples in which the
+median of some N of the window was not defined, left out of the interval: above 5% the interval is
+marked unstable. Method: [METRICS.md](../../METRICS.md#scaling-with-n).
 
-| Submission | Window | Unit | b | 95% interval | N covered | Points | Runs per N | Stopped at |
-|:--|:--|:--|--:|:--|:--|--:|--:|--:|
-| Steepest descent with restarts | 28–40 | s | 1.510 | [1.428, 1.639] | 28–40 | 13 | 10 | – |
-| Steepest descent with restarts | 28–40 | evals | 1.473 | [1.393, 1.597] | 28–40 | 13 | 10 | – |
-| Steepest descent with restarts | 28–66 | s | 1.444 | [1.397, 1.491] | 28–50 | 23 | 10 | 51 |
-| Steepest descent with restarts | 28–66 | evals | 1.411 | [1.365, 1.458] | 28–50 | 23 | 10 | 51 |
-| Memetic tabu search | 28–40 | s | 1.583 | [1.478, 1.674] | 28–40 | 13 | 16 | – |
-| Memetic tabu search | 28–40 | evals | 1.546 | [1.445, 1.642] | 28–40 | 13 | 16 | – |
-| Memetic tabu search | 28–66 | s | 1.416 | [1.380, 1.436] | 28–60 | 33 | 16 | 61 |
-| Memetic tabu search | 28–66 | evals | 1.399 | [1.365, 1.420] | 28–60 | 33 | 16 | 61 |
-| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; quantum (simulator), reported) | 28–40 | shots (1 / P(optimal)) | 1.461 | – | 28–40 | 13 | exact | – |
-| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; quantum (simulator), reported) | 10–26 | shots (1 / P(optimal)) | 1.361 | – | 10–26 | 17 | exact | – |
+| Submission | Window | Unit | b | 95% interval | k [95% interval] | N covered | Points | Runs per N | Stopped at | Failed |
+|:--|:--|:--|--:|:--|:--|:--|--:|--:|--:|--:|
+| Steepest descent with restarts | 28–40 | s | 1.510 | [1.430, 1.634] | 13.9 [12.0, 16.6] | 28–40 | 13 | 10 | – | 0.0% |
+| Steepest descent with restarts | 28–40 | evals | 1.473 | [1.393, 1.597] | 13.0 [11.1, 15.8] | 28–40 | 13 | 10 | – | 0.0% |
+| Steepest descent with restarts | 28–66 | s | 1.444 | [1.396, 1.488] | 14.1 [12.8, 15.3] | 28–50 | 23 | 10 | 51 | 31.0% (unstable) |
+| Steepest descent with restarts | 28–66 | evals | 1.411 | [1.363, 1.455] | 13.2 [11.9, 14.4] | 28–50 | 23 | 10 | 51 | 31.0% (unstable) |
+| Memetic tabu search | 28–40 | s | 1.583 | [1.478, 1.674] | 15.5 [13.2, 17.4] | 28–40 | 13 | 16 | – | 0.0% |
+| Memetic tabu search | 28–40 | evals | 1.546 | [1.446, 1.641] | 14.7 [12.5, 16.7] | 28–40 | 13 | 16 | – | 0.0% |
+| Memetic tabu search | 28–66 | s | 1.416 | [1.384, 1.437] | 14.9 [13.9, 15.5] | 28–60 | 33 | 16 | 61 | 1.1% |
+| Memetic tabu search | 28–66 | evals | 1.399 | [1.368, 1.422] | 14.3 [13.4, 15.0] | 28–60 | 33 | 16 | 61 | 1.1% |
+| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; quantum (simulator), reported) | 28–40 | shots (1 / P(optimal)) | 1.461 | – | 12.8 | 28–40 | 13 | exact | – | – |
+| QAOA p = 12, fixed parameters, noiseless (Shaydulin et al. 2024, published in QOKit; quantum (simulator), reported) | 10–26 | shots (1 / P(optimal)) | 1.361 | – | 5.2 | 10–26 | 17 | exact | – | – |
 
 ## Per-instance results
 
