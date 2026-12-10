@@ -3406,6 +3406,9 @@
      "seconds",
      "evaluations"
     ],
+    "tuning": "none",
+    "tuning_budget": "none",
+    "parameters": "no parameters besides the budget (60 s per run): steepest descent (best single flip) to a local minimum, then a new random sequence",
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
     "description": "Steepest-descent local search (best single flip) from a random sequence until a local minimum, then a new random restart. A deliberately simple floor.",
     "environment": {
@@ -3497,6 +3500,9 @@
      "seconds",
      "evaluations"
     ],
+    "tuning": "literature",
+    "tuning_budget": "none",
+    "parameters": "values of Gallardo, Cotta & Fernandez (2009), not tuned by QvsC: population 100, crossover probability 0.9, binary tournament, mutation rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of them; search restricted to skew-symmetric sequences ((N+1)/2 free bits); 300 s per run",
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
     "description": "Memetic algorithm with tabu-search improvement of every child, in the style of Gallardo, Cotta & Fernandez (2009). Population 100, one-point crossover with probability 0.9, tournament selection of size 2, bit-flip mutation with rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of the iterations.",
     "reference": "https://doi.org/10.1016/j.asoc.2009.03.005",
@@ -3589,6 +3595,9 @@
      "seconds",
      "evaluations"
     ],
+    "tuning": "literature",
+    "tuning_budget": "none",
+    "parameters": "values of Gallardo, Cotta & Fernandez (2009), not tuned by QvsC: population 100, crossover probability 0.9, binary tournament, mutation rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of them; 4800 s per run for N <= 66 (16 runs), 600 s for N = 67-128 (4 runs)",
     "code": "https://github.com/qvsc-bench/qvsc/tree/main/problems/labs/baselines",
     "description": "Memetic algorithm with tabu-search improvement of every child, in the style of Gallardo, Cotta & Fernandez (2009). Population 100, one-point crossover with probability 0.9, tournament selection of size 2, bit-flip mutation with rate 1/N, tabu search of N/2..3N/2 iterations with tenure between 1/10 and 1/8 of the iterations.",
     "reference": "https://doi.org/10.1016/j.asoc.2009.03.005",
