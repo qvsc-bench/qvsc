@@ -16,6 +16,7 @@ Ising energy H(s) = Σ w_ij s_i s_j.
 ## Instances
 
 401 instances in four groups. Sources, licences and how optima are known: [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#max-cut).
 
 | Group | Families | # | n (vertices) | What they are |
 |:--|:--|--:|--:|:--|

@@ -44,6 +44,7 @@ Why LABS?
 An instance is a length N. There is nothing to download: [`instances/index.csv`](instances/index.csv)
 lists the target energy of each N, and [`instances/references.csv`](instances/references.csv) a
 sequence that attains it (verified by CI). Sources: [`instances/SOURCES.md`](instances/SOURCES.md).
+Why each family is here and how hard it is: [INSTANCES.md](../../INSTANCES.md#labs).
 
 | Family | N | # | Target | Status |
 |:--|:--|--:|:--|:--|

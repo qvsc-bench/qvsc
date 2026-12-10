@@ -6171,6 +6171,135 @@
    }
   }
  ],
+ "families": {
+  "labs-skew": {
+   "instances": 63,
+   "size": [
+    3,
+    127
+   ],
+   "status": {
+    "best known (published record)": 4,
+    "optimum from the literature (among skew-symmetric sequences)": 59
+   },
+   "classical": {
+    "id": "2026-11-30_mts-skew_qvsc-baselines",
+    "method": "Memetic tabu search (skew-symmetric subspace)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 56,
+    "attempted": 63,
+    "with_target": 63,
+    "tts": 0.17081425,
+    "tts_n": 56,
+    "runs": "4",
+    "n_runs": 4,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 1,
+   "classical_all": 0,
+   "quantum": [],
+   "proof": null
+  },
+  "labs/open": {
+   "instances": 62,
+   "size": [
+    67,
+    128
+   ],
+   "status": {
+    "best known (published record)": 62
+   },
+   "classical": {
+    "id": "2026-11-30_mts_qvsc-baselines",
+    "method": "Memetic tabu search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 2,
+    "attempted": 62,
+    "with_target": 62,
+    "tts": 417.476715,
+    "tts_n": 2,
+    "runs": "4",
+    "n_runs": 4,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 1,
+   "classical_all": 0,
+   "quantum": [],
+   "proof": null
+  },
+  "labs/optimum-known": {
+   "instances": 64,
+   "size": [
+    3,
+    66
+   ],
+   "status": {
+    "optimum from the literature": 64
+   },
+   "classical": {
+    "id": "2026-11-30_mts_qvsc-baselines",
+    "method": "Memetic tabu search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 64,
+    "attempted": 64,
+    "with_target": 64,
+    "tts": 0.19251374999999998,
+    "tts_n": 64,
+    "runs": "16",
+    "n_runs": 16,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 2,
+   "classical_all": 1,
+   "quantum": [
+    {
+     "id": "2026-12-10_qaoa-p12-sim_qvsc-baselines",
+     "method": "QAOA p = 12, fixed parameters of Shaydulin et al. (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 17,
+     "attempted": 17,
+     "with_target": 64,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, fixed parameters of Shaydulin et al. (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 14,
+     "attempted": 17,
+     "with_target": 64,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": null
+  }
+ },
  "instances": {
   "labs-3": {
    "name": "labs-3",

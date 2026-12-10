@@ -13690,6 +13690,2008 @@
    "fit_from": 200
   }
  ],
+ "families": {
+  "codes": {
+   "instances": 4,
+   "size": [
+    64,
+    128
+   ],
+   "status": {
+    "optimum proved by a QvsC exact run": 4
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 4,
+    "attempted": 4,
+    "with_target": 4,
+    "tts": 0.0,
+    "tts_n": 4,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [],
+   "proof": {
+    "proved": 4,
+    "median": 0.003,
+    "max": 0.003,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 4,
+      "median": 0.003,
+      "max": 0.003
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 4,
+      "median": 0.010499999999999999,
+      "max": 0.021
+     }
+    }
+   }
+  },
+  "dimacs-comp": {
+   "instances": 4,
+   "size": [
+    64,
+    120
+   ],
+   "status": {
+    "optimum proved by a QvsC exact run": 4
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 4,
+    "attempted": 4,
+    "with_target": 4,
+    "tts": 0.0,
+    "tts_n": 4,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 6,
+   "quantum": [],
+   "proof": {
+    "proved": 4,
+    "median": 0.0125,
+    "max": 0.018,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 4,
+      "median": 0.074,
+      "max": 8.943
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 4,
+      "median": 0.0125,
+      "max": 0.018
+     }
+    }
+   }
+  },
+  "evil": {
+   "instances": 85,
+   "size": [
+    50,
+    750
+   ],
+   "status": {
+    "optimum by construction": 85
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 85,
+    "attempted": 85,
+    "with_target": 85,
+    "tts": 0.0,
+    "tts_n": 85,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 2,
+   "quantum": [],
+   "proof": {
+    "proved": 68,
+    "median": 0.014,
+    "max": 17.132,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 58,
+      "median": 0.013999999999999999,
+      "max": 3413.89
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 68,
+      "median": 0.0155,
+      "max": 17.132
+     }
+    }
+   }
+  },
+  "evil/chv12": {
+   "instances": 11,
+   "size": [
+    60,
+    720
+   ],
+   "status": {
+    "optimum by construction": 11
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 11,
+    "attempted": 11,
+    "with_target": 11,
+    "tts": 0.0,
+    "tts_n": 11,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [],
+   "proof": {
+    "proved": 8,
+    "median": 0.0175,
+    "max": 12.786,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 6,
+      "median": 0.2105,
+      "max": 3.904
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 8,
+      "median": 0.0175,
+      "max": 12.786
+     }
+    }
+   }
+  },
+  "evil/g136": {
+   "instances": 4,
+   "size": [
+    60,
+    120
+   ],
+   "status": {
+    "optimum by construction": 4
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 4,
+    "attempted": 4,
+    "with_target": 4,
+    "tts": 0.0,
+    "tts_n": 4,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 6,
+   "quantum": [],
+   "proof": {
+    "proved": 4,
+    "median": 0.002,
+    "max": 0.002,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 4,
+      "median": 0.002,
+      "max": 0.002
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 4,
+      "median": 0.009,
+      "max": 0.009
+     }
+    }
+   }
+  },
+  "evil/g150": {
+   "instances": 3,
+   "size": [
+    60,
+    100
+   ],
+   "status": {
+    "optimum by construction": 3
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 3,
+    "attempted": 3,
+    "with_target": 3,
+    "tts": 0.0,
+    "tts_n": 3,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 6,
+   "quantum": [],
+   "proof": {
+    "proved": 3,
+    "median": 0.002,
+    "max": 0.002,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 3,
+      "median": 0.002,
+      "max": 0.002
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 3,
+      "median": 0.008,
+      "max": 0.008
+     }
+    }
+   }
+  },
+  "evil/g32559": {
+   "instances": 3,
+   "size": [
+    66,
+    110
+   ],
+   "status": {
+    "optimum by construction": 3
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 3,
+    "attempted": 3,
+    "with_target": 3,
+    "tts": 0.0,
+    "tts_n": 3,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 6,
+   "quantum": [],
+   "proof": {
+    "proved": 3,
+    "median": 0.002,
+    "max": 0.004,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 3,
+      "median": 0.002,
+      "max": 0.004
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 3,
+      "median": 0.008,
+      "max": 0.011
+     }
+    }
+   }
+  },
+  "evil/g32565": {
+   "instances": 3,
+   "size": [
+    66,
+    110
+   ],
+   "status": {
+    "optimum by construction": 3
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 3,
+    "attempted": 3,
+    "with_target": 3,
+    "tts": 0.0,
+    "tts_n": 3,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 6,
+   "quantum": [],
+   "proof": {
+    "proved": 3,
+    "median": 0.002,
+    "max": 0.002,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 3,
+      "median": 0.002,
+      "max": 0.002
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 3,
+      "median": 0.008,
+      "max": 0.008
+     }
+    }
+   }
+  },
+  "evil/g33896": {
+   "instances": 4,
+   "size": [
+    72,
+    126
+   ],
+   "status": {
+    "optimum by construction": 4
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 4,
+    "attempted": 4,
+    "with_target": 4,
+    "tts": 0.0,
+    "tts_n": 4,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [],
+   "proof": {
+    "proved": 4,
+    "median": 0.014,
+    "max": 0.015,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 4,
+      "median": 0.0245,
+      "max": 0.035
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 4,
+      "median": 0.014,
+      "max": 0.015
+     }
+    }
+   }
+  },
+  "evil/g33918": {
+   "instances": 4,
+   "size": [
+    72,
+    126
+   ],
+   "status": {
+    "optimum by construction": 4
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 4,
+    "attempted": 4,
+    "with_target": 4,
+    "tts": 2.5e-05,
+    "tts_n": 4,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [],
+   "proof": {
+    "proved": 4,
+    "median": 0.0155,
+    "max": 0.024,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 4,
+      "median": 0.033,
+      "max": 0.074
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 4,
+      "median": 0.0155,
+      "max": 0.024
+     }
+    }
+   }
+  },
+  "evil/g33920": {
+   "instances": 3,
+   "size": [
+    76,
+    114
+   ],
+   "status": {
+    "optimum by construction": 3
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 3,
+    "attempted": 3,
+    "with_target": 3,
+    "tts": 0.0,
+    "tts_n": 3,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 4,
+   "quantum": [],
+   "proof": {
+    "proved": 3,
+    "median": 0.012,
+    "max": 0.014,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 3,
+      "median": 0.012,
+      "max": 0.015
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 3,
+      "median": 0.013,
+      "max": 0.014
+     }
+    }
+   }
+  },
+  "evil/g50634": {
+   "instances": 4,
+   "size": [
+    60,
+    120
+   ],
+   "status": {
+    "optimum by construction": 4
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 4,
+    "attempted": 4,
+    "with_target": 4,
+    "tts": 0.0,
+    "tts_n": 4,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [],
+   "proof": {
+    "proved": 4,
+    "median": 0.002,
+    "max": 0.002,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 4,
+      "median": 0.002,
+      "max": 0.002
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 4,
+      "median": 0.0085,
+      "max": 0.009
+     }
+    }
+   }
+  },
+  "evil/myc11": {
+   "instances": 12,
+   "size": [
+    55,
+    660
+   ],
+   "status": {
+    "optimum by construction": 12
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 12,
+    "attempted": 12,
+    "with_target": 12,
+    "tts": 0.0,
+    "tts_n": 12,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [],
+   "proof": {
+    "proved": 7,
+    "median": 0.021,
+    "max": 1.751,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 5,
+      "median": 0.399,
+      "max": 262.528
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 7,
+      "median": 0.021,
+      "max": 1.751
+     }
+    }
+   }
+  },
+  "evil/myc23": {
+   "instances": 10,
+   "size": [
+    69,
+    690
+   ],
+   "status": {
+    "optimum by construction": 10
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 10,
+    "attempted": 10,
+    "with_target": 10,
+    "tts": 0.0,
+    "tts_n": 10,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 6,
+   "quantum": [],
+   "proof": {
+    "proved": 8,
+    "median": 0.0305,
+    "max": 7.374,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 4,
+      "median": 1.4665000000000001,
+      "max": 22.057
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 8,
+      "median": 0.0305,
+      "max": 7.374
+     }
+    }
+   }
+  },
+  "evil/myc5": {
+   "instances": 13,
+   "size": [
+    60,
+    700
+   ],
+   "status": {
+    "optimum by construction": 13
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 13,
+    "attempted": 13,
+    "with_target": 13,
+    "tts": 0.0001,
+    "tts_n": 13,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [],
+   "proof": {
+    "proved": 11,
+    "median": 0.167,
+    "max": 17.132,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 9,
+      "median": 0.013,
+      "max": 736.834
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 11,
+      "median": 2.079,
+      "max": 17.132
+     }
+    }
+   }
+  },
+  "evil/s3m25": {
+   "instances": 11,
+   "size": [
+    50,
+    750
+   ],
+   "status": {
+    "optimum by construction": 11
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 11,
+    "attempted": 11,
+    "with_target": 11,
+    "tts": 0.0,
+    "tts_n": 11,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 3,
+   "quantum": [],
+   "proof": {
+    "proved": 6,
+    "median": 0.0275,
+    "max": 0.211,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 6,
+      "median": 0.6915,
+      "max": 3413.89
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 6,
+      "median": 0.0275,
+      "max": 0.211
+     }
+    }
+   }
+  },
+  "qoblib": {
+   "instances": 50,
+   "size": [
+    17,
+    4000
+   ],
+   "status": {
+    "best known": 10,
+    "optimum from QOBLIB": 40
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 45,
+    "attempted": 50,
+    "with_target": 50,
+    "tts": 0.0001,
+    "tts_n": 45,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": {
+    "id": "ref:qoblib/20260806_ParallelILS_Hegade",
+    "method": "Cooperative parallel ILS (Kipu Quantum, classical)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "published solutions, rechecked",
+    "measured": false,
+    "hits": 48,
+    "attempted": 50,
+    "with_target": 50,
+    "tts": null,
+    "tts_n": 0,
+    "runs": "best of 10 runs",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "classical_rows": 6,
+   "classical_all": 0,
+   "quantum": [
+    {
+     "id": "ref:qoblib/20260709_JIJ",
+     "method": "JIJ SQOA solver (with pre- and post-processing)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 17,
+     "attempted": 26,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 10 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260907_QAOA_Vivek",
+     "method": "Reductions + QAOA marginals, greedy (IBM)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 14,
+     "attempted": 15,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 5\u201340 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260831_VQE_Dasgupta",
+     "method": "CVaR-VQE + greedy repair and local search (MPS simulator)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid (simulator)",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 7,
+     "attempted": 8,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 3\u201310 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260804_HSQC_Hegade",
+     "method": "HSQC (Kipu Quantum)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 6,
+     "attempted": 6,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 5\u201310 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260730_Parity_Twine_Optimizer",
+     "method": "Parity Twine Optimizer (QAOA p = 1 + post-processing)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 6,
+     "attempted": 6,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 5 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/angara26-table2",
+     "method": "Reductions + QAOA + classical post-processing pipeline (IBM)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 6,
+     "attempted": 10,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260711_Aqarios_Optimizer",
+     "method": "Iterative warm-start QAOA with XY mixers (Aqarios)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 5,
+     "attempted": 5,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 5 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/angara26-table1",
+     "method": "QAOA p = 1 on the max-profit-cover form + classical mapping to MIS (IBM)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 4,
+     "attempted": 11,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+     "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 2,
+     "attempted": 2,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260624_QctrlSolver_Maller",
+     "method": "Q-CTRL Fire Opal QAOA solver",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 2,
+     "attempted": 2,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "1 run",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20250115_QAOA_Egger",
+     "method": "QAOA p = 1 + classical post-processing",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (QOBLIB)",
+     "measured": false,
+     "hits": 2,
+     "attempted": 2,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 5 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 2,
+     "attempted": 2,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260902_QAOA_TheStructure",
+     "method": "QAOA p \u2264 3, best sample (Qiskit Aer simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 2,
+     "attempted": 2,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 10 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260630_Qunova_Lee",
+     "method": "Qunova variational solver (log-encoded circuit + classical acceptance)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 2,
+     "attempted": 5,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 5 runs",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260611_QAOA_AerMPS_Montanez",
+     "method": "Reductions + QAOA p = 15 (MPS simulator)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid (simulator)",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 1,
+     "attempted": 1,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "1 run",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260308_Arvak_Hinderink",
+     "method": "Arvak PCE (qubit-compressed variational, statevector simulator)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid (simulator)",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 1,
+     "attempted": 3,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "1 run",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:qoblib/20260611_QAOA_ibm_boston_Montanez",
+     "method": "Reductions + QAOA (largest valid sample)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 0,
+     "attempted": 1,
+     "with_target": 50,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "1 run",
+     "n_runs": 1,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 32,
+    "median": 0.0095,
+    "max": 1032.383,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 32,
+      "median": 0.015,
+      "max": 1032.383
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 31,
+      "median": 0.015,
+      "max": 4.067
+     }
+    }
+   }
+  },
+  "rydberg-udg": {
+   "instances": 256,
+   "size": [
+    7,
+    289
+   ],
+   "status": {
+    "optimum proved by a QvsC exact run": 256
+   },
+   "classical": {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 256,
+    "attempted": 256,
+    "with_target": 256,
+    "tts": 0.0,
+    "tts_n": 256,
+    "runs": "1",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 4,
+   "quantum": [
+    {
+     "id": "ref:literature/ebadi22-postprocessed",
+     "method": "Quantum annealing + the paper's classical post-processing (Harvard/QuEra)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 112,
+     "attempted": 115,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 2,000\u20134,000 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/ebadi22-raw",
+     "method": "Quantum annealing, raw shots (Harvard/QuEra Rydberg array)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 90,
+     "attempted": 115,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 2,000\u20134,000 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/ebadi22-fig4",
+     "method": "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 71,
+     "attempted": 72,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/schuetz26-qredumis",
+     "method": "qReduMIS (reductions + QAA on QuEra Aquila)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 43,
+     "attempted": 43,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/schuetz26-qaa-fixup",
+     "method": "QAA on QuEra Aquila + greedy fixup",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 35,
+     "attempted": 43,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 49\u2013946 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/schuetz26-qaa-raw",
+     "method": "QAA on QuEra Aquila, raw shots",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 19,
+     "attempted": 43,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 49\u2013946 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/rava25-aquila-qaa",
+     "method": "QAA on QuEra Aquila, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 12,
+     "attempted": 14,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 1,001\u20133,692 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/rava25-fresnel-qaa",
+     "method": "QAA on Pasqal Fresnel, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 11,
+     "attempted": 15,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 2,500\u20136,000 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+     "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 10,
+     "attempted": 11,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 10,
+     "attempted": 11,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/pelofske26-dwave",
+     "method": "Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 9,
+     "attempted": 9,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/rava25-fresnel-qaoa",
+     "method": "QAOA on Pasqal Fresnel, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 8,
+     "attempted": 15,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 1,500 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/rava25-aquila-qaoa",
+     "method": "QAOA on QuEra Aquila, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 6,
+     "attempted": 14,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 273\u2013708 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/perseguers25-hlinear",
+     "method": "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 3,
+     "attempted": 4,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/perseguers25-linear",
+     "method": "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 1,
+     "attempted": 4,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/pelofske26-aquila",
+     "method": "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 0,
+     "attempted": 9,
+     "with_target": 256,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 40,000 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 256,
+    "median": 0.002,
+    "max": 0.008,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 256,
+      "median": 0.002,
+      "max": 0.008
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 256,
+      "median": 0.009,
+      "max": 0.02
+     }
+    }
+   }
+  },
+  "rydberg-udg/aquila137": {
+   "instances": 4,
+   "size": [
+    137,
+    137
+   ],
+   "status": {
+    "optimum proved by a QvsC exact run": 4
+   },
+   "classical": {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 4,
+    "attempted": 4,
+    "with_target": 4,
+    "tts": 0.0,
+    "tts_n": 4,
+    "runs": "1",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [
+    {
+     "id": "ref:literature/schuetz26-qredumis",
+     "method": "qReduMIS (reductions + QAA on QuEra Aquila)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 4,
+     "attempted": 4,
+     "with_target": 4,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/schuetz26-qaa-fixup",
+     "method": "QAA on QuEra Aquila + greedy fixup",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 3,
+     "attempted": 4,
+     "with_target": 4,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 49\u2013946 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/perseguers25-hlinear",
+     "method": "Adiabatic protocol with hardness-adapted piecewise-linear schedule (H-linear) + greedy fixup (Gradiom)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 3,
+     "attempted": 4,
+     "with_target": 4,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/perseguers25-linear",
+     "method": "Adiabatic protocol with standard linear schedule (benchmark in the paper) + greedy fixup (Gradiom)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 1,
+     "attempted": 4,
+     "with_target": 4,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/schuetz26-qaa-raw",
+     "method": "QAA on QuEra Aquila, raw shots",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 0,
+     "attempted": 4,
+     "with_target": 4,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 49\u2013946 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 4,
+    "median": 0.002,
+    "max": 0.002,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 4,
+      "median": 0.002,
+      "max": 0.002
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 4,
+      "median": 0.009,
+      "max": 0.01
+     }
+    }
+   }
+  },
+  "rydberg-udg/ebadi22": {
+   "instances": 187,
+   "size": [
+    20,
+    289
+   ],
+   "status": {
+    "optimum proved by a QvsC exact run": 187
+   },
+   "classical": {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 187,
+    "attempted": 187,
+    "with_target": 187,
+    "tts": 0.0,
+    "tts_n": 187,
+    "runs": "1",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 4,
+   "quantum": [
+    {
+     "id": "ref:literature/ebadi22-postprocessed",
+     "method": "Quantum annealing + the paper's classical post-processing (Harvard/QuEra)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 112,
+     "attempted": 115,
+     "with_target": 187,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 2,000\u20134,000 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/ebadi22-raw",
+     "method": "Quantum annealing, raw shots (Harvard/QuEra Rydberg array)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 90,
+     "attempted": 115,
+     "with_target": 187,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 2,000\u20134,000 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/ebadi22-fig4",
+     "method": "Quantum annealing, optimised sweep + post-processing (Harvard/QuEra), hard graphs",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 71,
+     "attempted": 72,
+     "with_target": 187,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+     "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 2,
+     "attempted": 3,
+     "with_target": 187,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 2,
+     "attempted": 3,
+     "with_target": 187,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 187,
+    "median": 0.002,
+    "max": 0.004,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 187,
+      "median": 0.002,
+      "max": 0.004
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 187,
+      "median": 0.009,
+      "max": 0.017
+     }
+    }
+   }
+  },
+  "rydberg-udg/juelich25": {
+   "instances": 17,
+   "size": [
+    11,
+    102
+   ],
+   "status": {
+    "optimum proved by a QvsC exact run": 17
+   },
+   "classical": {
+    "id": "2026-11-25_arw_ils_qvsc-baselines",
+    "method": "ARW iterated local search",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 17,
+    "attempted": 17,
+    "with_target": 17,
+    "tts": 0.0,
+    "tts_n": 17,
+    "runs": "10",
+    "n_runs": 10,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [
+    {
+     "id": "ref:literature/rava25-aquila-qaa",
+     "method": "QAA on QuEra Aquila, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 12,
+     "attempted": 14,
+     "with_target": 17,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 1,001\u20133,692 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/rava25-fresnel-qaa",
+     "method": "QAA on Pasqal Fresnel, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 11,
+     "attempted": 15,
+     "with_target": 17,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 2,500\u20136,000 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/rava25-fresnel-qaoa",
+     "method": "QAOA on Pasqal Fresnel, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 8,
+     "attempted": 15,
+     "with_target": 17,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 1,500 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/rava25-aquila-qaoa",
+     "method": "QAOA on QuEra Aquila, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 6,
+     "attempted": 14,
+     "with_target": 17,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 273\u2013708 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+     "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 5,
+     "attempted": 5,
+     "with_target": 17,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 5,
+     "attempted": 5,
+     "with_target": 17,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 17,
+    "median": 0.002,
+    "max": 0.002,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 17,
+      "median": 0.002,
+      "max": 0.002
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 17,
+      "median": 0.007,
+      "max": 0.008
+     }
+    }
+   }
+  },
+  "rydberg-udg/pelofske26": {
+   "instances": 9,
+   "size": [
+    128,
+    243
+   ],
+   "status": {
+    "optimum proved by a QvsC exact run": 9
+   },
+   "classical": {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 9,
+    "attempted": 9,
+    "with_target": 9,
+    "tts": 0.0,
+    "tts_n": 9,
+    "runs": "1",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 4,
+   "quantum": [
+    {
+     "id": "ref:literature/pelofske26-dwave",
+     "method": "Linear-ramp quantum annealing on D-Wave Advantage2_system1 (minor-embedded), best sample",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 9,
+     "attempted": 9,
+     "with_target": 9,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/pelofske26-aquila",
+     "method": "Linear-ramp quantum annealing on QuEra Aquila, raw samples",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 0,
+     "attempted": 9,
+     "with_target": 9,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 40,000 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 9,
+    "median": 0.002,
+    "max": 0.003,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 9,
+      "median": 0.002,
+      "max": 0.003
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 9,
+      "median": 0.012,
+      "max": 0.02
+     }
+    }
+   }
+  },
+  "rydberg-udg/qredumis": {
+   "instances": 39,
+   "size": [
+    7,
+    231
+   ],
+   "status": {
+    "optimum proved by a QvsC exact run": 39
+   },
+   "classical": {
+    "id": "2026-12-03_kamis-branch-reduce_qvsc-baselines",
+    "method": "KaMIS branch-and-reduce (exact)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 39,
+    "attempted": 39,
+    "with_target": 39,
+    "tts": 0.0,
+    "tts_n": 39,
+    "runs": "1",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 6,
+   "classical_all": 5,
+   "quantum": [
+    {
+     "id": "ref:literature/schuetz26-qredumis",
+     "method": "qReduMIS (reductions + QAA on QuEra Aquila)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "reported (paper)",
+     "measured": false,
+     "hits": 39,
+     "attempted": 39,
+     "with_target": 39,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best reported",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/schuetz26-qaa-fixup",
+     "method": "QAA on QuEra Aquila + greedy fixup",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 32,
+     "attempted": 39,
+     "with_target": 39,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 49\u2013946 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "ref:literature/schuetz26-qaa-raw",
+     "method": "QAA on QuEra Aquila, raw shots",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum",
+     "source": "published samples, rechecked",
+     "measured": false,
+     "hits": 19,
+     "attempted": 39,
+     "with_target": 39,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 49\u2013946 shots",
+     "n_runs": 1,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+     "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 3,
+     "attempted": 3,
+     "with_target": 39,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 3,
+     "attempted": 3,
+     "with_target": 39,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": {
+    "proved": 39,
+    "median": 0.002,
+    "max": 0.008,
+    "solvers": {
+     "KaMIS branch-and-reduce (exact)": {
+      "proved": 39,
+      "median": 0.002,
+      "max": 0.008
+     },
+     "OR-Tools CP-SAT (edge formulation)": {
+      "proved": 39,
+      "median": 0.009,
+      "max": 0.013
+     }
+    }
+   }
+  }
+ },
  "instances": {
   "a265032_1et-128": {
    "name": "a265032_1et-128",

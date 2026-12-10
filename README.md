@@ -31,6 +31,10 @@ it shows that too.
 | [LABS](problems/labs/README.md) (low-autocorrelation binary sequences) | **live** | 189 | one instance per length N = 3–128 (proven optima up to 66) plus a skew-symmetric track; the problem of the QAOA scaling study of Shaydulin et al. (2024). The leaderboard reports the scaling exponent of the time to solution |
 | [Market Split](problems/marketsplit/README.md) (multi-dimensional subset sum) | **live** | 228 | the 156 instances of QOBLIB (41 not yet solved by any published method) plus 72 hidden ones with a secret planted solution; tiny for branch-and-bound to state, yet hard for it. The classical reference is lattice reduction, and QOBLIB already has runs on IBM quantum processors |
 
+Why each family of instances is there, how hard it is in QvsC's runs and in the literature, and what the
+instances cannot show (they are small where quantum results exist, chosen after the hardware, with no
+industrial instance): [INSTANCES.md](INSTANCES.md).
+
 ## How results are presented
 
 Every track of every problem opens with the same main table: instances **at target** (the best value
@@ -193,6 +197,7 @@ tests/               unit tests
 Dockerfile, docker/  the container image of QvsC's own runs (pinned toolchain and Python packages); REPRODUCE.md explains it
 scripts/build_all.sh compile every baseline and third-party solver
 BASELINES.md         classical state of the art per track, budgets and tuning of QvsC's baselines
+INSTANCES.md         why each family of instances is there, how hard it is, what it cannot show (tables written by scripts/instances_report.py)
 ```
 
 ## Citing

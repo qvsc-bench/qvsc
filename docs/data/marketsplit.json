@@ -3056,6 +3056,230 @@
    }
   ]
  },
+ "families": {
+  "hidden": {
+   "instances": 72,
+   "size": [
+    10,
+    15
+   ],
+   "status": {
+    "planted, secret": 72
+   },
+   "classical": {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 19,
+    "attempted": 72,
+    "with_target": 72,
+    "tts": 90.891,
+    "tts_n": 19,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "reported": null,
+   "classical_rows": 4,
+   "classical_all": 0,
+   "quantum": [],
+   "proof": null
+  },
+  "qoblib/planted": {
+   "instances": 96,
+   "size": [
+    8,
+    15
+   ],
+   "status": {
+    "planted only": 41,
+    "planted, also found by solvers": 55
+   },
+   "classical": {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 42,
+    "attempted": 96,
+    "with_target": 96,
+    "tts": 14.7915,
+    "tts_n": 42,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "reported": {
+    "id": "qoblib:20250715_Lattice_Wassermann",
+    "method": "solvediophant (BKZ-40 + enumeration)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "published solutions, rechecked",
+    "measured": false,
+    "hits": 55,
+    "attempted": 55,
+    "with_target": 96,
+    "tts": 24.0,
+    "tts_n": 55,
+    "runs": "1 run",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "classical_rows": 4,
+   "classical_all": 0,
+   "quantum": [
+    {
+     "id": "qoblib:20260826_QHybrid_Verma",
+     "method": "Lattice pre-conditioning + variational quantum sampling (IBM)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 12,
+     "attempted": 12,
+     "with_target": 96,
+     "tts": 228.715,
+     "tts_n": 12,
+     "runs": "best of 5 runs",
+     "n_runs": 5,
+     "time_resolution": null
+    },
+    {
+     "id": "qoblib:20260728_Parity_Twine_Optimizer",
+     "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 0,
+     "attempted": 1,
+     "with_target": 96,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "best of 5 runs",
+     "n_runs": 5,
+     "time_resolution": null
+    }
+   ],
+   "proof": null
+  },
+  "qoblib/random": {
+   "instances": 60,
+   "size": [
+    3,
+    7
+   ],
+   "status": {
+    "found by solvers": 60
+   },
+   "classical": {
+    "id": "2026-12-04_solvediophant_qvsc-baselines",
+    "method": "solvediophant (BKZ-40 + enumeration), QvsC rerun",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "verified, re-run",
+    "measured": true,
+    "hits": 60,
+    "attempted": 60,
+    "with_target": 60,
+    "tts": 0.052,
+    "tts_n": 60,
+    "runs": "1 (deterministic)",
+    "n_runs": 1,
+    "time_resolution": null
+   },
+   "reported": {
+    "id": "qoblib:20241224_MIP_Schicker",
+    "method": "Gurobi 11 (binary linear program)",
+    "paradigm": "classical",
+    "paradigm_label": "classical",
+    "source": "reported (QOBLIB)",
+    "measured": false,
+    "hits": 60,
+    "attempted": 60,
+    "with_target": 60,
+    "tts": 0.0,
+    "tts_n": 60,
+    "runs": "1 run",
+    "n_runs": 1,
+    "time_resolution": 1
+   },
+   "classical_rows": 4,
+   "classical_all": 2,
+   "quantum": [
+    {
+     "id": "qoblib:20260826_QHybrid_Verma",
+     "method": "Lattice pre-conditioning + variational quantum sampling (IBM)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 4,
+     "attempted": 4,
+     "with_target": 60,
+     "tts": 209.175,
+     "tts_n": 4,
+     "runs": "best of 5 runs",
+     "n_runs": 5,
+     "time_resolution": null
+    },
+    {
+     "id": "qoblib:20260728_Parity_Twine_Optimizer",
+     "method": "Parity Twine Optimizer (QAOA p = 1 + classical post-processing)",
+     "paradigm": "hybrid",
+     "paradigm_label": "hybrid",
+     "source": "published solutions, rechecked",
+     "measured": false,
+     "hits": 3,
+     "attempted": 9,
+     "with_target": 60,
+     "tts": 136.5752,
+     "tts_n": 3,
+     "runs": "best of 5 runs",
+     "n_runs": 5,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_lr-qaoa-p10-sim_qvsc-baselines",
+     "method": "LR-QAOA p = 10, linear ramp (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 0,
+     "attempted": 12,
+     "with_target": 60,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    },
+    {
+     "id": "2026-12-10_qaoa-p1-sim_qvsc-baselines",
+     "method": "QAOA p = 1, angles optimised per instance (noiseless simulator)",
+     "paradigm": "quantum",
+     "paradigm_label": "quantum (simulator)",
+     "source": "verified, re-run",
+     "measured": true,
+     "hits": 0,
+     "attempted": 12,
+     "with_target": 60,
+     "tts": null,
+     "tts_n": 0,
+     "runs": "10",
+     "n_runs": 10,
+     "time_resolution": null
+    }
+   ],
+   "proof": null
+  }
+ },
  "instances": {
   "ms_03_050_002": {
    "name": "ms_03_050_002",

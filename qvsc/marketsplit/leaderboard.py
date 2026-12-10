@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from .. import protocol, table
+from .. import instances, protocol, table
 from .instance import Instance, read_instance, read_solution
 from .registry import (INDEX, PROBLEM_DIR, REFERENCE_DIR, ROOT, TRACKS, instance_path, load_hidden,
                        load_index)
@@ -327,12 +327,32 @@ def write_markdown(entries, idx, path: Path):
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
+def target_status(r: dict) -> str:
+    """How a solution of A x = b is known: found by the solvers of QOBLIB (random instances, m <= 7), planted
+    and also found by those solvers, planted only (QOBLIB publishes the planted vector), or planted and kept
+    secret (hidden instances, hash in hidden.csv)."""
+    if r["family"] == "hidden":
+        return "planted, secret"
+    if r["generator"] == "random":
+        return "found by solvers"
+    return "planted, also found by solvers" if r.get("blind") == "yes" else "planted only"
+
+
+def families(entries, idx) -> dict[str, dict]:
+    """Per-group summary for INSTANCES.md (qvsc/instances.py): QOBLIB random, QOBLIB planted, hidden.
+    Size = m (rows); n = 10 (m - 1). No proof column: the target is a solution, so reaching it is the proof."""
+    return instances.families(idx, lambda sub, track: summarize(entries, sub, track),
+                              lambda r: [f"{r['family']}/{r['generator']}" if r["family"] == "qoblib" else r["family"]],
+                              size_of=lambda r: r["m"], status_of=target_status)
+
+
 def write_site(entries, idx, folder: Path):
     folder.mkdir(parents=True, exist_ok=True)
     data = {"problem": "marketsplit", "title": "Market Split",
             "track_titles": dict(TRACKS),
             "tracks": {t: summarize(entries, idx, t) for t, _ in TRACKS},
             "specific": {t: specific(entries, idx, t) for t, _ in TRACKS},
+            "families": families(entries, idx),
             "instances": idx}
     (folder / "marketsplit.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
 
