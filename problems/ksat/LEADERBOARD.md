@@ -15,8 +15,9 @@
 > **Median time to target** = median, over the instances at target, of the per-instance time to target
 > (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).
 > [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*
-> when QvsC recomputed the values from the submitted solutions. Budgets and hardware differ between rows:
-> read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
+> when QvsC recomputed the values from the submitted solutions. **quantum (simulator)** = a quantum algorithm
+> simulated on a classical computer, no quantum device: no time to target. Budgets and hardware differ between
+> rows: read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
 >
 > Below each main table, specific to K-SAT (definitions of the paper): **score S** = solved / known
 > satisfiable among the attempted instances, **residual energy** = mean unsatisfied clauses / M over the
@@ -153,14 +154,14 @@ Score S = solved / known satisfiable among the attempted instances; residual ene
 
 **Protocol of the quantum and hybrid rows**
 
-As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none.
+As declared in submission.toml, or as stated by the authors for published rows (paper or QOBLIB README, column Source): "not stated" when the source was read and does not say, – when it has not been transcribed yet. Schedule = annealing time or circuit depth; parameter training = per-instance, transferred from other instances, or none. Platform = hardware (a quantum device) or simulator (a classical computer simulating one).
 
-| Method | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| QAOA on IonQ Aria 1 | IonQ Aria 1 (25 qubits), via Amazon Braket | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
-| QAOA on IonQ Forte | IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files | 2,500 per circuit; QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
-| QAOA on IonQ Harmony | IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
-| QAOA on Quantinuum H1-1 | Quantinuum H1-1 (20 qubits) | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (default backend settings; pytket optimisation level 2 applied server side, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set rzz, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| Method | Platform | Device | Shots per run | Schedule | Error mitigation | Parameter training | Classical pre-processing | Classical post-processing | Source |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| QAOA on IonQ Aria 1 | hardware | IonQ Aria 1 (25 qubits), via Amazon Braket | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on IonQ Forte | hardware | IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files | 2,500 per circuit; QvsC pools all circuits | QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts) | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on IonQ Harmony | hardware | IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (IonQ backend parameters left at their defaults, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set cx, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
+| QAOA on Quantinuum H1-1 | hardware | Quantinuum H1-1 (20 qubits) | 40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits | QAOA p = 1 up to 20 | not stated (default backend settings; pytket optimisation level 2 applied server side, Sec. II C) | per-instance: angles found in exact noiseless simulation (basin hopping + gradient descent), not on the device | transpilation to the gate set rzz, rz, ry, rx | none | Pelofske et al., arXiv:2306.03238, Sec. II C–D and III |
 
 ## SATLIB uf20-91 (n = 20, satisfiable)
 
