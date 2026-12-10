@@ -330,7 +330,9 @@ def specific(idx, track, subs=()) -> list[dict]:
     out = [{"title": "Targets of this track", "head": ["Target", "Instances"],
             "rows": [["proven optimum (best known = proven upper bound)", opt],
                      ["best known, optimality open", len(names) - opt]]}]
-    out += table.common_specific(summarize(subs, idx, track))
+    rows = summarize(subs, idx, track)
+    out += table.common_specific(rows)
+    out += table.simulator_specific(rows, names, PROBLEM_DIR / "submissions")
     out += head_to_head(subs, idx, names)
     out += sample_statistics(subs, idx, names)
     out += protocol.quantum_protocol_table(

@@ -304,7 +304,10 @@ def published_vs_qvsc(subs, idx, track) -> list[dict]:
 
 
 def specific(subs, idx, track) -> list[dict]:
-    return table.common_specific(summarize(subs, idx, track)) + published_vs_qvsc(subs, idx, track) + \
+    rows = summarize(subs, idx, track)
+    names = [n for n, r in idx.items() if track in r["tracks"]]
+    return table.common_specific(rows) + published_vs_qvsc(subs, idx, track) + \
+        table.simulator_specific(rows, names, PROBLEM_DIR / "submissions") + \
         protocol.quantum_protocol_table((s.meta.get("method", s.id), s.meta) for s in subs)
 
 

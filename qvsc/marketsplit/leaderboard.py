@@ -6,8 +6,10 @@
 Two kinds of rows:
 
 * **QvsC submissions**: problems/marketsplit/submissions/<YYYY-MM-DD>_<method>_<team>/ with
-  submission.toml, solutions/<instance>.sol (the best x found) and, optionally, results.csv with
-  instance,time_to_target_s,total_time_s (self-reported; time_to_target_s empty if not reached). An
+  submission.toml, solutions/<instance>.sol (the best x found) or solutions/<instance>/run-<k>.sol (one per
+  run, R > 1: the best run counts, the others feed the robustness table) and, optionally, results.csv with
+  instance,time_to_target_s,total_time_s (plus seed = k with several runs; self-reported;
+  time_to_target_s empty if not reached). An
   instance listed in results.csv without a solution file counts as attempted and not at target, with
   unknown gap (exact solvers give no x when they do not finish); the row then has no mean gap.
 * **QOBLIB submissions**: imported by problems/marketsplit/scripts/import_qoblib.py into
@@ -139,24 +141,33 @@ def load_submission(folder: Path, idx: dict) -> Entry:
     files = protocol.solution_files(folder)
     if not files:
         e.errors.append("no solutions/*.sol files")
+    by_run: dict[str, dict[int, Verdict]] = {}     # several runs: solutions/<instance>/run-<k>.sol
     for name, by_seed in files.items():
-        if len(by_seed) > 1:
-            e.errors.append(f"solutions/{name}: several runs per instance are not supported on Market Split yet")
-            continue
-        s = next(iter(by_seed.values()))
         if name not in idx:
-            e.errors.append(f"{s.name}: unknown instance '{name}'")
+            e.errors.append(f"solutions/{name}: unknown instance '{name}'")
+            continue
+        if len(by_seed) > 1 and None in by_seed:
+            e.errors.append(f"solutions/{name}: both {name}.sol and {name}/run-<k>.sol")
             continue
         inst = instance(name)
-        try:
-            v = verify(inst, read_solution(s, inst.n))
-        except ValueError as err:
-            e.errors.append(f"{s.name}: {err}")
-            continue
-        if not v.valid:
-            e.errors.append(f"{s.name}: " + "; ".join(v.errors))
-            continue
-        e.verdicts[name] = v
+        for seed, s in sorted(by_seed.items(), key=lambda kv: kv[0] or 0):
+            try:
+                v = verify(inst, read_solution(s, inst.n))
+            except ValueError as err:
+                e.errors.append(f"{s.name}: {err}")
+                continue
+            if not v.valid:
+                e.errors.append(f"{s.name}: " + "; ".join(v.errors))
+                continue
+            if seed is not None:
+                by_run.setdefault(name, {})[seed] = v
+            if name not in e.verdicts or (v.l1, v.l2) < (e.verdicts[name].l1, e.verdicts[name].l2):
+                e.verdicts[name] = v       # best of the runs (METRICS.md, best of R)
+    R = e.meta.get("runs_per_instance")
+    for name, vs in by_run.items():
+        e.runs[name] = (sum(v.feasible for v in vs.values()), len(vs))
+        if isinstance(R, int) and len(vs) > R:
+            e.errors.append(f"{name}: {len(vs)} runs, runs_per_instance = {R}")
     res = folder / "results.csv"
     if res.exists():
         for r in csv.DictReader(open(res, encoding="utf-8")):
@@ -166,13 +177,15 @@ def load_submission(folder: Path, idx: dict) -> Entry:
                 continue
             if name not in e.verdicts:
                 e.reported[name] = False  # attempted, no x submitted (exact solver that did not finish)
+            seed = int(r["seed"]) if (r.get("seed") or "").strip() and name in by_run else None
             t = _float(r.get("time_to_target_s"))
             if t is not None:
-                if not e.at_target(name):
-                    e.errors.append(f"results.csv {name}: time_to_target_s given but solutions/{name}.sol "
+                ok = by_run[name][seed].feasible if seed in by_run.get(name, {}) else e.at_target(name)
+                if not ok:
+                    e.errors.append(f"results.csv {name}: time_to_target_s given but the solution of that run "
                                     "does not satisfy A x = b")
                     continue
-                e.tts[name] = t
+                e.tts[name] = min(t, e.tts.get(name, t))
             tt = _float(r.get("total_time_s"))
             if tt is not None:
                 e.total[name] = tt
@@ -227,7 +240,7 @@ def summarize(entries: list[Entry], idx: dict, track: str) -> list[dict]:
             if label[0].isdigit():
                 label = "1 run" if label == "1" else f"best of {label} runs"
         else:
-            label = protocol.runs_label(e.meta, [1])
+            label = protocol.runs_label(e.meta, [b for _, b in rs] or [1])
         timing = {k: [d[n] for n in att if n in d] for k, d in (("qpu", e.qpu), ("total", e.total))}
         rows.append(table.row(id=e.id, meta=e.meta, attempted=att, total=len(names), with_target=len(names),
                               hit=hit, gaps=[] if unknown else gaps,
@@ -263,7 +276,9 @@ def specific(entries, idx, track) -> list[dict]:
                        "–" if r["miss_l2"] is None else f"{r['miss_l2']:.1f}",
                        f"{r['runs_ok']}/{r['runs_all']}" if r["runs_all"] else "–",
                        "–" if r["qpu"] is None else f"{r['qpu']:.3g}"] for r in rows]}] + \
-        table.common_specific(rows) + protocol.quantum_protocol_table(
+        table.common_specific(rows) + \
+        table.simulator_specific(rows, [n for n, r in idx.items() if track in r["tracks"]], PROBLEM_DIR / "submissions") + \
+        protocol.quantum_protocol_table(
             (e.meta.get("method", e.id), e.meta) for e in entries if any(r["id"] == e.id for r in rows))
 
 

@@ -1,0 +1,111 @@
+name: Quantum simulator runs
+# The simulated quantum rows of QvsC (METRICS.md, "Simulated quantum rows"): noiseless QAOA on every instance
+# with at most 26 qubits, python -m qvsc.quantum.campaign (methods and instances: `campaign list`). Triggered by
+# a push to the service branch `quantum-sim-runs`; LIMIT > 0 runs only the smallest instances of each method
+# (smoke test). The last job commits the raw output (one JSON line per instance) to the service branch
+# `quantum-sim-results`, under raw/<run id>/; `python -m qvsc.quantum.campaign assemble` turns it into the
+# submission folders. Both branches are kept (they are the record of the runs).
+on:
+  push:
+    branches: [quantum-sim-runs]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  LIMIT: "0"
+  OMP_NUM_THREADS: "1"          # one thread per job: the hardware field says so
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: mis-p1, methods: "mis-p1", shard: "" }
+          - { name: mis-lr10, methods: "mis-lr10", shard: "" }
+          - { name: maxcut, methods: "maxcut-p1 maxcut-pub10 maxcut-lr10", shard: "" }
+          - { name: ksat-uf20-p1, methods: "ksat-uf20-p1", shard: "" }
+          - { name: ksat-uf20-lr10-1, methods: "ksat-uf20-lr10", shard: "1/4" }
+          - { name: ksat-uf20-lr10-2, methods: "ksat-uf20-lr10", shard: "2/4" }
+          - { name: ksat-uf20-lr10-3, methods: "ksat-uf20-lr10", shard: "3/4" }
+          - { name: ksat-uf20-lr10-4, methods: "ksat-uf20-lr10", shard: "4/4" }
+          - { name: ksat-twin, methods: "ksat-twin", shard: "" }
+          - { name: labs, methods: "labs-p1 labs-p12", shard: "" }
+          - { name: marketsplit, methods: "marketsplit-p1 marketsplit-lr10", shard: "" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: numpy (same version as docker/requirements.lock)
+        run: python -m pip install "numpy==2.5.5"
+      - name: Download the MIS instances that are not redistributed
+        if: startsWith(matrix.name, 'mis-')
+        run: python -m qvsc.mis.fetch
+      - name: Cache K-SAT instances
+        if: startsWith(matrix.name, 'ksat-')
+        uses: actions/cache@v4
+        with:
+          path: data/ksat
+          key: ksat-${{ hashFiles('problems/ksat/instances/index.csv.gz') }}
+      - name: Download the K-SAT instances (SATLIB uf20-91 and Pelofske et al.; no RandCSPBench)
+        if: startsWith(matrix.name, 'ksat-')
+        run: |
+          python -m qvsc.ksat.fetch --out data/ksat --only satlib
+          python -m qvsc.ksat.fetch --out data/ksat --only pelofske2023
+          mkdir -p pelofske
+          for z in data/ksat/pelofske2023/zenodo/*.zip; do unzip -q -o "$z" -d pelofske; done
+          echo "DATASET=$(dirname "$(find pelofske -name problems.md -not -path '*__MACOSX*' | head -1)")" >> "$GITHUB_ENV"
+      - name: Simulate
+        env:
+          METHODS: ${{ matrix.methods }}
+          SHARD: ${{ matrix.shard }}
+          NAME: ${{ matrix.name }}
+        run: |
+          mkdir -p raw
+          python -m qvsc.env --out raw/env-$NAME.json || true
+          for m in $METHODS; do
+            args=(run "$m" --out raw --limit "$LIMIT" --ksat-instances data/ksat)
+            [ -n "$SHARD" ] && args+=(--shard "$SHARD")
+            [ "$m" = ksat-twin ] && args+=(--pelofske-dataset "$DATASET")
+            python -m qvsc.quantum.campaign "${args[@]}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quantum-sim-${{ matrix.name }}
+          path: raw/
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: quantum-sim-*
+          path: raw
+          merge-multiple: true
+      - name: Commit the raw output to quantum-sim-results
+        run: |
+          git config user.name "qvsc-bot"
+          git config user.email "qvsc-bot@users.noreply.github.com"
+          mv raw /tmp/raw
+          if git ls-remote --exit-code --heads origin quantum-sim-results >/dev/null; then
+            git fetch origin quantum-sim-results && git checkout -B quantum-sim-results origin/quantum-sim-results
+          else
+            git checkout --orphan quantum-sim-results && git rm -rq --cached . && git clean -fdq
+          fi
+          mkdir -p raw && mv /tmp/raw "raw/$GITHUB_RUN_ID"
+          echo "run $GITHUB_RUN_ID, commit $GITHUB_SHA, LIMIT=$LIMIT" > "raw/$GITHUB_RUN_ID/RUN.txt"
+          git add raw
+          git commit -m "Raw output of the quantum simulator runs (workflow run $GITHUB_RUN_ID, LIMIT=$LIMIT)"
+          git push origin quantum-sim-results
