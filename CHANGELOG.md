@@ -31,6 +31,9 @@ changing between releases as submissions are merged.
   changes. METRICS.md, "Simulated quantum rows", explains the rule.
 * MIS reference rows: the descriptive field `platform` of `meta.toml` ("neutral atoms (Rydberg)",
   "superconducting (IBM)", ...) is renamed `technology`, so that `platform` has one meaning across QvsC.
+* CI: `python -m qvsc.ksat.fetch` now reuses the Zenodo and SATLIB archives restored from the Actions cache
+  instead of downloading them again on every run, and retries server errors (Zenodo answered 504 twice on
+  2026-12-10) up to three times, after 15, 45 and 90 s.
 
 ### Reproducibility (Phase B)
 

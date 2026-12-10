@@ -72,6 +72,42 @@ probs[(3,4)] = {'variables' : variables}
         self.assertEqual(p[4]["max_obj"], 2)
 
 
+class FetchTest(unittest.TestCase):
+    """A download restored from the CI cache is used as it is, and transient server errors are retried."""
+
+    def test_cached_zenodo_download_is_reused(self):
+        import zipfile
+        from unittest import mock
+        from qvsc.ksat import fetch
+        with tempfile.TemporaryDirectory() as d:
+            z = Path(d) / "pelofske2023" / "zenodo" / "dataset.zip"
+            z.parent.mkdir(parents=True)
+            with zipfile.ZipFile(z, "w") as f:
+                f.writestr("dataset/problems.md", "max_obj = 2\n")
+            with mock.patch("urllib.request.urlopen", side_effect=AssertionError("no network expected")):
+                self.assertEqual(fetch._pelofske_problems_text(None, Path(d)), "max_obj = 2\n")
+                self.assertEqual(fetch.download("https://example.org/x", z), z)
+
+    def test_retries_only_transient_errors(self):
+        import urllib.error
+        from unittest import mock
+        from qvsc.ksat import fetch
+        calls = []
+
+        def flaky():
+            calls.append(1)
+            if len(calls) < 3:
+                raise urllib.error.HTTPError("u", 504, "Gateway Time-out", {}, None)
+            return "ok"
+        with mock.patch("time.sleep"):
+            self.assertEqual(fetch._with_retries("x", flaky), "ok")
+            self.assertEqual(len(calls), 3)
+            gone = mock.Mock(side_effect=urllib.error.HTTPError("u", 404, "Not Found", {}, None))
+            with self.assertRaises(urllib.error.HTTPError):
+                fetch._with_retries("x", gone)
+            self.assertEqual(gone.call_count, 1)
+
+
 class IndexTest(unittest.TestCase):
     """The committed index and reference results reproduce the paper's Table 1."""
 
