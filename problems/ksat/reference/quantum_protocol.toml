@@ -1,5 +1,6 @@
 # Protocol of the published quantum rows of the K-SAT track (METRICS.md, "The evaluation protocol"),
 # transcribed by hand from the source named in `source`. One table per row: "<reference>/<device>".
+# platform = "hardware" (a quantum device) or "simulator" (a classical computer simulating one).
 # "not stated": the source was read and does not say. parameter_training starts with per-instance,
 # transferred, none or "not stated", then the detail.
 #
@@ -7,6 +8,7 @@
 # IEEE QCE 2023, arXiv:2306.03238. QvsC pools every measured shot of every depth p (README.md).
 
 ["pelofske2023/IonQ Aria 1"]
+platform = "hardware"
 device = "IonQ Aria 1 (25 qubits), via Amazon Braket"
 shots_per_run = "40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits"
 schedule = "QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts)"
@@ -17,6 +19,7 @@ classical_postprocessing = "none"
 source = "Pelofske et al., arXiv:2306.03238, Sec. II C–D and III"
 
 ["pelofske2023/IonQ Forte"]
+platform = "hardware"
 device = "IonQ Forte (30 qubits), run by the IonQ team from OpenQASM files"
 shots_per_run = "2,500 per circuit; QvsC pools all circuits"
 schedule = "QAOA p = 1 up to 20 (fewer high-p circuits: backend error on very large gate counts)"
@@ -27,6 +30,7 @@ classical_postprocessing = "none"
 source = "Pelofske et al., arXiv:2306.03238, Sec. II C–D and III"
 
 ["pelofske2023/IonQ Harmony"]
+platform = "hardware"
 device = "IonQ Harmony (11 qubits), via the Qiskit-IonQ plugin"
 shots_per_run = "40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits"
 schedule = "QAOA p = 1 up to 20"
@@ -37,6 +41,7 @@ classical_postprocessing = "none"
 source = "Pelofske et al., arXiv:2306.03238, Sec. II C–D and III"
 
 ["pelofske2023/Quantinuum H1-1"]
+platform = "hardware"
 device = "Quantinuum H1-1 (20 qubits)"
 shots_per_run = "40 per circuit (140 for n = 6, 8, 10 at p = 1–5 and n = 8 at p = 6–8); QvsC pools all circuits"
 schedule = "QAOA p = 1 up to 20"

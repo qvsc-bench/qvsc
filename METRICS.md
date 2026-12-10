@@ -31,7 +31,7 @@ proven) has no known target: it may be unsatisfiable.
 
 | Column | Meaning |
 |:--|:--|
-| **Method**, **Paradigm** | as declared in `submission.toml` (paradigm: classical, quantum or hybrid) |
+| **Method**, **Paradigm** | as declared in `submission.toml` (paradigm: classical, quantum or hybrid); `quantum (simulator)` or `hybrid (simulator)` when the quantum part ran on a classical simulator ([Simulated quantum rows](#simulated-quantum-rows)) |
 | **Source** | one of four levels, see [Sources](#sources-four-levels) |
 | **At target** | X / Y: X instances where the best of the R runs reaches the target (verified solution), out of the Y instances of the track that have a known target (for MIS, Max-Cut and LABS, Y is the number of instances of the track) |
 | **Attempted** | instances with a solution from this method / instances of the track |
@@ -80,7 +80,8 @@ QvsC (upright); all other times are declared by the submitter or the paper (*ita
 between rows. The median is taken over the instances each method reaches, which differ between
 methods: compare times only together with "At target". `< 0.001` means a median of 0, below the
 resolution of the submitted times (QvsC baselines round times to 0.1 ms or 1 ms). `–` means no time
-was submitted. Where the times come from:
+was submitted, or a simulated quantum row (no time, see [Simulated quantum rows](#simulated-quantum-rows)).
+Where the times come from:
 
 | Problem | Source of the time to target of one run |
 |:--|:--|
@@ -100,7 +101,7 @@ not discriminate between methods (on Max-Cut simulated annealing reaches 99% of 
 |:--|:--|:--|
 | Robustness over the runs | a row has more than one run per instance | instances at target for the best run, the median run (at least half of the runs) and every run, with Wilson 95% intervals; mean over the attempted instances of p = runs at target / R; TTS99 for samplers ([below](#tts99-samplers-only)); interquartile range of the times to target of the successful runs |
 | Time breakdown | a row reports device time or classical pre/post-processing separately | medians of QPU time, pre-processing, post-processing and total time, as declared |
-| Protocol of the quantum and hybrid rows | the track has quantum or hybrid rows | device, shots per run, schedule (annealing time or circuit depth), error mitigation, parameter training, classical pre- and post-processing |
+| Protocol of the quantum and hybrid rows | the track has quantum or hybrid rows | platform (hardware or simulator), device, shots per run, schedule (annealing time or circuit depth), error mitigation, parameter training, classical pre- and post-processing |
 
 ## What is specific to each problem
 
@@ -167,6 +168,25 @@ It is not shown for methods that record a time to target inside each run (local 
 their time is the median time to target of the main table. No row declares `sampler_run_s` today: QvsC's
 stochastic baselines record the time to target inside each run, and the published quantum rows are imported
 without a time per run, so the column appears only once a submission declares it.
+
+## Simulated quantum rows
+
+A quantum or hybrid row states where its quantum part ran, in `platform` (`[submission.quantum]`, or the
+track's `reference/quantum_protocol.toml` for published rows):
+
+| `platform` | Meaning | Paradigm column | Time to target |
+|:--|:--|:--|:--|
+| `hardware` | samples or anneals from a quantum device | `quantum` / `hybrid` | as for every row |
+| `simulator` | the circuit or anneal was simulated on a classical computer (state vector, MPS, ...), with or without a noise model | `quantum (simulator)` / `hybrid (simulator)` | `–` |
+
+A simulated row is a quantum algorithm, not a quantum device: it says what the algorithm reaches on an
+instance in the absence of the device's noise (or with the noise model it declares), and it is shown so
+that every track has a quantum reference point, also where no device has run the instances yet. Its time
+is dropped from the main table, the robustness table and the time breakdown, because it measures the
+classical computer that simulates, not a quantum device: the comparable cost of a simulated row is the
+number of shots, shown in the problem's own tables. The website never counts a simulated row as the best
+quantum entry of a track. Everything else is the same as for any row: its certificates are checked, its
+runs counted, its protocol fields shown.
 
 ## Confidence intervals
 
@@ -268,7 +288,8 @@ Rows of levels 3 and 4 never move a best-known value or a target.
     `container` (image reference with digest);
   * optional `environment/*.json` (one per job, `python -m qvsc.env`) and a column `env` in `results.csv`
     with bare file names (see "Machine and software of each run");
-  * `[submission.quantum]`, for quantum and hybrid methods: `device`, `shots_per_run`, `schedule`,
+  * `[submission.quantum]`, for quantum and hybrid methods: `platform` (`hardware` or `simulator`, see
+    [Simulated quantum rows](#simulated-quantum-rows)), `device`, `shots_per_run`, `schedule`,
     `error_mitigation`, `parameter_training` (`per-instance`, `transferred` or `none`),
     `classical_preprocessing`, `classical_postprocessing`; optional `calibration_date`, `qubits_used`, `embedding`.
 

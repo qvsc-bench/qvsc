@@ -62,6 +62,7 @@ ram_gb = 64                                 # optional; also os, compiler
 
 # Required for quantum and hybrid submissions.
 [submission.quantum]
+platform = "hardware"                       # hardware | simulator (a classical computer simulating the device)
 device = "ibm_fez (IBM Heron r2, 156 qubits)"
 calibration_date = "2026-11-30"             # optional
 qubits_used = 120                           # optional
@@ -225,9 +226,9 @@ sequences only). There is nothing to download.
   wall-clock time at which it did. `evals_to_target` is any count of the cost you can report in a
   hardware-independent way: energy evaluations for classical methods, **shots** (circuit executions) for
   quantum methods. Say which in `cost_units` in `submission.toml`.
-* Quantum entries: state whether the numbers come from hardware or from simulation (in `description`),
-  and the circuit depth and parameter-setting procedure. The scaling studies in the literature are
-  mostly noiseless simulations; they are welcome, but say so.
+* Quantum entries: state whether the numbers come from hardware or from simulation (`platform` in
+  `[submission.quantum]`), and the circuit depth and parameter-setting procedure. The scaling studies in the
+  literature are mostly noiseless simulations; they are welcome, and they appear as `quantum (simulator)`.
 * Validate with `python -m qvsc.labs.leaderboard --check`. Do not edit `problems/labs/LEADERBOARD.md`,
   `docs/data/` or `problems/labs/instances/index.csv`.
 

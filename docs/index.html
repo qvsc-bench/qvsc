@@ -94,7 +94,7 @@ footer a{color:var(--muted)}
   <div class="versus" id="versus">
     <div class="side c"><div class="lab">Best classical</div><div class="big" id="vs-c">…</div><div class="sub" id="vs-c-sub"></div></div>
     <div class="vs-mid">vs</div>
-    <div class="side q"><div class="lab">Best quantum or hybrid</div><div class="big" id="vs-q">…</div><div class="sub" id="vs-q-sub"></div></div>
+    <div class="side q"><div class="lab">Best quantum or hybrid, on hardware</div><div class="big" id="vs-q">…</div><div class="sub" id="vs-q-sub"></div></div>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="tablewrap"><table>
@@ -147,6 +147,8 @@ const COMMON = `Same columns for every problem. <b>At target</b>: instances wher
       attempted instances, in %; 0 means always at target, lower is better. <b>Median time to target</b>: median, over the instances at
       target, of the per-instance time to target (end-to-end wall-clock; <i>italics</i> = declared by the submitter or the paper, upright
       = measured by QvsC on its own runs; "&lt; 0.001" = below the resolution of the submitted times). [95% CI] = bootstrap over the instances.
+      <b>quantum (simulator)</b>: a quantum algorithm simulated on a classical computer, not run on a quantum device; it has no time to
+      target (the simulation time measures the classical computer) and never counts as the best quantum entry.
       <b>Source</b>: "verified, re-run" when QvsC ran the code; "verified" when QvsC recomputed the values from the submitted solutions;
       "published solutions/samples, rechecked" when QvsC recomputed them from what the authors published; "reported" when taken from
       the paper (the link opens the paper at the page of the table or figure). Budgets, hardware and runs differ between rows: read them
@@ -183,11 +185,12 @@ const fci = (ci, f) => ci ? ` <small>[${f(ci[0]).replace("%", "")}, ${f(ci[1]).r
 const gapCell = r => fgap(r.gap) + (r.gap ? fci(r.gap_ci, fgap) : "");
 const timeCell = r => { if (r.tts == null) return "–"; const t = ftime(r.tts, r.time_resolution) + fci(r.tts_ci, x => ftime(x, r.time_resolution)); return r.measured ? t : `<i>${t}</i>`; };
 const srcCell = r => r.link ? `<a href="${esc(r.link)}" title="${esc(r.where || "")}">${esc(r.source)}</a>${r.where ? `<br><small>${esc(r.where)}</small>` : ""}` : esc(r.source);
-const cells = r => [esc(r.method), pill(r.paradigm), srcCell(r), `${r.hits}/${r.with_target}`, `${r.attempted}/${r.total}`,
+const cells = r => [esc(r.method), pill(r), srcCell(r), `${r.hits}/${r.with_target}`, `${r.attempted}/${r.total}`,
                     esc(r.runs ?? "1"), gapCell(r), timeCell(r), esc(r.budget), esc(r.hardware)];
 const score = r => `${r.hits} / ${r.with_target}`;
 const subline = r => `instances at target · mean gap ${fgap(r.gap).replace("&lt;", "<")} · ${r.method}`;
-const pill = p => `<span class="pill ${esc(p)}">${esc(p)}</span>`;
+const pill = r => `<span class="pill ${esc(r.paradigm)}">${esc(r.paradigm_label || r.paradigm)}</span>`;
+const onHardware = r => r.paradigm !== "classical" && r.platform !== "simulator";
 
 function specificHTML(specs) {
   return (specs || []).map(sp => {
@@ -216,16 +219,15 @@ function render() {
   const tb = document.getElementById("rows");
   tb.innerHTML = rows.length ? rows.map((r, i) => "<tr>" + [i + 1, ...cells(r)].map((c, j) => `<td${NUM[j] ? ' class="num"' : ""}>${c}</td>`).join("") + "</tr>").join("")
     : `<tr class="empty"><td colspan="${cols}">No submissions on this track yet.</td></tr>`;
-  if (!rows.some(r => r.paradigm !== "classical"))
-    tb.insertAdjacentHTML("beforeend", `<tr class="empty"><td colspan="${cols}">No quantum or hybrid submission yet on this track. <a href="#submit">Be the first.</a></td></tr>`);
+  if (!rows.some(onHardware))
+    tb.insertAdjacentHTML("beforeend", `<tr class="empty"><td colspan="${cols}">No quantum or hybrid result from hardware yet on this track. <a href="#submit">Be the first.</a></td></tr>`);
   document.getElementById("specific").innerHTML = specificHTML((D.specific || {})[TRACK]);
 
-  const best = p => rows.find(r => p(r.paradigm));
-  const c = best(p => p === "classical"), q = best(p => p !== "classical");
+  const c = rows.find(r => r.paradigm === "classical"), q = rows.find(onHardware);
   document.getElementById("vs-c").textContent = c ? score(c) : "none yet";
   document.getElementById("vs-c-sub").textContent = c ? subline(c) : "";
   document.getElementById("vs-q").textContent = q ? score(q) : "none yet";
-  document.getElementById("vs-q-sub").innerHTML = q ? esc(subline(q)) : `No quantum or hybrid entry yet. <a href="#submit">Submit one.</a>`;
+  document.getElementById("vs-q-sub").innerHTML = q ? esc(subline(q)) : `No quantum or hybrid result from hardware yet. <a href="#submit">Submit one.</a>`;
 }
 
 function show(problem) {

@@ -12,8 +12,9 @@
 > **Median time to target** = median, over the instances at target, of the per-instance time to target
 > (end-to-end wall-clock; *italics* = declared by the submitter or the paper, upright = measured by QvsC).
 > [95% CI] = bootstrap over the instances. **Source** = *verified, re-run* when QvsC ran the code, *verified*
-> when QvsC recomputed the values from the submitted solutions. Budgets and hardware differ between rows:
-> read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
+> when QvsC recomputed the values from the submitted solutions. **quantum (simulator)** = a quantum algorithm
+> simulated on a classical computer, no quantum device: no time to target. Budgets and hardware differ between
+> rows: read them, and the Runs column, before comparing. Full protocol: [METRICS.md](../../METRICS.md).
 > How to read these numbers, with examples: [README.md](README.md#how-the-leaderboard-works).
 
 ## All instances

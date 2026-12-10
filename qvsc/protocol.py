@@ -24,8 +24,10 @@ REQUIRED = ["method", "authors", "paradigm", "date", "hardware", "time_limit_s",
             "deterministic", "code"]
 ENVIRONMENT = ["threads"]                            # [submission.environment], plus cpu or gpu (at least one);
                                                      # ram_gb, os, compiler optional
-QUANTUM = ["device", "shots_per_run", "schedule", "error_mitigation", "parameter_training",
+QUANTUM = ["platform", "device", "shots_per_run", "schedule", "error_mitigation", "parameter_training",
            "classical_preprocessing", "classical_postprocessing"]   # [submission.quantum], quantum and hybrid
+PLATFORMS = {"hardware", "simulator"}                # platform: a quantum device, or a classical computer
+                                                     # simulating one (METRICS.md, Simulated quantum rows)
 PARAMETER_TRAINING = {"per-instance", "transferred", "none"}
 TUNING = {"none", "literature", "tuned"}              # how the parameters of a method were chosen
 TUNING_FIELDS = ["tuning", "tuning_budget", "parameters"]   # required on QvsC's own runs, optional otherwise
@@ -71,6 +73,8 @@ def check_meta(meta: dict, folder: Path | None = None) -> tuple[list[str], list[
             for k in QUANTUM:
                 if k not in q:
                     err.append(f"submission.toml: [submission.quantum] missing field '{k}'")
+            if "platform" in q and q["platform"] not in PLATFORMS:
+                err.append(f"submission.toml: [submission.quantum] platform must be one of {sorted(PLATFORMS)}")
             if "parameter_training" in q and q["parameter_training"] not in PARAMETER_TRAINING:
                 err.append(f"submission.toml: parameter_training must be one of {sorted(PARAMETER_TRAINING)}")
     t_run = meta.get("sampler_run_s")
@@ -202,6 +206,8 @@ def load_quantum_protocol(path) -> tuple[dict[str, dict], list[str]]:
             err.append(f"{path.name}: [{key}] unknown fields {unknown}")
         if missing:
             err.append(f"{path.name}: [{key}] missing fields {missing}")
+        if "platform" in q and q["platform"] not in PLATFORMS:
+            err.append(f"{path.name}: [{key}] platform must be one of {sorted(PLATFORMS)}")
         pt = str(q.get("parameter_training", ""))
         if pt and not pt.startswith(tuple(PARAMETER_TRAINING) + ("not stated",)):
             err.append(f"{path.name}: [{key}] parameter_training must start with one of "
@@ -228,6 +234,26 @@ def attach_quantum_protocol(meta: dict, fields: dict | None) -> dict:
     return {**meta, "quantum": {**(meta.get("quantum") or {}), **fields}}
 
 
+def platform(meta: dict) -> str | None:
+    """hardware or simulator for a quantum or hybrid row (field platform of [submission.quantum], or of
+    reference/quantum_protocol.toml for a published row once attach_quantum_protocol has run); None for a
+    classical row or when the field is missing."""
+    if meta.get("paradigm") not in ("quantum", "hybrid"):
+        return None
+    return (meta.get("quantum") or {}).get("platform")
+
+
+def is_simulator(meta: dict) -> bool:
+    """True for a quantum or hybrid row whose circuits or anneals were simulated on a classical computer."""
+    return platform(meta) == "simulator"
+
+
+def paradigm_label(meta: dict) -> str:
+    """Paradigm column: the declared paradigm, with " (simulator)" for simulated quantum and hybrid rows."""
+    p = meta.get("paradigm", "?")
+    return f"{p} (simulator)" if is_simulator(meta) else p
+
+
 def quantum_protocol_rows(entries) -> list[list[str]]:
     """Rows of the 'Protocol of the quantum and hybrid rows' table from (method, meta) pairs: the fields of
     [submission.quantum] (submissions, source "submission.toml") or of the track's
@@ -238,8 +264,8 @@ def quantum_protocol_rows(entries) -> list[list[str]]:
             continue
         q = meta.get("quantum") or {}
         src = q.get("source") or ("submission.toml" if q else "–")
-        rows.append([method, q.get("device") or meta.get("hardware", "–")] +
-                    [str(q.get(k, "–")) for k in QUANTUM[1:]] + [src])
+        rows.append([method, str(q.get("platform", "–")), q.get("device") or meta.get("hardware", "–")] +
+                    [str(q.get(k, "–")) for k in QUANTUM[2:]] + [src])
     return rows
 
 
@@ -251,8 +277,9 @@ def quantum_protocol_table(entries) -> list[dict]:
              "note": "As declared in submission.toml, or as stated by the authors for published rows (paper or "
                      "QOBLIB README, column Source): \"not stated\" when the source was read and does not say, "
                      "– when it has not been transcribed yet. Schedule = annealing time or circuit depth; "
-                     "parameter training = per-instance, transferred from other instances, or none.",
-             "head": ["Method", "Device", "Shots per run", "Schedule", "Error mitigation", "Parameter training",
+                     "parameter training = per-instance, transferred from other instances, or none. Platform = "
+                     "hardware (a quantum device) or simulator (a classical computer simulating one).",
+             "head": ["Method", "Platform", "Device", "Shots per run", "Schedule", "Error mitigation", "Parameter training",
                       "Classical pre-processing", "Classical post-processing", "Source"],
-             "align": [":--"] * 9,
+             "align": [":--"] * 10,
              "rows": rows}]

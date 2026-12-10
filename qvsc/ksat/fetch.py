@@ -24,6 +24,8 @@ import json
 import shutil
 import sys
 import tarfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -35,12 +37,44 @@ from .sources import parse_pelofske_problems, write_dimacs
 UA = {"User-Agent": "qvsc-fetch"}
 
 
+RETRY_WAIT_S = (15, 45, 90)     # waits before the 2nd, 3rd and 4th attempt
+
+
+def _transient(e: Exception) -> bool:
+    """Errors worth retrying: server errors (Zenodo answers 502/504 when busy), rate limits, timeouts,
+    dropped connections. A 404 or 403 is not retried."""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500 or e.code == 429
+    return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError))
+
+
+def _with_retries(what: str, fn):
+    for attempt, wait in enumerate((0,) + RETRY_WAIT_S):
+        if wait:
+            print(f"  {what}: retrying in {wait} s", flush=True)
+            time.sleep(wait)
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001 - re-raised below unless transient
+            if not _transient(e) or attempt == len(RETRY_WAIT_S):
+                raise
+            print(f"  {what}: {e}", flush=True)
+
+
 def download(url: str, dest: Path) -> Path:
+    """Download url to dest, unless dest is already there (e.g. restored from the CI cache)."""
+    if dest.exists():
+        print(f"using {dest} (already downloaded)", flush=True)
+        return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(dest.name + ".part")
-    print(f"downloading {url} ...", flush=True)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA)) as r, open(tmp, "wb") as fh:
-        shutil.copyfileobj(r, fh, length=1 << 20)
+
+    def get():
+        print(f"downloading {url} ...", flush=True)
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r, \
+                open(tmp, "wb") as fh:
+            shutil.copyfileobj(r, fh, length=1 << 20)
+    _with_retries(url, get)
     tmp.rename(dest)
     return dest
 
@@ -91,9 +125,20 @@ def _pelofske_problems_text(local: Path | None, out: Path) -> str:
             if t:
                 return t
         raise SystemExit(f"problems.md not found in {local}")
+    cached = out / "pelofske2023" / "zenodo"     # a previous download, e.g. restored from the CI cache
+    for f in sorted(cached.glob("*")) if cached.is_dir() else []:
+        t = f.read_text(encoding="utf-8") if f.name.endswith("problems.md") else \
+            from_zip(f) if zipfile.is_zipfile(f) else None
+        if t:
+            print(f"using {f} (already downloaded)", flush=True)
+            return t
     rec = SOURCES["pelofske2023"]["zenodo_record"]
-    with urllib.request.urlopen(urllib.request.Request(f"https://zenodo.org/api/records/{rec}", headers=UA)) as r:
-        meta = json.load(r)
+
+    def record():
+        with urllib.request.urlopen(urllib.request.Request(f"https://zenodo.org/api/records/{rec}", headers=UA),
+                                    timeout=60) as r:
+            return json.load(r)
+    meta = _with_retries(f"Zenodo record {rec}", record)
     for f in meta.get("files", []):
         key = f.get("key") or f.get("filename")
         url = f["links"].get("self") or f["links"].get("download")
