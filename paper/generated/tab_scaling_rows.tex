@@ -16,17 +16,23 @@ IsoSubsys~\cite{lau2026} & C, reported & evaluations & 27--60 & 1.333 [1.300, 1.
 PCE, even $N$~\cite{sciorilli2025} & Q sim, reported & evaluations & even $N$, 20--44 & 1.330 [1.276, 1.387] & \\
 QAOA $p{=}12$ + quantum minimum finding~\cite{shaydulin2024} & projection & circuit runs & 28--40 & 1.21 & \\
 \hline
-\multicolumn{6}{l}{\textit{Maximum independent set on the unit-disk graphs of Rydberg-atom experiments: $N$ = vertices}}\\
+\multicolumn{6}{l}{\textit{Maximum independent set, King's-lattice graphs of Rydberg-atom experiments: $N$ = vertices}}\\
 QAA, raw shots, QuEra Aquila~\cite{schuetz2026} & Q hw & shots & 7--97 & 1.049 [1.040, 1.058] & \\
 QAA + greedy fix-up~\cite{schuetz2026} & H hw & shots & 7--135 & 1.037 [1.025, 1.046]$^{u}$ & \\
 Annealing + post-processing~\cite{ebadi2022} & H hw & shots & 80--231 & 1.030 [1.017, 1.036] & \\
+Branch and bound (CPLEX)~\cite{andrist2023} & C, reported & CPU seconds & not stated & 1.0031 & other graphs; hardest 2\% per $N$\\
+Simulated annealing~\cite{andrist2023} & C, reported & seconds (TTS99) & up to $\approx$500 & 1.0089 & other graphs; hardest 2\% per $N$\\
+\hline
+\multicolumn{6}{l}{\textit{Maximum independent set, unit-disk graphs of Rava et al.~\cite{rava2025}: $N$ = vertices}}\\
 QAA, QuEra Aquila~\cite{rava2025} & Q hw & shots & 11--30 & 1.080 [1.075, 1.085] & \\
 QAA, Pasqal Fresnel~\cite{rava2025} & Q hw & shots & 11--54 & 1.134 [1.124, 1.150] & \\
 QAOA, QuEra Aquila~\cite{rava2025} & Q hw & shots & 11--30 & 1.091 [1.077, 1.106] & \\
 QAOA, Pasqal Fresnel~\cite{rava2025} & Q hw & shots & 11--30 & 1.190 [1.170, 1.218] & \\
-LR-QAOA $p{=}10$ (\qvsc), graphs of Ref.~\cite{rava2025} & Q sim, 10 runs & shots & 11--25 & 1.369 [1.346, 1.399] & \\
-QAOA $p{=}1$ (\qvsc), graphs of Ref.~\cite{rava2025} & Q sim, 10 runs & shots & 11--25 & 1.481 [1.428, 1.579] & \\
-KaMIS branch-and-reduce, EVIL graphs (\qvsc) & C, exact & seconds & 55--300 & 1.076--1.112 & 4 gadget families\\
+LR-QAOA $p{=}10$, noiseless (\qvsc) & Q sim, 10 runs & shots & 11--25 & 1.369 [1.346, 1.399] & \\
+QAOA $p{=}1$, noiseless (\qvsc) & Q sim, 10 runs & shots & 11--25 & 1.481 [1.428, 1.579] & \\
+\hline
+\multicolumn{6}{l}{\textit{Maximum independent set, EVIL graphs~\cite{szabo2019}: $N$ = vertices}}\\
+KaMIS branch-and-reduce (\qvsc) & C, exact & seconds & 55--300 & 1.076--1.112 & 4 gadget families\\
 \hline
 \multicolumn{6}{l}{\textit{MAX 3-SAT of Pelofske et al.~\cite{pelofske2023}: one formula per number of variables $n$}}\\
 QAOA $p{=}1$, IonQ Forte & Q hw & shots & 6--13 & 1.745 [1.677, 1.847] & noiseless, same $n$: 1.547\\

@@ -141,11 +141,14 @@ def fig_scaling():
     fig, axs = plt.subplots(2, 3, figsize=(FULL, 4.9))
     S = "shots (S99)"
 
+    def n_runs(rid):
+        return next(r["n_runs"] for r in labs["tracks"]["optimum-known"] if r["id"] == rid)
+
     a = axs[0, 0]
     _plot_curve(a, _curve(labs, "2026-11-30_mts_qvsc-baselines", "evals"), ["28-66", "28-40"], C[0], "o",
-                "memetic tabu search, 16 runs")
+                f"memetic tabu search, {n_runs('2026-11-30_mts_qvsc-baselines')} runs")
     _plot_curve(a, _curve(labs, "2026-11-30_ls_qvsc-baselines", "evals"), ["28-40"], C[1], "s",
-                "steepest descent, 10 runs")
+                f"steepest descent, {n_runs('2026-11-30_ls_qvsc-baselines')} runs")
     a.set_yscale("log")
     a.set_xlabel("length $N$")
     a.set_ylabel("energy evaluations (median)")
@@ -184,7 +187,7 @@ def fig_scaling():
     e.set_xlabel("vertices $N$")
     e.set_ylabel("shots to 99% (S99)")
     e.set_title("(d) MIS, unit-disk graphs of Rava et al.", loc="left")
-    e.legend(loc="upper left", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
+    e.legend(loc="lower right", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
 
     f = axs[1, 1]
     _plot_curve(f, _curve(ks, "pelofske2023:IonQ Forte:p1"), ["all"], C[0], "o", "IonQ Forte, $p$=1")
@@ -194,6 +197,8 @@ def fig_scaling():
     f.set_xlabel("variables $n$")
     f.set_ylabel("shots to 99% (S99)")
     f.set_title("(e) MAX 3-SAT of Pelofske et al.", loc="left")
+    lo, hi = f.get_ylim()
+    f.set_ylim(lo, hi * 300)   # room for the legend above the points
     f.legend(loc="upper left", fontsize=5.5, handletextpad=0.2, borderaxespad=0.1)
 
     g = axs[1, 2]
@@ -242,7 +247,9 @@ def fig_marketsplit():
     a.set_xlabel("rows $m$ (variables $n = 10(m-1)$)")
     a.set_ylabel("share of instances with $Ax=b$")
     a.set_ylim(-0.03, 1.05)
-    a.set_title("(a) the 156 QOBLIB instances, 12 per $m$", loc="left")
+    per_m = {m: sum(1 for r in idx.values() if r["family"] == "qoblib" and r["m"] == m) for m in ms}
+    assert len(set(per_m.values())) == 1
+    a.set_title(f"(a) the {sum(per_m.values())} QOBLIB instances, {per_m[ms[0]]} per $m$", loc="left")
     hid_ms = sorted({r["m"] for r in idx.values() if r["family"] == "hidden"})
     for label, eid, color, mk, ls in lines[1:]:
         e = E[eid]
@@ -254,7 +261,9 @@ def fig_marketsplit():
         b.plot(xs, ys, color=color, marker=mk, ms=4, mec="white", mew=0.4, ls=ls)
     b.set_xticks(hid_ms)
     b.set_xlabel("rows $m$")
-    b.set_title("(b) the 72 hidden instances, 12 per $m$", loc="left")
+    hper_m = {m: sum(1 for r in idx.values() if r["family"] == "hidden" and r["m"] == m) for m in hid_ms}
+    assert len(set(hper_m.values())) == 1
+    b.set_title(f"(b) the {sum(hper_m.values())} hidden instances, {hper_m[hid_ms[0]]} per $m$", loc="left")
     fig.tight_layout(w_pad=1.2)
     h, lab = a.get_legend_handles_labels()
     fig.legend(h, lab, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3, handletextpad=0.3, fontsize=6.5)
