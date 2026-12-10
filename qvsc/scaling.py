@@ -87,7 +87,13 @@ def s99(hits: int, shots: int) -> float:
     """Shots needed to see the target at least once with probability 0.99, from hits out of shots."""
     if not shots or hits <= 0:
         return math.inf
-    p = hits / shots
+    return s99_p(hits / shots)
+
+
+def s99_p(p: float) -> float:
+    """The same from a probability p of a shot at target (an exact one, from a noiseless simulation)."""
+    if p <= 0:
+        return math.inf
     return 1.0 if p >= 0.99 else _LN_001 / math.log1p(-p)
 
 
@@ -179,6 +185,12 @@ def exp_base(points: list[tuple[int, float]]) -> float:
     return math.exp(_slope([n for n, _ in points], [math.log(c) for _, c in points]))
 
 
+def exp_intercept(points: list[tuple[int, float]]) -> float:
+    """a of the least-squares fit ln C = a + N ln b (to draw the fitted line: C = e^a b^N)."""
+    xs, ys = [n for n, _ in points], [math.log(c) for _, c in points]
+    return math.fsum(ys) / len(ys) - _slope(xs, ys) * math.fsum(xs) / len(xs)
+
+
 def power_degree(points: list[tuple[int, float]]) -> float:
     """k of the least-squares fit ln C = a' + k ln N."""
     return _slope([math.log(n) for n, _ in points], [math.log(c) for _, c in points])
@@ -229,7 +241,7 @@ def fit(instances, lo: int, hi: int, n_boot: int = BOOT_N, seed: int = BOOT_SEED
         return None
     ns = [n for n, _ in pts]
     per_inst = [len(i.runs) if kind == RUNS else (i.shots if kind == SAMPLES else 1) for n in ns for i in groups[n]]
-    out = dict(kind=kind, b=exp_base(pts), k=power_degree(pts), ci=None, k_ci=None, n_min=ns[0], n_max=ns[-1],
+    out = dict(kind=kind, b=exp_base(pts), a=exp_intercept(pts), k=power_degree(pts), ci=None, k_ci=None, n_min=ns[0], n_max=ns[-1],
                points=len(pts), instances=sum(len(groups[n]) for n in ns), runs=min(per_inst),
                window=f"{lo}-{hi}", closed_at=closed_at, resamples=0, failed=0, unstable=False)
     if kind == EXACT:

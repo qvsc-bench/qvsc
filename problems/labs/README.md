@@ -130,6 +130,35 @@ Read b with care:
    fault-tolerant routine, says how an algorithm would scale, not what a device does today. Quantum
    submissions say which it is.
 
+### Scaling curves
+
+The section "Scaling of the cost to target" of [LEADERBOARD.md](LEADERBOARD.md) lists, for every row, the
+median cost per N and its fits, and [`docs/figures/labs-scaling.svg`](../../docs/figures/labs-scaling.svg)
+draws them (by [`scripts/make_scaling_figures.py`](../../scripts/make_scaling_figures.py), from
+`docs/data/labs.json`; [`notebooks/scaling.ipynb`](../../notebooks/scaling.ipynb) recomputes them step by
+step). Classical rows are drawn in energy evaluations, all sequences and skew-symmetric sequences in separate
+panels; QAOA rows in shots, as S99 = ln 0.01 / ln(1 − p), the shots needed to see the optimum with
+probability 0.99. For the probabilities published with QOKit, p is exact (N 10–40); for the rows sampled by
+QvsC it is estimated from 10 × 1,000 shots (N 10–26). The window of a sampled row closes at the first N with
+fewer than 5 optimal shots, because there the estimate of p, and so of S99, is mostly noise.
+
+What the curves show, at the time of writing (the numbers are in LEADERBOARD.md):
+
+* **The sampled rows agree with the exact ones.** QAOA p = 12 sampled by QvsC gives b = 1.369
+  [1.355, 1.389] on N 10–26 against 1.370 from the exact probabilities on the same N; p = 1 gives 1.510
+  [1.451, 1.601] on N 10–18 (the window closes at N = 19) against 1.542 exact.
+* **Small N flatten the quantum curve.** At p = 12 the exact probabilities give 1.370 on N 10–26 and 1.461
+  on N 28–40 (Shaydulin et al.: 1.46). The QvsC simulations stop at 26 qubits, so their exponent is a check
+  of the simulator, not a scaling result.
+* **The classical windows close before N = 66.** The memetic tabu search covers N 28–60 (b = 1.399
+  [1.368, 1.422] in evaluations): at N = 61 half or more of its runs missed the optimum within the time
+  limit, and the window closes there. Steepest descent covers 28–50, and its interval is unstable (31% of
+  the bootstrap resamples lose a median). The skew-symmetric search covers N 29–93 (1.166 [1.146, 1.179])
+  with 4 runs per N, also unstable.
+* **Units differ between panels.** One shot of a quantum circuit and one energy evaluation of a classical
+  search are not the same cost, so a QAOA exponent in shots and a classical exponent in evaluations say how
+  each cost grows, not which method is faster.
+
 ## Quick start
 
 ```bash
@@ -173,10 +202,10 @@ Run on GitHub-hosted runners, one thread per run
   N = 61, 63, 64 and 66 fewer than half of the runs reached the optimum (5, 6, 4 and 3 of 16), so the median
   there is only known to exceed 4,800 s; N = 62 (12/16) and 65 (11/16) were easier.
 * **Scaling exponent of the memetic tabu search**, in energy evaluations (the runs used five CPU types,
-  so seconds are not comparable across N): **b = 1.399, 95% interval [1.365, 1.420], on N = 28–60** (the fit
-  stops at 61, see above); **b = 1.546 [1.445, 1.642] on N = 28–40**. The value on 28–60 is somewhat above the
+  so seconds are not comparable across N): **b = 1.399, 95% interval [1.368, 1.422], on N = 28–60** (the fit
+  stops at 61, see above); **b = 1.546 [1.446, 1.641] on N = 28–40**. The value on 28–60 is somewhat above the
   1.34 reported in the literature for the original implementation (Bošković et al., arXiv:1406.5301; Shaydulin
-  et al. 2024); see "Our exponent and the published one" below. Our parameters are not tuned, so this baseline
+  et al. 2024); see "Our exponent and the published ones" below. Our parameters are not tuned, so this baseline
   is a conservative reference: a quantum claim should be compared with the literature value as well. On 28–40 the fit is dominated by fixed costs at small
   N (the population of 100 is built before any search), which is why b is larger there: small-N exponents
   depend strongly on the implementation, for classical and quantum methods alike.
@@ -187,7 +216,7 @@ Run on GitHub-hosted runners, one thread per run
 * **Skew-symmetric track** (memetic tabu search restricted to skew-symmetric sequences, 4 runs of 300 s per N):
   the target on 56 of 63 lengths, mean merit ratio 99.1%.
 
-### Our exponent and the published one
+### Our exponent and the published ones
 
 The memetic tabu search here gives b = 1.399 in energy evaluations on N = 28–60; Bošković, Brglez & Brest
 (Appl. Soft Comput. 56, 2017, [arXiv:1406.5301](https://arxiv.org/abs/1406.5301), Eqs. 22–25) report 1.3421
@@ -218,6 +247,34 @@ quantum claim on LABS should be compared with the published 1.34 as well as with
 shows both (table "Published scaling exponents" under the main tables). The same paper gives lssOrel_8,
 1.1435^N in evaluations and 1.1504^N in seconds, for skew-symmetric sequences only; it is shown under the
 skew-symmetric track.
+
+Two later papers fit the median, like QvsC, on every N of a range, so the leaderboard refits our memetic
+tabu search on exactly their lengths (column *QvsC, same N* of "Published scaling exponents"):
+
+| Paper | Method | Published b, evaluations [interval] | N | QvsC memetic tabu search, same N |
+|:--|:--|--:|:--|--:|
+| Cadavid et al. 2025, [arXiv:2511.04553](https://arxiv.org/abs/2511.04553), Table 1 | memetic tabu search (their classical reference) | 1.37 [1.36, 1.37] | 27–37 | 1.483 [1.377, 1.599] |
+| Cadavid et al. 2025, Table 1 | QE-MTS: the same search seeded with samples of a simulated quantum circuit (hybrid) | 1.24 [1.23, 1.25] | 27–37 | 1.483 [1.377, 1.599] |
+| Lau & Gangat 2026, [arXiv:2610.14361](https://arxiv.org/abs/2610.14361), Table II | isolated four-spin subsystems, exact enumeration | 1.333 [1.300, 1.366] | 27–60 | 1.393 [1.362, 1.414] |
+| Lau & Gangat 2026, Table II | the same, on N 28–40 | 1.433 [1.320, 1.555] | 28–40 | 1.546 [1.446, 1.641] |
+
+On the same lengths and with the same statistic, our memetic tabu search is again steeper than the published
+classical solvers: by about 0.11 against the memetic tabu search of Cadavid et al. (the intervals do not
+overlap) and by about 0.06 against Lau & Gangat on N 27–60 (the intervals barely overlap). This supports
+the reading above: the gap comes from our implementation, not from the median or the choice of lengths. One
+caveat on units: each paper counts "evaluations" its own way (QvsC counts every candidate move whose energy
+is computed; Lau & Gangat count two global energies per subsystem move). A count that differs by a factor N
+moves b by about 3% on N 27–37 and 2% on N 27–60, enough to matter at this precision. A quantum or hybrid
+claim on LABS should therefore be compared with the best published classical exponent on its own lengths,
+not only with ours.
+
+Two quantum exponents are listed for context, and neither comes from a quantum device. Cadavid et al.'s
+QE-MTS (1.24) counts the classical evaluations only, without the cost of the quantum samples, and its
+circuits ran on a GPU simulator. Sciorilli et al. 2025 ([arXiv:2506.17391](https://arxiv.org/abs/2506.17391),
+Table I) report 1.330 (even N 20–44) and 1.325 (six odd N) for PCE, a variational circuit simulated
+classically. The 1.21 of Shaydulin et al. 2024 for QAOA with quantum minimum finding is a projection: it
+halves the exponent of the noiseless 1.46 fit, assuming a fault-tolerant computer, and its unit is runs of
+the QAOA circuit, not energy evaluations. The table marks it "projection, not a measurement".
 
 ## Layout
 

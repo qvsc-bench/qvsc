@@ -166,6 +166,12 @@ Sec. IV A), so such curves are
 labelled *fixed protocol*. An exponent in shots and one in seconds differ by the polynomial cost of a shot
 or a step, which weighs at small N.
 
+**Where to find them.** Each LEADERBOARD.md with curves has a section "Scaling of the cost to target" (one
+row per curve and window); the same curves are in `docs/data/<track>.json` (key `curves`), from which
+[`scripts/make_scaling_figures.py`](scripts/make_scaling_figures.py) draws `docs/figures/<track>-scaling.svg`
+(one panel per family and unit; colour = paradigm). [`notebooks/scaling.ipynb`](notebooks/scaling.ipynb)
+redoes the computation by hand and checks it against `qvsc/scaling.py`. Today: LABS.
+
 # The evaluation protocol
 
 Decided on 2026-12-09 (QvsC v0.3). It applies to every problem and to every new submission; how the rows
