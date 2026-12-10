@@ -52,6 +52,7 @@ WINDOWS = [(28, 40), (28, 66)]
 SCALING_TRACKS = ("all", "optimum-known")  # tracks whose rows carry the scaling exponent b
 UNITS = [("time_to_target_s", "s"), ("evals_to_target", "evals")]
 MIN_POINTS = 5
+SCALING_FIELDS = ["method", "family", "b_evals", "b_seconds", "model", "lengths", "statistic", "hardware", "where", "link"]
 BOOT = 1000
 
 
@@ -250,6 +251,9 @@ def specific(subs, idx, track) -> list[dict]:
         return []
     common = table.common_specific(rows) + protocol.quantum_protocol_table(
         (s.meta.get("method", s.id), s.meta) for s in subs)
+    pub, _ = load_published_scaling()
+    fam = "labs" if track in SCALING_TRACKS else "labs-skew" if track == "skew" else None
+    common += published_scaling_table(pub, fam) if fam else []
     scal = track in SCALING_TRACKS
     head = ["Method", "Merit ratio"] + (["b, N 28–40", "b, N 28–66"] if scal else [])
     return [{"title": "Specific to LABS",
@@ -259,6 +263,49 @@ def specific(subs, idx, track) -> list[dict]:
              "head": head,
              "rows": [[r["method"], f"{r['ratio']:.2f}%"]
                       + ([_fmt_b(r.get("b_28_40")), _fmt_b(r.get("b_28_66"))] if scal else []) for r in rows]}] + common
+
+
+def load_published_scaling(path=None) -> tuple[dict[str, dict], list[str]]:
+    """Scaling exponents published for classical solvers (reference/published_scaling.toml), shown next to
+    QvsC's fits and never used for anything else. Returns ({key: fields}, errors)."""
+    path = Path(path or PROBLEM_DIR / "reference" / "published_scaling.toml")
+    if not path.exists():
+        return {}, []
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as e:
+        return {}, [f"{path.name}: {e}"]
+    out, err = {}, []
+    for key, q in data.items():
+        if not isinstance(q, dict):
+            err.append(f"{path.name}: [{key}] must be a table")
+            continue
+        missing = [k for k in SCALING_FIELDS if k not in q]
+        if missing:
+            err.append(f"{path.name}: [{key}] missing fields {missing}")
+        if q.get("family") not in ("labs", "labs-skew"):
+            err.append(f"{path.name}: [{key}] family must be labs or labs-skew")
+        for k in ("b_evals", "b_seconds"):
+            v = q.get(k)
+            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not 1 < v < 3):
+                err.append(f"{path.name}: [{key}] {k} must be a number between 1 and 3")
+        out[key] = dict(q)
+    return out, err
+
+
+def published_scaling_table(pub: dict[str, dict], family: str) -> list[dict]:
+    rows = [[q["method"], f"{q['b_evals']:.4f}", f"{q['b_seconds']:.4f}", q["lengths"], q["statistic"],
+             q["hardware"], f"{q['where']} ({q['link']})"] for q in pub.values() if q.get("family") == family]
+    if not rows:
+        return []
+    return [{"title": "Published scaling exponents of classical solvers (reported, not re-run)",
+             "note": "From Bošković, Brglez & Brest, Appl. Soft Comput. 56 (2017), arXiv:1406.5301. Their b fits the "
+                     "mean cost over 100 runs per N on the hardest lengths only; QvsC's b fits the median on every N "
+                     "of the window. Probes = energy evaluations, the unit of QvsC's evals. Why QvsC's memetic tabu "
+                     "search gives a larger b: README.md, 'Our exponent and the published one'.",
+             "head": ["Solver", "b, evaluations", "b, seconds", "Lengths of the fit", "Statistic", "Hardware", "Where"],
+             "align": [":--", "--:", "--:", ":--", ":--", ":--", ":--"],
+             "rows": rows}]
 
 
 def _fmt_b(sc):
@@ -337,7 +384,7 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="validate only, write nothing")
     a = ap.parse_args(argv)
     idx = load_index()
-    errs = check_references(idx)
+    errs = check_references(idx) + load_published_scaling()[1]
     for e in errs:
         print("[INVALID]", e)
     folders = sorted(f for f in (PROBLEM_DIR / "submissions").iterdir() if f.is_dir()) \

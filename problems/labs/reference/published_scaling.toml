@@ -1,0 +1,42 @@
+# Scaling exponents published for classical LABS solvers, shown next to QvsC's own fits (not re-run).
+# Typed from Boskovic, Brglez & Brest, "Low-autocorrelation binary sequences: on improved merit factors and
+# runtime predictions to achieve them", Appl. Soft Comput. 56 (2017) 262-285, doi:10.1016/j.asoc.2017.02.024,
+# arXiv:1406.5301v6 (read on 2026-12-10). In the paper a "probe" is one evaluation of the energy function,
+# the same unit as QvsC's evals_to_target. b_evals / b_seconds: base of the fit cost = a * b^N of the MEAN cost
+# over 100 runs per N (QvsC fits the median). family: labs (all sequences) or labs-skew (skew-symmetric only).
+
+[lmats-odd]
+method = "lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), odd N"
+family = "labs"
+b_evals = 1.3421
+b_seconds = 1.3421
+model = "probes = 320.360 · 1.3421^N; runtime = 1.832e-8 · 1.3421^N hours"
+lengths = "odd N in {13, 21, 27, 41, 43, 45, 51, 57, 71, 77, 83, 87} (single canonic optimum, the hardest odd N); every run reached the optimum within 10 h only up to N = 57"
+statistic = "mean over 100 runs per N"
+hardware = "cluster of 22 processors, one run per processor at a time"
+where = "Eqs. 22, 24, 25; Fig. 8; Table 3a"
+link = "https://arxiv.org/pdf/1406.5301v6"
+
+[lmats-even]
+method = "lMAts (memetic tabu search of Gallardo, Cotta & Fernández, instrumented), even N"
+family = "labs"
+b_evals = 1.3464
+b_seconds = 1.3464
+model = "probes = 114.515 · 1.3464^N; runtime = 6.671e-9 · 1.3464^N hours"
+lengths = "even N in {20, 24, ..., 86} (26 lengths with a single pair of canonic optima); every run reached the optimum within 10 h only up to N = 64"
+statistic = "mean over 100 runs per N"
+hardware = "cluster of 22 processors, one run per processor at a time"
+where = "Eqs. 23, 24, 25; Fig. 8; Table 3b"
+link = "https://arxiv.org/pdf/1406.5301v6"
+
+[lssorel-8]
+method = "lssOrel_8 (self-avoiding walk segments), skew-symmetric sequences"
+family = "labs-skew"
+b_evals = 1.1435
+b_seconds = 1.1504
+model = "probes = 650.07 · 1.1435^N (odd N 71–127 with a single canonic solution); runtime = 0.000032 · 1.1504^N seconds"
+lengths = "odd N 71–127, hardest skew-symmetric instances (Eq. 27)"
+statistic = "mean over 100 runs per N"
+hardware = "a PC, and a grid of 100 processors for the largest N (experimental setup of the paper)"
+where = "Eqs. 27, 31; Fig. 9; abstract"
+link = "https://arxiv.org/pdf/1406.5301v6"

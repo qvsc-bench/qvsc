@@ -90,3 +90,21 @@ class ScalingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublishedScalingTest(unittest.TestCase):
+    def test_repository_file_is_valid(self):
+        from qvsc.labs.leaderboard import load_published_scaling
+        pub, err = load_published_scaling()
+        self.assertEqual(err, [])
+        self.assertEqual({q["family"] for q in pub.values()}, {"labs", "labs-skew"})
+
+    def test_bad_entries(self):
+        import tempfile
+        from pathlib import Path
+        from qvsc.labs.leaderboard import load_published_scaling
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "p.toml"
+            f.write_text('[x]\nmethod = "m"\nfamily = "other"\nb_evals = 5\n')
+            _, err = load_published_scaling(f)
+        self.assertEqual(len(err), 3)   # missing fields, family, b_evals out of range

@@ -24,6 +24,14 @@ changing between releases as submissions are merged.
   their code (nothing re-run) and required on QvsC's own submissions. One baseline is tuned (Max-Cut tabu
   search, on a few G-set graphs, budget not recorded).
 
+### LABS: published scaling exponents (Phase B)
+
+* `problems/labs/reference/published_scaling.toml`: the exponents of Bošković, Brglez & Brest (2017) for lMAts
+  (1.3421^N odd, 1.3464^N even) and lssOrel_8 (skew-symmetric, 1.1504^N in seconds), shown in a table under the
+  LABS main tables; not re-run.
+* `problems/labs/scripts/scaling_conventions.py`: QvsC's memetic tabu search re-fitted with the paper's
+  conventions from the existing runs (b = 1.389–1.412 in every variant); the README explains what remains.
+
 ## v0.2.0 (2026-12-07)
 
 Five problems are live, up from two. All main tables now share the same columns.
