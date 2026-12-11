@@ -1,0 +1,1616 @@
+{
+ "skenderi2026": {
+  "arxiv": {
+   "title": "Benchmarking Graph Neural Networks in Solving Hard Constraint Satisfaction Problems",
+   "authors": [
+    "Geri Skenderi",
+    "Lorenzo Buffoni",
+    "Francesco D'Amico",
+    "David Machado",
+    "Raffaele Marino",
+    "Matteo Negri",
+    "Federico Ricci-Tersenghi",
+    "Carlo Lucibello",
+    "Maria Chiara Angelini"
+   ],
+   "published": "2026-02-20T18:41:48Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "qoblib": {
+  "arxiv": {
+   "title": "Quantum Optimization Benchmarking Library - The Intractable Decathlon",
+   "authors": [
+    "Thorsten Koch",
+    "David E. Bernal Neira",
+    "Ying Chen",
+    "Giorgio Cortiana",
+    "Daniel J. Egger",
+    "Raoul Heese",
+    "Narendra N. Hegade",
+    "Alejandro Gomez Cadavid",
+    "Rhea Huang",
+    "Toshinari Itoko",
+    "Thomas Kleinert",
+    "Pedro Maciel Xavier",
+    "Naeimeh Mohseni",
+    "Jhon A. Montanez-Barrera",
+    "Koji Nakano",
+    "Giacomo Nannicini",
+    "Corey O'Meara",
+    "Justin Pauckert",
+    "Manuel Proissl",
+    "Anurag Ramesh",
+    "Maximilian Schicker",
+    "Noriaki Shimada",
+    "Mitsuharu Takeori",
+    "Victor Valls",
+    "David Van Bulck",
+    "Stefan Woerner",
+    "Christa Zoufal"
+   ],
+   "published": "2025-04-04T18:00:00Z",
+   "journal_ref": "Nat Comput Sci 6, 653-671 (2026)",
+   "doi": "10.1038/s43588-026-00991-1"
+  },
+  "crossref": {
+   "title": "The Quantum Optimization Benchmarking Library",
+   "authors": [
+    "Thorsten Koch",
+    "David E. Bernal Neira",
+    "Ying Chen",
+    "Giorgio Cortiana",
+    "Daniel J. Egger",
+    "Raoul Heese",
+    "Narendra N. Hegade",
+    "Alejandro Gomez Cadavid",
+    "Rhea Huang",
+    "Toshinari Itoko",
+    "Thomas Kleinert",
+    "Pedro Maciel Xavier",
+    "Naeimeh Mohseni",
+    "Jhon A. Montanez-Barrera",
+    "Koji Nakano",
+    "Giacomo Nannicini",
+    "Corey O’Meara",
+    "Justin Pauckert",
+    "Manuel Proissl",
+    "Anurag Ramesh",
+    "Maximilian Schicker",
+    "Noriaki Shimada",
+    "Mitsuharu Takeori",
+    "Víctor Valls",
+    "David Van Bulck",
+    "Stefan Woerner",
+    "Christa Zoufal"
+   ],
+   "container": "Nature Computational Science",
+   "short": "Nat Comput Sci",
+   "volume": "6",
+   "page": "653-671",
+   "year": 2026,
+   "type": "journal-article"
+  }
+ },
+ "farhi2014": {
+  "arxiv": {
+   "title": "A Quantum Approximate Optimization Algorithm",
+   "authors": [
+    "Edward Farhi",
+    "Jeffrey Goldstone",
+    "Sam Gutmann"
+   ],
+   "published": "2014-11-14T19:57:57Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "pichler2018": {
+  "arxiv": {
+   "title": "Quantum Optimization for Maximum Independent Set Using Rydberg Atom Arrays",
+   "authors": [
+    "Hannes Pichler",
+    "Sheng-Tao Wang",
+    "Leo Zhou",
+    "Soonwon Choi",
+    "Mikhail D. Lukin"
+   ],
+   "published": "2018-08-31T15:49:00Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "schuetz2026": {
+  "arxiv": {
+   "title": "qReduMIS: A Quantum-Informed Reduction Algorithm for the Maximum Independent Set Problem",
+   "authors": [
+    "Martin J. A. Schuetz",
+    "Romina Yalovetzky",
+    "Ruben S. Andrist",
+    "Grant Salton",
+    "Yue Sun",
+    "Rudy Raymond",
+    "Shouvanik Chakrabarti",
+    "Atithi Acharya",
+    "Ruslan Shaydulin",
+    "Marco Pistoia",
+    "Helmut G. Katzgraber"
+   ],
+   "published": "2025-03-16T15:41:42Z",
+   "journal_ref": "Phys. Rev. Research 8, 033296 (2026)",
+   "doi": "10.1103/nh3b-1wv5"
+  },
+  "crossref": {
+   "title": "Quantum-informed reduction algorithm for the maximum independent set problem",
+   "authors": [
+    "Martin J. A. Schuetz",
+    "Romina Yalovetzky",
+    "Ruben S. Andrist",
+    "Grant Salton",
+    "Yue Sun",
+    "Rudy Raymond",
+    "Shouvanik Chakrabarti",
+    "Atithi Acharya",
+    "Ruslan Shaydulin",
+    "Marco Pistoia",
+    "Helmut G. Katzgraber"
+   ],
+   "container": "Physical Review Research",
+   "short": "Phys. Rev. Research",
+   "volume": "8",
+   "page": "033296",
+   "year": 2026,
+   "type": "journal-article"
+  }
+ },
+ "rava2025": {
+  "arxiv": {
+   "title": "Benchmarking neutral atom-based quantum processors at scale",
+   "authors": [
+    "Andrea B. Rava",
+    "Kristel Michielsen",
+    "J. A. Montanez-Barrera"
+   ],
+   "published": "2025-11-28T08:19:20Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "pelofske2026": {
+  "arxiv": {
+   "title": "Benchmarking Two Analog Quantum Computer Modalities with Quantum Annealing of Maximum Independent Set Problems",
+   "authors": [
+    "Elijah Pelofske"
+   ],
+   "published": "2026-11-30T01:33:52Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "angara2026": {
+  "arxiv": {
+   "title": "Experimental Workflows for Combinatorial Optimization: Towards Quantum Advantage",
+   "authors": [
+    "Prashanti Priya Angara",
+    "Luis F. Rivera",
+    "Ulrike Stege",
+    "Hausi Müller",
+    "Ibrahim Shehzad",
+    "Sean Wagner"
+   ],
+   "published": "2026-04-28T03:11:37Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "pelofske2023": {
+  "arxiv": {
+   "title": "High-Round QAOA for MAX $k$-SAT on Trapped Ion NISQ Devices",
+   "authors": [
+    "Elijah Pelofske",
+    "Andreas Bärtschi",
+    "John Golden",
+    "Stephan Eidenbenz"
+   ],
+   "published": "2023-06-05T20:49:02Z",
+   "journal_ref": "",
+   "doi": "10.1109/QCE57702.2023.00064"
+  },
+  "crossref": {
+   "title": "High-Round QAOA for MAX $k$-SAT on Trapped Ion NISQ Devices",
+   "authors": [
+    "Elijah Pelofske",
+    "Andreas Bärtschi",
+    "John Golden",
+    "Stephan Eidenbenz"
+   ],
+   "container": "2023 IEEE International Conference on Quantum Computing and Engineering (QCE)",
+   "short": "",
+   "volume": "",
+   "page": "506-517",
+   "year": 2023,
+   "type": "proceedings-article"
+  }
+ },
+ "wybo2026": {
+  "arxiv": {
+   "title": "A scalable quantum-enhanced greedy algorithm for maximum independent set problems",
+   "authors": [
+    "Elisabeth Wybo",
+    "Jami Rönkkö",
+    "Olli Hirviniemi",
+    "Jernej Rudi Finžgar",
+    "Martin Leib"
+   ],
+   "published": "2026-01-29T16:14:48Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "cazals2025": {
+  "arxiv": {
+   "title": "Identifying hard native instances for the maximum independent set problem on neutral atoms quantum processors",
+   "authors": [
+    "Pierre Cazals",
+    "Aymeric François",
+    "Loïc Henriet",
+    "Lucas Leclerc",
+    "Malory Marin",
+    "Yassine Naghmouchi",
+    "Wesley da Silva Coelho",
+    "Florian Sikora",
+    "Vittorio Vitale",
+    "Rémi Watrigant",
+    "Monique Witt Garzillo",
+    "Constantin Dalyac"
+   ],
+   "published": "2025-02-06T18:34:59Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "lykov2023": {
+  "arxiv": {
+   "title": "Fast Simulation of High-Depth QAOA Circuits",
+   "authors": [
+    "Danylo Lykov",
+    "Ruslan Shaydulin",
+    "Yue Sun",
+    "Yuri Alexeev",
+    "Marco Pistoia"
+   ],
+   "published": "2023-09-09T17:01:29Z",
+   "journal_ref": "2023 IEEE/ACM Third International Workshop on Quantum Computing Software (QCS)",
+   "doi": "10.1145/3624062.3624216"
+  },
+  "crossref": {
+   "title": "Fast Simulation of High-Depth QAOA Circuits",
+   "authors": [
+    "Danylo Lykov",
+    "Ruslan Shaydulin",
+    "Yue Sun",
+    "Yuri Alexeev",
+    "Marco Pistoia"
+   ],
+   "container": "Proceedings of the SC '23 Workshops of the International Conference on High Performance Computing, Network, Storage, and Analysis",
+   "short": "",
+   "volume": "",
+   "page": "1443-1451",
+   "year": 2023,
+   "type": "proceedings-article"
+  }
+ },
+ "montanezbarrera2025": {
+  "arxiv": {
+   "title": "Towards a Linear-Ramp QAOA protocol: Evidence of a scaling advantage in solving some combinatorial optimization problems",
+   "authors": [
+    "J. A. Montanez-Barrera",
+    "Kristel Michielsen"
+   ],
+   "published": "2024-05-15T08:07:52Z",
+   "journal_ref": "npj Quantum Information 11, 131 (2025)",
+   "doi": "10.1038/s41534-025-01082-1"
+  },
+  "crossref": {
+   "title": "Toward a linear-ramp QAOA protocol: evidence of a scaling advantage in solving some combinatorial optimization problems",
+   "authors": [
+    "J. A. Montañez-Barrera",
+    "Kristel Michielsen"
+   ],
+   "container": "npj Quantum Information",
+   "short": "npj Quantum Inf",
+   "volume": "11",
+   "page": "131",
+   "year": 2025,
+   "type": "journal-article"
+  }
+ },
+ "cadavid2025": {
+  "arxiv": {
+   "title": "Scaling advantage with quantum-enhanced memetic tabu search for LABS",
+   "authors": [
+    "Alejandro Gomez Cadavid",
+    "Pranav Chandarana",
+    "Sebastián V. Romero",
+    "Jan Trautmann",
+    "Enrique Solano",
+    "Taylor Lee Patti",
+    "Narendra N. Hegade"
+   ],
+   "published": "2025-11-06T17:07:10Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "sciorilli2025": {
+  "arxiv": {
+   "title": "A competitive NISQ and qubit-efficient solver for the LABS problem",
+   "authors": [
+    "Marco Sciorilli",
+    "Giancarlo Camilo",
+    "Thiago O. Maciel",
+    "Askery Canabarro",
+    "Lucas Borges",
+    "Leandro Aolita"
+   ],
+   "published": "2025-06-20T18:00:02Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "wang2017mixing": {
+  "arxiv": {
+   "title": "The Mixing method: low-rank coordinate descent for semidefinite programming with diagonal constraints",
+   "authors": [
+    "Po-Wei Wang",
+    "Wei-Cheng Chang",
+    "J. Zico Kolter"
+   ],
+   "published": "2017-06-01T19:58:38Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "wassermann2025": {
+  "arxiv": {
+   "title": "Solving the Market Split Problem with Lattice Enumeration",
+   "authors": [
+    "Alfred Wassermann"
+   ],
+   "published": "2025-08-12T07:46:04Z",
+   "journal_ref": "Math. Prog. Comp. (2026)",
+   "doi": "10.1007/s12532-026-00328-z"
+  },
+  "crossref": {
+   "title": "Solving the market split problem with lattice enumeration",
+   "authors": [
+    "Alfred Wassermann"
+   ],
+   "container": "Mathematical Programming Computation",
+   "short": "Math. Prog. Comp.",
+   "volume": "",
+   "page": "",
+   "year": 2026,
+   "type": "journal-article"
+  }
+ },
+ "kempke2025": {
+  "arxiv": {
+   "title": "GPU accelerated variant of Schroeppel-Shamir's algorithm for solving the market split problem",
+   "authors": [
+    "Nils-Christian Kempke",
+    "Thorsten Koch"
+   ],
+   "published": "2025-07-07T14:28:43Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "zhang2025labs": {
+  "arxiv": {
+   "title": "New Improvements in Solving Large LABS Instances Using Massively Parallelizable Memetic Tabu Search",
+   "authors": [
+    "Zhiwei Zhang",
+    "Jiayu Shen",
+    "Niraj Kumar",
+    "Marco Pistoia"
+   ],
+   "published": "2025-04-01T17:24:41Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "boskovic2017": {
+  "arxiv": {
+   "title": "Low-Autocorrelation Binary Sequences: On Improved Merit Factors and Runtime Predictions to Achieve Them",
+   "authors": [
+    "Borko Bošković",
+    "Franc Brglez",
+    "Janez Brest"
+   ],
+   "published": "2014-06-20T08:00:15Z",
+   "journal_ref": "Applied Soft Computing, Volume 56, July 2017, Pages 262-285",
+   "doi": "10.1016/j.asoc.2017.02.024"
+  },
+  "crossref": {
+   "title": "Low-autocorrelation binary sequences: On improved merit factors and runtime predictions to achieve them",
+   "authors": [
+    "Borko Bošković",
+    "Franc Brglez",
+    "Janez Brest"
+   ],
+   "container": "Applied Soft Computing",
+   "short": "Applied Soft Computing",
+   "volume": "56",
+   "page": "262-285",
+   "year": 2017,
+   "type": "journal-article"
+  }
+ },
+ "ma2017": {
+  "arxiv": {
+   "title": "A Multiple Search Operator Heuristic for the Max-k-cut Problem",
+   "authors": [
+    "Fuda Ma",
+    "Jin-Kao Hao"
+   ],
+   "published": "2015-10-30T16:58:03Z",
+   "journal_ref": "",
+   "doi": ""
+  },
+  "crossref": {
+   "title": "A multiple search operator heuristic for the max-k-cut problem",
+   "authors": [
+    "Fuda Ma",
+    "Jin-Kao Hao"
+   ],
+   "container": "Annals of Operations Research",
+   "short": "Ann Oper Res",
+   "volume": "248",
+   "page": "365-403",
+   "year": 2016,
+   "type": "journal-article"
+  }
+ },
+ "zick2023": {
+  "arxiv": {
+   "title": "Improved Sparse Ising Optimization",
+   "authors": [
+    "Kenneth M. Zick"
+   ],
+   "published": "2023-11-15T17:59:06Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "zick2025": {
+  "arxiv": {
+   "title": "Performance report of heuristic algorithm that cracked the largest Gset Ising problems (G81 cut=14060)",
+   "authors": [
+    "Kenneth M. Zick"
+   ],
+   "published": "2025-05-24T05:07:01Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "chen2023": {
+  "arxiv": {
+   "title": "Monte Carlo Policy Gradient Method for Binary Optimization",
+   "authors": [
+    "Cheng Chen",
+    "Ruitao Chen",
+    "Tianyou Li",
+    "Ruichen Ao",
+    "Zaiwen Wen"
+   ],
+   "published": "2023-07-03T07:01:42Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "lau2026": {
+  "arxiv": {
+   "title": "Competitive scaling of small-subsystem-optimization heuristics for LABS",
+   "authors": [
+    "Ginger E. Lau",
+    "Adil A. Gangat"
+   ],
+   "published": "2026-10-09T22:24:12Z",
+   "journal_ref": "",
+   "doi": ""
+  }
+ },
+ "marino2026review": {
+  "crossref": {
+   "title": "A short review on the maximum clique problem algorithms with classical, AI, and quantum methods",
+   "authors": [
+    "Raffaele Marino",
+    "Lorenzo Buffoni",
+    "Bogdan Zavalnij"
+   ],
+   "container": "Communications Physics",
+   "short": "Commun Phys",
+   "volume": "9",
+   "page": "239",
+   "year": 2026,
+   "type": "journal-article"
+  }
+ },
+ "dunning2018": {
+  "crossref": {
+   "title": "What Works Best When? A Systematic Evaluation of Heuristics for Max-Cut and QUBO",
+   "authors": [
+    "Iain Dunning",
+    "Swati Gupta",
+    "John Silberholz"
+   ],
+   "container": "INFORMS Journal on Computing",
+   "short": "INFORMS Journal on Computing",
+   "volume": "30",
+   "page": "608-624",
+   "year": 2018,
+   "type": "journal-article"
+  }
+ },
+ "rendl2010": {
+  "crossref": {
+   "title": "Solving Max-Cut to optimality by intersecting semidefinite and polyhedral relaxations",
+   "authors": [
+    "Franz Rendl",
+    "Giovanni Rinaldi",
+    "Angelika Wiegele"
+   ],
+   "container": "Mathematical Programming",
+   "short": "Math. Program.",
+   "volume": "121",
+   "page": "307-335",
+   "year": 2008,
+   "type": "journal-article"
+  }
+ },
+ "helmberg2000": {
+  "crossref": {
+   "title": "A Spectral Bundle Method for Semidefinite Programming",
+   "authors": [
+    "C. Helmberg",
+    "F. Rendl"
+   ],
+   "container": "SIAM Journal on Optimization",
+   "short": "SIAM J. Optim.",
+   "volume": "10",
+   "page": "673-696",
+   "year": 2000,
+   "type": "journal-article"
+  }
+ },
+ "sawaya2024": {
+  "crossref": {
+   "title": "HamLib: A library of Hamiltonians for benchmarking quantum algorithms and hardware",
+   "authors": [
+    "Nicolas PD Sawaya",
+    "Daniel Marti-Dafcik",
+    "Yang Ho",
+    "Daniel P Tabor",
+    "David E Bernal Neira",
+    "Alicia B Magann",
+    "Shavindra Premaratne",
+    "Pradeep Dubey",
+    "Anne Matsuura",
+    "Nathan Bishop",
+    "Wibe A de Jong",
+    "Simon Benjamin",
+    "Ojas Parekh",
+    "Norm Tubman",
+    "Katherine Klymko",
+    "Daan Camps"
+   ],
+   "container": "Quantum",
+   "short": "Quantum",
+   "volume": "8",
+   "page": "1559",
+   "year": 2024,
+   "type": "journal-article"
+  }
+ },
+ "lubinski2024": {
+  "crossref": {
+   "title": "Optimization Applications as Quantum Performance Benchmarks",
+   "authors": [
+    "Thomas Lubinski",
+    "Carleton Coffrin",
+    "Catherine McGeoch",
+    "Pratik Sathe",
+    "Joshua Apanavicius",
+    "David Bernal Neira",
+    "Quantum Economic Development Consortium(QED-C) Collaboration"
+   ],
+   "container": "ACM Transactions on Quantum Computing",
+   "short": "ACM Trans. Quantum Comput.",
+   "volume": "5",
+   "page": "1-44",
+   "year": 2024,
+   "type": "journal-article"
+  }
+ },
+ "abbas2024": {
+  "crossref": {
+   "title": "Challenges and opportunities in quantum optimization",
+   "authors": [
+    "Amira Abbas",
+    "Andris Ambainis",
+    "Brandon Augustino",
+    "Andreas Bärtschi",
+    "Harry Buhrman",
+    "Carleton Coffrin",
+    "Giorgio Cortiana",
+    "Vedran Dunjko",
+    "Daniel J. Egger",
+    "Bruce G. Elmegreen",
+    "Nicola Franco",
+    "Filippo Fratini",
+    "Bryce Fuller",
+    "Julien Gacon",
+    "Constantin Gonciulea",
+    "Sander Gribling",
+    "Swati Gupta",
+    "Stuart Hadfield",
+    "Raoul Heese",
+    "Gerhard Kircher",
+    "Thomas Kleinert",
+    "Thorsten Koch",
+    "Georgios Korpas",
+    "Steve Lenk",
+    "Jakub Marecek",
+    "Vanio Markov",
+    "Guglielmo Mazzola",
+    "Stefano Mensa",
+    "Naeimeh Mohseni",
+    "Giacomo Nannicini",
+    "Corey O’Meara",
+    "Elena Peña Tapia",
+    "Sebastian Pokutta",
+    "Manuel Proissl",
+    "Patrick Rebentrost",
+    "Emre Sahin",
+    "Benjamin C. B. Symons",
+    "Sabine Tornow",
+    "Víctor Valls",
+    "Stefan Woerner",
+    "Mira L. Wolf-Bauwens",
+    "Jon Yard",
+    "Sheir Yarkoni",
+    "Dirk Zechiel",
+    "Sergiy Zhuk",
+    "Christa Zoufal"
+   ],
+   "container": "Nature Reviews Physics",
+   "short": "Nat Rev Phys",
+   "volume": "6",
+   "page": "718-735",
+   "year": 2024,
+   "type": "journal-article"
+  }
+ },
+ "ronnow2014": {
+  "crossref": {
+   "title": "Defining and detecting quantum speedup",
+   "authors": [
+    "Troels F. Rønnow",
+    "Zhihui Wang",
+    "Joshua Job",
+    "Sergio Boixo",
+    "Sergei V. Isakov",
+    "David Wecker",
+    "John M. Martinis",
+    "Daniel A. Lidar",
+    "Matthias Troyer"
+   ],
+   "container": "Science",
+   "short": "Science",
+   "volume": "345",
+   "page": "420-424",
+   "year": 2014,
+   "type": "journal-article"
+  }
+ },
+ "andrist2023": {
+  "crossref": {
+   "title": "Hardness of the maximum-independent-set problem on unit-disk graphs and prospects for quantum speedups",
+   "authors": [
+    "Ruben S. Andrist",
+    "Martin J. A. Schuetz",
+    "Pierre Minssen",
+    "Romina Yalovetzky",
+    "Shouvanik Chakrabarti",
+    "Dylan Herman",
+    "Niraj Kumar",
+    "Grant Salton",
+    "Ruslan Shaydulin",
+    "Yue Sun",
+    "Marco Pistoia",
+    "Helmut G. Katzgraber"
+   ],
+   "container": "Physical Review Research",
+   "short": "Phys. Rev. Research",
+   "volume": "5",
+   "page": "043277",
+   "year": 2023,
+   "type": "journal-article"
+  }
+ },
+ "lucas2014": {
+  "crossref": {
+   "title": "Ising formulations of many NP problems",
+   "authors": [
+    "Andrew Lucas"
+   ],
+   "container": "Frontiers in Physics",
+   "short": "Front. Physics",
+   "volume": "2",
+   "page": "",
+   "year": 2014,
+   "type": "journal-article"
+  }
+ },
+ "kadowaki1998": {
+  "crossref": {
+   "title": "Quantum annealing in the transverse Ising model",
+   "authors": [
+    "Tadashi Kadowaki",
+    "Hidetoshi Nishimori"
+   ],
+   "container": "Physical Review E",
+   "short": "Phys. Rev. E",
+   "volume": "58",
+   "page": "5355-5363",
+   "year": 1998,
+   "type": "journal-article"
+  }
+ },
+ "ebadi2022": {
+  "crossref": {
+   "title": "Quantum optimization of maximum independent set using Rydberg atom arrays",
+   "authors": [
+    "S. Ebadi",
+    "A. Keesling",
+    "M. Cain",
+    "T. T. Wang",
+    "H. Levine",
+    "D. Bluvstein",
+    "G. Semeghini",
+    "A. Omran",
+    "J.-G. Liu",
+    "R. Samajdar",
+    "X.-Z. Luo",
+    "B. Nash",
+    "X. Gao",
+    "B. Barak",
+    "E. Farhi",
+    "S. Sachdev",
+    "N. Gemelke",
+    "L. Zhou",
+    "S. Choi",
+    "H. Pichler",
+    "S.-T. Wang",
+    "M. Greiner",
+    "V. Vuletić",
+    "M. D. Lukin"
+   ],
+   "container": "Science",
+   "short": "Science",
+   "volume": "376",
+   "page": "1209-1215",
+   "year": 2022,
+   "type": "journal-article"
+  }
+ },
+ "finzgar2024": {
+  "crossref": {
+   "title": "Designing quantum annealing schedules using Bayesian optimization",
+   "authors": [
+    "Jernej Rudi Finžgar",
+    "Martin J. A. Schuetz",
+    "J. Kyle Brubaker",
+    "Hidetoshi Nishimori",
+    "Helmut G. Katzgraber"
+   ],
+   "container": "Physical Review Research",
+   "short": "Phys. Rev. Research",
+   "volume": "6",
+   "page": "023063",
+   "year": 2024,
+   "type": "journal-article"
+  }
+ },
+ "perseguers2025": {
+  "crossref": {
+   "title": "Hardness-dependent quantum adiabatic schedules for the maximum-independent-set problem",
+   "authors": [
+    "Sébastien Perseguers"
+   ],
+   "container": "Physical Review Applied",
+   "short": "Phys. Rev. Applied",
+   "volume": "23",
+   "page": "064023",
+   "year": 2025,
+   "type": "journal-article"
+  }
+ },
+ "shaydulin2024": {
+  "crossref": {
+   "title": "Evidence of scaling advantage for the quantum approximate optimization algorithm on a classically intractable problem",
+   "authors": [
+    "Ruslan Shaydulin",
+    "Changhao Li",
+    "Shouvanik Chakrabarti",
+    "Matthew DeCross",
+    "Dylan Herman",
+    "Niraj Kumar",
+    "Jeffrey Larson",
+    "Danylo Lykov",
+    "Pierre Minssen",
+    "Yue Sun",
+    "Yuri Alexeev",
+    "Joan M. Dreiling",
+    "John P. Gaebler",
+    "Thomas M. Gatterman",
+    "Justin A. Gerber",
+    "Kevin Gilmore",
+    "Dan Gresh",
+    "Nathan Hewitt",
+    "Chandler V. Horst",
+    "Shaohan Hu",
+    "Jacob Johansen",
+    "Mitchell Matheny",
+    "Tanner Mengle",
+    "Michael Mills",
+    "Steven A. Moses",
+    "Brian Neyenhuis",
+    "Peter Siegfried",
+    "Romina Yalovetzky",
+    "Marco Pistoia"
+   ],
+   "container": "Science Advances",
+   "short": "Sci. Adv.",
+   "volume": "10",
+   "page": "eadm6761",
+   "year": 2024,
+   "type": "journal-article"
+  }
+ },
+ "kim2022wires": {
+  "crossref": {
+   "title": "Rydberg quantum wires for maximum independent set problems",
+   "authors": [
+    "Minhyuk Kim",
+    "Kangheun Kim",
+    "Jaeyong Hwang",
+    "Eun-Gook Moon",
+    "Jaewook Ahn"
+   ],
+   "container": "Nature Physics",
+   "short": "Nat. Phys.",
+   "volume": "18",
+   "page": "755-759",
+   "year": 2022,
+   "type": "journal-article"
+  }
+ },
+ "byun2022": {
+  "crossref": {
+   "title": "Finding the Maximum Independent Sets of Platonic Graphs Using Rydberg Atoms",
+   "authors": [
+    "Andrew Byun",
+    "Minhyuk Kim",
+    "Jaewook Ahn"
+   ],
+   "container": "PRX Quantum",
+   "short": "PRX Quantum",
+   "volume": "3",
+   "page": "030305",
+   "year": 2022,
+   "type": "journal-article"
+  }
+ },
+ "kim2024data": {
+  "crossref": {
+   "title": "Quantum computing dataset of maximum independent set problem on king lattice of over hundred Rydberg atoms",
+   "authors": [
+    "Kangheun Kim",
+    "Minhyuk Kim",
+    "Juyoung Park",
+    "Andrew Byun",
+    "Jaewook Ahn"
+   ],
+   "container": "Scientific Data",
+   "short": "Sci Data",
+   "volume": "11",
+   "page": "111",
+   "year": 2024,
+   "type": "journal-article"
+  }
+ },
+ "wurtz2021": {
+  "crossref": {
+   "title": "Fixed-angle conjectures for the quantum approximate optimization algorithm on regular MaxCut graphs",
+   "authors": [
+    "Jonathan Wurtz",
+    "Danylo Lykov"
+   ],
+   "container": "Physical Review A",
+   "short": "Phys. Rev. A",
+   "volume": "104",
+   "page": "052419",
+   "year": 2021,
+   "type": "journal-article"
+  }
+ },
+ "lamm2017": {
+  "crossref": {
+   "title": "Finding near-optimal independent sets at scale",
+   "authors": [
+    "Sebastian Lamm",
+    "Peter Sanders",
+    "Christian Schulz",
+    "Darren Strash",
+    "Renato F. Werneck"
+   ],
+   "container": "Journal of Heuristics",
+   "short": "J Heuristics",
+   "volume": "23",
+   "page": "207-229",
+   "year": 2017,
+   "type": "journal-article"
+  }
+ },
+ "dahlum2016": {
+  "crossref": {
+   "title": "Accelerating Local Search for the Maximum Independent Set Problem",
+   "authors": [
+    "Jakob Dahlum",
+    "Sebastian Lamm",
+    "Peter Sanders",
+    "Christian Schulz",
+    "Darren Strash",
+    "Renato F. Werneck"
+   ],
+   "container": "Lecture Notes in Computer Science",
+   "short": "",
+   "volume": "",
+   "page": "118-133",
+   "year": 2016,
+   "type": "book-chapter"
+  }
+ },
+ "lamm2019": {
+  "crossref": {
+   "title": "Exactly Solving the Maximum Weight Independent Set Problem on Large Real-World Graphs",
+   "authors": [
+    "Sebastian Lamm",
+    "Christian Schulz",
+    "Darren Strash",
+    "Robert Williger",
+    "Huashuo Zhang"
+   ],
+   "container": "2019 Proceedings of the Twenty-First Workshop on Algorithm Engineering and Experiments (ALENEX)",
+   "short": "",
+   "volume": "",
+   "page": "144-158",
+   "year": 2019,
+   "type": "book-chapter"
+  }
+ },
+ "andrade2012": {
+  "crossref": {
+   "title": "Fast local search for the maximum independent set problem",
+   "authors": [
+    "Diogo V. Andrade",
+    "Mauricio G. C. Resende",
+    "Renato F. Werneck"
+   ],
+   "container": "Journal of Heuristics",
+   "short": "J Heuristics",
+   "volume": "18",
+   "page": "525-547",
+   "year": 2012,
+   "type": "journal-article"
+  }
+ },
+ "burer2002": {
+  "crossref": {
+   "title": "Rank-Two Relaxation Heuristics for MAX-CUT and Other Binary Quadratic Programs",
+   "authors": [
+    "Samuel Burer",
+    "Renato D. C. Monteiro",
+    "Yin Zhang"
+   ],
+   "container": "SIAM Journal on Optimization",
+   "short": "SIAM J. Optim.",
+   "volume": "12",
+   "page": "503-521",
+   "year": 2002,
+   "type": "journal-article"
+  }
+ },
+ "goemans1995": {
+  "crossref": {
+   "title": "Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming",
+   "authors": [
+    "Michel X. Goemans",
+    "David P. Williamson"
+   ],
+   "container": "Journal of the ACM",
+   "short": "J. ACM",
+   "volume": "42",
+   "page": "1115-1145",
+   "year": 1995,
+   "type": "journal-article"
+  }
+ },
+ "kirkpatrick1983": {
+  "crossref": {
+   "title": "Optimization by Simulated Annealing",
+   "authors": [
+    "S. Kirkpatrick",
+    "C. D. Gelatt",
+    "M. P. Vecchi"
+   ],
+   "container": "Science",
+   "short": "Science",
+   "volume": "220",
+   "page": "671-680",
+   "year": 1983,
+   "type": "journal-article"
+  }
+ },
+ "seitz2005": {
+  "crossref": {
+   "title": "Focused local search for random 3-satisfiability",
+   "authors": [
+    "Sakari Seitz",
+    "Mikko Alava",
+    "Pekka Orponen"
+   ],
+   "container": "Journal of Statistical Mechanics: Theory and Experiment",
+   "short": "J. Stat. Mech.",
+   "volume": "2005",
+   "page": "P06006",
+   "year": 2005,
+   "type": "journal-article"
+  }
+ },
+ "gallardo2009": {
+  "crossref": {
+   "title": "Finding low autocorrelation binary sequences with memetic algorithms",
+   "authors": [
+    "José E. Gallardo",
+    "Carlos Cotta",
+    "Antonio J. Fernández"
+   ],
+   "container": "Applied Soft Computing",
+   "short": "Applied Soft Computing",
+   "volume": "9",
+   "page": "1252-1262",
+   "year": 2009,
+   "type": "journal-article"
+  }
+ },
+ "shylo2015": {
+  "crossref": {
+   "title": "Teams of Global Equilibrium Search Algorithms for Solving the Weighted Maximum Cut Problem in Parallel",
+   "authors": [
+    "V. P. Shylo",
+    "F. Glover",
+    "I. V. Sergienko"
+   ],
+   "container": "Cybernetics and Systems Analysis",
+   "short": "Cybern Syst Anal",
+   "volume": "51",
+   "page": "16-24",
+   "year": 2015,
+   "type": "journal-article"
+  }
+ },
+ "goudet2024": {
+  "crossref": {
+   "title": "A large population island framework for the unconstrained binary quadratic problem",
+   "authors": [
+    "Olivier Goudet",
+    "Adrien Goëffon",
+    "Jin-Kao Hao"
+   ],
+   "container": "Computers &amp; Operations Research",
+   "short": "Computers &amp; Operations Research",
+   "volume": "168",
+   "page": "106684",
+   "year": 2024,
+   "type": "journal-article"
+  }
+ },
+ "benlic2013": {
+  "crossref": {
+   "title": "Breakout Local Search for the Max-Cutproblem",
+   "authors": [
+    "Una Benlic",
+    "Jin-Kao Hao"
+   ],
+   "container": "Engineering Applications of Artificial Intelligence",
+   "short": "Engineering Applications of Artificial Intelligence",
+   "volume": "26",
+   "page": "1162-1173",
+   "year": 2013,
+   "type": "journal-article"
+  }
+ },
+ "hen2015": {
+  "crossref": {
+   "title": "Probing for quantum speedup in spin-glass problems with planted solutions",
+   "authors": [
+    "Itay Hen",
+    "Joshua Job",
+    "Tameem Albash",
+    "Troels F. Rønnow",
+    "Matthias Troyer",
+    "Daniel A. Lidar"
+   ],
+   "container": "Physical Review A",
+   "short": "Phys. Rev. A",
+   "volume": "92",
+   "page": "042325",
+   "year": 2015,
+   "type": "journal-article"
+  }
+ },
+ "hamze2020": {
+  "crossref": {
+   "title": "Wishart planted ensemble: A tunably rugged pairwise Ising model with a first-order phase transition",
+   "authors": [
+    "Firas Hamze",
+    "Jack Raymond",
+    "Christopher A. Pattison",
+    "Katja Biswas",
+    "Helmut G. Katzgraber"
+   ],
+   "container": "Physical Review E",
+   "short": "Phys. Rev. E",
+   "volume": "101",
+   "page": "052102",
+   "year": 2020,
+   "type": "journal-article"
+  }
+ },
+ "cornuejols1999": {
+  "crossref": {
+   "title": "A Class of Hard Small 0-1 Programs",
+   "authors": [
+    "Gérard Cornuéjols",
+    "Milind Dawande"
+   ],
+   "container": "INFORMS Journal on Computing",
+   "short": "INFORMS Journal on Computing",
+   "volume": "11",
+   "page": "205-210",
+   "year": 1999,
+   "type": "journal-article"
+  }
+ },
+ "aardal2000": {
+  "crossref": {
+   "title": "Market Split and Basis Reduction: Towards a Solution of the Cornuéjols-Dawande Instances",
+   "authors": [
+    "K. Aardal",
+    "R. E. Bixby",
+    "C. A. J. Hurkens",
+    "A. K. Lenstra",
+    "J. W. Smeltink"
+   ],
+   "container": "INFORMS Journal on Computing",
+   "short": "INFORMS Journal on Computing",
+   "volume": "12",
+   "page": "192-202",
+   "year": 2000,
+   "type": "journal-article"
+  }
+ },
+ "lll1982": {
+  "crossref": {
+   "title": "Factoring polynomials with rational coefficients",
+   "authors": [
+    "A. K. Lenstra",
+    "H. W. Lenstra",
+    "L. Lovász"
+   ],
+   "container": "Mathematische Annalen",
+   "short": "Math. Ann.",
+   "volume": "261",
+   "page": "515-534",
+   "year": 1982,
+   "type": "journal-article"
+  }
+ },
+ "schnorr1994": {
+  "crossref": {
+   "title": "Lattice basis reduction: Improved practical algorithms and solving subset sum problems",
+   "authors": [
+    "C. P. Schnorr",
+    "M. Euchner"
+   ],
+   "container": "Mathematical Programming",
+   "short": "Mathematical Programming",
+   "volume": "66",
+   "page": "181-199",
+   "year": 1994,
+   "type": "journal-article"
+  }
+ },
+ "schroeppel1981": {
+  "crossref": {
+   "title": "A $T = O(2^{n/2} )$, $S = O(2^{n/4} )$ Algorithm for Certain NP-Complete Problems",
+   "authors": [
+    "Richard Schroeppel",
+    "Adi Shamir"
+   ],
+   "container": "SIAM Journal on Computing",
+   "short": "SIAM J. Comput.",
+   "volume": "10",
+   "page": "456-464",
+   "year": 1981,
+   "type": "journal-article"
+  }
+ },
+ "lagarias1985": {
+  "crossref": {
+   "title": "Solving low-density subset sum problems",
+   "authors": [
+    "J. C. Lagarias",
+    "A. M. Odlyzko"
+   ],
+   "container": "Journal of the ACM",
+   "short": "J. ACM",
+   "volume": "32",
+   "page": "229-246",
+   "year": 1985,
+   "type": "journal-article"
+  }
+ },
+ "fips203": {
+  "crossref": {
+   "title": "Module-lattice-based key-encapsulation mechanism standard",
+   "authors": [
+    "National Institute of Standards and Technology (US)"
+   ],
+   "container": "",
+   "short": "",
+   "volume": "",
+   "page": "",
+   "year": 2024,
+   "type": "report"
+  }
+ },
+ "packebusch2016": {
+  "crossref": {
+   "title": "Low autocorrelation binary sequences",
+   "authors": [
+    "Tom Packebusch",
+    "Stephan Mertens"
+   ],
+   "container": "Journal of Physics A: Mathematical and Theoretical",
+   "short": "J. Phys. A: Math. Theor.",
+   "volume": "49",
+   "page": "165001",
+   "year": 2016,
+   "type": "journal-article"
+  }
+ },
+ "bernasconi1987": {
+  "crossref": {
+   "title": "Low autocorrelation binary sequences : statistical mechanics and configuration space analysis",
+   "authors": [
+    "J. Bernasconi"
+   ],
+   "container": "Journal de Physique",
+   "short": "J. Phys. France",
+   "volume": "48",
+   "page": "559-567",
+   "year": 1987,
+   "type": "journal-article"
+  }
+ },
+ "wilson1927": {
+  "crossref": {
+   "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+   "authors": [
+    "Edwin B. Wilson"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "short": "Journal of the American Statistical Association",
+   "volume": "22",
+   "page": "209-212",
+   "year": 1927,
+   "type": "journal-article"
+  }
+ },
+ "efron1979": {
+  "crossref": {
+   "title": "Bootstrap Methods: Another Look at the Jackknife",
+   "authors": [
+    "B. Efron"
+   ],
+   "container": "The Annals of Statistics",
+   "short": "Ann. Statist.",
+   "volume": "7",
+   "page": "1-26",
+   "year": 1979,
+   "type": "journal-article"
+  }
+ },
+ "karp1972": {
+  "crossref": {
+   "title": "Reducibility among Combinatorial Problems",
+   "authors": [
+    "Richard M. Karp"
+   ],
+   "container": "Complexity of Computer Computations",
+   "short": "",
+   "volume": "",
+   "page": "85-103",
+   "year": 1972,
+   "type": "book-chapter"
+  }
+ },
+ "cook1971": {
+  "crossref": {
+   "title": "The complexity of theorem-proving procedures",
+   "authors": [
+    "Stephen A. Cook"
+   ],
+   "container": "Proceedings of the third annual ACM symposium on Theory of computing  - STOC '71",
+   "short": "",
+   "volume": "",
+   "page": "151-158",
+   "year": 1971,
+   "type": "proceedings-article"
+  }
+ },
+ "hastad1999": {
+  "crossref": {
+   "title": "Clique is hard to approximate within n1−ε",
+   "authors": [
+    "Johan Håstad"
+   ],
+   "container": "Acta Mathematica",
+   "short": "Acta Math.",
+   "volume": "182",
+   "page": "105-142",
+   "year": 1999,
+   "type": "journal-article"
+  }
+ },
+ "zuckerman2007": {
+  "crossref": {
+   "title": "",
+   "authors": [
+    "David Zuckerman"
+   ],
+   "container": "Theory of Computing",
+   "short": "Theory of Comput.",
+   "volume": "3",
+   "page": "103-128",
+   "year": 2007,
+   "type": "journal-article"
+  }
+ },
+ "clark1990": {
+  "crossref": {
+   "title": "Unit disk graphs",
+   "authors": [
+    "Brent N. Clark",
+    "Charles J. Colbourn",
+    "David S. Johnson"
+   ],
+   "container": "Discrete Mathematics",
+   "short": "Discrete Mathematics",
+   "volume": "86",
+   "page": "165-177",
+   "year": 1990,
+   "type": "journal-article"
+  }
+ },
+ "hunt1998": {
+  "crossref": {
+   "title": "NC-Approximation Schemes for NP- and PSPACE-Hard Problems for Geometric Graphs",
+   "authors": [
+    "Harry B Hunt",
+    "Madhav V Marathe",
+    "Venkatesh Radhakrishnan",
+    "S.S Ravi",
+    "Daniel J Rosenkrantz",
+    "Richard E Stearns"
+   ],
+   "container": "Journal of Algorithms",
+   "short": "Journal of Algorithms",
+   "volume": "26",
+   "page": "238-274",
+   "year": 1998,
+   "type": "journal-article"
+  }
+ },
+ "deberg2020": {
+  "crossref": {
+   "title": "A Framework for Exponential-Time-Hypothesis--Tight Algorithms and Lower Bounds in Geometric Intersection Graphs",
+   "authors": [
+    "Mark de Berg",
+    "Hans L. Bodlaender",
+    "Sándor Kisfaludi-Bak",
+    "Dániel Marx",
+    "Tom C. van der Zanden"
+   ],
+   "container": "SIAM Journal on Computing",
+   "short": "SIAM J. Comput.",
+   "volume": "49",
+   "page": "1291-1331",
+   "year": 2020,
+   "type": "journal-article"
+  }
+ },
+ "barahona1982": {
+  "crossref": {
+   "title": "On the computational complexity of Ising spin glass models",
+   "authors": [
+    "F Barahona"
+   ],
+   "container": "Journal of Physics A: Mathematical and General",
+   "short": "J. Phys. A: Math. Gen.",
+   "volume": "15",
+   "page": "3241-3253",
+   "year": 1982,
+   "type": "journal-article"
+  }
+ },
+ "hastad2001": {
+  "crossref": {
+   "title": "Some optimal inapproximability results",
+   "authors": [
+    "Johan Håstad"
+   ],
+   "container": "Journal of the ACM",
+   "short": "J. ACM",
+   "volume": "48",
+   "page": "798-859",
+   "year": 2001,
+   "type": "journal-article"
+  }
+ },
+ "khot2007": {
+  "crossref": {
+   "title": "Optimal Inapproximability Results for MAX‐CUT and Other 2‐Variable CSPs?",
+   "authors": [
+    "Subhash Khot",
+    "Guy Kindler",
+    "Elchanan Mossel",
+    "Ryan O’Donnell"
+   ],
+   "container": "SIAM Journal on Computing",
+   "short": "SIAM J. Comput.",
+   "volume": "37",
+   "page": "319-357",
+   "year": 2007,
+   "type": "journal-article"
+  }
+ },
+ "mezard2002": {
+  "crossref": {
+   "title": "Analytic and Algorithmic Solution of Random Satisfiability Problems",
+   "authors": [
+    "M. Mézard",
+    "G. Parisi",
+    "R. Zecchina"
+   ],
+   "container": "Science",
+   "short": "Science",
+   "volume": "297",
+   "page": "812-815",
+   "year": 2002,
+   "type": "journal-article"
+  }
+ },
+ "krzakala2007": {
+  "crossref": {
+   "title": "Gibbs states and the set of solutions of random constraint satisfaction problems",
+   "authors": [
+    "Florent Krz̧akała",
+    "Andrea Montanari",
+    "Federico Ricci-Tersenghi",
+    "Guilhem Semerjian",
+    "Lenka Zdeborová"
+   ],
+   "container": "Proceedings of the National Academy of Sciences",
+   "short": "Proc. Natl. Acad. Sci. U.S.A.",
+   "volume": "104",
+   "page": "10318-10323",
+   "year": 2007,
+   "type": "journal-article"
+  }
+ },
+ "mertens2006": {
+  "crossref": {
+   "title": "Threshold values of random <i>K</i>‐SAT from the cavity method",
+   "authors": [
+    "Stephan Mertens",
+    "Marc Mézard",
+    "Riccardo Zecchina"
+   ],
+   "container": "Random Structures &amp; Algorithms",
+   "short": "Random Struct Algorithms",
+   "volume": "28",
+   "page": "340-373",
+   "year": 2005,
+   "type": "journal-article"
+  }
+ },
+ "ding2022": {
+  "crossref": {
+   "title": "Proof of the satisfiability conjecture for large $k$",
+   "authors": [
+    "Jian Ding",
+    "Allan Sly",
+    "Nike Sun"
+   ],
+   "container": "Annals of Mathematics",
+   "short": "Ann. of Math. (2)",
+   "volume": "196",
+   "page": "1-388",
+   "year": 2022,
+   "type": "journal-article"
+  }
+ },
+ "xu2000": {
+  "crossref": {
+   "title": "Exact Phase Transitions in Random Constraint Satisfaction Problems",
+   "authors": [
+    "K. Xu",
+    "W. Li"
+   ],
+   "container": "Journal of Artificial Intelligence Research",
+   "short": "jair",
+   "volume": "12",
+   "page": "93-103",
+   "year": 2000,
+   "type": "journal-article"
+  }
+ },
+ "xu2007": {
+  "crossref": {
+   "title": "Random constraint satisfaction: Easy generation of hard (satisfiable) instances",
+   "authors": [
+    "Ke Xu",
+    "Frédéric Boussemart",
+    "Fred Hemery",
+    "Christophe Lecoutre"
+   ],
+   "container": "Artificial Intelligence",
+   "short": "Artificial Intelligence",
+   "volume": "171",
+   "page": "514-534",
+   "year": 2007,
+   "type": "journal-article"
+  }
+ },
+ "szabo2019": {
+  "crossref": {
+   "title": "Benchmark Problems for Exhaustive Exact Maximum Clique Search Algorithms",
+   "authors": [
+    "Sándor Szabó",
+    "Bogdán Zaválnij"
+   ],
+   "container": "Informatica",
+   "short": "IJCAI",
+   "volume": "43",
+   "page": "",
+   "year": 2019,
+   "type": "journal-article"
+  }
+ }
+}

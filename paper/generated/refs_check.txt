@@ -1,0 +1,237 @@
+-- qvsc: no DOI or eprint, not checked
+ok marino2026review [crossref] A short review on the maximum clique problem algorithms with classical, AI, and quantum me
+    Communications Physics (Commun Phys) 9, 239 (2026)
+ok skenderi2026 [arxiv] Benchmarking Graph Neural Networks in Solving Hard Constraint Satisfaction Problems
+    authors: Geri Skenderi, Lorenzo Buffoni, Francesco D'Amico, David Machado, Raffaele Marino, Matteo Negri, Federico Ricci-Tersenghi, Carlo Lucibello, Maria Chiara Angelini
+!! qoblib [crossref] The Quantum Optimization Benchmarking Library
+    title
+     bib: Quantum Optimization Benchmarking Library -- The Intractable Decathlon
+     reg: The Quantum Optimization Benchmarking Library
+    authors: Thorsten Koch, David E. Bernal Neira, Ying Chen, Giorgio Cortiana, Daniel J. Egger, Raoul Heese, Narendra N. Hegade, Alejandro Gomez Cadavid, Rhea Huang, Toshinari Itoko, Thomas Kleinert, Pedro Maciel Xavier ...
+    Nature Computational Science (Nat Comput Sci) 6, 653-671 (2026)
+ok qoblib [arxiv] Quantum Optimization Benchmarking Library - The Intractable Decathlon
+    (info) arXiv journal_ref: Nat Comput Sci 6, 653-671 (2026) doi: 10.1038/s43588-026-00991-1
+    authors: Thorsten Koch, David E. Bernal Neira, Ying Chen, Giorgio Cortiana, Daniel J. Egger, Raoul Heese, Narendra N. Hegade, Alejandro Gomez Cadavid, Rhea Huang, Toshinari Itoko, Thomas Kleinert, Pedro Maciel Xavier ...
+ok dunning2018 [crossref] What Works Best When? A Systematic Evaluation of Heuristics for Max-Cut and QUBO
+    INFORMS Journal on Computing (INFORMS Journal on Computing) 30, 608-624 (2018)
+!! rendl2010 [crossref] Solving Max-Cut to optimality by intersecting semidefinite and polyhedral relaxations
+    year: bib 2010 vs reg 2008
+    Mathematical Programming (Math. Program.) 121, 307-335 (2008)
+ok helmberg2000 [crossref] A Spectral Bundle Method for Semidefinite Programming
+    SIAM Journal on Optimization (SIAM J. Optim.) 10, 673-696 (2000)
+ok sawaya2024 [crossref] HamLib: A library of Hamiltonians for benchmarking quantum algorithms and hardware
+    authors: Nicolas PD Sawaya, Daniel Marti-Dafcik, Yang Ho, Daniel P Tabor, David E Bernal Neira, Alicia B Magann, Shavindra Premaratne, Pradeep Dubey, Anne Matsuura, Nathan Bishop, Wibe A de Jong, Simon Benjamin ...
+    Quantum (Quantum) 8, 1559 (2024)
+ok lubinski2024 [crossref] Optimization Applications as Quantum Performance Benchmarks
+    authors: Thomas Lubinski, Carleton Coffrin, Catherine McGeoch, Pratik Sathe, Joshua Apanavicius, David Bernal Neira, Quantum Economic Development Consortium(QED-C) Collaboration
+    ACM Transactions on Quantum Computing (ACM Trans. Quantum Comput.) 5, 1-44 (2024)
+ok abbas2024 [crossref] Challenges and opportunities in quantum optimization
+    authors: Amira Abbas, Andris Ambainis, Brandon Augustino, Andreas Bärtschi, Harry Buhrman, Carleton Coffrin, Giorgio Cortiana, Vedran Dunjko, Daniel J. Egger, Bruce G. Elmegreen, Nicola Franco, Filippo Fratini ...
+    Nature Reviews Physics (Nat Rev Phys) 6, 718-735 (2024)
+ok ronnow2014 [crossref] Defining and detecting quantum speedup
+    Science (Science) 345, 420-424 (2014)
+ok andrist2023 [crossref] Hardness of the maximum-independent-set problem on unit-disk graphs and prospects for quan
+    Physical Review Research (Phys. Rev. Research) 5, 043277 (2023)
+ok lucas2014 [crossref] Ising formulations of many NP problems
+    Frontiers in Physics (Front. Physics) 2,  (2014)
+ok farhi2014 [arxiv] A Quantum Approximate Optimization Algorithm
+    authors: Edward Farhi, Jeffrey Goldstone, Sam Gutmann
+ok kadowaki1998 [crossref] Quantum annealing in the transverse Ising model
+    Physical Review E (Phys. Rev. E) 58, 5355-5363 (1998)
+ok pichler2018 [arxiv] Quantum Optimization for Maximum Independent Set Using Rydberg Atom Arrays
+    authors: Hannes Pichler, Sheng-Tao Wang, Leo Zhou, Soonwon Choi, Mikhail D. Lukin
+ok ebadi2022 [crossref] Quantum optimization of maximum independent set using Rydberg atom arrays
+    authors: S. Ebadi, A. Keesling, M. Cain, T. T. Wang, H. Levine, D. Bluvstein, G. Semeghini, A. Omran, J.-G. Liu, R. Samajdar, X.-Z. Luo, B. Nash ...
+    Science (Science) 376, 1209-1215 (2022)
+ok schuetz2026 [crossref] Quantum-informed reduction algorithm for the maximum independent set problem
+    authors: Martin J. A. Schuetz, Romina Yalovetzky, Ruben S. Andrist, Grant Salton, Yue Sun, Rudy Raymond, Shouvanik Chakrabarti, Atithi Acharya, Ruslan Shaydulin, Marco Pistoia, Helmut G. Katzgraber
+    Physical Review Research (Phys. Rev. Research) 8, 033296 (2026)
+!! schuetz2026 [arxiv] qReduMIS: A Quantum-Informed Reduction Algorithm for the Maximum Independent Set Problem
+    title
+     bib: Quantum-informed reduction algorithm for the maximum independent set problem
+     reg: qReduMIS: A Quantum-Informed Reduction Algorithm for the Maximum Independent Set Problem
+    (info) arXiv journal_ref: Phys. Rev. Research 8, 033296 (2026) doi: 10.1103/nh3b-1wv5
+    authors: Martin J. A. Schuetz, Romina Yalovetzky, Ruben S. Andrist, Grant Salton, Yue Sun, Rudy Raymond, Shouvanik Chakrabarti, Atithi Acharya, Ruslan Shaydulin, Marco Pistoia, Helmut G. Katzgraber
+ok finzgar2024 [crossref] Designing quantum annealing schedules using Bayesian optimization
+    authors: Jernej Rudi Finžgar, Martin J. A. Schuetz, J. Kyle Brubaker, Hidetoshi Nishimori, Helmut G. Katzgraber
+    Physical Review Research (Phys. Rev. Research) 6, 023063 (2024)
+ok perseguers2025 [crossref] Hardness-dependent quantum adiabatic schedules for the maximum-independent-set problem
+    Physical Review Applied (Phys. Rev. Applied) 23, 064023 (2025)
+ok rava2025 [arxiv] Benchmarking neutral atom-based quantum processors at scale
+    authors: Andrea B. Rava, Kristel Michielsen, J. A. Montanez-Barrera
+ok pelofske2026 [arxiv] Benchmarking Two Analog Quantum Computer Modalities with Quantum Annealing of Maximum Inde
+    authors: Elijah Pelofske
+ok angara2026 [arxiv] Experimental Workflows for Combinatorial Optimization: Towards Quantum Advantage
+    authors: Prashanti Priya Angara, Luis F. Rivera, Ulrike Stege, Hausi Müller, Ibrahim Shehzad, Sean Wagner
+ok pelofske2023 [crossref] High-Round QAOA for MAX $k$-SAT on Trapped Ion NISQ Devices
+    2023 IEEE International Conference on Quantum Computing and Engineering (QCE) () , 506-517 (2023)
+ok pelofske2023 [arxiv] High-Round QAOA for MAX $k$-SAT on Trapped Ion NISQ Devices
+    (info) arXiv journal_ref:  doi: 10.1109/QCE57702.2023.00064
+    authors: Elijah Pelofske, Andreas Bärtschi, John Golden, Stephan Eidenbenz
+ok shaydulin2024 [crossref] Evidence of scaling advantage for the quantum approximate optimization algorithm on a clas
+    authors: Ruslan Shaydulin, Changhao Li, Shouvanik Chakrabarti, Matthew DeCross, Dylan Herman, Niraj Kumar, Jeffrey Larson, Danylo Lykov, Pierre Minssen, Yue Sun, Yuri Alexeev, Joan M. Dreiling ...
+    Science Advances (Sci. Adv.) 10, eadm6761 (2024)
+ok kim2022wires [crossref] Rydberg quantum wires for maximum independent set problems
+    Nature Physics (Nat. Phys.) 18, 755-759 (2022)
+ok byun2022 [crossref] Finding the Maximum Independent Sets of Platonic Graphs Using Rydberg Atoms
+    PRX Quantum (PRX Quantum) 3, 030305 (2022)
+ok wybo2026 [arxiv] A scalable quantum-enhanced greedy algorithm for maximum independent set problems
+    authors: Elisabeth Wybo, Jami Rönkkö, Olli Hirviniemi, Jernej Rudi Finžgar, Martin Leib
+ok cazals2025 [arxiv] Identifying hard native instances for the maximum independent set problem on neutral atoms
+    authors: Pierre Cazals, Aymeric François, Loïc Henriet, Lucas Leclerc, Malory Marin, Yassine Naghmouchi, Wesley da Silva Coelho, Florian Sikora, Vittorio Vitale, Rémi Watrigant, Monique Witt Garzillo, Constantin Dalyac
+ok kim2024data [crossref] Quantum computing dataset of maximum independent set problem on king lattice of over hundr
+    Scientific Data (Sci Data) 11, 111 (2024)
+ok wurtz2021 [crossref] Fixed-angle conjectures for the quantum approximate optimization algorithm on regular MaxC
+    Physical Review A (Phys. Rev. A) 104, 052419 (2021)
+ok lykov2023 [crossref] Fast Simulation of High-Depth QAOA Circuits
+    Proceedings of the SC '23 Workshops of the International Conference on High Performance Computing, Network, Storage, and Analysis () , 1443-1451 (2023)
+ok lykov2023 [arxiv] Fast Simulation of High-Depth QAOA Circuits
+    (info) arXiv journal_ref: 2023 IEEE/ACM Third International Workshop on Quantum Computing Software (QCS) doi: 10.1145/3624062.3624216
+    authors: Danylo Lykov, Ruslan Shaydulin, Yue Sun, Yuri Alexeev, Marco Pistoia
+ok montanezbarrera2025 [crossref] Toward a linear-ramp QAOA protocol: evidence of a scaling advantage in solving some combin
+    npj Quantum Information (npj Quantum Inf) 11, 131 (2025)
+!! montanezbarrera2025 [arxiv] Towards a Linear-Ramp QAOA protocol: Evidence of a scaling advantage in solving some combi
+    title
+     bib: Toward a linear-ramp {QAOA} protocol: evidence of a scaling advantage in solving some combinatorial optimization problems
+     reg: Towards a Linear-Ramp QAOA protocol: Evidence of a scaling advantage in solving some combinatorial optimization problems
+    (info) arXiv journal_ref: npj Quantum Information 11, 131 (2025) doi: 10.1038/s41534-025-01082-1
+    authors: J. A. Montanez-Barrera, Kristel Michielsen
+ok cadavid2025 [arxiv] Scaling advantage with quantum-enhanced memetic tabu search for LABS
+    authors: Alejandro Gomez Cadavid, Pranav Chandarana, Sebastián V. Romero, Jan Trautmann, Enrique Solano, Taylor Lee Patti, Narendra N. Hegade
+ok sciorilli2025 [arxiv] A competitive NISQ and qubit-efficient solver for the LABS problem
+    authors: Marco Sciorilli, Giancarlo Camilo, Thiago O. Maciel, Askery Canabarro, Lucas Borges, Leandro Aolita
+ok lamm2017 [crossref] Finding near-optimal independent sets at scale
+    Journal of Heuristics (J Heuristics) 23, 207-229 (2017)
+ok dahlum2016 [crossref] Accelerating Local Search for the Maximum Independent Set Problem
+    Lecture Notes in Computer Science () , 118-133 (2016)
+ok lamm2019 [crossref] Exactly Solving the Maximum Weight Independent Set Problem on Large Real-World Graphs
+    2019 Proceedings of the Twenty-First Workshop on Algorithm Engineering and Experiments (ALENEX) () , 144-158 (2019)
+ok andrade2012 [crossref] Fast local search for the maximum independent set problem
+    Journal of Heuristics (J Heuristics) 18, 525-547 (2012)
+-- cpsat: no DOI or eprint, not checked
+ok burer2002 [crossref] Rank-Two Relaxation Heuristics for MAX-CUT and Other Binary Quadratic Programs
+    SIAM Journal on Optimization (SIAM J. Optim.) 12, 503-521 (2002)
+ok goemans1995 [crossref] Improved approximation algorithms for maximum cut and satisfiability problems using semide
+    Journal of the ACM (J. ACM) 42, 1115-1145 (1995)
+ok wang2017mixing [arxiv] The Mixing method: low-rank coordinate descent for semidefinite programming with diagonal 
+    authors: Po-Wei Wang, Wei-Cheng Chang, J. Zico Kolter
+ok kirkpatrick1983 [crossref] Optimization by Simulated Annealing
+    Science (Science) 220, 671-680 (1983)
+ok seitz2005 [crossref] Focused local search for random 3-satisfiability
+    Journal of Statistical Mechanics: Theory and Experiment (J. Stat. Mech.) 2005, P06006 (2005)
+-- hoos2000: no DOI or eprint, not checked
+ok wassermann2025 [crossref] Solving the market split problem with lattice enumeration
+    Mathematical Programming Computation (Math. Prog. Comp.) ,  (2026)
+ok wassermann2025 [arxiv] Solving the Market Split Problem with Lattice Enumeration
+    (info) arXiv journal_ref: Math. Prog. Comp. (2026) doi: 10.1007/s12532-026-00328-z
+    authors: Alfred Wassermann
+ok kempke2025 [arxiv] GPU accelerated variant of Schroeppel-Shamir's algorithm for solving the market split prob
+    authors: Nils-Christian Kempke, Thorsten Koch
+ok zhang2025labs [arxiv] New Improvements in Solving Large LABS Instances Using Massively Parallelizable Memetic Ta
+    authors: Zhiwei Zhang, Jiayu Shen, Niraj Kumar, Marco Pistoia
+ok boskovic2017 [crossref] Low-autocorrelation binary sequences: On improved merit factors and runtime predictions to
+    Applied Soft Computing (Applied Soft Computing) 56, 262-285 (2017)
+ok boskovic2017 [arxiv] Low-Autocorrelation Binary Sequences: On Improved Merit Factors and Runtime Predictions to
+    (info) arXiv journal_ref: Applied Soft Computing, Volume 56, July 2017, Pages 262-285 doi: 10.1016/j.asoc.2017.02.024
+    authors: Borko Bošković, Franc Brglez, Janez Brest
+ok gallardo2009 [crossref] Finding low autocorrelation binary sequences with memetic algorithms
+    Applied Soft Computing (Applied Soft Computing) 9, 1252-1262 (2009)
+!! ma2017 [crossref] A multiple search operator heuristic for the max-k-cut problem
+    year: bib 2017 vs reg 2016
+    Annals of Operations Research (Ann Oper Res) 248, 365-403 (2016)
+ok ma2017 [arxiv] A Multiple Search Operator Heuristic for the Max-k-cut Problem
+    authors: Fuda Ma, Jin-Kao Hao
+ok shylo2015 [crossref] Teams of Global Equilibrium Search Algorithms for Solving the Weighted Maximum Cut Problem
+    Cybernetics and Systems Analysis (Cybern Syst Anal) 51, 16-24 (2015)
+ok goudet2024 [crossref] A large population island framework for the unconstrained binary quadratic problem
+    Computers &amp; Operations Research (Computers &amp; Operations Research) 168, 106684 (2024)
+ok zick2023 [arxiv] Improved Sparse Ising Optimization
+    authors: Kenneth M. Zick
+ok zick2025 [arxiv] Performance report of heuristic algorithm that cracked the largest Gset Ising problems (G8
+    authors: Kenneth M. Zick
+ok chen2023 [arxiv] Monte Carlo Policy Gradient Method for Binary Optimization
+    authors: Cheng Chen, Ruitao Chen, Tianyou Li, Ruichen Ao, Zaiwen Wen
+!! benlic2013 [crossref] Breakout Local Search for the Max-Cutproblem
+    title
+     bib: Breakout local search for the max-cut problem
+     reg: Breakout Local Search for the Max-Cutproblem
+    Engineering Applications of Artificial Intelligence (Engineering Applications of Artificial Intelligence) 26, 1162-1173 (2013)
+ok hen2015 [crossref] Probing for quantum speedup in spin-glass problems with planted solutions
+    Physical Review A (Phys. Rev. A) 92, 042325 (2015)
+ok hamze2020 [crossref] Wishart planted ensemble: A tunably rugged pairwise Ising model with a first-order phase t
+    Physical Review E (Phys. Rev. E) 101, 052102 (2020)
+ok cornuejols1999 [crossref] A Class of Hard Small 0-1 Programs
+    INFORMS Journal on Computing (INFORMS Journal on Computing) 11, 205-210 (1999)
+ok aardal2000 [crossref] Market Split and Basis Reduction: Towards a Solution of the Cornuéjols-Dawande Instances
+    INFORMS Journal on Computing (INFORMS Journal on Computing) 12, 192-202 (2000)
+ok lll1982 [crossref] Factoring polynomials with rational coefficients
+    Mathematische Annalen (Math. Ann.) 261, 515-534 (1982)
+ok schnorr1994 [crossref] Lattice basis reduction: Improved practical algorithms and solving subset sum problems
+    Mathematical Programming (Mathematical Programming) 66, 181-199 (1994)
+ok schroeppel1981 [crossref] A $T = O(2^{n/2} )$, $S = O(2^{n/4} )$ Algorithm for Certain NP-Complete Problems
+    SIAM Journal on Computing (SIAM J. Comput.) 10, 456-464 (1981)
+ok lagarias1985 [crossref] Solving low-density subset sum problems
+    Journal of the ACM (J. ACM) 32, 229-246 (1985)
+!! fips203 [crossref] Module-lattice-based key-encapsulation mechanism standard
+    first author: bib 'national institute of standards' vs reg 'National Institute of Standards and Technology (US)'
+    authors: bib 2 vs reg 1
+     () ,  (2024)
+ok packebusch2016 [crossref] Low autocorrelation binary sequences
+    Journal of Physics A: Mathematical and Theoretical (J. Phys. A: Math. Theor.) 49, 165001 (2016)
+ok bernasconi1987 [crossref] Low autocorrelation binary sequences : statistical mechanics and configuration space analy
+    Journal de Physique (J. Phys. France) 48, 559-567 (1987)
+ok lau2026 [arxiv] Competitive scaling of small-subsystem-optimization heuristics for LABS
+    authors: Ginger E. Lau, Adil A. Gangat
+ok wilson1927 [crossref] Probable Inference, the Law of Succession, and Statistical Inference
+    Journal of the American Statistical Association (Journal of the American Statistical Association) 22, 209-212 (1927)
+ok efron1979 [crossref] Bootstrap Methods: Another Look at the Jackknife
+    The Annals of Statistics (Ann. Statist.) 7, 1-26 (1979)
+ok karp1972 [crossref] Reducibility among Combinatorial Problems
+    Complexity of Computer Computations () , 85-103 (1972)
+ok cook1971 [crossref] The complexity of theorem-proving procedures
+    Proceedings of the third annual ACM symposium on Theory of computing  - STOC '71 () , 151-158 (1971)
+-- garey1979: no DOI or eprint, not checked
+!! hastad1999 [crossref] Clique is hard to approximate within n1−ε
+    first author: bib 'hstad' vs reg 'Johan Håstad'
+    Acta Mathematica (Acta Math.) 182, 105-142 (1999)
+!! zuckerman2007 [crossref] 
+    title
+     bib: Linear Degree Extractors and the Inapproximability of Max Clique and Chromatic Number
+     reg: 
+    Theory of Computing (Theory of Comput.) 3, 103-128 (2007)
+ok clark1990 [crossref] Unit disk graphs
+    Discrete Mathematics (Discrete Mathematics) 86, 165-177 (1990)
+ok hunt1998 [crossref] NC-Approximation Schemes for NP- and PSPACE-Hard Problems for Geometric Graphs
+    Journal of Algorithms (Journal of Algorithms) 26, 238-274 (1998)
+ok deberg2020 [crossref] A Framework for Exponential-Time-Hypothesis--Tight Algorithms and Lower Bounds in Geometri
+    SIAM Journal on Computing (SIAM J. Comput.) 49, 1291-1331 (2020)
+ok barahona1982 [crossref] On the computational complexity of Ising spin glass models
+    Journal of Physics A: Mathematical and General (J. Phys. A: Math. Gen.) 15, 3241-3253 (1982)
+!! hastad2001 [crossref] Some optimal inapproximability results
+    first author: bib 'hstad' vs reg 'Johan Håstad'
+    Journal of the ACM (J. ACM) 48, 798-859 (2001)
+!! khot2007 [crossref] Optimal Inapproximability Results for MAX‐CUT and Other 2‐Variable CSPs?
+    title
+     bib: Optimal Inapproximability Results for {MAX-CUT} and Other 2-Variable {CSPs}?
+     reg: Optimal Inapproximability Results for MAX‐CUT and Other 2‐Variable CSPs?
+    SIAM Journal on Computing (SIAM J. Comput.) 37, 319-357 (2007)
+ok mezard2002 [crossref] Analytic and Algorithmic Solution of Random Satisfiability Problems
+    Science (Science) 297, 812-815 (2002)
+ok krzakala2007 [crossref] Gibbs states and the set of solutions of random constraint satisfaction problems
+    Proceedings of the National Academy of Sciences (Proc. Natl. Acad. Sci. U.S.A.) 104, 10318-10323 (2007)
+!! mertens2006 [crossref] Threshold values of random <i>K</i>‐SAT from the cavity method
+    title
+     bib: Threshold values of random {K-SAT} from the cavity method
+     reg: Threshold values of random <i>K</i>‐SAT from the cavity method
+    year: bib 2006 vs reg 2005
+    Random Structures &amp; Algorithms (Random Struct Algorithms) 28, 340-373 (2005)
+ok ding2022 [crossref] Proof of the satisfiability conjecture for large $k$
+    Annals of Mathematics (Ann. of Math. (2)) 196, 1-388 (2022)
+ok xu2000 [crossref] Exact Phase Transitions in Random Constraint Satisfaction Problems
+    Journal of Artificial Intelligence Research (jair) 12, 93-103 (2000)
+ok xu2007 [crossref] Random constraint satisfaction: Easy generation of hard (satisfiable) instances
+    Artificial Intelligence (Artificial Intelligence) 171, 514-534 (2007)
+ok szabo2019 [crossref] Benchmark Problems for Exhaustive Exact Maximum Clique Search Algorithms
+    Informatica (IJCAI) 43,  (2019)
+
+12 entries with differences
