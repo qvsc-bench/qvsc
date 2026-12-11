@@ -38,6 +38,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24947707
     description: "Zenodo DOI of release v0.2.0"
+  - type: doi
+    value: 10.5281/zenodo.25081950
+    description: "Zenodo DOI of release v0.3.0"
 keywords:
   - quantum computing
   - benchmark
