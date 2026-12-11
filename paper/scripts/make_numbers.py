@@ -27,7 +27,7 @@ MACROS: dict[str, str] = {}
 # The DOI of the release this paper describes. Zenodo assigns it when the release is published on GitHub;
 # until it has been checked on doi.org it stays None and the text shows a visible placeholder.
 VERSION = "0.3.0"
-VERSION_DOI: str | None = None
+VERSION_DOI: str | None = "10.5281/zenodo.25081950"   # release 0.3.0, read from the Zenodo API on 2026-12-11
 CONCEPT_DOI = "10.5281/zenodo.24590732"
 PREVIOUS_DOI = "10.5281/zenodo.24947707"     # release 0.2.0
 
