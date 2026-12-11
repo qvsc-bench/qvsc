@@ -7,6 +7,8 @@ changing between releases as submissions are merged.
 
 ## v0.3.0 (2026-12-11)
 
+Zenodo DOI of this release: [10.5281/zenodo.25081950](https://doi.org/10.5281/zenodo.25081950).
+
 The same five problems and the same instances as v0.2.0: none was added or removed. What changes is how
 results are measured, what they are compared with, and what the repository says about them. The work came in
 four phases, summarised here in order (the sections below list them from the most recent):
