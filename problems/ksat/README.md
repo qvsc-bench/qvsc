@@ -101,10 +101,11 @@ examples: [METRICS.md](../../METRICS.md)). For K-SAT:
 | Column | Meaning for K-SAT |
 |:--|:--|
 | **Source** | `reported (paper)`, `published samples, rechecked` or `verified`, as above |
-| **At target** | instances solved / instances of the track with a known target |
+| **At target** | instances solved (by the best of the R runs) / instances of the track with a known target |
 | **Attempted** | instances with a result / instances in the track |
+| **Runs** | R, the runs per instance: 1 for the exhaustive search, 10 for the simulated rows on uf20-91; "best reported" for the rows of the RandCSPBench paper; "best of all shots" for the QAOA rows of Pelofske et al. and their noiseless twins ([METRICS.md, Runs per instance](../../METRICS.md#runs-per-instance)) |
 | **Mean gap** | mean of (unsatisfied clauses − target) / M over the attempted instances with a known target, in %. M (the number of clauses) is the scale because the target is usually 0 |
-| **Median time to target** | median, over the solved instances, of the run time until the first satisfying (or optimal) assignment |
+| **Median time to target** | median, over the solved instances, of the run time until the first satisfying (or optimal) assignment (per instance, the median over the runs that reach it) |
 | **Budget** | the algorithm's budget (steps, iterations, or wall-clock time per instance) |
 
 Rows are sorted by instances solved, then mean gap, then time.

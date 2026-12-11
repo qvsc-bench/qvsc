@@ -1,7 +1,7 @@
 {
   "title": "QvsC: Quantum vs Classical Optimization Benchmark",
   "upload_type": "software",
-  "description": "<p>An open, verifiable benchmark where quantum, hybrid and classical solvers compete on the same combinatorial optimization instances. Every leaderboard entry is recomputed from a submitted solution file or, for results taken from the literature, marked as reported, with a link to the page and table it comes from. Five problems are live, each with classical reference solvers: Maximum Independent Set (399 instances, including 256 unit-disk graphs of published neutral-atom experiments with their quantum and hybrid results), Max-Cut (401 instances, including planted instances on quantum hardware graphs), K-SAT (89,217 instances indexed from RandCSPBench, SATLIB and a published trapped-ion QAOA experiment, with the published per-instance results as reference), LABS (low-autocorrelation binary sequences, lengths 3 to 128, with the scaling of the time to solution) and Market Split (the 156 QOBLIB instances plus 72 hidden instances with a planted solution). Leaderboard: <a href=\"https://qvsc-bench.github.io/qvsc/\">qvsc-bench.github.io/qvsc</a>. Changes in this version: <a href=\"https://github.com/qvsc-bench/qvsc/blob/main/CHANGELOG.md\">CHANGELOG.md</a>.</p>",
+  "description": "<p>An open, verifiable benchmark where quantum, hybrid and classical solvers compete on the same combinatorial optimization instances. Every leaderboard entry is recomputed from a submitted solution file or, for results taken from the literature, marked as reported, with a link to the page and table it comes from. Five problems are live, each with classical reference solvers and published results of state-of-the-art classical methods: Maximum Independent Set (399 instances, including 256 unit-disk graphs of published neutral-atom experiments with their quantum and hybrid results), Max-Cut (401 instances, including planted instances on quantum hardware graphs), K-SAT (89,217 instances indexed from RandCSPBench, SATLIB and a published trapped-ion QAOA experiment, with the published per-instance results as reference), LABS (low-autocorrelation binary sequences, lengths 3 to 128, with the scaling of the time to solution) and Market Split (the 156 QOBLIB instances plus 72 hidden instances with a planted solution).</p><p>Version 0.3.0 keeps the same instances and adds: an evaluation protocol (10 runs per instance for the cheap stochastic baselines, best and median run, 95% bootstrap intervals, the protocol of every quantum and hybrid row: device, shots, schedule, error mitigation, parameter training, classical steps); the published classical state of the art beside QvsC's baselines (MOH, BLS and MQLib on Max-Cut, scaling exponents on LABS) and a container image for reruns; noiseless QAOA simulations on the smallest instances of every track, labelled as simulated; scaling curves of the cost to reach the target against the instance size, with intervals; and a page on why each instance family is there and what it cannot show.</p><p>Leaderboard: <a href=\"https://qvsc-bench.github.io/qvsc/\">qvsc-bench.github.io/qvsc</a>. Changes in this version: <a href=\"https://github.com/qvsc-bench/qvsc/blob/v0.3.0/CHANGELOG.md\">CHANGELOG.md</a>.</p>",
   "creators": [
     {
       "name": "Marino, Raffaele"
@@ -61,6 +61,26 @@
       "identifier": "10.5281/zenodo.6462687",
       "relation": "references",
       "resource_type": "dataset"
+    },
+    {
+      "identifier": "arXiv:1510.09156",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1016/j.engappai.2012.09.001",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1287/ijoc.2017.0798",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:1406.5301",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://huggingface.co/datasets/qvsc-bench/qvsc",

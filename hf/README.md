@@ -167,8 +167,8 @@ The column `split` is called `test` because the instances are meant for evaluati
   `references.csv` in LABS) and are not trusted until a solution reaches them.
 * `status = optimal` means the best known value meets a proven bound (exact solver, exhaustive search,
   a published proof, or the planted construction), as explained in each `SOURCES.md`.
-* Running times are reported by the submitters and cannot be checked the same way; `submission.toml`
-  gives the hardware and time budget of each submission.
+* Running times cannot be checked the same way: QvsC measures those of its own runs, the other
+  submitters declare theirs; `submission.toml` gives the hardware and time budget of each submission.
 * The K-SAT reference results (`ksat/reference/randcspbench`) are those published by the authors of
   RandCSPBench: their assignments were not published, so these rows are reported, not verified.
 

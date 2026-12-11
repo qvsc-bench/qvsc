@@ -92,8 +92,8 @@ Where the times come from:
 | Market Split | time to the first x with A x = b, as reported (`results.csv`, or the QOBLIB summary files) |
 
 QvsC does not use a looser threshold such as "time to 99% of the target": on these instances it does
-not discriminate between methods (on Max-Cut simulated annealing reaches 99% of the target on 368 of
-401 instances in about 0.01 s).
+not discriminate between methods (on Max-Cut simulated annealing reaches 99% of the target on 391 of
+401 instances with the best of its 10 runs, and on 368 with its first run alone, in about 0.01 s).
 
 ## Tables below the main one, common to every problem
 
@@ -313,8 +313,11 @@ Rules:
 
 ## Machine and software of each run
 
-Times depend on the machine, the compiler and the libraries. From Phase B on (December 2026), QvsC's own
-runs record them:
+Times depend on the machine, the compiler and the libraries. Since Phase B (December 2026), the rule for QvsC's
+own runs of compiled baselines is the following. No published run has used the container yet: the image came
+after the last campaign of compiled baselines, and the noiseless QAOA simulations of Phase C ran outside it
+(Python 3.12 and numpy 2.5.5, the version of the lock, on GitHub-hosted runners; their machines are recorded on
+the branch `quantum-sim-results`, see [REPRODUCE.md](REPRODUCE.md#the-container-image)).
 
 * **The container.** The runs execute inside the image built from the [`Dockerfile`](Dockerfile): Ubuntu
   24.04 fixed by digest; compilers, cmake, GMP and Python in the Ubuntu versions of the day the image was

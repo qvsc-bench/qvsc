@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qvsc"
-version = "0.2.0"
+version = "0.3.0"
 description = "QvsC: Quantum vs Classical Optimization Benchmark. Open, verifiable benchmarks for quantum, hybrid and classical solvers"
 readme = "README.md"
 license = { text = "MIT" }

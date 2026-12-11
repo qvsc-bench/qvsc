@@ -5,9 +5,9 @@ type: software
 authors:
   - family-names: Marino
     given-names: Raffaele
-version: 0.2.0
+version: 0.3.0
 doi: 10.5281/zenodo.24590732
-date-released: 2026-12-07
+date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/qvsc-bench/qvsc"
 url: "https://qvsc-bench.github.io/qvsc/"
@@ -22,7 +22,12 @@ abstract: >-
   K-SAT (89,217 instances indexed from RandCSPBench, SATLIB and a trapped-ion
   QAOA experiment), LABS (sequence lengths 3 to 128) and Market Split (the 156
   QOBLIB instances plus 72 hidden planted ones), each with classical
-  reference solvers.
+  reference solvers and published results of state-of-the-art classical
+  methods. Version 0.3.0 adds an evaluation protocol (several runs per
+  instance, best and median run, 95% confidence intervals, protocol fields
+  for every quantum and hybrid row), noiseless QAOA simulations on the
+  smallest instances, labelled as simulated, and scaling curves of the cost
+  to reach the target.
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24590732
@@ -30,6 +35,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24590733
     description: "Zenodo DOI of release v0.1.0 (each later release has its own DOI on Zenodo)"
+  - type: doi
+    value: 10.5281/zenodo.24947707
+    description: "Zenodo DOI of release v0.2.0"
 keywords:
   - quantum computing
   - benchmark
