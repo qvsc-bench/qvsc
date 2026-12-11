@@ -1,15 +1,17 @@
 # QvsC preprint
 
 Source of the preprint *QvsC: an open, verifiable benchmark of quantum and classical optimization on
-the same instances* (R. Marino), describing release 0.2.0 of this repository.
+the same instances* (R. Marino). Draft 2 describes release 0.3.0 of this repository.
 
-No number in the text is typed by hand. Every number, the rows of Table II and the three figures are
-generated from the repository data (`docs/data/*.json` and the submission folders) by two scripts:
+No number in the text is typed by hand. Every number, the rows of the generated tables and the figures are
+produced from the repository data (`docs/data/*.json` and the submission folders) by two scripts, and a
+third one recomputes a large share of them independently:
 
 | Script | Writes |
 |:--|:--|
-| [`scripts/make_numbers.py`](scripts/make_numbers.py) | `generated/numbers.tex` (one `\newcommand` per number) and `generated/tab_cross_rows.tex` (rows of Table II) |
-| [`scripts/make_figures.py`](scripts/make_figures.py) | `generated/fig_mis_rydberg.pdf`, `generated/fig_labs_scaling.pdf`, `generated/fig_marketsplit.pdf` |
+| [`scripts/make_numbers.py`](scripts/make_numbers.py) | `generated/numbers.tex` (one `\newcommand` per number) and the table rows `generated/tab_cross_rows.tex`, `tab_sim_rows.tex`, `tab_twins_rows.tex`, `tab_sota_rows.tex`, `tab_scaling_rows.tex` |
+| [`scripts/make_figures.py`](scripts/make_figures.py) | `generated/fig_mis_rydberg.pdf`, `generated/fig_marketsplit.pdf`, `generated/fig_scaling.pdf` |
+| [`scripts/verify_numbers.py`](scripts/verify_numbers.py) | nothing: recomputes over 300 of the numbers from the raw files (instance indexes, `results.csv` of the runs, published samples, shots and probabilities), without the `qvsc` package and without the leaderboard JSON, and compares them with `generated/numbers.tex`; exit status 1 on any difference |
 | [`scripts/check_refs.py`](scripts/check_refs.py) | compares `refs.bib` with Crossref and arXiv (run by the workflow `preprint-refs.yml`, because the APIs may be unreachable locally) |
 | [`scripts/make_arxiv.sh`](scripts/make_arxiv.sh) | runs the two generators, compiles, and packs `qvsc-arxiv.tar.gz` for arXiv |
 
@@ -21,6 +23,7 @@ From the repository root, with the package installed (`pip install -e .`) and a 
 ```bash
 python paper/scripts/make_numbers.py
 python paper/scripts/make_figures.py
+python paper/scripts/verify_numbers.py      # optional: independent recomputation, a few seconds
 cd paper && latexmk -pdf main.tex
 ```
 

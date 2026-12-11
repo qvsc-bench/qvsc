@@ -263,6 +263,7 @@ def mis():
             if v >= I[n]["best_known"] and brs.get(n, -1) < I[n]["best_known"]:
                 worse.append((sid, n))
     macro("MISqhBeatsBR", len(worse))
+    hw_inst = set()
     platform = {r["id"]: r["platform"] for r in d["tracks"]["all"]}
     for hw_only, name in [(True, "HW"), (False, "All")]:
         qh_inst = set()
@@ -273,10 +274,37 @@ def mis():
                 continue
             qh_inst |= set(s["sizes"]) | set(s.get("reported") or {})
         macro(f"MISqh{name}Instances", len(qh_inst))
+        if hw_only:
+            hw_inst = qh_inst
         macro(f"MISqh{name}InstancesBR", sum(brs.get(n, -1) >= I[n]["best_known"] for n in qh_inst))
         macro(f"MISqh{name}MaxN", max(I[n]["n"] for n in qh_inst))
     macro("MISqhExperiments", sum(1 for r in d["tracks"]["all"] if r["paradigm"] in ("quantum", "hybrid")
                                   and r["platform"] == "hardware"))
+    # how long the classical references take on the instances with hardware results, by family
+    def runs_of(rid):
+        out: dict[str, list[dict]] = {}
+        with open(ROOT / f"problems/mis/submissions/{rid}/results.csv", newline="", encoding="utf-8") as fh:
+            for rr in csv.DictReader(fh):
+                out.setdefault(rr["instance"], []).append(rr)
+        return out
+    br_runs, cp_runs, ils_runs = runs_of(MIS_BR), runs_of("2026-11-25_cpsat_qvsc-baselines"), runs_of(MIS_ILS)
+    fams = {I[n]["family"] for n in hw_inst}
+    assert fams == {"qoblib", "rydberg-udg"}, fams
+    q_hw = [n for n in hw_inst if I[n]["family"] == "qoblib"]
+    ry_hw = [n for n in hw_inst if I[n]["family"] == "rydberg-udg"]
+    macro("MISqhQoblibInst", len(q_hw))
+    macro("MISqhRydbergInst", len(ry_hw))
+    for n in q_hw:   # CP-SAT proves the optimum of every QOBLIB graph with a hardware result
+        (c,) = cp_runs[n]
+        assert int(c["reported_size"]) == int(c["upper_bound"]) == I[n]["best_known"], n
+    macro("MISqhCPSATmaxS", f"{max(float(cp_runs[n][0]['total_time_s']) for n in q_hw):.1f}")
+    macro("MISqhBRmaxS", f"{max(float(br_runs[n][0]['total_time_s']) for n in q_hw):.0f}")
+    ils_med = []
+    for n in q_hw:
+        t = [float(x["time_to_best_s"]) for x in ils_runs[n] if int(x["reported_size"]) >= I[n]["best_known"]]
+        assert len(t) == len(ils_runs[n]), n   # every run reaches the target
+        ils_med.append(statistics.median(t))
+    macro("MISqhILSmedMaxMs", f"{max(ils_med) * 1000:.0f}")
 
     # QvsC's noiseless QAOA rows (Phase C)
     st = sim_table(d, "all")
@@ -407,6 +435,11 @@ def maxcut():
         if r["tts"] is not None:
             macro(f"MC{name}Tts", fmt_s(r["tts"]))
     macro("MCCPSATAtt", row(d, "all", "2026-11-27_cpsat_qvsc-baselines")["attempted"])
+    subs = d["submissions"]
+    macro("MCCPSATMaxN", max(I[n]["n"] for n in subs["2026-11-27_cpsat_qvsc-baselines"]["cuts"]))
+    macro("MCExactMaxN", max(I[n]["n"] for n in subs["2026-11-27_exact_qvsc-baselines"]["cuts"]))
+    gate = [r for r in I.values() if "gate-scale" in r["tracks"]]
+    assert max(r["n"] for r in gate) == GATE_QUBITS   # the gate-scale track stops at the qubits of IBM Heron
     for track, name in [("planted", "Planted"), ("gate-scale", "Gate"), ("hardware-native", "HW"),
                         ("qaoa", "QAOA"), ("literature", "Lit")]:
         best = max((r for r in d["tracks"][track] if r["source"] == "verified, re-run"), key=lambda r: r["hits"])
@@ -453,7 +486,9 @@ def maxcut():
     macro("MCoptimal", status.get("optimal", 0))
     macro("MCbelowReference", status.get("below-reference", 0))
     # targets set by a published value that no verified QvsC cut reaches
-    macro("MCtargetLiterature", sum(1 for r in I.values() if r["target"] > r["best_known"]))
+    # targets set by a published value that no verified cut reaches (the planted optima are not literature values)
+    macro("MCtargetLiterature", sum(1 for r in I.values() if r["target"] > r["best_known"]
+                                    and r["family"] in ("gset", "biqmac", "mqlib")))
     sg = [r for n, r in I.items() if n.startswith("sg3dl")]
     macro("MCsgThreeD", len(sg))
     moh_v = sizes_of(subs["ref:literature/ma-hao-moh"], "cuts")
@@ -476,6 +511,14 @@ def maxcut():
         macro(f"MC{k}Higher", r["Published higher"])
         macro(f"MC{k}Lower", r["QvsC higher"])
         sota.append((k, m, r))
+    # the budgets of the published MQLib runs (instance-specific limits)
+    with open(ROOT / "problems/maxcut/reference/literature/mqlib-best/results.csv", newline="", encoding="utf-8") as fh:
+        mq_rows = list(csv.DictReader(fh))
+    lim = [float(x["limit_s"]) for x in mq_rows]
+    (nh,) = {x["heuristics"] for x in mq_rows}
+    macro("MCMQheuristics", nh)
+    macro("MCMQlimitMedian", f"{statistics.median(lim):.2f}")
+    macro("MCMQlimitMax", f"{max(lim):.0f}")
     # the MOH row: G-set and 3D spin glasses
     moh = subs["ref:literature/ma-hao-moh"]
     mv = sizes_of(moh, "cuts")
@@ -539,6 +582,10 @@ def ksat():
             if key:
                 macro(f"KS{name}{key}", rowv[2].rstrip("%"))
     macro("KSpelofske", c["qaoa-hardware"]["instances"])
+    pts = next(cv for cv in d["curves"] if cv["id"] == "pelofske2023:ideal-p1")["points"]
+    assert sum(pt["instances"] for pt in pts) == c["qaoa-hardware"]["instances"]
+    macro("KSpelMinN", min(pt["n"] for pt in pts))
+    macro("KSpelMaxN", max(pt["n"] for pt in pts))
     macro("KSsatlib", num(c["satlib-uf20"]["instances"]))
     rows = {r["id"]: r for r in d["tracks"]["qaoa-hardware"]}
     exh = rows["2026-11-27_exhaustive_qvsc-baselines"]
@@ -792,6 +839,13 @@ def marketsplit():
     for e, name in [(sa, "sa"), (cp, "cp")]:
         ms = [idx[n]["m"] for n in hits(e, q + hid)]
         macro(f"MS{name}MaxM", max(ms))
+        macro(f"MS{name}MaxN", max(idx[n]["n"] for n in hits(e, q + hid)))
+    assert MACROS["MSsaMaxM"] == MACROS["MScpMaxM"]   # the text gives one m for both
+    macro("MSssMaxM", max(idx[n]["m"] for n in hits(ss, q + hid)))
+    macro("MSqoblibMinM", min(idx[n]["m"] for n in q))
+    macro("MSqoblibMaxM", max(idx[n]["m"] for n in q))
+    macro("MShiddenMinM", min(idx[n]["m"] for n in hid))
+    macro("MShiddenMaxM", max(idx[n]["m"] for n in hid))
     macro("MSsdMaxM", max(idx[n]["m"] for n in hits(sd, q + hid)))
     sd_open = sorted(hits(sd, op))
     macro("MSsdOpenNames", ", ".join(f"\\texttt{{{tex_escape(n)}}}" for n in sd_open))
@@ -1024,7 +1078,7 @@ def write_twins_table(twins, maxn):
 
 def write_sota_table(sota):
     label = {"MOH": "MOH, Ma \\& Hao~\\cite{ma2017}", "BLS": "BLS, Benlic \\& Hao~\\cite{benlic2013}",
-             "MQbest": "MQLib, best of 37 heuristics~\\cite{dunning2018}",
+             "MQbest": f"MQLib, best of {MACROS['MCMQheuristics']} heuristics~\\cite{{dunning2018}}",
              "MQburer": "MQLib, BURER2002~\\cite{burer2002,dunning2018}"}
     body = []
     for k in ("MOH", "BLS", "MQbest", "MQburer"):
@@ -1183,6 +1237,12 @@ def totals():
     hw += sum(1 for r in load("ksat")["tracks"]["qaoa-hardware"] if r["platform"] == "hardware")
     hw += sum(1 for r in load("marketsplit")["tracks"]["qoblib"] if r["platform"] == "hardware")
     macro("TOTALhwRows", hw)
+    hw_rows = [r for r in load("mis")["tracks"]["all"] if r["paradigm"] in ("quantum", "hybrid")
+               and r["platform"] == "hardware"]
+    hw_rows += [r for r in load("ksat")["tracks"]["qaoa-hardware"] if r["platform"] == "hardware"]
+    hw_rows += [r for r in load("marketsplit")["tracks"]["qoblib"] if r["platform"] == "hardware"]
+    assert len(hw_rows) == hw
+    macro("HWoneRunRows", sum(1 for r in hw_rows if r["n_runs"] == 1))
     sims = set()
     for prob in ("mis", "maxcut", "ksat", "labs", "marketsplit"):
         for t_rows in load(prob)["tracks"].values():
@@ -1223,6 +1283,29 @@ def write_macros():
     (OUT / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def check_budgets():
+    """The budgets the text states in words ("10 s per instance on one thread", "one hour per instance")."""
+    import tomllib
+
+    def sub(prob, rid):
+        t = tomllib.loads((ROOT / f"problems/{prob}/submissions/{rid}/submission.toml").read_text(encoding="utf-8"))
+        return t["submission"]
+    for prob, rid, limit, threads in [
+            ("mis", MIS_ILS, 10, 1),
+            ("maxcut", "2026-11-27_sa_qvsc-baselines", 10, 1),
+            ("maxcut", "2026-11-27_tabu_qvsc-baselines", 10, 1),
+            ("maxcut", "2026-11-27_bm_qvsc-baselines", 10, 1),
+            ("maxcut", "2026-11-27_cpsat_qvsc-baselines", 10, 4),
+            ("marketsplit", "2026-12-04_solvediophant_qvsc-baselines", 3600, None),
+            ("marketsplit", "2026-12-04_schroeppel-shamir-cpu_qvsc-baselines", 3600, None)]:
+        t = sub(prob, rid)
+        assert t["time_limit_s"] == limit, (rid, t["time_limit_s"])
+        if threads is not None:
+            assert t.get("environment", {}).get("threads") == threads, (rid, "threads")
+    macro("MISILSLimit", sub("mis", MIS_ILS)["time_limit_s"])
+    macro("MCSALimit", sub("maxcut", "2026-11-27_sa_qvsc-baselines")["time_limit_s"])
+
+
 def protocol_numbers():
     from qvsc import protocol, table
     macro("PROTruns", protocol.MIN_RUNS)
@@ -1240,6 +1323,7 @@ def protocol_numbers():
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     protocol_numbers()
+    check_budgets()
     d_mis, worse = mis()
     if worse:
         print("WARNING: quantum/hybrid rows reaching targets that KaMIS B&R misses:", worse)

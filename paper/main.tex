@@ -42,18 +42,18 @@ needed to check them. We present \qvsc, an open benchmark in which quantum, hybr
 are compared on the same fixed instances, every solution value is recomputed from the submitted solution,
 and results enter through public pull requests. Version~\qvscversion{} covers five problems (maximum
 independent set, Max-Cut, random $K$-SAT, low-autocorrelation binary sequences and market split) with
-\TOTALinstances{} instances, classical reference solvers run \PROTruns{} times per instance next to published
-state-of-the-art results, \TOTALhwRows{} published results from neutral-atom, superconducting, trapped-ion
+\TOTALinstances{} instances, classical reference solvers (most stochastic ones run \PROTruns{} times per
+instance) next to published state-of-the-art results, \TOTALhwRows{} published results from neutral-atom, superconducting, trapped-ion
 and annealing hardware, and \TOTALsimRows{} noiseless simulations of quantum circuits, labelled as such. A
 result counts as quantum only when it comes from the raw device samples. On every instance with a published
 hardware result, an exact or complete classical method of the benchmark reaches the same target: on the
 \MISrydberg{} unit-disk graphs of Rydberg-atom experiments the exact solver needs at most
-\MISryBRmaxMs\,ms per graph, while the raw samples of the two largest experiments contain an optimum for
+\MISryBRmaxMs\,ms per graph, while the raw samples of the two experiments with the most graphs contain an optimum for
 \MISEbadiRawHits{} of \MISEbadiRawAtt{} and \MISSchuetzRawHits{} of \MISSchuetzRawAtt{} graphs. Noiseless
 simulations of the QAOA circuits that trapped-ion devices ran on MAX 3-SAT reach the optimum on
 \KStwinHits{} of \KStwinPairs{} instance--device pairs, the devices on \KShwHits; on IonQ Forte the shots
 needed to see the optimum grow as $\KSFortebOne^n$ with the number of variables, against
-$\KSFortebOneNoiseless^n$ without noise. We fit such scaling curves on every problem and list the instances
+$\KSFortebOneNoiseless^n$ without noise. We fit such scaling curves on four of the five problems and list the instances
 on which no method reaches the best known value, where a new result would be informative.
 \end{abstract}
 
@@ -86,15 +86,15 @@ Ref.~\cite{qvsc}.}
 
 \qvsc{} (Quantum vs Classical Optimization Benchmark)~\cite{qvsc} is an attempt to remove these obstacles
 with simple means. Its instances are fixed files with content hashes. Every solution value on its
-leaderboards is recomputed from a submitted solution file. Its classical baselines are open and run on
-every instance, and stronger classical methods enter as ordinary submissions or, where they have published
+leaderboards is recomputed from a submitted solution file. Its classical baselines are open and run by
+\qvsc{} itself, and stronger classical methods enter as ordinary submissions or, where they have published
 per-instance results, as rows taken from the papers. Results from the literature are placed on the same
 instances, with a link to the page and table of the paper each number comes from, and are labelled
 \emph{quantum} only when they come from raw device samples. Everything (instances, checkers, baselines,
 results, and the scripts that produce every number and figure of this paper) is in a public repository,
 archived on Zenodo, and grows through pull requests.
 
-Version~\qvscversion, described here, adds four things to the first public release. An evaluation protocol
+Version~\qvscversion, described here, adds four things to release~0.2.0. An evaluation protocol
 fixes how many times a stochastic method is run, how runs are summarized (the best run, as in published
 quantum results, and the median run), which intervals are reported and what a quantum row must declare.
 Published state-of-the-art classical results are placed next to the reference runs. Noiseless simulations
@@ -108,10 +108,14 @@ the scaling curves (Sec.~\ref{sec:scaling}). We then list the instances on which
 reaches the best known value (Sec.~\ref{sec:open}), and discuss the limitations of the comparison
 (Sec.~\ref{sec:limits}). The main empirical finding is negative but, we believe, useful: on every instance
 on which a quantum or hybrid hardware result has been published with its instance, an exact or complete
-classical method available in the benchmark reaches the same target; for MIS and MAX 3-SAT it takes
-milliseconds or less on one CPU thread. The noiseless simulations add a second observation: on the
+classical method available in the benchmark reaches the same target. On the Rydberg-atom graphs and on
+MAX 3-SAT it takes milliseconds on one CPU thread; on the \MISqhQoblibInst{} QOBLIB graphs with hardware
+results, CP-SAT proves every optimum in at most \MISqhCPSATmaxS\,s, and a heuristic reaches every target in a
+median time of at most \MISqhILSmedMaxMs\,ms; on market split, the published runs of the lattice solver
+solve all \MSqhUnion{} instances of the two hybrid experiments. The noiseless simulations add a second observation: on the
 trapped-ion MAX 3-SAT experiment, the same circuits without noise reach the optimum on more instances than
-the devices, and the gap between the two widens with the number of variables. Both statements concern the
+the devices, and on IonQ Forte, the one device with enough sizes for a curve, the gap between the two widens
+with the number of variables. Both statements concern the
 small instances on which hardware results exist; they say nothing about larger instances, which are the
 subject of Sec.~\ref{sec:open}.
 
@@ -132,7 +136,7 @@ Classical benchmark libraries for the same problems are older and larger: the DI
 for clique and independent set~\cite{xu2007}, the G-set~\cite{helmberg2000} and the Biq Mac
 library~\cite{rendl2010} for Max-Cut, the systematic heuristic comparison of MQLib~\cite{dunning2018}, and
 SATLIB~\cite{hoos2000}. \qvsc{} reuses their instances where they are relevant to quantum hardware, and
-imports the per-instance values of the strongest published Max-Cut heuristics, breakout local search
+imports the per-instance values of two leading published Max-Cut heuristics, breakout local search
 (BLS)~\cite{benlic2013} and the multiple search operator heuristic (MOH)~\cite{ma2017}.
 HamLib~\cite{sawaya2024} collects Hamiltonians, including optimization problems, for benchmarking quantum
 algorithms, without a leaderboard; the application benchmarks of the QED-C~\cite{lubinski2024} measure how
@@ -279,7 +283,7 @@ them, and some are deliberately simple. Each declares how its parameters were ch
 the literature, or tuned, with the budget of the tuning). Where stronger classical methods have published
 per-instance results, \qvsc{} places those results next to its runs as reported rows instead of rerunning
 the methods: on Max-Cut, the values of MOH~\cite{ma2017} on the G-set and on three-dimensional spin glasses,
-of BLS~\cite{benlic2013} on the G-set, and of the 37 heuristics of MQLib~\cite{dunning2018}; on MIS and
+of BLS~\cite{benlic2013} on the G-set, and of the \MCMQheuristics{} heuristics of MQLib~\cite{dunning2018}; on MIS and
 market split, the classical submissions to QOBLIB; on random $K$-SAT, the algorithms evaluated in
 RandCSPBench~\cite{skenderi2026}; on LABS, the published scaling exponents of memetic and self-avoiding-walk
 searches (Sec.~\ref{sec:scaling}). These rows were not rerun, so their times are declared and their budgets
@@ -369,7 +373,7 @@ proposed in Ref.~\cite{marino2026review}), and \MISrydberg{} unit-disk graphs wi
 vertices taken from the published Rydberg experiments~\cite{ebadi2022,schuetz2026,finzgar2024,rava2025,pelofske2026}.
 A \emph{quantum-scale} track collects the \MISquantumScale{} graphs with at most 128 vertices. The
 classical references are a minimum-degree greedy algorithm, the iterated local search (ILS) of Andrade,
-Resende and Werneck~\cite{andrade2012} with \MISILSRuns{} runs of 10\,s per instance, CP-SAT~\cite{cpsat},
+Resende and Werneck~\cite{andrade2012} with \MISILSRuns{} runs of \MISILSLimit\,s per instance, CP-SAT~\cite{cpsat},
 and the three solvers of KaMIS: ReduMIS~\cite{lamm2017} (\MISRedumisRuns{} runs), OnlineMIS~\cite{dahlum2016}
 and the exact branch-and-reduce solver~\cite{lamm2019}, which proves optimality when it finishes.
 \MISoptimal{} of the \MISinstances{} targets are proven optima; \MISoptimalTwoSources{} of these are
@@ -405,11 +409,11 @@ instances on complete graphs). The largest graph has \MCmaxN{} vertices. The G-s
 published values, each read in the original paper~\cite{ma2017,shylo2015,goudet2024,zick2023,zick2025,chen2023}.
 The reference baselines are deliberately simple and readable: greedy with local search, simulated annealing
 (SA)~\cite{kirkpatrick1983}, tabu search, a Burer--Monteiro low-rank relaxation~\cite{burer2002,wang2017mixing}
-with Goemans--Williamson rounding, CP-SAT, and exhaustive search for $n\le32$. The heuristics run
-\MCSARuns{} times for 10\,s per instance on one thread; CP-SAT has 10\,s and four threads, on the
-\MCCPSATAtt{} instances with $n\le400$. Next to them, reported rows give the per-instance values of
+with Goemans--Williamson rounding, CP-SAT, and exhaustive search for $n\le\MCExactMaxN$. The heuristics run
+\MCSARuns{} times for \MCSALimit\,s per instance on one thread; CP-SAT has \MCSALimit\,s and four threads, on the
+\MCCPSATAtt{} instances with $n\le\MCCPSATMaxN$. Next to them, reported rows give the per-instance values of
 MOH~\cite{ma2017} on the G-set and on \MCMOHsgInst{} three-dimensional spin glasses, of BLS~\cite{benlic2013} on
-the G-set, and of MQLib~\cite{dunning2018} (the best of its 37 heuristics, and the rank-2 relaxation heuristic
+the G-set, and of MQLib~\cite{dunning2018} (the best of its \MCMQheuristics{} heuristics, and the rank-2 relaxation heuristic
 BURER2002~\cite{burer2002}) on the \MCMQbestInst{} graphs of the classical libraries.
 
 \subsection{\texorpdfstring{Random $K$-SAT}{Random K-SAT}}
@@ -436,7 +440,7 @@ threshold, and imports the per-instance results of the classical algorithms and 
 evaluated there: focused Metropolis search (FMS)~\cite{seitz2005}, SA, survey propagation with
 decimation~\cite{mezard2002}, NeuroSAT and QuerySAT. \qvsc{} does not rerun these algorithms. A script
 downloads the formulas from their publishers and checks them against the hashes in the index. The track adds
-the \KSpelofske{} MAX 3-SAT instances with 6--22 variables run with QAOA on IonQ and Quantinuum devices by
+the \KSpelofske{} MAX 3-SAT instances with \KSpelMinN--\KSpelMaxN{} variables run with QAOA on IonQ and Quantinuum devices by
 Pelofske \emph{et al.}~\cite{pelofske2023}, whose measured bit strings are rechecked, and the \KSsatlib{}
 formulas of SATLIB uf20-91~\cite{hoos2000}; on these small instances the optimum is proven by exhaustive
 search. For every published hardware run, \qvsc{} also samples the same circuit without noise
@@ -452,19 +456,19 @@ sonar ranging~\cite{packebusch2016}.
 
 \emph{Why it matters for quantum hardware.} LABS is the problem of a well-known QAOA scaling
 study~\cite{shaydulin2024}, which reports that, in noiseless simulation, the time to solution of QAOA at
-depth $p=12$ grows as $1.46^N$, slower than the $1.34^N$ of memetic tabu search, and that QAOA combined with
-quantum minimum finding, a Grover-type routine that needs a fault-tolerant computer, would scale as
-$1.21^N$. The hardware runs of that study used $p=1$ and $N\le18$.
+depth $p=12$ grows as $1.46^N$, more slowly than exact branch and bound but faster than the $1.34^N$ of
+memetic tabu search, and that QAOA combined with quantum minimum finding, a Grover-type routine that needs a
+fault-tolerant computer, would scale as $1.21^N$. The hardware runs of that study used $p=1$ and $N\le18$.
 
 \emph{Why it is hard.} There is one instance per length $N$, so complexity classes do not apply in the usual
 way, but no algorithm better than exponential is known. In physical terms, $E/N$ is the energy of the
 Bernasconi model, a system of $N$ Ising spins with long-range four-spin interactions and no disorder whose
 landscape is glassy~\cite{bernasconi1987}. The best exact algorithm, a branch-and-bound, runs in time
-$\Theta(N\cdot1.729^N)$ and has proven the optima up to $N=66$~\cite{packebusch2016}; the best heuristics,
+$\Theta(N\cdot1.729^N)$ and has proven the optima up to $N=\LABSmaxOptN$~\cite{packebusch2016}; the best heuristics,
 memetic and self-avoiding-walk searches~\cite{gallardo2009,boskovic2017}, also take exponential time, and
-records beyond $N=66$ come from long runs on many cores or GPUs~\cite{boskovic2017,zhang2025labs}.
+records beyond $N=\LABSmaxOptN$ come from long runs on many cores or GPUs~\cite{boskovic2017,zhang2025labs}.
 
-\emph{In \qvsc.} An instance is a length: $N=3$--\LABSmaxN{} (\LABSplain{} instances, proven optima up to
+\emph{In \qvsc.} An instance is a length: $N=\LABSminN$--\LABSmaxN{} (\LABSplain{} instances, proven optima up to
 $N=\LABSmaxOptN$, best known values from the literature beyond) and a separate skew-symmetric track
 (\LABSskew{} odd lengths) in which only skew-symmetric sequences are accepted. The baselines are a memetic tabu
 search after Ref.~\cite{gallardo2009} and steepest descent with restarts. The quantum reference is QAOA with
@@ -492,8 +496,8 @@ reformulates $Ax=b$ as a lattice problem~\cite{aardal2000} and applies basis red
 BKZ~\cite{schnorr1994}) followed by enumeration~\cite{wassermann2025}, or the meet-in-the-middle algorithm
 of Schroeppel and Shamir~\cite{schroeppel1981}, recently implemented on GPUs~\cite{kempke2025}.
 
-\emph{In \qvsc.} The track contains the \MSqoblib{} QOBLIB instances ($m=3$--15, $D=50,100,200$; \MSblind{}
-of them solved by a published solver, \MSopen{} not) and \MShidden{} hidden instances with $m=10$--15
+\emph{In \qvsc.} The track contains the \MSqoblib{} QOBLIB instances ($m=\MSqoblibMinM$--\MSqoblibMaxM, $D=50,100,200$; \MSblind{}
+of them solved by a published solver, \MSopen{} not) and \MShidden{} hidden instances with $m=\MShiddenMinM$--\MShiddenMaxM
 generated with the same recipe from a secret seed. Every instance is feasible, so the target is $Ax=b$.
 The classical references, run with one hour per instance on 4-vCPU runners, are the lattice solver
 solvediophant~\cite{wassermann2025}, a CPU build of the Schroeppel--Shamir code of Ref.~\cite{kempke2025},
@@ -534,7 +538,10 @@ instances, and next to it the number of the same instances on which the classica
 target. In every row, the exact or complete classical reference reaches the target on every instance the
 quantum or hybrid method attempted: \MISqhHWInstancesBR{} of \MISqhHWInstances{} distinct MIS instances
 (up to \MISqhHWMaxN{} vertices), \KSExhHits{} of \KSExhAtt{} MAX 3-SAT instances, and \MSqhUnionSdPub{} of
-\MSqhUnion{} market-split instances. No quantum or hybrid row, on hardware or simulated, reaches a target
+\MSqhUnion{} market-split instances. The time this takes depends on the instances: branch-and-reduce needs at
+most \MISryBRmaxMs\,ms on each of the \MISqhRydbergInst{} Rydberg-atom graphs but up to \MISqhBRmaxS\,s on the
+\MISqhQoblibInst{} QOBLIB graphs, where CP-SAT proves every optimum in at most \MISqhCPSATmaxS\,s with four
+threads. No quantum or hybrid row, on hardware or simulated, reaches a target
 that the classical references miss (in the whole MIS table the count is \MISqhBeatsBR). The quantum and
 hybrid rows reach the target on a subset of their instances; the fraction depends strongly on whether
 classical post-processing is applied.
@@ -613,12 +620,12 @@ resolution 1\,ms; heterogeneous CPUs of GitHub-hosted runners).}
 \subsection{Max-Cut}
 \label{sec:res-maxcut}
 
-With \MCSARuns{} runs of 10\,s per instance on one thread, the best run of SA reaches the target on
+With \MCSARuns{} runs of \MCSALimit\,s per instance on one thread, the best run of SA reaches the target on
 \MCSAHits{} of the \MCinstances{} instances (\MCSAMed{} with the median run; mean gap \MCSAGap\%), tabu search
 on \MCTabuHits{} (\MCTabuMed), the Burer--Monteiro relaxation on \MCBMHits{} (\MCBMMed), CP-SAT on
 \MCCPSATHits{} and greedy local search on \MCGreedyHits; exhaustive search certifies the \MCExactHits{}
-instances with $n\le32$. On the \MCGateTotal{} instances with at most 156 vertices (the qubit count of an
-IBM Heron processor) the best baseline reaches \MCGateBestHits{} (\MCGateBestMed{} with the median run). On
+instances with $n\le\MCExactMaxN$. On the \MCGateTotal{} instances with at most \MCgateQubits{} vertices (the
+qubit count of an IBM Heron processor) the best baseline reaches \MCGateBestHits{} (\MCGateBestMed{} with the median run). On
 the planted instances the best single baseline reaches the hidden optimum on \MCPlantedBestHits{} of
 \MCPlantedTotal{} (\MCPlantedBestMed{} with the median run); \MCplantedMissed{} are reached by no run
 (Sec.~\ref{sec:open}).
@@ -626,8 +633,9 @@ the planted instances the best single baseline reaches the hidden optimum on \MC
 \begin{table}
 \caption{Max-Cut: published state-of-the-art heuristics against the reference runs of \qvsc, on the
 instances each publication reports. ``At target'': published / \qvsc{} (best run of all \qvsc{} rows).
-``Higher'': instances on which one side has the larger cut. Published values as printed, not rechecked;
-budgets range from fractions of a second (MQLib) to hours (MOH, BLS).}
+``Higher'': instances on which one side has the larger cut. Published values as printed, not rechecked
+(MOH: the arXiv version of Ref.~\cite{ma2017}); budgets range from a median of \MCMQlimitMedian\,s per graph
+(MQLib) to hours (MOH, BLS).}
 \label{tab:sota}
 \begin{ruledtabular}
 \footnotesize
@@ -646,8 +654,9 @@ reach \MCgsetQvsC{} of the \MCgset{} targets, MOH \MCMOHgset{} and BLS \MCBLSHit
 \MCMOHsg{} of the three-dimensional spin glasses it reports, and on \MCsgAbove{} of them its value is the
 target that no \qvsc{} run reaches. MOH finds a larger cut than every \qvsc{} run on \MCMOHHigher{} of its
 \MCMOHInst{} instances and BLS on \MCBLSHigher{} of \MCBLSInst{}, against \MCMOHLower{} and \MCBLSLower{} the
-other way. The published MQLib runs, with budgets of a fraction of a second, are weaker: on the
-\MCMQbestInst{} library graphs the best of its 37 heuristics reaches \MCMQbestHits{} targets and the \qvsc{}
+other way. The published MQLib runs, with short budgets (a median of \MCMQlimitMedian\,s per graph), are
+weaker: on the
+\MCMQbestInst{} library graphs the best of its \MCMQheuristics{} heuristics reaches \MCMQbestHits{} targets and the \qvsc{}
 runs \MCMQbestQvsC, with a larger cut on \MCMQbestLower{} graphs and a smaller one on none. With the reported
 rows included, the targets that no row reaches drop from \MCgsetBelow{} to \MCgsetBelowAll{} on the G-set;
 the remaining ones were set by other published heuristics~\cite{shylo2015,goudet2024,zick2023,zick2025,chen2023}
@@ -691,13 +700,15 @@ To separate the algorithm from the device, \qvsc{} sampled every published circu
 same instance, depth, angles and number of shots as on the device (Table~\ref{tab:twins}). These noiseless
 twins reach the optimum on \KStwinHits{} of the \KStwinPairs{} instance--device pairs, the devices on
 \KShwHits. At depth $p=1$, the mean approximation ratio of the hardware shots lies between that of uniformly
-random assignments and that of the noiseless circuits on every device, and the fraction of optimal shots is
-lower than without noise on every device. The shortfall grows with the number of variables. On IonQ Forte,
-the only device whose window of usable sizes ($n=\KSFortebOneNmin$--\KSFortebOneNmax) is wide enough to fit a
-curve (on the other devices it closes at $n=\KSotherClosedMin$--\KSotherClosedMax), the shots needed to see an
-optimal assignment at $p=1$ grow as $\KSFortebOne^n$ (95\% interval \KSFortebOneLo--\KSFortebOneHi), against
-$\KSFortebOneNoiseless^n$ for the same circuits without noise on the same sizes (Sec.~\ref{sec:scaling}). The twins are an upper bound for the same circuits on a device, not a hardware
-result. On the \KSsatlib{} SATLIB formulas with 20 variables, the noiseless rows reach the optimum on
+random assignments and that of the noiseless circuits on every device, and the mean fraction of optimal shots
+is lower than without noise on every device. On IonQ Forte, the device with the most shots, the shortfall
+grows with the number of variables. Forte is also the only device whose window of usable sizes
+($n=\KSFortebOneNmin$--\KSFortebOneNmax) is wide enough to fit a curve (on the other devices it closes at
+$n=\KSotherClosedMin$--\KSotherClosedMax): the shots needed to see an optimal assignment at $p=1$ grow as
+$\KSFortebOne^n$ (95\% interval \KSFortebOneLo--\KSFortebOneHi), against $\KSFortebOneNoiseless^n$ for the
+same circuits without noise on the same sizes (Sec.~\ref{sec:scaling}). The twins are the same circuits
+without noise, not a hardware result; on a single instance with few shots, a device can do better than its
+twin. On the \KSsatlib{} SATLIB formulas with 20 variables, the noiseless rows reach the optimum on
 \KSsimLRHits{} (LR-QAOA at depth 10~\cite{montanezbarrera2025}, \KSsimLRMed{} with the median run) and
 \KSsimPoneHits{} (QAOA at depth 1 with transferred angles, \KSsimPoneMed) formulas.
 
@@ -725,9 +736,10 @@ on a 4-vCPU runner, the same solver reaches $Ax=b$ on \MSsdHits{} of the \MSqobl
 including \MSsdOpenHits{} of the \MSopen{} instances that no published method had solved
 (\MSsdOpenNames; both solutions differ from the planted one), and on \MSsdHiddenHits{} of the \MShidden{}
 hidden instances, up to $m=\MSsdMaxM$. The CPU build of the Schroeppel--Shamir code solves \MSssHits{} QOBLIB
-instances; from $m=10$ it stops at the 6\,GB memory limit of the runners. General-purpose methods stop much
+instances, up to $m=\MSssMaxM$; beyond, it aborts at the memory cap of 6\,GB per process that \qvsc{} sets on
+the runners. General-purpose methods stop much
 earlier: SA on the QUBO model and CP-SAT solve \MSsaHits{} and \MScpHits{} instances and nothing beyond
-$m=\MSsaMaxM$ ($n=40$).
+$m=\MSsaMaxM$ ($n=\MSsaMaxN$).
 
 The two published hardware results are hybrid (Table~\ref{tab:cross}). ParityQC's QAOA with one layer and
 classical post-processing reaches $Ax=b$ on \MSParityHits{} of its \MSParityAtt{} instances with the best of
@@ -786,10 +798,11 @@ market split no shot satisfies $Ax=b$ on any instance.
 \section{Scaling with the size of the instances}
 \label{sec:scaling}
 
-The instances on which hardware results exist are small, and exact classical methods solve them in
-milliseconds. A comparison at one size cannot show an advantage, but small instances can still show how the
+The instances on which hardware results exist are small, and classical methods solve all of them, most in
+milliseconds (Sec.~\ref{sec:results}). A comparison at one size cannot show an advantage, but small instances can still show how the
 cost of reaching the target grows with the size $N$, which is what an advantage would have to change.
-\qvsc{} measures this growth with one method for every problem (\texttt{METRICS.md} of Ref.~\cite{qvsc}).
+\qvsc{} measures this growth with one method, the same for the four problems that have curves; Max-Cut has
+none yet (\texttt{METRICS.md} of Ref.~\cite{qvsc}).
 
 \emph{Cost of an instance.} A curve belongs to one row on one family of instances, in one unit. For a solver
 run $R$ times, the cost of an instance is the median over the runs of the cost to the target, in seconds or
@@ -804,7 +817,7 @@ of a window declared in advance and stops at the first size where the median is 
 runs or, for samplers, half of the instances or more with fewer than \SCminHits{} shots at the target.
 Skipping that size and fitting the larger ones would bias the result downwards, so the fit stops there.
 Times of classical solvers are fitted only from the size after which every median is above a floor, the
-larger of \SCfloorMs\,ms and \SCfloorFactor{} times the smallest median of the row, because below it the clock
+larger of \SCfloorMs\,ms and \SCfloorFactor{} times the smallest cost of any instance of the row, because below it the clock
 measures start-up and timer resolution rather than search. With at least \SCminPoints{} sizes, a least-squares
 fit of $\ln C(N)=a+N\ln b$ gives the base $b$, the factor by which the cost grows when $N$ grows by one; a
 power law is fitted as a check of the form. The 95\% interval of $b$ comes from a two-level percentile
@@ -868,7 +881,7 @@ Ref.~\cite{shaydulin2024} needs a number of shots that grows as $\LABSqokitTwelv
 $N=\LABSqokitTwelveWideNmin$--\LABSqokitTwelveWideNmax, the value of that paper, and as
 $\LABSqokitTwelveSmall^N$ on $N=\LABSqokitTwelveSmallNmin$--\LABSqokitTwelveSmallNmax, where the shots sampled
 by \qvsc{} give $\LABSsimbTwelve^N$ [\LABSsimbTwelveLo, \LABSsimbTwelveHi];
-at depth 1 the base is $\LABSqokitOneWide$. The smaller published bases of quantum methods come from a
+at depth 1 the base is $\LABSqokitOneWide$. The smaller published bases of quantum and hybrid methods come from a
 projection and from classical simulations: QAOA combined with quantum minimum finding, $\LABSpubQMF^N$ in
 runs of the circuit, assumes a fault-tolerant device~\cite{shaydulin2024}; QE-MTS, a memetic tabu search
 seeded with samples of a simulated circuit, grows as $\LABSpubQEMTS^N$ in evaluations on
@@ -881,7 +894,7 @@ which the window closes~\cite{schuetz2026}; the post-processed shots of Ebadi \e
 $\MISbEbadiPost^N$ over $N=\MISbEbadiPostNmin$--\MISbEbadiPostNmax~\cite{ebadi2022}, while the raw shots of
 the same experiment close the window before it holds \SCminPoints{} sizes. On the unit-disk graphs of Rava
 \emph{et al.}~\cite{rava2025}, QAA grows as $\MISbRavaAqQAA^N$ on Aquila and $\MISbRavaFrQAA^N$ on Fresnel.
-The noiseless rows of \qvsc{} on the same graphs grow faster: $\MISbsimLR^N$ for LR-QAOA at depth 10 and
+The noiseless QAOA rows of \qvsc{} on the same graphs, a different algorithm, grow faster: $\MISbsimLR^N$ for LR-QAOA at depth 10 and
 $\MISbsimPone^N$ for QAOA at depth 1, on $N=\MISbsimLRNmin$--\MISbsimLRNmax. The classical solvers give no
 curve on any of these graphs: branch-and-reduce proves the optimum of each of the \MISrydberg{} graphs, up to
 $N=\MISrydbergMaxN$, in at most \MISryBRmaxMs\,ms, below the floor. Andrist \emph{et al.} measured classical
@@ -895,7 +908,7 @@ ReduMIS grows as $\MISevilRedubMin^N$--$\MISevilRedubMax^N$. These graphs are ha
 
 \emph{MAX 3-SAT.} On the formulas of Pelofske \emph{et al.}~\cite{pelofske2023}, the noiseless circuits need
 a number of shots that grows as $\KSidealbOne^n$, $\KSidealbTwo^n$ and $\KSidealbTen^n$ at depths 1, 2 and 10
-(exact values, $n$ up to \KSidealbOneNmax): deeper circuits grow more slowly. On IonQ Forte the same circuits
+(exact values, $n$ up to \KSidealbOneNmax, \KSidealbTenNmax{} at depth 10): deeper circuits grow more slowly. On IonQ Forte the same circuits
 grow as $\KSFortebOne^n$ [\KSFortebOneLo, \KSFortebOneHi] at depth 1 and $\KSFortebTwo^n$ at depth 2 over
 $n=\KSFortebOneNmin$--\KSFortebOneNmax, against $\KSFortebOneNoiseless^n$ and $\KSFortebTwoNoiseless^n$ without
 noise on the same $n$. On the device the base does not fall with the depth (the intervals at depths 1 and 2
@@ -982,12 +995,14 @@ this paper about times are orders of magnitude, not precise ratios.
 have not yet been downloaded (the D-Wave samples of Ref.~\cite{pelofske2026} amount to 10.9\,GB). The K-SAT
 rows of RandCSPBench are reported as well: the paper published the per-instance number of unsatisfied
 clauses, not the assignments. The published Max-Cut results of MOH, BLS and MQLib are reported values, with
-their own machines and budgets. Reported rows are marked, are never counted as verified, and never move a
-target; the published values that serve as Max-Cut targets are recorded per instance with their source.
+their own machines and budgets. Reported rows are marked and never counted as verified, and a reported row
+does not change a target by itself: the published values that serve as Max-Cut targets are entered per
+instance in the instance index, with their source.
 
 \emph{Strength of the baselines.} The reference solvers of \qvsc{} are strong for MIS (KaMIS) and market split
-(lattice reduction) and complete for the small $K$-SAT formulas, but simple for Max-Cut and LABS, where they
-run with short budgets. The published state of the art on these problems is stronger (Sec.~\ref{sec:res-maxcut}
+(lattice reduction) and complete for the small $K$-SAT formulas, but weaker than the published state of the
+art for Max-Cut, where they run with short budgets, and for LABS, where the base of our memetic search is
+larger than that of the best published implementation. The published state of the art on these problems is stronger (Sec.~\ref{sec:res-maxcut}
 and Table~\ref{tab:scaling}) and enters only as reported rows and exponents: \qvsc{} has not rerun it, and on
 \MCgsetBelowAll{} G-set graphs the targets come from heuristics that are not listed as rows. The comparison
 of Table~\ref{tab:cross} does not depend on this, because on the instances with hardware results the exact
@@ -996,17 +1011,18 @@ or complete references reach every target.
 \emph{Runs and protocol.} The rows that predate the protocol were not rerun; their existing run became the
 first of a series, and three expensive baselines keep one run. For the LABS heuristics only the best
 sequence of each length is stored as a certificate; the energies and times of the other runs are as logged.
-Published quantum rows are counted as the best of their published shots, which is the convention of the
-papers, and most have one run per instance, so their robustness over runs is unknown. The container image
+Published quantum rows are counted as the best of their shots or runs, which is the convention of the
+papers; for \HWoneRunRows{} of the \TOTALhwRows{} hardware rows only that best value is available, so their
+robustness over runs is unknown. The container image
 that fixes the software of the runs exists, but no published run has used it yet: the compiled baselines
 predate it, and the noiseless simulations ran outside it, with the versions of its lock file.
 
-\emph{Simulated rows.} The noiseless rows cover only instances with at most \SIMmaxQubits{} qubits, and they are an upper
-bound for the same circuits on a device, not a hardware result. Their cost in shots leaves out the time of a
+\emph{Simulated rows.} The noiseless rows cover only instances with at most \SIMmaxQubits{} qubits, and they show the
+same circuits without noise, not a hardware result. Their cost in shots leaves out the time of a
 shot and, for the rows whose angles are optimised on each instance, the cost of the training.
 
-\emph{Small instances and scaling.} The published hardware results concern instances that exact classical
-methods solve quickly. Matching the classical result on them would not show an advantage, and failing to
+\emph{Small instances and scaling.} The published hardware results concern instances that classical methods
+solve, most of them in milliseconds. Matching the classical result on them would not show an advantage, and failing to
 match it does not rule one out at larger sizes. The scaling curves of Sec.~\ref{sec:scaling} are measured
 on small windows, with protocols fixed at every size, and only for the problems and devices that have enough
 sizes; Max-Cut has no curve yet.
@@ -1047,7 +1063,7 @@ with a scaling curve the gap grows with the size. On the Rydberg graphs of the e
 solvers stay in the milliseconds at every size measured, so the hardware curves have no classical curve on
 the same points to be compared with; the instances that could separate the two are the larger ones, and
 those of Table~\ref{tab:open}, on which no method of the benchmark reaches the target. New submissions,
-classical or quantum, are welcome: a pull request with solution files is all that is needed, and the
+classical or quantum, are welcome: a pull request with the solution files and a short metadata file is enough, and the
 leaderboards and this paper's numbers are regenerated from the repository.
 
 \section*{Data and code availability}

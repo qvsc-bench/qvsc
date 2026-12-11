@@ -6,5 +6,5 @@ cd "$(dirname "$0")/.."
 python scripts/make_numbers.py
 python scripts/make_figures.py
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-tar -czf qvsc-arxiv.tar.gz main.tex main.bbl generated/numbers.tex generated/tab_cross_rows.tex generated/fig_*.pdf
+tar -czf qvsc-arxiv.tar.gz main.tex main.bbl generated/numbers.tex generated/tab_*_rows.tex generated/fig_*.pdf
 echo "wrote paper/qvsc-arxiv.tar.gz and paper/main.pdf"
