@@ -6,14 +6,16 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: References for .zenodo.json of v0.3.0
+      - name: Zenodo records of QvsC (concept 24590732)
         run: |
-          for doi in 10.1016/j.engappai.2012.09.001 10.1287/ijoc.2017.0798 10.1007/s10479-016-2234-0 10.1016/j.asoc.2017.02.024; do
-            h=$(curl -sS "https://doi.org/api/handles/$doi" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("responseCode"))' || echo ERR)
-            t=$(curl -sS "https://api.crossref.org/works/$doi" | python3 -c 'import json,sys; m=json.load(sys.stdin)["message"]; print(" | ".join([m.get("title",[""])[0], (m.get("container-title") or [""])[0], str(m.get("issued",{}).get("date-parts",[[None]])[0][0]), ", ".join(a.get("family","") for a in m.get("author",[]))]))' || echo ERR)
-            echo "::notice title=$doi::handle=$h | $t"
-          done
-          for id in 1510.09156 1406.5301; do
-            t=$(curl -sS "https://export.arxiv.org/api/query?id_list=$id" | python3 -c 'import sys,re; x=sys.stdin.read(); e=x.split("<entry>")[1] if "<entry>" in x else ""; print(" ".join(re.search(r"<title>(.*?)</title>", e, re.S).group(1).split()) if e else "NO ENTRY")' || echo ERR)
-            echo "::notice title=arXiv:$id::$t"
+          curl -sS "https://zenodo.org/api/records?q=conceptrecid:24590732&all_versions=true&sort=-version&size=5" > z.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("z.json"))
+          for h in d.get("hits", {}).get("hits", []):
+              m = h.get("metadata", {})
+              print(f"::notice title=zenodo {m.get('version')}::doi={h.get('doi')} | {m.get('title')} | {m.get('publication_date')} | conceptdoi={h.get('conceptdoi')}")
+          PY
+          for doi in 10.5281/zenodo.24590732; do
+            echo "::notice title=handle $doi::$(curl -sS https://doi.org/api/handles/$doi | head -c 300)"
           done
