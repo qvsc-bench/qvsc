@@ -1243,6 +1243,13 @@ def totals():
     hw_rows += [r for r in load("marketsplit")["tracks"]["qoblib"] if r["platform"] == "hardware"]
     assert len(hw_rows) == hw
     macro("HWoneRunRows", sum(1 for r in hw_rows if r["n_runs"] == 1))
+    macro("TOTALhwQuantum", sum(r["paradigm"] == "quantum" for r in hw_rows))
+    macro("TOTALhwHybrid", sum(r["paradigm"] == "hybrid" for r in hw_rows))
+    q_rows = [r for r in hw_rows if r["id"].startswith(("ref:qoblib/", "qoblib:"))]
+    assert all(r["paradigm"] == "hybrid" for r in q_rows)      # every QOBLIB hardware row is hybrid by our rule
+    macro("QOBLIBhwRows", len(q_rows))
+    # instances with a published hardware result: MIS (all families), the MAX 3-SAT formulas, market split
+    macro("TOTALhwInstances", int(MACROS["MISqhHWInstances"]) + int(MACROS["KSpelofske"]) + int(MACROS["MSqhUnion"]))
     sims = set()
     for prob in ("mis", "maxcut", "ksat", "labs", "marketsplit"):
         for t_rows in load(prob)["tracks"].values():

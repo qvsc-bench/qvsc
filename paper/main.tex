@@ -38,23 +38,24 @@
 \begin{abstract}
 Claims of quantum advantage in combinatorial optimization are hard to assess: experiments use different
 instances, compare against classical baselines of uneven strength, and seldom publish the solutions
-needed to check them. We present \qvsc, an open benchmark in which quantum, hybrid and classical methods
-are compared on the same fixed instances, every solution value is recomputed from the submitted solution,
-and results enter through public pull requests. Version~\qvscversion{} covers five problems (maximum
-independent set, Max-Cut, random $K$-SAT, low-autocorrelation binary sequences and market split) with
-\TOTALinstances{} instances, classical reference solvers (most stochastic ones run \PROTruns{} times per
-instance) next to published state-of-the-art results, \TOTALhwRows{} published results from neutral-atom, superconducting, trapped-ion
-and annealing hardware, and \TOTALsimRows{} noiseless simulations of quantum circuits, labelled as such. A
-result counts as quantum only when it comes from the raw device samples. On every instance with a published
-hardware result, an exact or complete classical method of the benchmark reaches the same target: on the
+needed to check them. We put the \TOTALhwRows{} published results of neutral-atom, superconducting,
+trapped-ion and annealing hardware with public instances under one set of rules: the same
+\TOTALhwInstances{} fixed instances, values recomputed from the published solutions or device samples,
+a result counted as quantum only when it comes from the raw samples, and exact and heuristic classical
+solvers run on the same instances. By this rule \TOTALhwQuantum{} results are quantum and
+\TOTALhwHybrid{} hybrid, including all \QOBLIBhwRows{} hardware submissions to the QOBLIB library. On every
+one of these instances an exact or complete classical method reaches the same target: on the
 \MISrydberg{} unit-disk graphs of Rydberg-atom experiments the exact solver needs at most
-\MISryBRmaxMs\,ms per graph, while the raw samples of the two experiments with the most graphs contain an optimum for
-\MISEbadiRawHits{} of \MISEbadiRawAtt{} and \MISSchuetzRawHits{} of \MISSchuetzRawAtt{} graphs. Noiseless
-simulations of the QAOA circuits that trapped-ion devices ran on MAX 3-SAT reach the optimum on
+\MISryBRmaxMs\,ms per graph, while the raw samples of the two experiments with the most graphs contain an
+optimum for \MISEbadiRawHits{} of \MISEbadiRawAtt{} and \MISSchuetzRawHits{} of \MISSchuetzRawAtt{} graphs.
+Noiseless simulations of the QAOA circuits that trapped-ion devices ran on MAX 3-SAT reach the optimum on
 \KStwinHits{} of \KStwinPairs{} instance--device pairs, the devices on \KShwHits; on IonQ Forte the shots
 needed to see the optimum grow as $\KSFortebOne^n$ with the number of variables, against
-$\KSFortebOneNoiseless^n$ without noise. We fit such scaling curves on four of the five problems and list the instances
-on which no method reaches the best known value, where a new result would be informative.
+$\KSFortebOneNoiseless^n$ without noise. These conclusions hold for the small instances on which hardware
+has been run. The rules are implemented in \qvsc, an open benchmark released with this paper: five
+problems, \TOTALinstances{} instances, \TOTALsimRows{} noiseless circuit simulations, scaling curves fitted
+with one method, and the instances on which no method reaches the best known value, where a new result
+would be informative.
 \end{abstract}
 
 \maketitle
@@ -84,53 +85,83 @@ to 73.\footnote{The table is in
 corrected values and their sources are in \texttt{problems/maxcut/instances/SOURCES.md} of
 Ref.~\cite{qvsc}.}
 
-\qvsc{} (Quantum vs Classical Optimization Benchmark)~\cite{qvsc} is an attempt to remove these obstacles
-with simple means. Its instances are fixed files with content hashes. Every solution value on its
-leaderboards is recomputed from a submitted solution file. Its classical baselines are open and run by
-\qvsc{} itself, and stronger classical methods enter as ordinary submissions or, where they have published
-per-instance results, as rows taken from the papers. Results from the literature are placed on the same
-instances, with a link to the page and table of the paper each number comes from, and are labelled
-\emph{quantum} only when they come from raw device samples. Everything (instances, checkers, baselines,
-results, and the scripts that produce every number and figure of this paper) is in a public repository,
-archived on Zenodo, and grows through pull requests.
+This paper puts the published hardware experiments side by side under one set of rules. We collect every
+quantum or hybrid result obtained on hardware whose instances are public, from the submissions to the
+Quantum Optimization Benchmarking Library (QOBLIB)~\cite{qoblib} and from experiments published outside it on
+Rydberg-atom arrays~\cite{ebadi2022,schuetz2026,finzgar2024,rava2025,pelofske2026}, annealers~\cite{pelofske2026} and
+trapped ions~\cite{pelofske2023}: \TOTALhwRows{} results on \TOTALhwInstances{} instances of three problems.
+Four rules are applied to all of them. Every result is placed on fixed instance files with content hashes.
+Its value is recomputed from the published solutions or device samples wherever they exist, and numbers that
+cannot be recomputed are kept apart as reported. A result counts as \emph{quantum} only when it comes from the
+raw device samples; any classical step that changes a sample or the problem makes it \emph{hybrid}. And the
+same instances are solved by exact and heuristic classical methods run by the benchmark, while the circuits of
+the trapped-ion experiment are simulated without noise, so that the algorithm can be separated from the
+device.
 
-Version~\qvscversion, described here, adds four things to release~0.2.0. An evaluation protocol
-fixes how many times a stochastic method is run, how runs are summarized (the best run, as in published
-quantum results, and the median run), which intervals are reported and what a quantum row must declare.
-Published state-of-the-art classical results are placed next to the reference runs. Noiseless simulations
-of quantum circuits give every problem a quantum reference point, including those without hardware results,
-and repeat the circuits of a hardware experiment without noise. Scaling curves show how the cost of reaching
-the target grows with the size of the instances, within the sizes that have been measured.
+The outcome is a verdict across experiments that no single paper or library provides. By the rule above,
+\TOTALhwQuantum{} of the \TOTALhwRows{} hardware results are quantum and \TOTALhwHybrid{} are hybrid; the
+hybrid ones include all \QOBLIBhwRows{} hardware submissions to QOBLIB, in which a classical step post-processes the
+device samples or reduces the problem first. On every one of the \TOTALhwInstances{} instances, an exact or complete classical method of the
+benchmark reaches the same target. On the Rydberg-atom graphs and on MAX 3-SAT it takes milliseconds on one
+CPU thread; on the \MISqhQoblibInst{} QOBLIB graphs with hardware results, CP-SAT proves every optimum in at
+most \MISqhCPSATmaxS\,s, and a heuristic reaches every target in a median time of at most
+\MISqhILSmedMaxMs\,ms; on market split, the published runs of the lattice solver solve all \MSqhUnion{}
+instances of the two hybrid experiments. The noiseless simulations add a second finding: on the trapped-ion
+MAX 3-SAT experiment, the same circuits without noise reach the optimum on more instances than the devices,
+and on IonQ Forte, the one device with enough sizes for a curve, the gap between the two widens with the
+number of variables. Scaling curves, fitted with one method on four problems, show what the comparison can
+and cannot say: on the Rydberg-atom graphs of the experiments the exact classical cost stays below the
+resolution of the clock at every size, so the hardware curves have no classical curve on the same points.
+These findings concern the small instances on which hardware results exist; they say nothing about larger
+ones, and Sec.~\ref{sec:open} lists the instances on which no method in the benchmark reaches the best known
+value.
 
-This paper describes the design of \qvsc{} (Sec.~\ref{sec:design}), its five problems and why they are hard
-(Sec.~\ref{sec:problems}), a snapshot of its results at version~\qvscversion{} (Sec.~\ref{sec:results}), and
-the scaling curves (Sec.~\ref{sec:scaling}). We then list the instances on which no method in the benchmark
-reaches the best known value (Sec.~\ref{sec:open}), and discuss the limitations of the comparison
-(Sec.~\ref{sec:limits}). The main empirical finding is negative but, we believe, useful: on every instance
-on which a quantum or hybrid hardware result has been published with its instance, an exact or complete
-classical method available in the benchmark reaches the same target. On the Rydberg-atom graphs and on
-MAX 3-SAT it takes milliseconds on one CPU thread; on the \MISqhQoblibInst{} QOBLIB graphs with hardware
-results, CP-SAT proves every optimum in at most \MISqhCPSATmaxS\,s, and a heuristic reaches every target in a
-median time of at most \MISqhILSmedMaxMs\,ms; on market split, the published runs of the lattice solver
-solve all \MSqhUnion{} instances of the two hybrid experiments. The noiseless simulations add a second observation: on the
-trapped-ion MAX 3-SAT experiment, the same circuits without noise reach the optimum on more instances than
-the devices, and on IonQ Forte, the one device with enough sizes for a curve, the gap between the two widens
-with the number of variables. Both statements concern the
-small instances on which hardware results exist; they say nothing about larger instances, which are the
-subject of Sec.~\ref{sec:open}.
+The rules are implemented in \qvsc{} (Quantum vs Classical Optimization Benchmark)~\cite{qvsc}, an open
+benchmark that we release with this paper and that is the evidence behind every number in it. It covers five
+problems (maximum independent set, Max-Cut, random $K$-SAT, low-autocorrelation binary sequences and market
+split) with \TOTALinstances{} instances. Every solution value on its leaderboards is recomputed from a
+submitted solution file by an automatic check on each pull request. Its classical baselines are open and run
+by \qvsc{} itself; stronger classical methods enter as submissions or, where they published per-instance
+results, as rows taken from the papers, with a link to the page and table each number comes from.
+Everything (instances, checkers, baselines, results, and the scripts that produce every number and figure of
+this paper) is in a public repository, archived on Zenodo, and grows through pull requests. QOBLIB is the
+closest resource and the source of three of our five problem classes and of many hardware results; it
+collects submissions per instance under the categories chosen by the submitters. \qvsc{} differs in what it
+adds on top: one protocol for runs and statistics, one rule for quantum and hybrid, recomputation of the
+literature outside QOBLIB, noiseless twins of hardware circuits, scaling curves, and two problems that QOBLIB
+does not cover (Sec.~\ref{sec:related}). Release~\qvscversion, described here, adds four things to
+release~0.2.0: an evaluation protocol that fixes how many times a stochastic method is run, how runs are
+summarized (the best run, as in published quantum results, and the median run), which intervals are reported
+and what a quantum row must declare; published state-of-the-art classical results next to the reference runs;
+noiseless simulations of quantum circuits on every problem; and the scaling curves.
+
+Section~\ref{sec:design} describes the design of \qvsc, Sec.~\ref{sec:problems} its five problems and why
+they are hard, Sec.~\ref{sec:results} the results at version~\qvscversion, Sec.~\ref{sec:scaling} the
+scaling curves, Sec.~\ref{sec:open} the instances without a solution at the target, and
+Sec.~\ref{sec:limits} the limitations of the comparison.
 
 % =====================================================================================================
 \section{Related work}
 \label{sec:related}
 
-The closest effort is the Quantum Optimization Benchmarking Library (QOBLIB)~\cite{qoblib}, which proposes
-ten problem classes chosen to be hard for classical solvers at moderate size, collects submissions from
-classical and quantum methods, and reports them per instance. \qvsc{} takes two of its classes (maximum
-independent set and market split) with their instances, and imports its submissions; it differs in three
-respects. It recomputes every value from the published solution files and keeps unverifiable numbers
-apart; it applies its own rule to label each result quantum or hybrid (Sec.~\ref{sec:paradigm}), which in
-several cases differs from the submitter's label; and it adds problems that QOBLIB does not cover, Max-Cut
-and random $K$-SAT, together with hidden instances whose solutions are not public.
+The closest effort, and the one \qvsc{} builds on, is the Quantum Optimization Benchmarking Library
+(QOBLIB)~\cite{qoblib}. It proposes ten problem classes chosen to be hard for classical solvers at moderate
+size, defines a common format for instances and solutions, collects submissions from classical and quantum
+methods, and reports them per instance under the category chosen by each submitter (for example, quantum
+hardware or quantum simulator, according to where the method ran). Three of its classes are also in
+\qvsc: maximum independent set and market split, whose instances and submissions \qvsc{} imports, and
+low-autocorrelation binary sequences. The two efforts answer different questions. QOBLIB is a resource that
+lets anyone compare methods on hard instances, and it does not draw a conclusion across submissions;
+\qvsc{} applies one set of rules to every published hardware result with public instances, inside QOBLIB
+and outside it, in order to state such a conclusion. The differences follow from this aim. A solution value
+enters a \qvsc{} leaderboard only after an automatic check recomputes it from the solution file, and
+numbers that cannot be recomputed are kept apart as reported values. Each result is labelled quantum or
+hybrid by one rule (Sec.~\ref{sec:paradigm}), which classifies all \QOBLIBhwRows{} hardware submissions to
+QOBLIB as hybrid, because each of them includes a classical step that changes the samples or the
+problem; QOBLIB does not make this
+distinction, because its categories describe where a method ran. \qvsc{} also runs its own classical
+baselines and noiseless simulations on the same instances, fits scaling curves with one method, and adds
+Max-Cut and random $K$-SAT, together with hidden instances whose solutions are not public.
 
 Classical benchmark libraries for the same problems are older and larger: the DIMACS and BHOSLIB graphs
 for clique and independent set~\cite{xu2007}, the G-set~\cite{helmberg2000} and the Biq Mac
