@@ -203,9 +203,9 @@ Reading the MIS tables:
 
 | Family | Instances | Size (vertices) | Target known as | What it is, why it is here | Criteria |
 |:--|--:|--:|:--|:--|:--|
-| `gset` | 71 | 800 – 20,000 | 37 literature value, not reached here; 34 best known | G-set (Helmberg and Ye): the reference set of Max-Cut heuristics, best values from the papers. | `library` |
-| `biqmac` | 178 | 60 – 400 | 166 best known; 9 literature value, not reached here; 3 optimum proved by a QvsC exact run | Max-Cut part of the Biq Mac library (Wiegele 2007). The library lists optimal values: QvsC uses them as targets but does not count them as proven. | `library` |
-| `mqlib` | 34 | 125 – 3,375 | 21 best known; 12 literature value, not reached here; 1 optimum proved by a QvsC exact run | The other Max-Cut instances of the MQLib standard library: DIMACS tori and 3D spin glasses. | `library` |
+| `gset` | 71 | 800 – 20,000 | 43 best known; 28 literature value, not reached here | G-set (Helmberg and Ye): the reference set of Max-Cut heuristics, best values from the papers. | `library` |
+| `biqmac` | 178 | 60 – 400 | 169 best known; 6 literature value, not reached here; 3 optimum proved by a QvsC exact run | Max-Cut part of the Biq Mac library (Wiegele 2007). The library lists optimal values: QvsC uses them as targets but does not count them as proven. | `library` |
+| `mqlib` | 34 | 125 – 3,375 | 24 best known; 9 literature value, not reached here; 1 optimum proved by a QvsC exact run | The other Max-Cut instances of the MQLib standard library: DIMACS tori and 3D spin glasses. | `library` |
 | `pegasus` | 12 | 40 – 5,640 | 10 best known; 2 optimum proved by a QvsC exact run | D-Wave Pegasus graphs up to the Advantage size, random ±1 weights. | `native` |
 | `zephyr` | 10 | 160 – 4,800 | 10 best known | D-Wave Zephyr graphs up to the Advantage2 size, random ±1 weights. | `native` |
 | `heavyhex` | 18 | 19 – 547 | 16 optimum proved by a QvsC exact run; 2 best known | IBM heavy-hex coupling maps, random ±1 weights. Planar, so Max-Cut on them is solvable in polynomial time: here because IBM hardware runs them natively, not because they are hard. | `native` |
@@ -218,13 +218,13 @@ Reading the MIS tables:
 | Family | Best classical run of QvsC: at target · median time to target | QvsC classical rows at every target | Optimum proved by a QvsC exact run: instances, time | Best published classical row: at target | Quantum and hybrid rows: at target / attempted |
 |:--|:--|--:|:--|:--|:--|
 | `gset` | Simulated annealing: 33/71 · 1.92 s | 0 of 4 | 0/71 | MOH, multiple search operator heuristic (Ma & Hao): 57/71, *reported (paper)* | none |
-| `biqmac` | Burer-Monteiro SDP + rounding: 163/178 · 0.00323 s | 0 of 5 | 3/178: median 0.986 s, max 8.42 s (OR-Tools CP-SAT) | Lantern: 148/178, *verified* | none |
-| `mqlib` | Simulated annealing: 20/34 · 0.545 s | 0 of 5 | 1/34: median 6.54 s, max 6.54 s (OR-Tools CP-SAT) | MOH, multiple search operator heuristic (Ma & Hao): 20/34, *reported (paper)* | none |
-| `pegasus` | Simulated annealing: 12/12 · 0.901 s | 1 of 5 | 2/12: median 0.0885 s, max 0.11 s (OR-Tools CP-SAT) | Lantern: 4/12, *verified* | none |
-| `zephyr` | Simulated annealing: 10/10 · 1.4 s | 1 of 5 | 0/10 | – | none |
-| `heavyhex` | Tabu search (1-flip): 18/18 · 0.000274 s | 3 of 6 | 16/18: median 0.019 s, max 0.082 s; Exhaustive enumeration 2, max 0.00119 s; OR-Tools CP-SAT 16, max 0.082 s | Lantern: 12/18, *verified* | 2 simulated, best 2/2 |
-| `reg3` | Simulated annealing: 30/30 · 0.183 s | 1 of 6 | 14/30: median 0.015 s, max 7.56 s; Exhaustive enumeration 6, max 4.45 s; OR-Tools CP-SAT 14, max 7.56 s | Lantern: 12/30, *verified* | 2 simulated, best 3/3 |
-| `sk` | Simulated annealing: 20/20 · 0.00272 s | 1 of 6 | 6/20: median 27.9 s, max 74.3 s; Exhaustive enumeration 6, max 74.3 s; OR-Tools CP-SAT 3, max 0.55 s | Lantern: 12/20, *verified* | 2 simulated, best 3/3 |
+| `biqmac` | Burer-Monteiro SDP + rounding: 163/178 · 0.00323 s | 0 of 5 | 3/178: median 0.986 s, max 8.42 s (OR-Tools CP-SAT) | Prism: 169/178, *verified* | none |
+| `mqlib` | Simulated annealing: 19/34 · 0.00411 s | 0 of 5 | 1/34: median 6.54 s, max 6.54 s (OR-Tools CP-SAT) | Prism: 24/34, *verified* | none |
+| `pegasus` | Simulated annealing: 11/12 · 0.0249 s | 0 of 5 | 2/12: median 0.0885 s, max 0.11 s (OR-Tools CP-SAT) | Prism: 12/12, *verified* | none |
+| `zephyr` | Simulated annealing: 10/10 · 1.4 s | 1 of 5 | 0/10 | Prism: 9/10, *verified* | none |
+| `heavyhex` | Tabu search (1-flip): 18/18 · 0.000274 s | 3 of 6 | 16/18: median 0.019 s, max 0.082 s; Exhaustive enumeration 2, max 0.00119 s; OR-Tools CP-SAT 16, max 0.082 s | Prism: 18/18, *verified* | 2 simulated, best 2/2 |
+| `reg3` | Simulated annealing: 30/30 · 0.183 s | 1 of 6 | 14/30: median 0.015 s, max 7.56 s; Exhaustive enumeration 6, max 4.45 s; OR-Tools CP-SAT 14, max 7.56 s | Prism: 29/30, *verified* | 2 simulated, best 3/3 |
+| `sk` | Simulated annealing: 19/20 · 0.00234 s | 0 of 6 | 6/20: median 27.9 s, max 74.3 s; Exhaustive enumeration 6, max 74.3 s; OR-Tools CP-SAT 3, max 0.55 s | Prism: 20/20, *verified* | 2 simulated, best 3/3 |
 | `planted` | Simulated annealing: 17/28 · 0.114 s | 0 of 6 | 4/28: median 88.5 s, max 206 s; Exhaustive enumeration 2, max 206 s; OR-Tools CP-SAT 2, max 0.022 s | ParityCut: 25/28, *verified* | none |
 <!-- END generated: maxcut -->
 
