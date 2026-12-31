@@ -1,0 +1,22 @@
+[submission]
+method = "RidgeGlass"
+authors = ["ZeeLin Gopt (yangyuwen-bri)"]
+paradigm = "classical"
+date = "2026-12-30"
+hardware = "Apple M2"
+time_limit_s = 900
+runs_per_instance = 10
+deterministic = false
+code = "https://github.com/yangyuwen-bri/qvsc/tree/656303e84c6228bc5a2201891404ef458e40589f/problems/maxcut/submissions/2026-12-30_ridgeglass_radarai/code"
+tuning = "tuned"
+tuning_budget = "Exact aggregate CPU time was not recorded. Manual comparisons in a development window under 15 minutes on one CPU thread using four independently reweighted QvsC hardware topologies and four synthetic sparse graphs. No timed search on official weighted instances before freezing the configuration."
+parameters = "v1, seeds 1 through 10, 64 lanes, 40-cycle epochs, fresh start every fifth cycle, archive size 64, minimum separation 4/2/5/3/3/1 percent in successive epochs, 40 or 20 annealing steps per cycle, nine component recombination rounds"
+description = "AI-generated classical Max-Cut heuristic. Bit-sliced single-site annealing, selective reheating on neighborhoods and disagreement sets, and connected-component recombination. Each run stops at its first checkpoint reaching the frozen official target or at the time budget. All ten seeds per instance are retained. No use of reference assignments or generator information."
+
+[submission.environment]
+cpu = "Apple M2"
+threads = 1
+ram_gb = 16
+os = "macOS 27.0.1 arm64"
+compiler = "Apple clang 21.0.0 (clang-2100.5.3.3), -std=c++17 -O3 -mcpu=native -ffp-contract=off"
+python = "3.11.12"
