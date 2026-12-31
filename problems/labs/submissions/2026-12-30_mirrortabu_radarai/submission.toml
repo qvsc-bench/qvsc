@@ -1,0 +1,22 @@
+[submission]
+method = "MirrorTabu"
+authors = ["ZeeLin Gopt (yangyuwen-bri)"]
+paradigm = "classical"
+date = "2026-12-30"
+hardware = "Apple M2"
+time_limit_s = 90
+runs_per_instance = 10
+deterministic = false
+code = "https://github.com/yangyuwen-bri/qvsc/tree/635dbdd748c57e8ec4c81f3aea83df0aa4c81574/problems/labs/submissions/2026-12-30_mirrortabu_radarai/code"
+cost_units = "candidate energy evaluations"
+tuning = "none"
+tuning_budget = "none"
+parameters = "v1, odd N=67..127, seeds 1..10, d=(N-3)/2, tabu walks d..3d steps, tenure 3..3+floor(d/10), pool of up to 60, minimum Hamming separation 3 on insertion, offspring probability 0.79 from a pool of 10 or more"
+description = "AI-generated memetic tabu search for open LABS targets in the skew-symmetric subspace. Incremental correlation updates score paired sign flips. Stop at the open target, a proven skew optimum or the time limit. All runs are included, and a skew optimum above the open target counts as a miss."
+
+[submission.environment]
+cpu = "Apple M2"
+threads = 1
+ram_gb = 16
+os = "macOS 27.0.1 arm64"
+compiler = "Apple clang 21.0.0 (clang-2100.5.3.3), -std=c++17 -O3 -mcpu=native"
